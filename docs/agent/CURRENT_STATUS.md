@@ -295,6 +295,14 @@ Last verified: **2026-11-30**. Only executed work is recorded below. Earlier mil
 
 ## Verified work log
 
+### 2026-11-30 — VAR-CE fusion selected on internal dev; frozen for validation
+
+- `var_ce_v2.json` (alpha grid committed in `1f7653c` before scoring) on internal dev:
+  alpha 0.25 nDCG@10 0.3265, Δ +0.0091 [+0.0027,+0.0165], 18/3/169 (selected by the
+  pre-declared rule); 0.5: +0.0068; 0.75: +0.0086; 1.0: +0.0063. Best-of-4 selection makes
+  the dev interval optimistic. Frozen config `var_ce_v2_frozen.json` (alpha 0.25) committed
+  before its single validation run.
+
 ### 2026-11-30 — VAR-CE on internal dev
 
 - `uv run --frozen python -m temporalproof.evaluation.var_ce --config
