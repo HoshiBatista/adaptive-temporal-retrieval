@@ -1,0 +1,87 @@
+{
+  "byte_identical_files_sha256": {
+    "models.json": "8fae7ad49ae0613beb337d70fb88b034c0487f6d95ba1f8f2f83ed44eb7fc1f9",
+    "per_query.jsonl": "dadc242a830a2e65cd9c9ded2e7cc23263fe922f86014ea69601c05aa136f579",
+    "plan.json": "3f29cb78d80ab1748a898949410f8af46e227cefcd43565ccca824503bcd8fb3",
+    "summary.json": "7190f0e86e80742e736bf174c08435a064e71a89309e450c2bcde7db493766d8"
+  },
+  "summary": {
+    "features": [
+      "word_jaccard",
+      "character_trigram_jaccard",
+      "inverse_fast_rank",
+      "fast_rrf_score"
+    ],
+    "fit_pair_counts": [
+      1322,
+      1359,
+      1343,
+      1349,
+      1279
+    ],
+    "fit_positives": "published positives inside each fit query top100",
+    "fit_weak_examples": "first four unique unjudged texts excluding own positive text aliases",
+    "folds": 5,
+    "gate": "positive_paired_group_interval_lower_bound",
+    "metrics": {
+      "ndcg_at_10": {
+        "baseline": 0.19701582649882068,
+        "delta": -0.19070697609084294,
+        "learned": 0.006308850407977719,
+        "paired_group_95_interval": [
+          -0.21765876723518893,
+          -0.16384095753925337
+        ]
+      },
+      "recall_at_10": {
+        "baseline": 0.2511333333333333,
+        "delta": -0.24039999999999997,
+        "learned": 0.010733333333333333,
+        "paired_group_95_interval": [
+          -0.2725221618515956,
+          -0.20814714965472456
+        ]
+      },
+      "recall_at_100": {
+        "baseline": 0.42643333333333333,
+        "delta": 0.0,
+        "learned": 0.42643333333333333,
+        "paired_group_95_interval": [
+          0.0,
+          0.0
+        ]
+      },
+      "recall_at_20": {
+        "baseline": 0.30676666666666663,
+        "delta": -0.2805333333333333,
+        "learned": 0.026233333333333334,
+        "paired_group_95_interval": [
+          -0.3166683433936955,
+          -0.24412234349677514
+        ]
+      },
+      "reference_prefix_ndcg_at_10": {
+        "baseline": 0.2644245761046718,
+        "delta": -0.2522609637845449,
+        "learned": 0.012163612320126955,
+        "paired_group_95_interval": [
+          -0.2848078953312814,
+          -0.21849289081660622
+        ]
+      }
+    },
+    "model": "StandardScaler plus balanced LogisticRegression C1 max_iter2000",
+    "partition": "train",
+    "primary": "grouped_OOF_ndcg10",
+    "queries_without_pool_positive": "excluded from fit, retained in held-out evaluation",
+    "query_count": 500,
+    "seed": 1729,
+    "source_manifest_sha256": "b3f0738a8e635f09930ae7aff8dfd368502ba73695c56fcedffe2a3f1d213049",
+    "source_snapshot_sha256": "f8cb92fff037542db28cd9b5c3b9e80a8173532a7adb9eaa50793b03816b47cf",
+    "split_sha256": "4aab958538041f019363a8ffcc5c5d15d030ebe408d869c17063bf9c3c566fa7",
+    "stage": "M4.12",
+    "test_evaluated": false,
+    "train_gate_passed": false,
+    "validation_evaluated": false
+  }
+}
