@@ -46,6 +46,15 @@ listwise supervision from the train split. That isolates the effect of fine-tuni
   100 pairs and synchronization. This is an input for the R4 router. It is not
   reference-hardware latency.
 
+## Protocol amendment before the full run
+
+Added before any full R3 run started, for R4: after the epoch is selected, the reloaded
+model also reranks the 190 internal-dev queries. Per-query fast/deep outcomes and
+latency are saved to `internal_dev_per_query.jsonl`. This adds output only. Training,
+selection and the validation contrasts are unchanged. Internal dev is out-of-sample for
+both fitted models, but it also chose their epochs, which is a mild selection bias that
+R4 must disclose.
+
 ## Engineering notes
 
 - The CPU smoke runs (64 fit queries, 3 steps, 20 dev and 20 validation queries) consume

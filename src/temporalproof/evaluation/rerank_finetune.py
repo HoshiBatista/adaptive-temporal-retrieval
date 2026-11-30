@@ -305,6 +305,19 @@ def main(argv: Sequence[str] | None = None) -> int:
     if tuned.weights_sha256 != selected["checkpoint_sha256"]:
         raise DatasetError("reloaded checkpoint differs from the selected epoch")
     ft_validation, ft_pools, ft_seconds = score_queries(tuned, validation_ids)
+    # Router training data (R4): selected-model outcomes on internal dev, which neither the
+    # encoder nor the cross-encoder was fitted on. Validation is never used for fitting.
+    ft_dev, ft_dev_pools, ft_dev_seconds = score_queries(tuned, dev_ids)
+    dev_rows = [
+        {
+            "query_id": q,
+            FAST: metrics(candidates[q], relevant[q]),
+            "ce_ft": metrics(ft_dev[q], relevant[q]),
+            "pool": {"ce_ft": ft_dev_pools[q]},
+            "deep_rerank_seconds": seconds,
+        }
+        for q, seconds in zip(dev_ids, ft_dev_seconds, strict=True)
+    ]
 
     arms = {FAST: candidates, "ce_zero_shot": zs_validation, "ce_ft": ft_validation}
     rows = [
@@ -332,8 +345,20 @@ def main(argv: Sequence[str] | None = None) -> int:
         "version_selection_pool": contrast(pool_rows, labels, "ce_ft", "ce_zero_shot", config.seed),
         "deep_rerank_latency": latency_summary(ft_seconds),
     }
+    dev_summary = {
+        "query_count": len(dev_rows),
+        "means": {
+            arm: {m: float(np.mean([r[arm][m] for r in dev_rows])) for m in dev_rows[0][arm]}
+            for arm in (FAST, "ce_ft")
+        },
+        "deep_rerank_latency": latency_summary(ft_dev_seconds),
+        "use": "router fitting data for R4; also the epoch-selection set (selection bias noted)",
+    }
     with (args.output_dir / "validation_per_query.jsonl").open("x") as stream:
         for row in rows:
+            stream.write(json.dumps(row, sort_keys=True) + "\n")
+    with (args.output_dir / "internal_dev_per_query.jsonl").open("x") as stream:
+        for row in dev_rows:
             stream.write(json.dumps(row, sort_keys=True) + "\n")
 
     source = source_snapshot(Path.cwd())
@@ -365,6 +390,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         "test_partition_analyzed": False,
         "primary_contrast": f"{PRIMARY[0]} minus {PRIMARY[1]} on validation",
         "validation": results,
+        "internal_dev_selected_model": dev_summary,
     }
     with (args.output_dir / "summary.json").open("x", encoding="utf-8") as stream:
         json.dump(summary, stream, ensure_ascii=False, indent=2, sort_keys=True)

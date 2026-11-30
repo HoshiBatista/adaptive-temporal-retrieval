@@ -279,6 +279,14 @@ Last verified: **2026-11-30**. Only executed work is recorded below. Earlier mil
 
 ## Verified work log
 
+### 2026-11-30 — R3 amendment before the full run
+
+- R3 now also reranks the 190 internal-dev queries with the reloaded selected model and
+  saves `internal_dev_per_query.jsonl` (fast/deep outcomes, latency) for R4 router
+  fitting. Output-only change; training, selection and validation contrasts unchanged.
+- CPU smoke `artifacts/r3/smoke_cpu_v3` reproduced smoke v2 numbers exactly
+  (dev 0.0702→0.1023, loss 5.7456); reloaded-model dev score equals the selection score.
+
 ### 2026-11-30 — R3 / portable cross-encoder fine-tuning setup
 
 - `uv run --frozen temporalproof-fetch-reranker --download` fetched pinned mMARCO
