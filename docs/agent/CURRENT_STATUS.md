@@ -291,12 +291,20 @@ Last verified: **2026-11-30**. Only executed work is recorded below. Earlier mil
   (100 queries, 30k passages) show 0 score-bit and 0 top300 differences. Idle-machine
   latency is pending; a loaded smoke run measured 338 ms Python vs 1.9 ms Rust.
   See [report](../e1_rust_bm25_report.md).
+- **Pending runs:** see [PENDING_RUNS.md](PENDING_RUNS.md) (nothing is running).
 - **Next increment (user-prioritized research track, Mac/MPS only):** strengthen the
   first stage on train only — an in-domain fine-tuned compact bi-encoder (pinned E5-small
   downloaded and verified on the Mac) with mined hard negatives — then a sibling-aware fine-tuned
   cross-encoder and a revived router. TEMPO Law coverage checks are deferred.
 
 ## Verified work log
+
+### 2026-11-30 — Night queue stopped; pending runs documented
+
+- At the user's request every queued job was stopped at 23:38. Nothing is running.
+  A0 (ablation control) completed before the stop: internal-dev epoch 1 0.2969, identical
+  to R2b full_v3 epoch 1. A1–A4, the ablation comparison, E1, the version-CE training and
+  the paused T1/final test are listed with commands in `docs/agent/PENDING_RUNS.md`.
 
 ### 2026-11-30 — Version CE with date counterfactuals (code only; training deferred)
 

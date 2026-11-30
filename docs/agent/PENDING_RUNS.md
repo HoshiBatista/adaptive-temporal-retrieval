@@ -1,0 +1,70 @@
+# Pending runs — what still has to be executed
+
+State on 2026-11-30 at 23:40: **nothing is running.** The night queue was stopped at the
+user's request after the A0 ablation control finished. Run the jobs below one at a time
+on MPS (16 GB unified memory fits a single training job). Each command writes to a new
+directory and refuses to overwrite.
+
+## Already done (for reference)
+
+R1, R2a, R2b (`artifacts/r2b/full_v3`), R3 (`artifacts/r3/full_v1`), R4
+(`artifacts/r4/full_v1`), VAR-CE internal dev + validation, T0 audit, E1 parity, and the
+A0 ablation control (`artifacts/r2b_ablation/a0_control`). A0 reproduced the R2b epoch-1
+internal-dev score exactly (0.2969) and the step-140 loss (1.7916).
+
+## 1. R2b-A ablations A1–A4 (protocol frozen in `cd2b173`)
+
+About 50 min each, about 3.5 h in total. They depend on nothing else.
+
+```bash
+for name in a1_no_siblings a2_no_lexical a3_in_batch_only a4_no_alias_protection; do
+  caffeinate -i uv run --frozen python -m temporalproof.evaluation.dense_finetune \
+    --config configs/experiments/r2b_ablation_${name}.json \
+    --output-dir artifacts/r2b_ablation/${name}
+done
+uv run --frozen python -m temporalproof.evaluation.r2b_ablation \
+  --runs artifacts/r2b_ablation --output artifacts/r2b_ablation/comparison_v1.json
+```
+
+Then update `docs/r2b_ablation_protocol.md` (add results), thesis §6.2.1, the experiment
+log and the status.
+
+## 2. Version CE with date counterfactuals (`version_ce_v1.json`, code in `0534932`)
+
+About 55 min on MPS (about 267 steps). It starts from the R3 checkpoint.
+
+```bash
+caffeinate -i uv run --frozen python -m temporalproof.evaluation.version_ce \
+  --config configs/experiments/version_ce_v1.json --output-dir artifacts/vce/full_v1
+```
+
+The run reports internal dev before and after training: record-pool version selection and
+VAR-CE at α ∈ {0.25, 1.0}. If it improves version selection, the next step is to add a
+checkpoint override to VAR-CE, freeze one config and score validation **once**. All of
+this is internal dev and validation only.
+
+## 3. E1 idle-machine latency benchmark (CPU, about 15 min, labels not read)
+
+Run it last, on an otherwise idle machine.
+
+```bash
+OMP_NUM_THREADS=1 caffeinate -i uv run --frozen python -m \
+  temporalproof.evaluation.rust_bm25_benchmark --output artifacts/e1/e1_v1.json
+```
+
+## 4. Combined held-out evaluation (do not run before its new pre-registration)
+
+T1 transfer (`docs/t1_transfer_protocol.md`) and the final test
+(`docs/final_test_protocol.md`) are **paused** and have never run. Before running them:
+
+1. Write a combined pre-registration that keeps the frozen v1 artifacts unchanged and adds
+   VAR-CE (and the version CE, if it is adopted) as additional pre-declared arms with fixed
+   configs. Commit and push it before any held-out inference.
+2. Run T1 on the three domains (about 3.5 h on MPS), then test447 once (about 30 min). The
+   runners are `evaluation/transfer_t1.py` and `evaluation/final_test.py`. They currently
+   evaluate the v1 arms only and need VAR-CE arms added first.
+
+## Optional
+
+- R2b seeds (V4): about 2 h per seed. Needs a seed-variant config.
+- Thesis: fill the remaining TBD in `docs/thesis/` after steps 1–4.
