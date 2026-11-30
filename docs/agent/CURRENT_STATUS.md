@@ -283,12 +283,25 @@ Last verified: **2026-11-30**. Only executed work is recorded below. Earlier mil
   families (P1 dense fine-tuning, P2 deep rerank, P3 router) before any transfer-domain
   model run. See [data card](../transfer_data_card.md) and
   [protocol](../t1_transfer_protocol.md).
+- **E1 Rust BM25 (engineering):** PyO3 extension `rust/bm25` (optional `rust` extra)
+  reproduces `rank_bm25.BM25Okapi` bit for bit. 25 random corpora and a Company smoke run
+  (100 queries, 30k passages) show 0 score-bit and 0 top300 differences. Idle-machine
+  latency is pending; a loaded smoke run measured 338 ms Python vs 1.9 ms Rust.
+  See [report](../e1_rust_bm25_report.md).
 - **Next increment (user-prioritized research track, Mac/MPS only):** strengthen the
   first stage on train only — an in-domain fine-tuned compact bi-encoder (pinned E5-small
   downloaded and verified on the Mac) with mined hard negatives — then a sibling-aware fine-tuned
   cross-encoder and a revived router. TEMPO Law coverage checks are deferred.
 
 ## Verified work log
+
+### 2026-11-30 — E1 / Rust BM25 parity
+
+- `cargo test --release`, `cargo clippy --release --features python -- -D warnings` and
+  `cargo fmt --check` pass in `rust/bm25`. `uv lock` added only the local
+  `temporalproof-bm25` package, and `uv sync --frozen --all-extras` built it with maturin.
+- `OMP_NUM_THREADS=1 uv run --frozen python -m temporalproof.evaluation.rust_bm25_benchmark
+  --output artifacts/e1/smoke_v1.json --query-limit 100`: 0 parity differences.
 
 ### 2026-11-30 — T1 transfer runner (not yet smoke-tested)
 
