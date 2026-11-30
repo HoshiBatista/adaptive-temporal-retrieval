@@ -271,11 +271,14 @@ Last verified: **2026-11-30**. Only executed work is recorded below. Earlier mil
   primary Δ −0.1355 [−0.1636,−0.1089]; vs zero-shot +0.0931. Record-pool version
   selection 0.7882 (zero-shot 0.7305; R1 BM25 0.707), success@1 0.642. Mean deep latency
   1,451 ms on M3 MPS. See [report](../r3_cross_encoder_report.md).
-- **R4 adaptive router (queued, development only):** `pre_deep_v2` features (M4 v1 + four
-  R1 version-ambiguity features), balanced logistic router fitted on R3 internal-dev
-  outcomes only, internal-dev-quantile budget thresholds, validation comparison against
-  matched-fraction random routing and three rules. Strict fast-ranking parity in full
-  runs. Only CPU smoke executed. See [protocol](../r4_router_report.md).
+- **R4 adaptive router (development, validation scored once):** primary router b=0.25 vs
+  matched random +0.0038 [−0.0110,+0.0195]; every policy below fast because full rerank is
+  worse; oracle 0.3885. High near-duplicate density routing is significantly worse than random.
+  Strict parity 685/685. See [report](../r4_router_report.md).
+- **VAR-CE (new method, development + one validation run):** frozen R3 CE applied only
+  inside near-duplicate families touching the top10 (τ 0.5), within-family fusion α 0.25
+  selected on internal dev. Validation nDCG@10 **0.3461 vs 0.3407**, Δ **+0.0055
+  [+0.0011,+0.0099]**, 34/21/440, 17.1 CE pairs per query. See [report](../var_ce_report.md).
 - **T0 transfer audit / T1 frozen protocol:** University, Terms of Service and Law
   (3,000 queries / 30,000 passages each) share the Company schema. Law needs a documented
   drop of 10 `doc_id` fields. Overlap with Company is nil (0/1/0 exact passages, no sampled
@@ -294,6 +297,15 @@ Last verified: **2026-11-30**. Only executed work is recorded below. Earlier mil
   cross-encoder and a revived router. TEMPO Law coverage checks are deferred.
 
 ## Verified work log
+
+### 2026-11-30 — R4 full run and VAR-CE validation
+
+- The night chain ran R4 (`artifacts/r4/full_v1`); the summary is committed as
+  `experiments/results/r4_router_v1.json`.
+- `uv run --frozen python -m temporalproof.evaluation.var_ce --config
+  configs/experiments/var_ce_v2_frozen.json --partition validation --output-dir
+  artifacts/var_ce/validation_v2` (single run, config committed beforehand); the summary is
+  committed as `experiments/results/var_ce_validation_v2.json`.
 
 ### 2026-11-30 — VAR-CE fusion selected on internal dev; frozen for validation
 

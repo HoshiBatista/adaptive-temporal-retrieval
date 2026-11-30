@@ -1,0 +1,160 @@
+{
+  "alpha_selection": "max mean nDCG@10 on this partition; ties -> smaller alpha",
+  "config": {
+    "alphas": [
+      0.25,
+      0.5,
+      0.75,
+      1.0
+    ],
+    "bootstrap_samples": 2000,
+    "device": "cpu",
+    "family_depth": 100,
+    "min_family_size": 2,
+    "r2b_run": "artifacts/r2b/full_v3",
+    "r3_run": "artifacts/r3/full_v1",
+    "seed": 1729,
+    "tau": 0.5,
+    "touch_top": 10
+  },
+  "config_file_sha256": "d19bbf24c6b4f96a36720b1c399b3625c81a5a6a3c4c6f301bb92c09dbaba5da",
+  "pairs_scored": {
+    "full_rerank_pairs": 100,
+    "mean": 17.321052631578947,
+    "median": 17.0,
+    "queries_with_no_family_scored": 0
+  },
+  "partition": "internal_dev",
+  "query_count": 190,
+  "r2b_candidates_sha256": "8e92113922a6043210ca32d900ce010eadf20f89896bd9fad6baa65c56bf0d6e",
+  "r3_checkpoint_sha256": "8afe24c84f66017254d13fba4709a5dbdad108197fbdcb90da0f463d23b9ac30",
+  "result": {
+    "var_ce_a0.25": {
+      "ndcg_at_10": {
+        "delta": 0.00907337602122973,
+        "fast": 0.3174142996660605,
+        "gains_regressions_unchanged": [
+          18,
+          3,
+          169
+        ],
+        "interval_95": [
+          0.0026535432407935335,
+          0.016547945798527836
+        ],
+        "var_ce": 0.32648767568729026
+      },
+      "recall_at_10": {
+        "delta": 0.001754385964912281,
+        "fast": 0.4006140350877193,
+        "gains_regressions_unchanged": [
+          2,
+          1,
+          187
+        ],
+        "interval_95": [
+          -0.006172839506172838,
+          0.009702769996887631
+        ],
+        "var_ce": 0.40236842105263165
+      }
+    },
+    "var_ce_a0.5": {
+      "ndcg_at_10": {
+        "delta": 0.006769992489478685,
+        "fast": 0.3174142996660605,
+        "gains_regressions_unchanged": [
+          25,
+          10,
+          155
+        ],
+        "interval_95": [
+          -0.002443596889851276,
+          0.016268296438410112
+        ],
+        "var_ce": 0.32418429215553923
+      },
+      "recall_at_10": {
+        "delta": 0.0008771929824561407,
+        "fast": 0.4006140350877193,
+        "gains_regressions_unchanged": [
+          3,
+          2,
+          185
+        ],
+        "interval_95": [
+          -0.00965039914601318,
+          0.010526315789473684
+        ],
+        "var_ce": 0.40149122807017545
+      }
+    },
+    "var_ce_a0.75": {
+      "ndcg_at_10": {
+        "delta": 0.00856807921385275,
+        "fast": 0.3174142996660605,
+        "gains_regressions_unchanged": [
+          30,
+          18,
+          142
+        ],
+        "interval_95": [
+          -0.006708926478947812,
+          0.02416232917315436
+        ],
+        "var_ce": 0.32598237887991327
+      },
+      "recall_at_10": {
+        "delta": 0.007017543859649122,
+        "fast": 0.4006140350877193,
+        "gains_regressions_unchanged": [
+          7,
+          4,
+          179
+        ],
+        "interval_95": [
+          -0.010208046949349688,
+          0.025230559506875264
+        ],
+        "var_ce": 0.40763157894736846
+      }
+    },
+    "var_ce_a1.0": {
+      "ndcg_at_10": {
+        "delta": 0.006305945877802205,
+        "fast": 0.3174142996660605,
+        "gains_regressions_unchanged": [
+          30,
+          24,
+          136
+        ],
+        "interval_95": [
+          -0.011479696094673605,
+          0.02387883870315563
+        ],
+        "var_ce": 0.32372024554386275
+      },
+      "recall_at_10": {
+        "delta": 0.0061403508771929825,
+        "fast": 0.4006140350877193,
+        "gains_regressions_unchanged": [
+          9,
+          6,
+          175
+        ],
+        "interval_95": [
+          -0.013090727473133095,
+          0.026881720430107527
+        ],
+        "var_ce": 0.40675438596491226
+      }
+    }
+  },
+  "seconds_per_query": {
+    "device": "cpu",
+    "mean": 1.2349518050368236
+  },
+  "selected_alpha": 0.25,
+  "source_snapshot_sha256": "07f38b9cf252bde1380c951ef675df72bb16b2fb4789b9c88ea7c3627e3ca4c4",
+  "stage": "VAR-CE"
+}
