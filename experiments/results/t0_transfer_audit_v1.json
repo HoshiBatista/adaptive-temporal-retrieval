@@ -1,0 +1,522 @@
+{
+  "archive_file_sha256": "a006481ffdf723d4b15554da2c621ebdfefd59b78ad37c58a633b3b71de247ad",
+  "archive_sha256": "a006481ffdf723d4b15554da2c621ebdfefd59b78ad37c58a633b3b71de247ad",
+  "domains": {
+    "law": {
+      "all_queries_hangul_share": 1.0,
+      "audit": {
+        "category_count": 7,
+        "doc_insert_time": {
+          "absent": 0,
+          "malformed": 107,
+          "maximum": "2029-12-31T00:00:00",
+          "minimum": "1953-01-01T00:00:00",
+          "naive": 29893,
+          "total": 30000,
+          "unknown": 107
+        },
+        "document_count": 30000,
+        "document_fields_present": {
+          "doc_insert_time": 30000,
+          "global_doc_id": 30000,
+          "text": 30000
+        },
+        "document_length_characters": {
+          "maximum": 586,
+          "median": 109.0,
+          "minimum": 12,
+          "total": 3491275
+        },
+        "document_texts": {
+          "duplicate_groups": 1997,
+          "extra_occurrences": 2542,
+          "unique": 27458
+        },
+        "empty_answer_count": 0,
+        "event_time_policy": "absent_in_supported_schema; no extraction or fallback",
+        "explicit_document_event_time_count": 0,
+        "explicit_query_event_time_count": 0,
+        "gold_document_count_per_query": {
+          "1": 1757,
+          "2": 1051,
+          "3": 172,
+          "4": 19,
+          "5": 1
+        },
+        "gold_documents_inserted_after_query": 231,
+        "gold_judgment_count": 4456,
+        "local_to_global_gold_mapping": "validated_zero_based_exact_set_match",
+        "queries_with_all_gold_inserted_after_query": 127,
+        "queries_with_gold_inserted_after_query": 209,
+        "query_grouping": {
+          "group_count": 2989,
+          "repeated_groups_with_different_query_insert_time": 5,
+          "split_assignment": "not_created; near-duplicate and family audit pending",
+          "version": "nfkc_casefold_whitespace_v1"
+        },
+        "query_insert_time": {
+          "absent": 0,
+          "malformed": 1,
+          "maximum": "2024-03-16T14:30:00",
+          "minimum": "2020-06-15T10:00:00",
+          "naive": 2999,
+          "total": 3000,
+          "unknown": 1
+        },
+        "query_texts": {
+          "duplicate_groups": 8,
+          "extra_occurrences": 11,
+          "unique": 2989
+        },
+        "record_count": 3000,
+        "record_fields_present": {
+          "answer": 3000,
+          "category": 3000,
+          "docs_ko": 3000,
+          "gold_docs_final": 3000,
+          "gold_docs_final_global": 3000,
+          "index": 3000,
+          "query_insert_time": 3000,
+          "query_ko": 3000
+        },
+        "report_version": 1,
+        "sample": {
+          "document_count": 500,
+          "document_fields_present": {
+            "doc_insert_time": 500,
+            "global_doc_id": 500,
+            "text": 500
+          },
+          "queries_containing_hangul": 50,
+          "record_count": 50,
+          "record_fields_present": {
+            "answer": 50,
+            "category": 50,
+            "docs_ko": 50,
+            "gold_docs_final": 50,
+            "gold_docs_final_global": 50,
+            "index": 50,
+            "query_insert_time": 50,
+            "query_ko": 50
+          },
+          "selection": "first_n_records_in_file_order"
+        }
+      },
+      "categories": {
+        "Emergency or temporary policies": 533,
+        "Exemptions": 487,
+        "Historical": 181,
+        "Historical, retrospective fact": 304,
+        "Name/code/content changes of policies": 481,
+        "Policies with multiple versions": 504,
+        "Queries requiring implicit time context": 510
+      },
+      "overlap_with_company_policies": {
+        "doc_id_range": [
+          10000,
+          39999
+        ],
+        "document_count": 30000,
+        "exact_document_text_matches": 0,
+        "exact_query_text_matches": 0,
+        "query_count": 3000,
+        "sampled_document_max_jaccard": {
+          "at_least_0.5": 0,
+          "at_least_0.7": 0,
+          "at_least_0.9": 0,
+          "median": 0.10960960960960961,
+          "sampled": 200
+        },
+        "sampled_query_max_jaccard": {
+          "at_least_0.5": 0,
+          "at_least_0.7": 0,
+          "at_least_0.9": 0,
+          "median": 0.1637135199523526,
+          "sampled": 200
+        }
+      },
+      "raw_schema": {
+        "document_key_types": {
+          "doc_id:str": 10,
+          "doc_insert_time:str": 30000,
+          "global_doc_id:int": 30000,
+          "text:str": 30000
+        },
+        "json_parse_errors": 0,
+        "member": "timelyrag_law_dataset_v2.jsonl",
+        "member_bytes": 13328328,
+        "nonempty_lines": 3000,
+        "record_key_types": {
+          "answer:str": 3000,
+          "category:str": 3000,
+          "docs_ko:list": 3000,
+          "gold_docs_final:list": 3000,
+          "gold_docs_final_global:list": 3000,
+          "index:int": 3000,
+          "query_insert_time:str": 3000,
+          "query_ko:str": 3000
+        }
+      },
+      "shared_global_doc_ids_with_company": 30000,
+      "strict_adapter": {
+        "accepted": true,
+        "dropped_document_fields": {
+          "doc_id": 10
+        }
+      }
+    },
+    "terms_of_service": {
+      "all_queries_hangul_share": 1.0,
+      "audit": {
+        "category_count": 9,
+        "doc_insert_time": {
+          "absent": 0,
+          "malformed": 58,
+          "maximum": "2030-01-01T00:00:00",
+          "minimum": "2012-01-01T00:00:00",
+          "naive": 29942,
+          "total": 30000,
+          "unknown": 58
+        },
+        "document_count": 30000,
+        "document_fields_present": {
+          "doc_insert_time": 30000,
+          "global_doc_id": 30000,
+          "text": 30000,
+          "title": 20
+        },
+        "document_length_characters": {
+          "maximum": 2038,
+          "median": 185.0,
+          "minimum": 13,
+          "total": 6352699
+        },
+        "document_texts": {
+          "duplicate_groups": 3020,
+          "extra_occurrences": 5392,
+          "unique": 24608
+        },
+        "empty_answer_count": 0,
+        "event_time_policy": "absent_in_supported_schema; no extraction or fallback",
+        "explicit_document_event_time_count": 0,
+        "explicit_query_event_time_count": 0,
+        "gold_document_count_per_query": {
+          "1": 1194,
+          "2": 1605,
+          "3": 194,
+          "4": 7
+        },
+        "gold_documents_inserted_after_query": 185,
+        "gold_judgment_count": 5014,
+        "local_to_global_gold_mapping": "validated_zero_based_exact_set_match",
+        "queries_with_all_gold_inserted_after_query": 68,
+        "queries_with_gold_inserted_after_query": 160,
+        "query_grouping": {
+          "group_count": 2663,
+          "repeated_groups_with_different_query_insert_time": 48,
+          "split_assignment": "not_created; near-duplicate and family audit pending",
+          "version": "nfkc_casefold_whitespace_v1"
+        },
+        "query_insert_time": {
+          "absent": 0,
+          "malformed": 1,
+          "maximum": "2024-09-16T14:30:00",
+          "minimum": "2020-10-01T14:30:00",
+          "naive": 2999,
+          "total": 3000,
+          "unknown": 1
+        },
+        "query_texts": {
+          "duplicate_groups": 150,
+          "extra_occurrences": 337,
+          "unique": 2663
+        },
+        "record_count": 3000,
+        "record_fields_present": {
+          "answer": 3000,
+          "category": 3000,
+          "docs_ko": 3000,
+          "gold_docs_final": 3000,
+          "gold_docs_final_global": 3000,
+          "index": 3000,
+          "query_insert_time": 3000,
+          "query_ko": 3000
+        },
+        "report_version": 1,
+        "sample": {
+          "document_count": 500,
+          "document_fields_present": {
+            "doc_insert_time": 500,
+            "global_doc_id": 500,
+            "text": 500
+          },
+          "queries_containing_hangul": 50,
+          "record_count": 50,
+          "record_fields_present": {
+            "answer": 50,
+            "category": 50,
+            "docs_ko": 50,
+            "gold_docs_final": 50,
+            "gold_docs_final_global": 50,
+            "index": 50,
+            "query_insert_time": 50,
+            "query_ko": 50
+          },
+          "selection": "first_n_records_in_file_order"
+        }
+      },
+      "categories": {
+        "Emergency or temporary policies": 526,
+        "Exemptions": 543,
+        "Historical, retrospective fact": 483,
+        "Name/code/content changes of policies": 506,
+        "Policies with multiple versions": 518,
+        "Queries requiring implicit time context": 421,
+        "content changes of policies": 1,
+        "歴史的, 回顧的事實": 1,
+        "서비스 이용 제한에 대한 정책의 여러 버전": 1
+      },
+      "overlap_with_company_policies": {
+        "doc_id_range": [
+          10000,
+          39999
+        ],
+        "document_count": 30000,
+        "exact_document_text_matches": 1,
+        "exact_query_text_matches": 0,
+        "query_count": 3000,
+        "sampled_document_max_jaccard": {
+          "at_least_0.5": 0,
+          "at_least_0.7": 0,
+          "at_least_0.9": 0,
+          "median": 0.16981132075471697,
+          "sampled": 200
+        },
+        "sampled_query_max_jaccard": {
+          "at_least_0.5": 0,
+          "at_least_0.7": 0,
+          "at_least_0.9": 0,
+          "median": 0.21558474362212682,
+          "sampled": 200
+        }
+      },
+      "raw_schema": {
+        "document_key_types": {
+          "doc_insert_time:str": 30000,
+          "global_doc_id:int": 30000,
+          "text:str": 30000,
+          "title:str": 20
+        },
+        "json_parse_errors": 0,
+        "member": "timelyrag_terms_of_service_dataset_v2.jsonl",
+        "member_bytes": 19304083,
+        "nonempty_lines": 3000,
+        "record_key_types": {
+          "answer:str": 3000,
+          "category:str": 3000,
+          "docs_ko:list": 3000,
+          "gold_docs_final:list": 3000,
+          "gold_docs_final_global:list": 3000,
+          "index:int": 3000,
+          "query_insert_time:str": 3000,
+          "query_ko:str": 3000
+        }
+      },
+      "shared_global_doc_ids_with_company": 30000,
+      "strict_adapter": {
+        "accepted": true,
+        "dropped_document_fields": {}
+      }
+    },
+    "university": {
+      "all_queries_hangul_share": 0.9996666666666667,
+      "audit": {
+        "category_count": 13,
+        "doc_insert_time": {
+          "absent": 0,
+          "malformed": 22,
+          "maximum": "2029-01-01T00:00:00",
+          "minimum": "1995-02-01T09:00:00",
+          "naive": 29978,
+          "total": 30000,
+          "unknown": 22
+        },
+        "document_count": 30000,
+        "document_fields_present": {
+          "doc_insert_time": 30000,
+          "global_doc_id": 30000,
+          "text": 30000,
+          "title": 30
+        },
+        "document_length_characters": {
+          "maximum": 1080,
+          "median": 106.0,
+          "minimum": 6,
+          "total": 3518114
+        },
+        "document_texts": {
+          "duplicate_groups": 2098,
+          "extra_occurrences": 2496,
+          "unique": 27504
+        },
+        "empty_answer_count": 0,
+        "event_time_policy": "absent_in_supported_schema; no extraction or fallback",
+        "explicit_document_event_time_count": 0,
+        "explicit_query_event_time_count": 0,
+        "gold_document_count_per_query": {
+          "1": 1399,
+          "2": 1207,
+          "3": 383,
+          "4": 10,
+          "5": 1
+        },
+        "gold_documents_inserted_after_query": 438,
+        "gold_judgment_count": 5007,
+        "local_to_global_gold_mapping": "validated_zero_based_exact_set_match",
+        "queries_with_all_gold_inserted_after_query": 169,
+        "queries_with_gold_inserted_after_query": 358,
+        "query_grouping": {
+          "group_count": 2985,
+          "repeated_groups_with_different_query_insert_time": 5,
+          "split_assignment": "not_created; near-duplicate and family audit pending",
+          "version": "nfkc_casefold_whitespace_v1"
+        },
+        "query_insert_time": {
+          "absent": 0,
+          "malformed": 0,
+          "maximum": "2025-03-01T14:30:00",
+          "minimum": "2020-03-01T14:30:00",
+          "naive": 3000,
+          "total": 3000,
+          "unknown": 0
+        },
+        "query_texts": {
+          "duplicate_groups": 5,
+          "extra_occurrences": 15,
+          "unique": 2985
+        },
+        "record_count": 3000,
+        "record_fields_present": {
+          "answer": 3000,
+          "category": 3000,
+          "docs_ko": 3000,
+          "gold_docs_final": 3000,
+          "gold_docs_final_global": 3000,
+          "index": 3000,
+          "query_insert_time": 3000,
+          "query_ko": 3000
+        },
+        "report_version": 1,
+        "sample": {
+          "document_count": 500,
+          "document_fields_present": {
+            "doc_insert_time": 500,
+            "global_doc_id": 500,
+            "text": 500
+          },
+          "queries_containing_hangul": 50,
+          "record_count": 50,
+          "record_fields_present": {
+            "answer": 50,
+            "category": 50,
+            "docs_ko": 50,
+            "gold_docs_final": 50,
+            "gold_docs_final_global": 50,
+            "index": 50,
+            "query_insert_time": 50,
+            "query_ko": 50
+          },
+          "selection": "first_n_records_in_file_order"
+        }
+      },
+      "categories": {
+        "Content changes of policies": 2,
+        "Emergency or temporary policies": 504,
+        "Exemptions": 488,
+        "Historical, retrospective fact": 466,
+        "Name/code/content changes of policies": 488,
+        "Policies with multiple versions": 502,
+        "Queries requiring implicit time context": 538,
+        "content changes of policies": 7,
+        "내용 변경": 1,
+        "내용 변경 của policies": 1,
+        "비상 또는 임시 정책": 1,
+        "쿼리에서 암시적 시간 Context가 필요한 경우": 1,
+        "쿼리에서 암시적인 시간_context가 필요한 경우": 1
+      },
+      "overlap_with_company_policies": {
+        "doc_id_range": [
+          10000,
+          39999
+        ],
+        "document_count": 30000,
+        "exact_document_text_matches": 0,
+        "exact_query_text_matches": 0,
+        "query_count": 3000,
+        "sampled_document_max_jaccard": {
+          "at_least_0.5": 0,
+          "at_least_0.7": 0,
+          "at_least_0.9": 0,
+          "median": 0.12191813141441547,
+          "sampled": 200
+        },
+        "sampled_query_max_jaccard": {
+          "at_least_0.5": 0,
+          "at_least_0.7": 0,
+          "at_least_0.9": 0,
+          "median": 0.12549212598425197,
+          "sampled": 200
+        }
+      },
+      "raw_schema": {
+        "document_key_types": {
+          "doc_insert_time:str": 30000,
+          "global_doc_id:int": 30000,
+          "text:str": 30000,
+          "title:str": 30
+        },
+        "json_parse_errors": 0,
+        "member": "timelyrag_university_dataset_v2.jsonl",
+        "member_bytes": 12914583,
+        "nonempty_lines": 3000,
+        "record_key_types": {
+          "answer:str": 3000,
+          "category:str": 3000,
+          "docs_ko:list": 3000,
+          "gold_docs_final:list": 3000,
+          "gold_docs_final_global:list": 3000,
+          "index:int": 3000,
+          "query_insert_time:str": 3000,
+          "query_ko:str": 3000
+        }
+      },
+      "shared_global_doc_ids_with_company": 30000,
+      "strict_adapter": {
+        "accepted": true,
+        "dropped_document_fields": {}
+      }
+    }
+  },
+  "model_inference": false,
+  "near_duplicate_sampling": {
+    "metric": "char3_jaccard",
+    "seed": 1729,
+    "size": 200
+  },
+  "retrieval_or_metrics_computed": false,
+  "revision": "5213a0c1743f23fd52a258005c3887aaf7e8cd0f",
+  "source_snapshot_sha256": "f0c8c69392256db01f97b1576c2939c0a4ae3f0a49fcb0e561860d72faa6e63d",
+  "stage": "T0",
+  "text_in_report": false,
+  "transfer_domain_pairwise": {
+    "law|terms_of_service": {
+      "exact_document_text_overlap": 0
+    },
+    "law|university": {
+      "exact_document_text_overlap": 0
+    },
+    "terms_of_service|university": {
+      "exact_document_text_overlap": 0
+    }
+  }
+}

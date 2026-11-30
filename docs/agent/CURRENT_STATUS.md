@@ -276,12 +276,27 @@ Last verified: **2026-11-30**. Only executed work is recorded below. Earlier mil
   outcomes only, internal-dev-quantile budget thresholds, validation comparison against
   matched-fraction random routing and three rules. Strict fast-ranking parity in full
   runs. Only CPU smoke executed. See [protocol](../r4_router_report.md).
+- **T0 transfer audit / T1 frozen protocol:** University, Terms of Service and Law
+  (3,000 queries / 30,000 passages each) share the Company schema. Law needs a documented
+  drop of 10 `doc_id` fields. Overlap with Company is nil (0/1/0 exact passages, no sampled
+  near-duplicate ≥0.5). T1 freezes the R2b/R3/R4 artifacts and three Bonferroni-adjusted
+  families (P1 dense fine-tuning, P2 deep rerank, P3 router) before any transfer-domain
+  model run. See [data card](../transfer_data_card.md) and
+  [protocol](../t1_transfer_protocol.md).
 - **Next increment (user-prioritized research track, Mac/MPS only):** strengthen the
   first stage on train only — an in-domain fine-tuned compact bi-encoder (pinned E5-small
   downloaded and verified on the Mac) with mined hard negatives — then a sibling-aware fine-tuned
   cross-encoder and a revived router. TEMPO Law coverage checks are deferred.
 
 ## Verified work log
+
+### 2026-11-30 — T0 transfer-domain audit and T1 protocol freeze
+
+- Added `data/domains.py`, `evaluation/transfer_audit.py` and 4 CPU tests.
+  `uv run --frozen python -m temporalproof.evaluation.transfer_audit --output
+  artifacts/transfer/t0_audit_v2.json` (95 s); an earlier run gave identical domain sections.
+- The first audit rejected Law in the strict adapter (`doc_id` on 10 passages); kept as
+  `t0_audit_v0_law_rejected.json`. No model or metric was run on any transfer domain.
 
 ### 2026-11-30 — R2b / full fine-tuning run and validation
 
