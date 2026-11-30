@@ -32,6 +32,7 @@ from temporalproof.routing.adaptive import (
     FEATURE_NAMES,
     FEATURE_VERSION,
     budget_threshold,
+    export_router,
     feature_row,
     fit_logistic,
     matrix,
@@ -335,6 +336,11 @@ def main(argv: Sequence[str] | None = None) -> int:
     }
     with (args.output_dir / "summary.json").open("x", encoding="utf-8") as stream:
         json.dump(summary, stream, ensure_ascii=False, indent=2, sort_keys=True)
+        stream.write("\n")
+    learned_dev = scores["learned_logistic"][0]
+    thresholds = {str(b): budget_threshold(learned_dev, b) for b in config.budgets}
+    with (args.output_dir / "router_model.json").open("x", encoding="utf-8") as stream:
+        json.dump(export_router(model, thresholds), stream, indent=2, sort_keys=True)
         stream.write("\n")
     with (args.output_dir / "per_query.jsonl").open("x") as stream:
         for part, ids, column in (("internal_dev", dev_ids, 0), ("validation", val_ids, 1)):

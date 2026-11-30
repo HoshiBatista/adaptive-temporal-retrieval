@@ -3,6 +3,14 @@
 **Status: protocol frozen before the full run; no full-run result yet.** R4 runs after R2b
 and R3 finish. Only smoke runs on smoke inputs have executed.
 
+## Protocol amendment before the full run
+
+This was added before any full R4 run, for T1. The fitted router (median imputer
+statistics, missing-indicator columns, scaler, coefficients, intercept) and the
+internal-dev budget thresholds are exported to `router_model.json`. A numpy re-implementation
+reproduces the sklearn probabilities (unit-tested), so the transfer evaluation applies
+exactly the frozen router. This changes output only.
+
 ## Engineering notes
 
 - CPU smoke (`artifacts/r4/smoke_cpu_v2`) used smoke R2b/R3 inputs: 20 internal-dev and

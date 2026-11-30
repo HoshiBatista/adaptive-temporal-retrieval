@@ -97,3 +97,38 @@ def random_expectation(fast: np.ndarray, deep: np.ndarray, fraction: float) -> n
     if not 0 <= fraction <= 1:
         raise ValueError("fraction must lie in [0, 1]")
     return fast + fraction * (deep - fast)
+
+
+def export_router(model, thresholds: dict[str, float]) -> dict:
+    """JSON-safe parameters of the fitted pipeline; no pickle is ever written."""
+    imputer = model.named_steps["simpleimputer"]
+    scaler = model.named_steps["standardscaler"]
+    logistic = model.named_steps["logisticregression"]
+    return {
+        "feature_version": FEATURE_VERSION,
+        "feature_names": list(FEATURE_NAMES),
+        "imputer_statistics": imputer.statistics_.tolist(),
+        "indicator_features": imputer.indicator_.features_.tolist(),
+        "scaler_mean": scaler.mean_.tolist(),
+        "scaler_scale": scaler.scale_.tolist(),
+        "coefficients": logistic.coef_[0].tolist(),
+        "intercept": float(logistic.intercept_[0]),
+        "budget_thresholds": dict(thresholds),
+    }
+
+
+def score_router(params: dict, features: np.ndarray) -> np.ndarray:
+    """Reproduce `predict_proba[:, 1]` from exported parameters with numpy only."""
+    if params["feature_version"] != FEATURE_VERSION or params["feature_names"] != list(
+        FEATURE_NAMES
+    ):
+        raise ValueError("router parameters were exported for another feature schema")
+    values = np.asarray(features, dtype=np.float64)
+    missing = np.isnan(values)
+    statistics = np.asarray(params["imputer_statistics"])
+    filled = np.where(missing, statistics, values)
+    indicators = missing[:, params["indicator_features"]].astype(np.float64)
+    combined = np.hstack([filled, indicators])
+    scaled = (combined - np.asarray(params["scaler_mean"])) / np.asarray(params["scaler_scale"])
+    logits = scaled @ np.asarray(params["coefficients"]) + params["intercept"]
+    return 1 / (1 + np.exp(-logits))

@@ -8,12 +8,14 @@ from temporalproof.routing.adaptive import (
     FEATURE_NAMES,
     VERSION_FEATURES,
     budget_threshold,
+    export_router,
     feature_row,
     fit_logistic,
     matrix,
     mixed_quality,
     random_expectation,
     route,
+    score_router,
     version_features,
 )
 from temporalproof.routing.features import extract_features
@@ -111,3 +113,22 @@ def test_rule_scores_route_low_margin_high_duplication_and_dates():
     ]
     scores = rule_scores(rows)
     assert all(values[0] > values[1] for values in scores.values())
+
+
+def test_exported_router_reproduces_sklearn_probabilities():
+    rng = np.random.default_rng(1)
+    x = rng.normal(size=(80, len(FEATURE_NAMES)))
+    x[::7, 2] = np.nan
+    gains = np.where(x[:, 5] + 0.3 * x[:, 1] > 0, 0.1, -0.1)
+    model = fit_logistic(x, gains, c=1.0, seed=3)
+    params = export_router(model, {"0.25": 0.5})
+    probe = rng.normal(size=(20, len(FEATURE_NAMES)))
+    probe[0, 2] = np.nan
+    assert score_router(params, probe) == pytest.approx(model.predict_proba(probe)[:, 1])
+    json_round_trip = __import__("json").loads(__import__("json").dumps(params))
+    assert score_router(json_round_trip, probe) == pytest.approx(model.predict_proba(probe)[:, 1])
+
+
+def test_router_scoring_refuses_another_feature_schema():
+    with pytest.raises(ValueError):
+        score_router({"feature_version": "other", "feature_names": []}, np.zeros((1, 1)))

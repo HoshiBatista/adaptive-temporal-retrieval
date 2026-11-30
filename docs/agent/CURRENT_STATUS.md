@@ -290,6 +290,13 @@ Last verified: **2026-11-30**. Only executed work is recorded below. Earlier mil
 
 ## Verified work log
 
+### 2026-11-30 — R4 amendment: exported router
+
+- Before any full R4 run, R4 now writes `router_model.json` (imputer statistics,
+  missing-indicator columns, scaler, coefficients, intercept, internal-dev budget
+  thresholds). `routing.adaptive.score_router` reproduces sklearn probabilities with
+  numpy (unit test, including a JSON round trip). Output-only change; no pickle.
+
 ### 2026-11-30 — T0 transfer-domain audit and T1 protocol freeze
 
 - Added `data/domains.py`, `evaluation/transfer_audit.py` and 4 CPU tests.
