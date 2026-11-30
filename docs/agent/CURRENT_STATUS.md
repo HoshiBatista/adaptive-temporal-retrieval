@@ -298,6 +298,17 @@ Last verified: **2026-11-30**. Only executed work is recorded below. Earlier mil
 
 ## Verified work log
 
+### 2026-11-30 — Version CE with date counterfactuals (code only; training deferred)
+
+- Added `training/counterfactual.py`, `training/version_groups.py`,
+  `evaluation/version_ce.py`, `configs/experiments/version_ce_v1.json` and 8 tests
+  (483 tests pass). Fit pools yield 4,263 version groups (2.3 real siblings + 4.7
+  counterfactuals on average; 20,040 synthetic texts).
+- CPU smoke (`--smoke --device cpu`, 3 steps, 10 dev queries) completed end to end. Full
+  training (about 267 steps, about 55 min on MPS) is deferred to the morning at the user's
+  request.
+- The A0 ablation control reproduced the R2b full_v3 epoch-1 loss at step 140 exactly (1.7916).
+
 ### 2026-11-30 — R4 full run and VAR-CE validation
 
 - The night chain ran R4 (`artifacts/r4/full_v1`); the summary is committed as

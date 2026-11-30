@@ -1,0 +1,20 @@
+{
+  "seed": 1729,
+  "device": "mps",
+  "epochs": 1,
+  "batch_groups": 16,
+  "group_width": 8,
+  "max_siblings": 4,
+  "tau": 0.5,
+  "learning_rate": 1e-05,
+  "weight_decay": 0.01,
+  "warmup_fraction": 0.1,
+  "pair_max_length": 384,
+  "inference_batch_size": 64,
+  "internal_dev_modulus": 10,
+  "train_forward_chunk": 64,
+  "train_pad_multiple": 32,
+  "r2b_run": "artifacts/r2b/full_v3",
+  "r3_run": "artifacts/r3/full_v1",
+  "var_ce_alphas": [0.25, 1.0]
+}
