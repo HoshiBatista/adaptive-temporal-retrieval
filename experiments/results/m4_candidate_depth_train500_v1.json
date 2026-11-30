@@ -1,0 +1,208 @@
+{
+  "baseline_zero_slice": {
+    "expanded_mean_recall_at_100": 0.030015797788309637,
+    "queries_with_expanded_top10_positive": 0,
+    "query_count": 211
+  },
+  "byte_identical_files_sha256": {
+    "expanded_ranks.jsonl": "4edcc68d0d3f13ee723f64aeace4a6f545e43fead40760ae45e8092826ab6677",
+    "per_query.jsonl": "a953eb1403dcb87f3cb631957caeda0ba8cdf1bdca6bf4fe81c231d7795b0c5f",
+    "plan.json": "0d8507d52ca7e4e793f8cd1917161fb7b95c42859dffab2b51c1198e962ef44d",
+    "summary.json": "7d6e0e06d1a36a174cf74fbe7ab669006761e44474db48e22f6197ac36dd12c1"
+  },
+  "replay_timing": {
+    "encoder": {
+      "asset_sha256": {
+        "config.json": "69137736cab8b8903a07fe8afaafdda25aac55415a12a55d1bffa9f581abf959",
+        "model.safetensors": "1a55775f53449dac10a2bcbc312469fac40b96d53198c407081a831f81c98477",
+        "sentencepiece.bpe.model": "cfc8146abe2a0488e9e2a0c56de7952f7c11ab059eca145a0a727afce0db2865",
+        "special_tokens_map.json": "d05497f1da52c5e09554c0cd874037a083e1dc1b9cfd48034d1c717f1afc07a7",
+        "tokenizer.json": "0b44a9d7b51c3c62626640cda0e2c2f70fdacdc25bbbd68038369d14ebdf4c39",
+        "tokenizer_config.json": "a1d6bc8734a6f635dc158508bef000f8e2e5a759c7d92f984b2c86e5ff53425b"
+      },
+      "attention": "eager",
+      "batch_size": 16,
+      "cuda_runtime": "12.8",
+      "dimension": 384,
+      "dtype": "float32",
+      "gpu": "NVIDIA GeForce RTX 5060 Ti",
+      "inputs_at_max_length": 0,
+      "length_count_scope": "potential truncation, includes all calls; not exact truncated count",
+      "license": "MIT",
+      "loading_info": {
+        "legacy_position_buffer_checked": true,
+        "missing_keys": [],
+        "unexpected_keys": [
+          "embeddings.position_ids"
+        ]
+      },
+      "max_length": 512,
+      "model_id": "intfloat/multilingual-e5-small",
+      "passage_prefix": "passage: ",
+      "peak_allocated_bytes": 482884096,
+      "peak_reserved_bytes": 509607936,
+      "pooling": "attention_mask_mean_then_l2",
+      "query_prefix": "query: ",
+      "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+      "seed": 1729,
+      "tf32": false
+    },
+    "fusion_only": {
+      "100": {
+        "mean_ms": 0.11947652399902609,
+        "p50_ms": 0.1170049999927869,
+        "p95_ms": 0.1370035500144695
+      },
+      "300": {
+        "mean_ms": 0.21015847399945642,
+        "p50_ms": 0.20595200000173008,
+        "p95_ms": 0.24367345000655397
+      }
+    },
+    "scope": "serial warm collection with shared GPU encoding and depth300 CPU retrieval",
+    "shared": {
+      "mean_ms": 95.15309063000018,
+      "p50_ms": 92.16063000000929,
+      "p95_ms": 133.25810810000712
+    },
+    "sparse_build_ms": 224.4713089999948,
+    "verified_cache_load_and_faiss_build_ms": 130.4193029999965
+  },
+  "summary": {
+    "archive_sha256": "a006481ffdf723d4b15554da2c621ebdfefd59b78ad37c58a633b3b71de247ad",
+    "baseline_depth": 100,
+    "bootstrap_samples": 2000,
+    "cache_manifest_sha256": "271a952c2157a8ef03cfbd34f0725d9ee44c64398fbd2bbc47baa1986d01347b",
+    "coverage": {
+      "added_positives": 25,
+      "baseline_zero": 211,
+      "expanded_zero": 204,
+      "lost_all": 7,
+      "removed_positives": 12,
+      "rescued": 14
+    },
+    "expanded_depth": 300,
+    "group_count": 493,
+    "mean_shared_top100_ids": 88.074,
+    "metrics": {
+      "ndcg_at_10": {
+        "baseline": 0.19701582649882068,
+        "delta": 0.0013925113584060194,
+        "expanded": 0.1984083378572267,
+        "paired_group_95_interval": [
+          -0.0027149561807048796,
+          0.005450040366874395
+        ]
+      },
+      "recall_at_10": {
+        "baseline": 0.2511333333333333,
+        "delta": 0.003333333333333334,
+        "expanded": 0.2544666666666666,
+        "paired_group_95_interval": [
+          -0.005344021376085503,
+          0.012048192771084338
+        ]
+      },
+      "recall_at_100": {
+        "baseline": 0.42643333333333333,
+        "delta": 0.007966666666666667,
+        "expanded": 0.43439999999999995,
+        "paired_group_95_interval": [
+          -0.002946187138994225,
+          0.01923886583651173
+        ]
+      },
+      "recall_at_20": {
+        "baseline": 0.30676666666666663,
+        "delta": 0.013,
+        "expanded": 0.3197666666666667,
+        "paired_group_95_interval": [
+          0.002504884769539077,
+          0.02436257992224649
+        ]
+      },
+      "reference_prefix_ndcg_at_10": {
+        "baseline": 0.2644245761046718,
+        "delta": -0.0026096480024030023,
+        "expanded": 0.2618149281022688,
+        "paired_group_95_interval": [
+          -0.0081810716045624,
+          0.0028570657310284936
+        ]
+      }
+    },
+    "output_top_k": 100,
+    "partition": "train",
+    "primary_metric": "recall_at_100",
+    "query_count": 500,
+    "rankings_sha256": "4edcc68d0d3f13ee723f64aeace4a6f545e43fead40760ae45e8092826ab6677",
+    "rrf_offset": 60,
+    "seed": 1729,
+    "source_baseline_parity_queries": 500,
+    "source_manifest_sha256": "b3f0738a8e635f09930ae7aff8dfd368502ba73695c56fcedffe2a3f1d213049",
+    "source_snapshot_sha256": "f4a953e9165ffe3dec91ca7247cd58dd5430652352b512899dbb0c46fade90b5",
+    "split_sha256": "4aab958538041f019363a8ffcc5c5d15d030ebe408d869c17063bf9c3c566fa7",
+    "test_evaluated": false,
+    "train_gate": "paired_recall100_lower_bound_above_zero",
+    "train_gate_passed": false,
+    "validation_evaluated": false
+  },
+  "timing": {
+    "encoder": {
+      "asset_sha256": {
+        "config.json": "69137736cab8b8903a07fe8afaafdda25aac55415a12a55d1bffa9f581abf959",
+        "model.safetensors": "1a55775f53449dac10a2bcbc312469fac40b96d53198c407081a831f81c98477",
+        "sentencepiece.bpe.model": "cfc8146abe2a0488e9e2a0c56de7952f7c11ab059eca145a0a727afce0db2865",
+        "special_tokens_map.json": "d05497f1da52c5e09554c0cd874037a083e1dc1b9cfd48034d1c717f1afc07a7",
+        "tokenizer.json": "0b44a9d7b51c3c62626640cda0e2c2f70fdacdc25bbbd68038369d14ebdf4c39",
+        "tokenizer_config.json": "a1d6bc8734a6f635dc158508bef000f8e2e5a759c7d92f984b2c86e5ff53425b"
+      },
+      "attention": "eager",
+      "batch_size": 16,
+      "cuda_runtime": "12.8",
+      "dimension": 384,
+      "dtype": "float32",
+      "gpu": "NVIDIA GeForce RTX 5060 Ti",
+      "inputs_at_max_length": 0,
+      "length_count_scope": "potential truncation, includes all calls; not exact truncated count",
+      "license": "MIT",
+      "loading_info": {
+        "legacy_position_buffer_checked": true,
+        "missing_keys": [],
+        "unexpected_keys": [
+          "embeddings.position_ids"
+        ]
+      },
+      "max_length": 512,
+      "model_id": "intfloat/multilingual-e5-small",
+      "passage_prefix": "passage: ",
+      "peak_allocated_bytes": 482884096,
+      "peak_reserved_bytes": 509607936,
+      "pooling": "attention_mask_mean_then_l2",
+      "query_prefix": "query: ",
+      "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+      "seed": 1729,
+      "tf32": false
+    },
+    "fusion_only": {
+      "100": {
+        "mean_ms": 0.1187940360000539,
+        "p50_ms": 0.11598999999762327,
+        "p95_ms": 0.13846545001001684
+      },
+      "300": {
+        "mean_ms": 0.21094433600075035,
+        "p50_ms": 0.20661800000709718,
+        "p95_ms": 0.24782065001005543
+      }
+    },
+    "scope": "serial warm collection with shared GPU encoding and depth300 CPU retrieval",
+    "shared": {
+      "mean_ms": 97.10881665599999,
+      "p50_ms": 93.58799550000185,
+      "p95_ms": 140.20404425000095
+    },
+    "sparse_build_ms": 225.02467500001444,
+    "verified_cache_load_and_faiss_build_ms": 260.071264000004
+  }
+}
