@@ -1,0 +1,90 @@
+{
+  "baseline_zero_slice": {
+    "query_count": 211,
+    "union_mean_recall100": 0.033965244865718794
+  },
+  "byte_identical_files_sha256": {
+    "per_query.jsonl": "ff0268b1932b28574b2d40a50160835358cac02c4cbe9fab74f7df065505f85f",
+    "plan.json": "6c1690922b841bce5e87040a57e522a64bbad03ac14346bf9f664bd5ae92fb7c",
+    "summary.json": "bcc7bf95958021e5870f1427ee6dda3429a244ac955e16275b30a8eca3034ffb",
+    "union_ranks.jsonl": "59cbce66da6e4a7a8c7ed3d447357fed9c22ecfe7cfeb2e549ad6392b1605e4a"
+  },
+  "summary": {
+    "archive_sha256": "a006481ffdf723d4b15554da2c621ebdfefd59b78ad37c58a633b3b71de247ad",
+    "bootstrap_samples": 2000,
+    "character_rank_sha256": "4bfa4118a508a50335d88670590ee4e8bf638017258d474e7b8ee9402e2b04d2",
+    "construction": "hybrid50_then_character_unique_fill100_then_hybrid_fallback",
+    "coverage": {
+      "added_positives": 37,
+      "baseline_zero": 211,
+      "expanded_zero": 209,
+      "lost_all": 12,
+      "removed_positives": 23,
+      "rescued": 14
+    },
+    "group_count": 493,
+    "metrics": {
+      "ndcg_at_10": {
+        "baseline": 0.19701582649882068,
+        "delta": 0.0,
+        "paired_group_95_interval": [
+          0.0,
+          0.0
+        ],
+        "union": 0.19701582649882068
+      },
+      "recall_at_10": {
+        "baseline": 0.2511333333333333,
+        "delta": 0.0,
+        "paired_group_95_interval": [
+          0.0,
+          0.0
+        ],
+        "union": 0.2511333333333333
+      },
+      "recall_at_100": {
+        "baseline": 0.42643333333333333,
+        "delta": 0.009666666666666665,
+        "paired_group_95_interval": [
+          -0.004319389110225762,
+          0.024068333333333324
+        ],
+        "union": 0.43610000000000004
+      },
+      "recall_at_20": {
+        "baseline": 0.30676666666666663,
+        "delta": 0.0,
+        "paired_group_95_interval": [
+          0.0,
+          0.0
+        ],
+        "union": 0.30676666666666663
+      },
+      "reference_prefix_ndcg_at_10": {
+        "baseline": 0.2644245761046718,
+        "delta": 0.0,
+        "paired_group_95_interval": [
+          0.0,
+          0.0
+        ],
+        "union": 0.2644245761046718
+      }
+    },
+    "new_neural_inference": false,
+    "output_top_k": 100,
+    "partition": "train",
+    "prefix": 50,
+    "primary_metric": "recall_at_100",
+    "query_count": 500,
+    "rankings_sha256": "59cbce66da6e4a7a8c7ed3d447357fed9c22ecfe7cfeb2e549ad6392b1605e4a",
+    "seed": 1729,
+    "source_manifest_sha256": "b3f0738a8e635f09930ae7aff8dfd368502ba73695c56fcedffe2a3f1d213049",
+    "source_snapshot_sha256": "46c5041a177900adb3b96e6d53815c0d13da0cdf78f87243599324facd57b6ff",
+    "split_sha256": "4aab958538041f019363a8ffcc5c5d15d030ebe408d869c17063bf9c3c566fa7",
+    "stage": "M4.10",
+    "test_evaluated": false,
+    "train_gate": "positive_paired_recall100_lower_bound",
+    "train_gate_passed": false,
+    "validation_evaluated": false
+  }
+}
