@@ -1,0 +1,144 @@
+{
+  "archive_sha256": "a006481ffdf723d4b15554da2c621ebdfefd59b78ad37c58a633b3b71de247ad",
+  "arms": {
+    "kiwi": "kiwi_content_morphemes_number_unit_v1; kiwipiepy 0.25.1",
+    "whitespace": "str.split tokens (M1/R1 policy)"
+  },
+  "bm25": {
+    "b": 0.75,
+    "epsilon": 0.25,
+    "k1": 1.5,
+    "tuned": false
+  },
+  "bootstrap": {
+    "samples": 2000,
+    "seed": 1729,
+    "unit": "split group"
+  },
+  "candidate_depth": 300,
+  "corpus": "full_domain_union, 30000 passages, no deduplication",
+  "git_commit": "590ed73389bf7f736872431110c33e95f1401698",
+  "git_dirty": true,
+  "index_build_seconds": {
+    "kiwi": 17.504695208000157,
+    "whitespace": 0.17598116599992863
+  },
+  "partitions": [
+    "train",
+    "validation"
+  ],
+  "results": {
+    "train": {
+      "group_count": 1994,
+      "kiwi_vs_whitespace": {
+        "kiwi_queries_without_positive_in_top100": 940,
+        "ndcg_at_10": {
+          "delta": 0.0051753271936364935,
+          "kiwi": 0.1737485134860023,
+          "paired_group_95_interval": [
+            -0.004809486561307963,
+            0.014196074157680913
+          ],
+          "whitespace": 0.1685731862923658
+        },
+        "ndcg_gains_regressions_unchanged": [
+          392,
+          369,
+          1297
+        ],
+        "recall_at_10": {
+          "delta": 0.0066407515387107196,
+          "kiwi": 0.22642533203757695,
+          "paired_group_95_interval": [
+            -0.005353769550342132,
+            0.018734665761211772
+          ],
+          "whitespace": 0.21978458049886618
+        },
+        "recall_at_100": {
+          "delta": 0.018067703271784908,
+          "kiwi": 0.3916747651441529,
+          "paired_group_95_interval": [
+            0.003441974959751841,
+            0.032344155913633335
+          ],
+          "whitespace": 0.373607061872368
+        },
+        "recall_at_300": {
+          "delta": 0.011775186264982184,
+          "kiwi": 0.48576287657920314,
+          "paired_group_95_interval": [
+            -0.003186170081575522,
+            0.027136514563004394
+          ],
+          "whitespace": 0.47398769031422094
+        },
+        "whitespace_queries_without_positive_in_top100": 978
+      },
+      "mean_query_ms": {
+        "kiwi": 61.84595754033754,
+        "whitespace": 60.30101737074785
+      },
+      "query_count": 2058
+    },
+    "validation": {
+      "group_count": 462,
+      "kiwi_vs_whitespace": {
+        "kiwi_queries_without_positive_in_top100": 208,
+        "ndcg_at_10": {
+          "delta": 0.01280898564150094,
+          "kiwi": 0.1727175099012819,
+          "paired_group_95_interval": [
+            -0.005693669810891348,
+            0.032680397823287126
+          ],
+          "whitespace": 0.15990852425978094
+        },
+        "ndcg_gains_regressions_unchanged": [
+          101,
+          89,
+          305
+        ],
+        "recall_at_10": {
+          "delta": 0.027777777777777776,
+          "kiwi": 0.23518518518518516,
+          "paired_group_95_interval": [
+            0.0005070737285560584,
+            0.05686168459659765
+          ],
+          "whitespace": 0.2074074074074074
+        },
+        "recall_at_100": {
+          "delta": 0.027878787878787885,
+          "kiwi": 0.3968013468013467,
+          "paired_group_95_interval": [
+            -0.0005717433974229498,
+            0.057781867757327854
+          ],
+          "whitespace": 0.36892255892255893
+        },
+        "recall_at_300": {
+          "delta": 0.0031313131313131294,
+          "kiwi": 0.47491582491582496,
+          "paired_group_95_interval": [
+            -0.026102639210164598,
+            0.03357514286074969
+          ],
+          "whitespace": 0.47178451178451175
+        },
+        "whitespace_queries_without_positive_in_top100": 240
+      },
+      "mean_query_ms": {
+        "kiwi": 60.091812793933684,
+        "whitespace": 58.23973292122496
+      },
+      "query_count": 495
+    }
+  },
+  "revision": "5213a0c1743f23fd52a258005c3887aaf7e8cd0f",
+  "source_snapshot_sha256": "e7eba24f6e94ef5fa37d6428b80c46c1224b192b774e5bd345a0da961fc4d0e6",
+  "split_sha256": "4aab958538041f019363a8ffcc5c5d15d030ebe408d869c17063bf9c3c566fa7",
+  "stage": "R2a",
+  "test_partition_analyzed": false,
+  "timing_scope": "single-process CPU scoring+sorting per query, excludes tokenizer load"
+}

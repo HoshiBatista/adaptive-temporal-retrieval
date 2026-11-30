@@ -255,12 +255,28 @@ Last verified: **2026-11-30**. Only executed work is recorded below. Earlier mil
   insertion recency 0.693 (negative interval), ceiling 0.979. First-stage recall is the
   dominant loss; version selection a second gap. Test refused in code; 366 tests pass, 5 optional skips.
   See [report](../r1_error_decomposition_report.md).
+- **R2a Korean morphology BM25 (development only):** Kiwi content morphemes with
+  number+unit tokens, untuned BM25. Train Recall@100 0.3736→0.3917, delta +0.0181
+  [+0.0034,+0.0323]; nDCG@10 +0.0052 (interval includes zero); validation nDCG +0.0128
+  (interval includes zero). Recall@300 stays <0.49. Adopted as development lexical arm.
+  kiwipiepy 0.25.1 added as `korean` extra. See [report](../r2a_korean_bm25_report.md).
 - **Next increment (user-prioritized research track, Mac/MPS only):** strengthen the
-  first stage on train only — Korean morphology-aware BM25 and an in-domain fine-tuned
-  compact bi-encoder with mined hard negatives — then a sibling-aware fine-tuned
+  first stage on train only — an in-domain fine-tuned compact bi-encoder (pinned E5-small
+  downloaded and verified on the Mac) with mined hard negatives — then a sibling-aware fine-tuned
   cross-encoder and a revived router. TEMPO Law coverage checks are deferred.
 
 ## Verified work log
+
+### 2026-11-30 — R2a / Kiwi morphology BM25 and E5 assets
+
+- Added `korean = ["kiwipiepy==0.25.1"]`; `uv lock` added only kiwipiepy 0.25.1 and
+  kiwipiepy-model 0.25.0. `uv sync --frozen --all-extras` installed them.
+- `uv run --frozen temporalproof-fetch-encoder --download` fetched pinned
+  multilingual-e5-small 614241f6; all six asset checksums verified.
+- Added `retrieval/korean_bm25.py`, `evaluation/lexical_comparison.py` and 7 tests.
+  `OMP_NUM_THREADS=1 uv run --frozen python -m temporalproof.evaluation.lexical_comparison
+  --output-dir artifacts/r2a/run_v1` (331 s). Whitespace arm equals R1 means exactly.
+  No test-partition access, tuning or neural inference.
 
 ### 2026-11-30 — R1 / error decomposition on development partitions
 
