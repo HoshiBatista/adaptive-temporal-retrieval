@@ -1,7 +1,20 @@
 # R4 — Adaptive fast/deep routing (ASTR) over fine-tuned retrieval
 
-**Status: protocol frozen before the full run; no full-run result yet.** R4 runs after R2b
-and R3 finish. Only smoke runs on smoke inputs have executed.
+**Primary result: no routing signal for the full cross-encoder rerank.** On validation (495
+queries, scored once), the learned router at b = 0.25 routes 32.5% of queries and reaches
+nDCG@10 0.3004 against 0.3407 for the fast path. Against random routing at the same
+fraction the difference is **+0.0038 [−0.0110, +0.0195]**, so the pre-registered primary
+contrast includes zero. Every policy and budget scores below the fast path because the
+deep path (full R3 rerank, 0.2052) is worse on average. The effect is highly heterogeneous:
+a descriptive oracle routing 16.4% of queries would reach **0.3885**. Pre-deep features do
+not locate those queries; this is scenario 3 of the pre-registered interpretation.
+
+Notable secondary result: routing by **high near-duplicate density is significantly worse
+than random**, −0.0185 [−0.0335, −0.0041] at b = 0.25. Full reranking hurts most where
+many version families crowd the top10. This independently supports family-restricted
+reranking (VAR-CE). Strict fast-ranking parity held for all 685 recomputed queries.
+Router features cost 2.6 ms per query (MPS run). The fitting set had 33 improved queries
+out of 190.
 
 ## Protocol amendment before the full run
 
