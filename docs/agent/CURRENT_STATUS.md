@@ -295,6 +295,15 @@ Last verified: **2026-11-30**. Only executed work is recorded below. Earlier mil
 
 ## Verified work log
 
+### 2026-11-30 — Final-test protocol and runner (test not run)
+
+- Added `docs/final_test_protocol.md`, `configs/experiments/f1_final_test.json`,
+  `evaluation/final_test.py` and 3 tests (459 tests pass). `evaluate_domain` in T1 gained
+  optional `query_ids`/`groups` arguments. Defaults keep T1 behaviour, and the T1 tests
+  pass unchanged.
+- The smoke run (`--smoke`, 20 validation queries, smoke inputs, CPU) completed end to end
+  without reading the test partition. Test447 has not been evaluated by the new pipeline.
+
 ### 2026-11-30 — R2b-A ablation design (pre-registered, queued)
 
 - Added `stop_after_epoch` and `alias_protection` to `FinetuneConfig`. Defaults reproduce

@@ -157,7 +157,11 @@ def evaluate_domain(
     inputs: Mapping,
     config: TransferConfig,
     note,
+    query_ids: Sequence[int] | None = None,
+    groups: Mapping[int, str] | None = None,
 ) -> tuple[dict, list[dict]]:
+    """Evaluate one corpus. By default every record is a query (T1); the final test passes
+    its frozen query IDs and split groups while keeping the full corpus."""
     import torch
 
     from temporalproof.retrieval.portable_encoder import PortableE5
@@ -169,7 +173,9 @@ def evaluate_domain(
     doc_ids = np.array([d.global_doc_id for d in documents], dtype=np.int64)
     doc_map = {d.global_doc_id: d for d in documents}
     by_id = {r.index: r for r in records}
-    ids = sorted(by_id)
+    ids = sorted(by_id) if query_ids is None else sorted(query_ids)
+    if not set(ids) <= set(by_id) or len(set(ids)) != len(ids):
+        raise DatasetError("query IDs must be unique records of this corpus")
     timings: dict[str, float] = {}
 
     def ranked(scores: np.ndarray) -> list[Hit]:
@@ -282,7 +288,9 @@ def evaluate_domain(
 
     # All rankings exist; qrels enter only from here on.
     relevant = {q: set(by_id[q].gold_docs_final_global) for q in ids}
-    groups = query_groups(records, domain)
+    groups = query_groups(records, domain) if groups is None else dict(groups)
+    if not set(ids) <= set(groups):
+        raise DatasetError("every query needs a bootstrap group")
     arms = {
         "kiwi_bm25": {q: [h.doc_id for h in lexical[q]] for q in ids},
         "e5_zero_shot_dense": {q: [h.doc_id for h in dense["e5_zero_shot"][q]] for q in ids},

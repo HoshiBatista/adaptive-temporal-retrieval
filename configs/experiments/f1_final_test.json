@@ -1,0 +1,15 @@
+{
+  "seed": 1729,
+  "device": "mps",
+  "domains": ["company_policies"],
+  "r2b_run": "artifacts/r2b/full_v3",
+  "r3_run": "artifacts/r3/full_v1",
+  "r4_run": "artifacts/r4/full_v1",
+  "rerank_depth": 100,
+  "ce_zero_shot_sample_per_domain": 447,
+  "router_budget": 0.25,
+  "bootstrap_samples": 2000,
+  "family_alpha": 0.05,
+  "family_size": 3,
+  "grouping": "frozen split test groups (data/splits/company_policies_v1.json)"
+}
