@@ -260,12 +260,29 @@ Last verified: **2026-11-30**. Only executed work is recorded below. Earlier mil
   [+0.0034,+0.0323]; nDCG@10 +0.0052 (interval includes zero); validation nDCG +0.0128
   (interval includes zero). Recall@300 stays <0.49. Adopted as development lexical arm.
   kiwipiepy 0.25.1 added as `korean` extra. See [report](../r2a_korean_bm25_report.md).
+- **R2b E5 fine-tuning (in progress, development only):** pre-registered config
+  `r2b_e5_finetune.json` (SHA `3e9ade26…`), train-only contrastive InfoNCE with sibling and
+  Kiwi hard negatives, epoch chosen on 190 internal-dev train queries. Zero-shot MPS
+  validation100 dense nDCG@10 0.150230 vs M2 CUDA 0.150042. Full run `full_v3` epoch 1:
+  internal-dev dense nDCG@10 0.1332→0.2969 (selection metric only). Two earlier full runs
+  failed with MPS OOM and are retained locally. Validation pending.
+  See [protocol](../r2b_e5_finetune_report.md).
 - **Next increment (user-prioritized research track, Mac/MPS only):** strengthen the
   first stage on train only — an in-domain fine-tuned compact bi-encoder (pinned E5-small
   downloaded and verified on the Mac) with mined hard negatives — then a sibling-aware fine-tuned
   cross-encoder and a revived router. TEMPO Law coverage checks are deferred.
 
 ## Verified work log
+
+### 2026-11-30 — R2b / portable E5 and contrastive fine-tuning setup
+
+- Added `retrieval/portable_encoder.py` (MPS/CPU E5), `training/contrastive.py`,
+  `evaluation/dense_finetune.py`, the pre-registered config and 11 CPU tests.
+- Smoke: `uv run --frozen python -m temporalproof.evaluation.dense_finetune --config
+  configs/experiments/r2b_e5_finetune.json --output-dir artifacts/r2b/smoke_v1 --smoke`.
+- Full runs `full_v1`/`full_v2` hit MPS OOM. Added gradient checkpointing, 64-passage
+  forward chunks, pad-to-32 and per-step cache release (memory only). A 25-step stress test
+  held about 10.3 GiB. `full_v3` was running at commit time.
 
 ### 2026-11-30 — R2a / Kiwi morphology BM25 and E5 assets
 
