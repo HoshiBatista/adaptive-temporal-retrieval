@@ -295,6 +295,17 @@ Last verified: **2026-11-30**. Only executed work is recorded below. Earlier mil
 
 ## Verified work log
 
+### 2026-11-30 — Thesis draft and T1 smoke
+
+- Started the Russian thesis draft in `docs/thesis/` (introduction, review, data and
+  methodology, diagnosis, method, partial results, bibliography). Unmeasured stages are
+  marked TBD. Bibliography items marked [проверить] still need source verification.
+- T1 CPU smoke on smoke inputs: `uv run --frozen python -m temporalproof.evaluation.transfer_t1
+  --config configs/experiments/t1_transfer.json --output-dir artifacts/t1/smoke_cpu_v1 --smoke
+  --device cpu --smoke-r2b artifacts/r2b/smoke_v1 --smoke-r3 artifacts/r3/smoke_cpu_v3
+  --smoke-r4 artifacts/r4/smoke_cpu_v3` completed end to end (University, 60 records).
+  Numbers are not results.
+
 ### 2026-11-30 — E1 / Rust BM25 parity
 
 - `cargo test --release`, `cargo clippy --release --features python -- -D warnings` and
