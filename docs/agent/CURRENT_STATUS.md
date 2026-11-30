@@ -290,6 +290,14 @@ Last verified: **2026-11-30**. Only executed work is recorded below. Earlier mil
 
 ## Verified work log
 
+### 2026-11-30 — T1 transfer runner (not yet smoke-tested)
+
+- Added `evaluation/transfer_t1.py` and 7 CPU tests (420 tests pass in total). It verifies the
+  frozen R2b/R3/R4 artifact checksums, computes every ranking before loading qrels, and
+  reports P1/P2/P3 with 95% and Bonferroni 98.33% group-bootstrap intervals. The 95%
+  interval is identical to the project `grouped_interval` (tested).
+- No transfer-domain inference has run yet; a CPU smoke on smoke inputs is pending.
+
 ### 2026-11-30 — R4 amendment: exported router
 
 - Before any full R4 run, R4 now writes `router_model.json` (imputer statistics,
