@@ -17,8 +17,10 @@
 | `03_data_methodology.md` | Глава 2. Данные и методология эксперимента | черновик |
 | `04_diagnosis.md` | Глава 3. Базовые методы и диагностика ошибок | черновик |
 | `05_method.md` | Глава 4. Предлагаемый подход | черновик |
-| `06_results.md` | Глава 5. Экспериментальные результаты | частично (R2a, R2b, E1), остальное TBD |
-| `07_conclusion.md` | Заключение | после результатов |
+| `06_implementation.md` | Глава 5. Программная реализация | черновик |
+| `07_results.md` | Глава 6. Экспериментальные результаты | частично (R2a, R2b, E1), остальное TBD |
+| `08_conclusion.md` | Заключение | после результатов |
+| `appendix_a_experiment_log.md` | Приложение А. Журнал экспериментов | черновик |
 | `bibliography.md` | Список литературы | черновик, требует сверки |
 
 ## Правила текста
@@ -35,7 +37,7 @@
 ## Сборка
 
 ```bash
-pandoc docs/thesis/0*.md docs/thesis/bibliography.md -o thesis.docx \
+pandoc docs/thesis/0*.md docs/thesis/bibliography.md docs/thesis/appendix_*.md -o thesis.docx \
   --toc --number-sections
 ```
 
