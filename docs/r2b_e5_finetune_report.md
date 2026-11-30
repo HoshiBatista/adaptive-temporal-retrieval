@@ -1,10 +1,70 @@
 # R2b — In-domain contrastive fine-tuning of E5-small (train only)
 
-**Status: protocol frozen before the full run; validation results pending.** This commit
-pre-registers the method, data roles and contrasts. The full MPS run (`full_v3`) was in
-progress at commit time. Its only observed outcome so far is the epoch-selection metric:
-internal-dev dense nDCG@10 is 0.1332 zero-shot and 0.2969 after epoch 1. Internal dev is
-train groups held out from fitting. No validation metric had been computed.
+In-domain contrastive fine-tuning of E5-small on train **nearly doubles validation nDCG@10**.
+The pre-registered primary contrast compares the fine-tuned hybrid (Kiwi BM25 + fine-tuned
+E5, RRF) with the zero-shot hybrid: **0.3407 vs 0.1927, Δ +0.1479 [+0.1271, +0.1699]**, with
+240 gains, 36 regressions and 219 unchanged queries. Recall@100 rises from 0.4394 to 0.6519,
+Δ +0.2125 [+0.1819, +0.2445]. Validation queries with no positive in the top100 fall to 87
+of 495 (17.6%), against 208 (42.0%) for Kiwi BM25. R1 identified candidate generation as the
+dominant loss, and this directly reduces it. The previous best development result in the
+project was a hybrid nDCG@10 near 0.199.
+
+The protocol and config were committed and pushed before any validation metric existed
+(commit `ac9fc5c`). The epoch was selected on internal dev only. Validation was computed
+once. The test partition was not loaded for labels.
+
+## Results
+
+Epoch selection on internal dev (190 train queries in 184 groups held out from fitting):
+
+| Epoch | Internal-dev dense nDCG@10 | Mean training loss |
+|---:|---:|---:|
+| 0 (zero-shot) | 0.1332 | — |
+| 1 | 0.2969 | 2.9672 |
+| 2 | 0.3159 | 2.0396 |
+| **3 (selected)** | **0.3205** | 1.8944 |
+
+Validation (495 queries / 462 groups), means:
+
+| Arm | nDCG@10 | Recall@10 | Recall@100 | Recall@300 |
+|---|---:|---:|---:|---:|
+| Kiwi BM25 (R2a) | 0.1727 | 0.2352 | 0.3968 | 0.4749 |
+| E5 zero-shot dense | 0.1429 | 0.1795 | 0.3624 | 0.4613 |
+| E5 zero-shot hybrid | 0.1927 | 0.2428 | 0.4394 | 0.5179 |
+| E5 fine-tuned dense | 0.3313 | 0.4202 | **0.6763** | **0.7787** |
+| **E5 fine-tuned hybrid** | **0.3407** | 0.4197 | 0.6519 | 0.7490 |
+
+Paired contrasts on validation (group bootstrap 95% intervals):
+
+| Contrast | ΔnDCG@10 | ΔRecall@100 |
+|---|---|---|
+| **Primary:** fine-tuned hybrid − zero-shot hybrid | **+0.1479 [+0.1271, +0.1699]** | +0.2125 [+0.1819, +0.2445] |
+| Fine-tuned dense − zero-shot dense | +0.1884 [+0.1591, +0.2198] | +0.3140 [+0.2777, +0.3495] |
+| Fine-tuned dense − Kiwi BM25 | +0.1586 [+0.1312, +0.1881] | +0.2795 [+0.2452, +0.3189] |
+| Fine-tuned hybrid − Kiwi BM25 | +0.1679 [+0.1467, +0.1896] | +0.2551 [+0.2243, +0.2895] |
+
+Internal dev shows the same pattern: hybrid +0.1453 [+0.1110, +0.1848]. After fine-tuning,
+dense alone has higher Recall@100/300 than the hybrid, while the hybrid keeps a slightly
+higher nDCG@10. The lexical arm now helps ordering more than coverage. The hybrid stays the
+pre-registered fast path; it was not swapped after seeing validation.
+
+Cost on Apple MPS (development machine, not reference hardware): each training epoch took
+about 41–42 min (146 steps). Encoding the full corpus plus 685 queries took 132–170 s.
+
+## Threats to validity
+
+- **In-domain similarity.** The split keeps query templates, near-identical queries
+  (Jaccard ≥ 0.9) and exact shared passages in one partition. Non-identical but similar
+  policy passages generated for related records can still occur across partitions, and
+  a fine-tuned model can exploit this domain regularity. This is legitimate in-domain
+  learning, but it is also why **transfer to unseen TimelyRAG domains** is the decisive
+  next test.
+- **One seed.** Variance across training seeds is not measured yet.
+- **Provenance timing.** The summary records commit `0ea21d7`, the HEAD when the run
+  ended. The run started from the R2a commit plus the uncommitted R2b code, which was
+  committed unchanged as `ac9fc5c` during the run. Later commits only added R3/R4 files.
+- Validation was used in earlier milestones for other methods. Here it was scored once,
+  after a frozen protocol.
 
 ## Protocol (fixed before the full run)
 
