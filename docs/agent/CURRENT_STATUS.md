@@ -295,6 +295,15 @@ Last verified: **2026-11-30**. Only executed work is recorded below. Earlier mil
 
 ## Verified work log
 
+### 2026-11-30 — V3 version-family diagnostics (code; full run in progress)
+
+- Added `retrieval/version_families.py` (label-free near-duplicate families, slot-preserving
+  within-family reordering, oracle and as-of keys), `evaluation/v3_family_diagnostics.py`
+  and 6 tests. Diagnostics use train fit queries with Kiwi top100 only.
+- A 50-query smoke run showed: family purity 0.93 at τ=0.5, an oracle within-family
+  headroom of +0.034, an as-of rule near zero, and strict document start dates on only
+  26% of candidates. These are smoke numbers; the full fit run is in progress.
+
 ### 2026-11-30 — Pause of T1 and final test; VAR plan
 
 - At the user's decision, T1 and the final test were removed from the night queue
