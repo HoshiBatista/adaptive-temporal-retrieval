@@ -1,0 +1,232 @@
+{
+  "byte_identical_files_sha256": {
+    "document_features.jsonl": "952c5d3864d9bd288a634148592b63e925442e27b2229785bb1b426a008f6a84",
+    "plan.json": "50d6614162e94be92e449a4120552dc608c32ae1fdb6cd8e85a66a4095d4ddae",
+    "query_features.jsonl": "6771c215a76e9d8af65423150453ab861655d0c6ccc22c5fb0fb628007024c8a",
+    "summary.json": "5a8e1d53e0ff988132653ef4b401f2e59529ebcc075181e07b18348eca96fe13"
+  },
+  "interpretation": "retrospective development cue coverage only; no target selection, document validity, routing, ranking or annotation accuracy claim",
+  "summary": {
+    "annotation_accuracy_estimated": false,
+    "document_validity_inferred": false,
+    "documents": {
+      "ambiguous_numeric_count_mentions": 133,
+      "ambiguous_numeric_count_records": 121,
+      "any_cue_records": 7599,
+      "cue_family_records": {
+        "duration": 2857,
+        "process_timing": 3352,
+        "rate_or_trend": 1360,
+        "relative_reference": 4972
+      },
+      "explicit_day_count_mentions": 2279,
+      "explicit_day_count_records": 569,
+      "invalid_calendar_count_mentions": 3,
+      "invalid_calendar_count_records": 3,
+      "policy_context_day_count_mentions": 64,
+      "policy_context_day_count_records": 40,
+      "records": 10372,
+      "standalone_year_count_mentions": 28382,
+      "standalone_year_count_records": 2186,
+      "yearless_day_count_mentions": 1245,
+      "yearless_day_count_records": 181
+    },
+    "feature_coverage_by_published_intent": {
+      "duration": {
+        "ambiguous_numeric_count_mentions": 0,
+        "ambiguous_numeric_count_records": 0,
+        "any_cue_records": 1,
+        "cue_family_records": {
+          "duration": 1
+        },
+        "explicit_day_count_mentions": 0,
+        "explicit_day_count_records": 0,
+        "invalid_calendar_count_mentions": 0,
+        "invalid_calendar_count_records": 0,
+        "policy_context_day_count_mentions": 0,
+        "policy_context_day_count_records": 0,
+        "records": 1,
+        "standalone_year_count_mentions": 0,
+        "standalone_year_count_records": 0,
+        "yearless_day_count_mentions": 0,
+        "yearless_day_count_records": 0
+      },
+      "ongoing_status": {
+        "ambiguous_numeric_count_mentions": 0,
+        "ambiguous_numeric_count_records": 0,
+        "any_cue_records": 5,
+        "cue_family_records": {
+          "duration": 4,
+          "process_timing": 3,
+          "rate_or_trend": 2,
+          "relative_reference": 4
+        },
+        "explicit_day_count_mentions": 1,
+        "explicit_day_count_records": 1,
+        "invalid_calendar_count_mentions": 0,
+        "invalid_calendar_count_records": 0,
+        "policy_context_day_count_mentions": 0,
+        "policy_context_day_count_records": 0,
+        "records": 5,
+        "standalone_year_count_mentions": 0,
+        "standalone_year_count_records": 0,
+        "yearless_day_count_mentions": 1,
+        "yearless_day_count_records": 1
+      },
+      "timeline": {
+        "ambiguous_numeric_count_mentions": 0,
+        "ambiguous_numeric_count_records": 0,
+        "any_cue_records": 2,
+        "cue_family_records": {
+          "process_timing": 1,
+          "rate_or_trend": 1,
+          "relative_reference": 2
+        },
+        "explicit_day_count_mentions": 0,
+        "explicit_day_count_records": 0,
+        "invalid_calendar_count_mentions": 0,
+        "invalid_calendar_count_records": 0,
+        "policy_context_day_count_mentions": 0,
+        "policy_context_day_count_records": 0,
+        "records": 2,
+        "standalone_year_count_mentions": 0,
+        "standalone_year_count_records": 0,
+        "yearless_day_count_mentions": 0,
+        "yearless_day_count_records": 0
+      },
+      "when": {
+        "ambiguous_numeric_count_mentions": 0,
+        "ambiguous_numeric_count_records": 0,
+        "any_cue_records": 2,
+        "cue_family_records": {
+          "process_timing": 2,
+          "relative_reference": 1
+        },
+        "explicit_day_count_mentions": 0,
+        "explicit_day_count_records": 0,
+        "invalid_calendar_count_mentions": 0,
+        "invalid_calendar_count_records": 0,
+        "policy_context_day_count_mentions": 0,
+        "policy_context_day_count_records": 0,
+        "records": 2,
+        "standalone_year_count_mentions": 0,
+        "standalone_year_count_records": 0,
+        "yearless_day_count_mentions": 0,
+        "yearless_day_count_records": 0
+      }
+    },
+    "plan": {
+      "config": {
+        "annotation_accuracy_claim": false,
+        "annotation_use": "published query_guidance inspected only for descriptive audit, never extraction inputs or inference features",
+        "dataset_revision": "1dba7027d0afa628993c6dd794e9b68c657a6fac",
+        "date_formats": [
+          "ISO YYYY-MM-DD",
+          "English month-name day with optional year",
+          "bare year1900-2099",
+          "ambiguous day/month/year retained unknown"
+        ],
+        "development_candidate_predictions_sha256": "fd52154165a34e1b5f51cbe05bdc9a0da978fbd63a708748581b2aeba4510b76",
+        "development_domain": "iota",
+        "development_source_aggregate_sha256": "c10eeb996f56d6d1ba2045b875fbb47cbd3dde3354bad428a8c974a6789ccde4",
+        "gpu_required": false,
+        "html_policy": "visible text only; ignore tags/attributes/script/style; NFKC and whitespace normalization",
+        "no_model_fit": true,
+        "no_ranking_change": true,
+        "no_routing_change": true,
+        "no_target_time_selection": true,
+        "policy_context": "same sentence, at most120 characters around mention; co-occurrence only, not validated start date",
+        "provenance": "Iota text, annotations and retrieval outcomes already observed; retrospective development diagnostic",
+        "questions": [
+          "Which lexical temporal cues appear?",
+          "How many full/yearless/ambiguous/invalid calendar mentions appear?",
+          "Do hybrid top100 candidates contain calendar or policy-context co-occurrences?"
+        ],
+        "read_retrieval_quality_outcomes": false,
+        "reserved_domain": {
+          "compressed_document_bytes": 53362078,
+          "dataset_revision": "1dba7027d0afa628993c6dd794e9b68c657a6fac",
+          "evaluation_status": "reserved_unopened",
+          "name": "law",
+          "selection": "English legal/policy domain, moderate corpus size; no query/label/outcome access in M4.28",
+          "training_on_reserved_domain": false
+        },
+        "rule_version": "en_time_cues_diagnostic_v1",
+        "stage": "M4.28"
+      },
+      "config_sha256": "6441e160bd35e94349ced3d62311b830525dc2acbceed083c2448b93a715cb69",
+      "feature_module_sha256": "f235b6018fd2afd286cde67e39626c04803eeb8b913ea1035683c8fb9d4c7f64",
+      "guidance_is_inference_input": false,
+      "new_model_fit": false,
+      "ranking_scored": false,
+      "reserved_domain_opened": false,
+      "selected_query_ids": [
+        "2714_798",
+        "2497_799",
+        "2194_800",
+        "2049_801",
+        "2008_802",
+        "1954_803",
+        "470_804",
+        "367_805",
+        "314_806",
+        "311_807"
+      ],
+      "source_snapshot_sha256": "1df94be279e096562bacb9cddb0077e6f7593607ebb46f298bd6fdd5d0f8c332",
+      "stage": "M4.28"
+    },
+    "published_granularity_counts": {
+      "date": 1,
+      "duration": 1,
+      "event-specific": 1,
+      "month": 1,
+      "period": 2,
+      "process timing": 1,
+      "range": 1,
+      "timestamp": 1,
+      "weeks": 1
+    },
+    "published_intent_counts": {
+      "duration": 1,
+      "ongoing_status": 5,
+      "timeline": 2,
+      "when": 2
+    },
+    "published_is_temporal_counts": {
+      "True": 10
+    },
+    "queries": {
+      "ambiguous_numeric_count_mentions": 0,
+      "ambiguous_numeric_count_records": 0,
+      "any_cue_records": 10,
+      "cue_family_records": {
+        "duration": 5,
+        "process_timing": 6,
+        "rate_or_trend": 3,
+        "relative_reference": 7
+      },
+      "explicit_day_count_mentions": 1,
+      "explicit_day_count_records": 1,
+      "invalid_calendar_count_mentions": 0,
+      "invalid_calendar_count_records": 0,
+      "policy_context_day_count_mentions": 0,
+      "policy_context_day_count_records": 0,
+      "records": 10,
+      "standalone_year_count_mentions": 0,
+      "standalone_year_count_records": 0,
+      "yearless_day_count_mentions": 1,
+      "yearless_day_count_records": 1
+    },
+    "queries_with_top100_explicit_day_document": 10,
+    "queries_with_top100_policy_context_document": 7,
+    "reserved_domain": {
+      "compressed_document_bytes": 53362078,
+      "dataset_revision": "1dba7027d0afa628993c6dd794e9b68c657a6fac",
+      "evaluation_status": "reserved_unopened",
+      "name": "law",
+      "selection": "English legal/policy domain, moderate corpus size; no query/label/outcome access in M4.28",
+      "training_on_reserved_domain": false
+    },
+    "target_time_selected": false
+  }
+}

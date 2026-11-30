@@ -1,0 +1,38 @@
+{
+  "annotation_accuracy_claim": false,
+  "annotation_use": "published query_guidance inspected only for descriptive audit, never extraction inputs or inference features",
+  "dataset_revision": "1dba7027d0afa628993c6dd794e9b68c657a6fac",
+  "date_formats": [
+    "ISO YYYY-MM-DD",
+    "English month-name day with optional year",
+    "bare year1900-2099",
+    "ambiguous day/month/year retained unknown"
+  ],
+  "development_candidate_predictions_sha256": "fd52154165a34e1b5f51cbe05bdc9a0da978fbd63a708748581b2aeba4510b76",
+  "development_domain": "iota",
+  "development_source_aggregate_sha256": "c10eeb996f56d6d1ba2045b875fbb47cbd3dde3354bad428a8c974a6789ccde4",
+  "gpu_required": false,
+  "html_policy": "visible text only; ignore tags/attributes/script/style; NFKC and whitespace normalization",
+  "no_model_fit": true,
+  "no_ranking_change": true,
+  "no_routing_change": true,
+  "no_target_time_selection": true,
+  "policy_context": "same sentence, at most120 characters around mention; co-occurrence only, not validated start date",
+  "provenance": "Iota text, annotations and retrieval outcomes already observed; retrospective development diagnostic",
+  "questions": [
+    "Which lexical temporal cues appear?",
+    "How many full/yearless/ambiguous/invalid calendar mentions appear?",
+    "Do hybrid top100 candidates contain calendar or policy-context co-occurrences?"
+  ],
+  "read_retrieval_quality_outcomes": false,
+  "reserved_domain": {
+    "compressed_document_bytes": 53362078,
+    "dataset_revision": "1dba7027d0afa628993c6dd794e9b68c657a6fac",
+    "evaluation_status": "reserved_unopened",
+    "name": "law",
+    "selection": "English legal/policy domain, moderate corpus size; no query/label/outcome access in M4.28",
+    "training_on_reserved_domain": false
+  },
+  "rule_version": "en_time_cues_diagnostic_v1",
+  "stage": "M4.28"
+}
