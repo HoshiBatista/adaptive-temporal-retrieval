@@ -1,0 +1,84 @@
+{
+  "code_repository_license": null,
+  "code_revision": "8731487254e0988eaf2ca4ae3e93ff587fec64d0",
+  "dataset_card_license": "cc-by-4.0",
+  "dataset_revision": "1dba7027d0afa628993c6dd794e9b68c657a6fac",
+  "document_file_sizes_bytes": {
+    "documents/bitcoin.parquet": 214978318,
+    "documents/cardano.parquet": 142158709,
+    "documents/economics.parquet": 113693145,
+    "documents/genealogy.parquet": 236315086,
+    "documents/history.parquet": 641160431,
+    "documents/hsm.parquet": 300549798,
+    "documents/iota.parquet": 26436025,
+    "documents/law.parquet": 53362078,
+    "documents/monero.parquet": 151388620,
+    "documents/politics.parquet": 238570967,
+    "documents/quant.parquet": 31663808,
+    "documents/travel.parquet": 178610826,
+    "documents/workplace.parquet": 62662349
+  },
+  "domain_selection": "minimum published compressed corpus size, not retrieval outcomes",
+  "files": [
+    {
+      "path": "data/raw/tempo/1dba7027d0afa628993c6dd794e9b68c657a6fac/README.md",
+      "sha256": "c8b2e144da29374af41b1eb0828600184aca71410af9e470c2d2ac70ecff2270",
+      "size": 13409,
+      "url": "https://huggingface.co/datasets/tempo26/Tempo/resolve/1dba7027d0afa628993c6dd794e9b68c657a6fac/README.md"
+    },
+    {
+      "path": "data/raw/tempo/1dba7027d0afa628993c6dd794e9b68c657a6fac/documents/iota.parquet",
+      "sha256": "ca69f1f551ecf7262ee5bf164504a8fef97b52c96499ba6480bc7a461f8db9c3",
+      "size": 26436025,
+      "url": "https://huggingface.co/datasets/tempo26/Tempo/resolve/1dba7027d0afa628993c6dd794e9b68c657a6fac/documents/iota.parquet"
+    },
+    {
+      "path": "data/raw/tempo/1dba7027d0afa628993c6dd794e9b68c657a6fac/examples/iota.parquet",
+      "sha256": "79eb29454ed69c746eceb508d6f00a0b07fd89d1dce12ee13ade7d86ab26705c",
+      "size": 40700,
+      "url": "https://huggingface.co/datasets/tempo26/Tempo/resolve/1dba7027d0afa628993c6dd794e9b68c657a6fac/examples/iota.parquet"
+    },
+    {
+      "path": "data/raw/tempo/1dba7027d0afa628993c6dd794e9b68c657a6fac/steps/iota.parquet",
+      "sha256": "6157ff9e1eac873f4b73efc3997c24e792d5a2180039b7c9e41e323c54f42112",
+      "size": 41529,
+      "url": "https://huggingface.co/datasets/tempo26/Tempo/resolve/1dba7027d0afa628993c6dd794e9b68c657a6fac/steps/iota.parquet"
+    },
+    {
+      "path": "data/raw/tempo/source/8731487254e0988eaf2ca4ae3e93ff587fec64d0/README.md",
+      "sha256": "2a70007c222ed6f38fa7c8a5f840ad27ad18525dbdfce69f0852fac279a59131",
+      "size": 8028,
+      "url": "https://raw.githubusercontent.com/tempo-bench/Tempo/8731487254e0988eaf2ca4ae3e93ff587fec64d0/README.md"
+    },
+    {
+      "path": "data/raw/tempo/source/8731487254e0988eaf2ca4ae3e93ff587fec64d0/requirements.txt",
+      "sha256": "ed5e37b22c32e7d6c86c20fe2561f8a50ecb49104eba91b6b17cd25c5b27e1ed",
+      "size": 163,
+      "url": "https://raw.githubusercontent.com/tempo-bench/Tempo/8731487254e0988eaf2ca4ae3e93ff587fec64d0/requirements.txt"
+    },
+    {
+      "path": "data/raw/tempo/source/8731487254e0988eaf2ca4ae3e93ff587fec64d0/retrievers.py",
+      "sha256": "90169e77aec737c238df9d682833379404d2e4381b074d43495c22bebaae27e4",
+      "size": 73494,
+      "url": "https://raw.githubusercontent.com/tempo-bench/Tempo/8731487254e0988eaf2ca4ae3e93ff587fec64d0/retrievers.py"
+    },
+    {
+      "path": "data/raw/tempo/source/8731487254e0988eaf2ca4ae3e93ff587fec64d0/run.py",
+      "sha256": "19f1c696923ced1a55be7192514750647e128180f64f70dc3dc246c642f5cc6f",
+      "size": 9333,
+      "url": "https://raw.githubusercontent.com/tempo-bench/Tempo/8731487254e0988eaf2ca4ae3e93ff587fec64d0/run.py"
+    },
+    {
+      "path": "data/raw/tempo/source/8731487254e0988eaf2ca4ae3e93ff587fec64d0/run_step.py",
+      "sha256": "0a76f38d46585ae3da5013464068af3385c58d99344dc3e5e8e20be7cb2d3689",
+      "size": 9589,
+      "url": "https://raw.githubusercontent.com/tempo-bench/Tempo/8731487254e0988eaf2ca4ae3e93ff587fec64d0/run_step.py"
+    },
+    {
+      "path": "data/raw/tempo/source/8731487254e0988eaf2ca4ae3e93ff587fec64d0/temporal_metrics.py",
+      "sha256": "a177a31048f65b14b2651af3c54deaafb376b7f9e1a710b221a8811f9993f940",
+      "size": 37946,
+      "url": "https://raw.githubusercontent.com/tempo-bench/Tempo/8731487254e0988eaf2ca4ae3e93ff587fec64d0/temporal_metrics.py"
+    }
+  ]
+}

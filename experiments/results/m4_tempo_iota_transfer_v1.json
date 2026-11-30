@@ -1,0 +1,425 @@
+{
+  "byte_identical_files_sha256": {
+    "per_query.jsonl": "46dc01827c757ffe72c6e14c858377f8c443243547c75d046f45d6d78261965d",
+    "plan.json": "da85f1c38dc2ea88a892a1ea6a0cf1753b35d85d345f495237fa985e6da591cd",
+    "predictions.jsonl": "fd52154165a34e1b5f51cbe05bdc9a0da978fbd63a708748581b2aeba4510b76",
+    "summary.json": "edfcd0ef8dd61622f3cf9cb3fee06ccd42b010dd726ee4f53b19ea41c82f7862"
+  },
+  "interpretation": "10-query technical transfer smoke, zero frozen-gate coverage; local BM25 differs from official Lucene and primary retains hard negatives",
+  "replay_resources": {
+    "bm25_build_ms": 1818.4309089992894,
+    "embedding_cache": {
+      "cache_hit": true,
+      "cache_key": "d7e5be593537dad09ba7c5458f3daa8a44851b663669540259e11653d3b539ae",
+      "cache_manifest_sha256": "36620c5246d9163fd85df5708561f1ed20154e438e0992973a84dc17a35f83b1",
+      "dimension": 384,
+      "document_count": 10372,
+      "embedding_build_ms": 63125.91593399702,
+      "faiss_build_ms": 24.597218998678727,
+      "faiss_index": "IndexFlatIP",
+      "files_sha256": {
+        "embeddings.npy": "18ac97f0a02b97d2225805d4d7461d5fe10b7d2c0eb33e68f896a4bb3652a68f",
+        "ids.npy": "0dfb40e9120d03e40b348e8a0312c6f354825f7e6f8f9fe79947c5717cdc0aff"
+      },
+      "identity": {
+        "asset_sha256": {
+          "config.json": "69137736cab8b8903a07fe8afaafdda25aac55415a12a55d1bffa9f581abf959",
+          "model.safetensors": "1a55775f53449dac10a2bcbc312469fac40b96d53198c407081a831f81c98477",
+          "sentencepiece.bpe.model": "cfc8146abe2a0488e9e2a0c56de7952f7c11ab059eca145a0a727afce0db2865",
+          "special_tokens_map.json": "d05497f1da52c5e09554c0cd874037a083e1dc1b9cfd48034d1c717f1afc07a7",
+          "tokenizer.json": "0b44a9d7b51c3c62626640cda0e2c2f70fdacdc25bbbd68038369d14ebdf4c39",
+          "tokenizer_config.json": "a1d6bc8734a6f635dc158508bef000f8e2e5a759c7d92f984b2c86e5ff53425b"
+        },
+        "attention": "eager",
+        "batch_size": 16,
+        "cache_implementation_sha256": "a77b1aa25d0c8d30333bb4ee6700bdf6c000aac539b2ba1063c74d2e6905d1bf",
+        "corpus_text_ids_sha256": "9e76c7325ea3e3a60f70f2c530c5945135c3478ce94816f48f79d38a32331fa1",
+        "cuda_runtime": "12.8",
+        "dimension": 384,
+        "dtype": "float32",
+        "encoder_implementation_sha256": "c0d13db987b110152eda6b4f70babb33fbb0770df24926ba61d8925dd07c27ba",
+        "environment_lock_sha256": "8e0545c8e840019653098f8418dbb111c7d2e27ae56156525e270db3f27fa694",
+        "faiss_version": "1.16.0",
+        "gpu": "NVIDIA GeForce RTX 5060 Ti",
+        "license": "MIT",
+        "loading_info": {
+          "legacy_position_buffer_checked": true,
+          "missing_keys": [],
+          "unexpected_keys": [
+            "embeddings.position_ids"
+          ]
+        },
+        "max_length": 512,
+        "model_id": "intfloat/multilingual-e5-small",
+        "passage_prefix": "passage: ",
+        "pooling": "attention_mask_mean_then_l2",
+        "query_prefix": "query: ",
+        "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+        "seed": 1729,
+        "tf32": false
+      },
+      "input_count_at_max_length": 2016
+    },
+    "encoder_profile": {
+      "asset_sha256": {
+        "config.json": "69137736cab8b8903a07fe8afaafdda25aac55415a12a55d1bffa9f581abf959",
+        "model.safetensors": "1a55775f53449dac10a2bcbc312469fac40b96d53198c407081a831f81c98477",
+        "sentencepiece.bpe.model": "cfc8146abe2a0488e9e2a0c56de7952f7c11ab059eca145a0a727afce0db2865",
+        "special_tokens_map.json": "d05497f1da52c5e09554c0cd874037a083e1dc1b9cfd48034d1c717f1afc07a7",
+        "tokenizer.json": "0b44a9d7b51c3c62626640cda0e2c2f70fdacdc25bbbd68038369d14ebdf4c39",
+        "tokenizer_config.json": "a1d6bc8734a6f635dc158508bef000f8e2e5a759c7d92f984b2c86e5ff53425b"
+      },
+      "attention": "eager",
+      "batch_size": 16,
+      "cuda_runtime": "12.8",
+      "dimension": 384,
+      "dtype": "float32",
+      "gpu": "NVIDIA GeForce RTX 5060 Ti",
+      "inputs_at_max_length": 0,
+      "length_count_scope": "potential truncation, includes all calls; not exact truncated count",
+      "license": "MIT",
+      "loading_info": {
+        "legacy_position_buffer_checked": true,
+        "missing_keys": [],
+        "unexpected_keys": [
+          "embeddings.position_ids"
+        ]
+      },
+      "max_length": 512,
+      "model_id": "intfloat/multilingual-e5-small",
+      "passage_prefix": "passage: ",
+      "peak_allocated_bytes": 493329408,
+      "peak_reserved_bytes": 511705088,
+      "pooling": "attention_mask_mean_then_l2",
+      "query_prefix": "query: ",
+      "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+      "seed": 1729,
+      "tf32": false
+    },
+    "scope": "corpus-embedding build/cache and all query inference; not per-method latency"
+  },
+  "resources": {
+    "bm25_build_ms": 1806.0000309997122,
+    "embedding_cache": {
+      "cache_hit": false,
+      "cache_key": "d7e5be593537dad09ba7c5458f3daa8a44851b663669540259e11653d3b539ae",
+      "cache_manifest_sha256": "36620c5246d9163fd85df5708561f1ed20154e438e0992973a84dc17a35f83b1",
+      "dimension": 384,
+      "document_count": 10372,
+      "embedding_build_ms": 63125.91593399702,
+      "faiss_build_ms": 33.39198799949372,
+      "faiss_index": "IndexFlatIP",
+      "files_sha256": {
+        "embeddings.npy": "18ac97f0a02b97d2225805d4d7461d5fe10b7d2c0eb33e68f896a4bb3652a68f",
+        "ids.npy": "0dfb40e9120d03e40b348e8a0312c6f354825f7e6f8f9fe79947c5717cdc0aff"
+      },
+      "identity": {
+        "asset_sha256": {
+          "config.json": "69137736cab8b8903a07fe8afaafdda25aac55415a12a55d1bffa9f581abf959",
+          "model.safetensors": "1a55775f53449dac10a2bcbc312469fac40b96d53198c407081a831f81c98477",
+          "sentencepiece.bpe.model": "cfc8146abe2a0488e9e2a0c56de7952f7c11ab059eca145a0a727afce0db2865",
+          "special_tokens_map.json": "d05497f1da52c5e09554c0cd874037a083e1dc1b9cfd48034d1c717f1afc07a7",
+          "tokenizer.json": "0b44a9d7b51c3c62626640cda0e2c2f70fdacdc25bbbd68038369d14ebdf4c39",
+          "tokenizer_config.json": "a1d6bc8734a6f635dc158508bef000f8e2e5a759c7d92f984b2c86e5ff53425b"
+        },
+        "attention": "eager",
+        "batch_size": 16,
+        "cache_implementation_sha256": "a77b1aa25d0c8d30333bb4ee6700bdf6c000aac539b2ba1063c74d2e6905d1bf",
+        "corpus_text_ids_sha256": "9e76c7325ea3e3a60f70f2c530c5945135c3478ce94816f48f79d38a32331fa1",
+        "cuda_runtime": "12.8",
+        "dimension": 384,
+        "dtype": "float32",
+        "encoder_implementation_sha256": "c0d13db987b110152eda6b4f70babb33fbb0770df24926ba61d8925dd07c27ba",
+        "environment_lock_sha256": "8e0545c8e840019653098f8418dbb111c7d2e27ae56156525e270db3f27fa694",
+        "faiss_version": "1.16.0",
+        "gpu": "NVIDIA GeForce RTX 5060 Ti",
+        "license": "MIT",
+        "loading_info": {
+          "legacy_position_buffer_checked": true,
+          "missing_keys": [],
+          "unexpected_keys": [
+            "embeddings.position_ids"
+          ]
+        },
+        "max_length": 512,
+        "model_id": "intfloat/multilingual-e5-small",
+        "passage_prefix": "passage: ",
+        "pooling": "attention_mask_mean_then_l2",
+        "query_prefix": "query: ",
+        "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+        "seed": 1729,
+        "tf32": false
+      },
+      "input_count_at_max_length": 2016
+    },
+    "encoder_profile": {
+      "asset_sha256": {
+        "config.json": "69137736cab8b8903a07fe8afaafdda25aac55415a12a55d1bffa9f581abf959",
+        "model.safetensors": "1a55775f53449dac10a2bcbc312469fac40b96d53198c407081a831f81c98477",
+        "sentencepiece.bpe.model": "cfc8146abe2a0488e9e2a0c56de7952f7c11ab059eca145a0a727afce0db2865",
+        "special_tokens_map.json": "d05497f1da52c5e09554c0cd874037a083e1dc1b9cfd48034d1c717f1afc07a7",
+        "tokenizer.json": "0b44a9d7b51c3c62626640cda0e2c2f70fdacdc25bbbd68038369d14ebdf4c39",
+        "tokenizer_config.json": "a1d6bc8734a6f635dc158508bef000f8e2e5a759c7d92f984b2c86e5ff53425b"
+      },
+      "attention": "eager",
+      "batch_size": 16,
+      "cuda_runtime": "12.8",
+      "dimension": 384,
+      "dtype": "float32",
+      "gpu": "NVIDIA GeForce RTX 5060 Ti",
+      "inputs_at_max_length": 2016,
+      "length_count_scope": "potential truncation, includes all calls; not exact truncated count",
+      "license": "MIT",
+      "loading_info": {
+        "legacy_position_buffer_checked": true,
+        "missing_keys": [],
+        "unexpected_keys": [
+          "embeddings.position_ids"
+        ]
+      },
+      "max_length": 512,
+      "model_id": "intfloat/multilingual-e5-small",
+      "passage_prefix": "passage: ",
+      "peak_allocated_bytes": 975283200,
+      "peak_reserved_bytes": 1197473792,
+      "pooling": "attention_mask_mean_then_l2",
+      "query_prefix": "query: ",
+      "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+      "seed": 1729,
+      "tf32": false
+    },
+    "scope": "corpus-embedding build/cache and all query inference; not per-method latency"
+  },
+  "sources": {
+    "code_repository_license": null,
+    "code_revision": "8731487254e0988eaf2ca4ae3e93ff587fec64d0",
+    "dataset_card_license": "cc-by-4.0",
+    "dataset_revision": "1dba7027d0afa628993c6dd794e9b68c657a6fac",
+    "document_file_sizes_bytes": {
+      "documents/bitcoin.parquet": 214978318,
+      "documents/cardano.parquet": 142158709,
+      "documents/economics.parquet": 113693145,
+      "documents/genealogy.parquet": 236315086,
+      "documents/history.parquet": 641160431,
+      "documents/hsm.parquet": 300549798,
+      "documents/iota.parquet": 26436025,
+      "documents/law.parquet": 53362078,
+      "documents/monero.parquet": 151388620,
+      "documents/politics.parquet": 238570967,
+      "documents/quant.parquet": 31663808,
+      "documents/travel.parquet": 178610826,
+      "documents/workplace.parquet": 62662349
+    },
+    "domain_selection": "minimum published compressed corpus size, not retrieval outcomes",
+    "files": [
+      {
+        "path": "data/raw/tempo/1dba7027d0afa628993c6dd794e9b68c657a6fac/README.md",
+        "sha256": "c8b2e144da29374af41b1eb0828600184aca71410af9e470c2d2ac70ecff2270",
+        "size": 13409,
+        "url": "https://huggingface.co/datasets/tempo26/Tempo/resolve/1dba7027d0afa628993c6dd794e9b68c657a6fac/README.md"
+      },
+      {
+        "path": "data/raw/tempo/1dba7027d0afa628993c6dd794e9b68c657a6fac/documents/iota.parquet",
+        "sha256": "ca69f1f551ecf7262ee5bf164504a8fef97b52c96499ba6480bc7a461f8db9c3",
+        "size": 26436025,
+        "url": "https://huggingface.co/datasets/tempo26/Tempo/resolve/1dba7027d0afa628993c6dd794e9b68c657a6fac/documents/iota.parquet"
+      },
+      {
+        "path": "data/raw/tempo/1dba7027d0afa628993c6dd794e9b68c657a6fac/examples/iota.parquet",
+        "sha256": "79eb29454ed69c746eceb508d6f00a0b07fd89d1dce12ee13ade7d86ab26705c",
+        "size": 40700,
+        "url": "https://huggingface.co/datasets/tempo26/Tempo/resolve/1dba7027d0afa628993c6dd794e9b68c657a6fac/examples/iota.parquet"
+      },
+      {
+        "path": "data/raw/tempo/1dba7027d0afa628993c6dd794e9b68c657a6fac/steps/iota.parquet",
+        "sha256": "6157ff9e1eac873f4b73efc3997c24e792d5a2180039b7c9e41e323c54f42112",
+        "size": 41529,
+        "url": "https://huggingface.co/datasets/tempo26/Tempo/resolve/1dba7027d0afa628993c6dd794e9b68c657a6fac/steps/iota.parquet"
+      },
+      {
+        "path": "data/raw/tempo/source/8731487254e0988eaf2ca4ae3e93ff587fec64d0/README.md",
+        "sha256": "2a70007c222ed6f38fa7c8a5f840ad27ad18525dbdfce69f0852fac279a59131",
+        "size": 8028,
+        "url": "https://raw.githubusercontent.com/tempo-bench/Tempo/8731487254e0988eaf2ca4ae3e93ff587fec64d0/README.md"
+      },
+      {
+        "path": "data/raw/tempo/source/8731487254e0988eaf2ca4ae3e93ff587fec64d0/requirements.txt",
+        "sha256": "ed5e37b22c32e7d6c86c20fe2561f8a50ecb49104eba91b6b17cd25c5b27e1ed",
+        "size": 163,
+        "url": "https://raw.githubusercontent.com/tempo-bench/Tempo/8731487254e0988eaf2ca4ae3e93ff587fec64d0/requirements.txt"
+      },
+      {
+        "path": "data/raw/tempo/source/8731487254e0988eaf2ca4ae3e93ff587fec64d0/retrievers.py",
+        "sha256": "90169e77aec737c238df9d682833379404d2e4381b074d43495c22bebaae27e4",
+        "size": 73494,
+        "url": "https://raw.githubusercontent.com/tempo-bench/Tempo/8731487254e0988eaf2ca4ae3e93ff587fec64d0/retrievers.py"
+      },
+      {
+        "path": "data/raw/tempo/source/8731487254e0988eaf2ca4ae3e93ff587fec64d0/run.py",
+        "sha256": "19f1c696923ced1a55be7192514750647e128180f64f70dc3dc246c642f5cc6f",
+        "size": 9333,
+        "url": "https://raw.githubusercontent.com/tempo-bench/Tempo/8731487254e0988eaf2ca4ae3e93ff587fec64d0/run.py"
+      },
+      {
+        "path": "data/raw/tempo/source/8731487254e0988eaf2ca4ae3e93ff587fec64d0/run_step.py",
+        "sha256": "0a76f38d46585ae3da5013464068af3385c58d99344dc3e5e8e20be7cb2d3689",
+        "size": 9589,
+        "url": "https://raw.githubusercontent.com/tempo-bench/Tempo/8731487254e0988eaf2ca4ae3e93ff587fec64d0/run_step.py"
+      },
+      {
+        "path": "data/raw/tempo/source/8731487254e0988eaf2ca4ae3e93ff587fec64d0/temporal_metrics.py",
+        "sha256": "a177a31048f65b14b2651af3c54deaafb376b7f9e1a710b221a8811f9993f940",
+        "size": 37946,
+        "url": "https://raw.githubusercontent.com/tempo-bench/Tempo/8731487254e0988eaf2ca4ae3e93ff587fec64d0/temporal_metrics.py"
+      }
+    ]
+  },
+  "sources_manifest_sha256": "a330bacc025452c6348a9f5698a002a385686bd94a47a79066fa7cfb55406e33",
+  "summary": {
+    "audit": {
+      "document_fields": [
+        "id",
+        "content"
+      ],
+      "duplicate_query_text_count": 0,
+      "example_fields": [
+        "id",
+        "query",
+        "gold_ids",
+        "gold_answers",
+        "negative_ids"
+      ],
+      "known_document_rule_start_count": 0,
+      "license": "dataset card declares CC-BY-4.0; code repository has no license file",
+      "main_gold_count_histogram": {
+        "2": 1,
+        "3": 4,
+        "4": 2,
+        "5": 2,
+        "6": 1
+      },
+      "native_valid_publication_ingestion_fields": false,
+      "negative_counts": [
+        164,
+        0,
+        49,
+        84,
+        39,
+        20,
+        223,
+        227,
+        0,
+        772
+      ],
+      "nested_retrieval_plan_steps": 32,
+      "nested_step_missing_positive_count": 0,
+      "query_precise_policy_day_count": 0,
+      "sample_document_count": 40,
+      "sample_policy": "first40 lexical document IDs, all10 main queries",
+      "step_and_main_ids_equal": true,
+      "step_fields": [
+        "gold_answers",
+        "gold_ids",
+        "gold_passage_annotations",
+        "id",
+        "query",
+        "query_guidance"
+      ],
+      "step_missing_positive_count": 0,
+      "step_parent_rows": 10
+    },
+    "document_count": 10372,
+    "gated_minus_hybrid_ndcg": {
+      "delta": 0.0,
+      "paired_query_group_95_interval": [
+        0.0,
+        0.0
+      ]
+    },
+    "method_means": {
+      "always": {
+        "ndcg_at_10": 0.330918018763387,
+        "recall_at_10": 0.3416666666666666,
+        "recall_at_100": 0.47333333333333333,
+        "recall_at_20": 0.4083333333333333
+      },
+      "bm25": {
+        "ndcg_at_10": 0.163207701353528,
+        "recall_at_10": 0.16666666666666666,
+        "recall_at_100": 0.37333333333333335,
+        "recall_at_20": 0.2333333333333333
+      },
+      "bm25_benchmark_mask": {
+        "ndcg_at_10": 0.163207701353528,
+        "recall_at_10": 0.16666666666666666,
+        "recall_at_100": 0.4066666666666666,
+        "recall_at_20": 0.2333333333333333
+      },
+      "dense": {
+        "ndcg_at_10": 0.2937260412999846,
+        "recall_at_10": 0.29166666666666663,
+        "recall_at_100": 0.5566666666666666,
+        "recall_at_20": 0.3833333333333333
+      },
+      "gated": {
+        "ndcg_at_10": 0.34242666071031225,
+        "recall_at_10": 0.375,
+        "recall_at_100": 0.47333333333333333,
+        "recall_at_20": 0.4083333333333333
+      },
+      "hybrid": {
+        "ndcg_at_10": 0.34242666071031225,
+        "recall_at_10": 0.375,
+        "recall_at_100": 0.47333333333333333,
+        "recall_at_20": 0.4083333333333333
+      }
+    },
+    "plan": {
+      "bootstrap_samples": 2000,
+      "code_revision": "8731487254e0988eaf2ca4ae3e93ff587fec64d0",
+      "company_test_rescored": false,
+      "dataset_revision": "1dba7027d0afa628993c6dd794e9b68c657a6fac",
+      "domain": "iota",
+      "frozen_company_protocol_sha256": "758f3fe4cdd58639b1b5d411df360b039ee0569bac11f0abeabe2876e1ff156b",
+      "llm_judge_used": false,
+      "models": [
+        "bm25",
+        "dense",
+        "hybrid",
+        "always",
+        "gated"
+      ],
+      "negative_ids_used_for_primary": false,
+      "official_reproduction": false,
+      "primary": "full corpus fixed gated versus hybrid nDCG10; descriptive transfer smoke",
+      "query_guidance_used": false,
+      "refit": false,
+      "secondary": "offline benchmark-masked BM25 diagnostic",
+      "seed": 1729,
+      "selected_query_ids": [
+        "2714_798",
+        "2497_799",
+        "2194_800",
+        "2049_801",
+        "2008_802",
+        "1954_803",
+        "470_804",
+        "367_805",
+        "314_806",
+        "311_807"
+      ],
+      "selection": "smallest compressed domain corpus, all published main queries",
+      "source_files_sha256": {
+        "README.md": "c8b2e144da29374af41b1eb0828600184aca71410af9e470c2d2ac70ecff2270",
+        "documents/iota.parquet": "ca69f1f551ecf7262ee5bf164504a8fef97b52c96499ba6480bc7a461f8db9c3",
+        "examples/iota.parquet": "79eb29454ed69c746eceb508d6f00a0b07fd89d1dce12ee13ade7d86ab26705c",
+        "steps/iota.parquet": "6157ff9e1eac873f4b73efc3997c24e792d5a2180039b7c9e41e323c54f42112"
+      },
+      "source_snapshot_sha256": "4b9ff1b4ecbd556fe7e933fb906d3d91f588ec41582d6c9982a40452d0af7e3a",
+      "split_policy": "HF split names are domains, not training/validation/test partitions",
+      "stage": "M4.27"
+    },
+    "query_count": 10,
+    "routed_queries": 0
+  }
+}
