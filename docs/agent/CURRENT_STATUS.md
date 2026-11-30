@@ -1,6 +1,6 @@
 # TemporalProof — verified project status and agent handoff
 
-Last verified: **2026-11-28**. Only executed work is recorded below.
+Last verified: **2026-11-30**. Only executed work is recorded below. Earlier milestone entries describe their historical state; M4.26 has now evaluated final test.
 
 ## Current state
 
@@ -9,12 +9,12 @@ Last verified: **2026-11-28**. Only executed work is recorded below.
 - **M1:** frozen grouped split and independent CPU BM25 implemented; 81 CPU tests pass.
   Two runs on the same 100 validation queries / full 30,000-passage corpus have identical
   rankings, qrels and quality metrics. nDCG@10 0.175959, Recall@10 0.230000, Recall@100
-  0.393333. These are development-subset measurements; test is not evaluated.
+  0.393333. These are development-subset measurements; a BM25-only final-test run is not evaluated.
 - **Local tracking:** optional MLflow 3.18.0 SQLite/artifact store, loopback UI, idempotent
   historical import and `--mlflow` are implemented. M1 validation100, a separate train
   integration smoke, M2/M3, M4 pilots, grouped-router OOF, frozen validation495 and
   native TimelyRAG comparisons and the train-only date-role audit are FINISHED locally. The final M2
-  records are tagged `environment_lock_verified`; test remains unevaluated.
+  records are tagged `environment_lock_verified`; M4.26 final-test tracking is now FINISHED too.
 - **M2:** pinned multilingual E5 GPU encoder, FAISS cosine index/cache, RRF fusion and
   insertion-time diagnostic implemented. On the original validation100, nDCG@10 is
   BM25 0.175959 / dense 0.150042 / hybrid 0.207685 / hybrid+insertion 0.203661.
@@ -96,8 +96,9 @@ Last verified: **2026-11-28**. Only executed work is recorded below.
   on Linux x86-64, CPython 3.13.11. Actual locked versions include Pydantic 2.14.4,
   pytest 9.2.0, Ruff 0.16.10, rank-bm25 0.2.2, NumPy 2.5.5 and sklearn 1.9.1 (routing extra).
 - **Research results:** M1–M3 validation-subset baselines, M4 train utility targets and
-  grouped-OOF routing/control, blending and native auto-code validation comparisons. No final test,
-  live routed-service p95 or official whole-benchmark reproduction.
+  grouped-OOF routing/control, blending, native auto-code validation and the frozen
+  M4.26 test447 comparison. Its primary interval includes zero. No live routed-service
+  load test or official whole-benchmark reproduction.
 - **Application:** no API, database, UI, generation or ChangeImpact implementation.
 - **Data:** pinned 5.8 MB archive in ignored `data/raw/`; derived reports in ignored
   `artifacts/`. No source benchmark content is committed; test data is independently authored.
@@ -112,10 +113,381 @@ Last verified: **2026-11-28**. Only executed work is recorded below.
   0.197016 and insertion-day control 0.197648. Paired gain vs hybrid +0.000076
   with interval [−0.001052, +0.001424]. Train gate failed. 284 tests and exact
   replay passed. See [report](../m4_exact_start_report.md).
-- **Next increment:** investigate candidate coverage on train. The fixed-pool
-  work found 211 of 500 queries with zero positives in the hybrid top100.
+- **M4.8 candidate depth:** expanding both RRF inputs from 100 to 300 at
+  output top100 recovers positives on 14 of 211 previously empty queries and
+  loses all positives on 7 others. Recall@100 0.426433→0.434400, paired interval
+  [−0.002946, +0.019239] for the change. Train gate failed. GPU query encoding
+  with cached corpus embeddings. See [report](../m4_candidate_depth_report.md).
+- **M4.9 character lexical replacement:** fixed NFKC/casefold/whitespace-removed
+  trigrams with BM25 and E5, top100 per arm. Recall100 0.426433→0.429767,
+  interval for delta [−0.014240, +0.019933]. nDCG10 0.197016→0.191396.
+  Rescued 16 originally empty queries and lost all positives on 18 others.
+  Training gate failed. See [report](../m4_character_retrieval_report.md).
+- **M4.10 protected-prefix candidate union:** hybrid first50 plus unique
+  character candidates to top100. Recall100 0.426433→0.436100, paired interval
+  for delta [−0.004319, +0.024068]. Rescued14 and lost-all12. Protected prefix
+  metrics remain equal by construction. Train gate failed. Exact four-file
+  replay, 290 tests and local metadata logging passed. See
+  [report](../m4_candidate_union_report.md).
+- **M4.11 pair audit:** 1,248 published positives for train500 and507 inside
+  candidate pools. Found74 unjudged positive-text aliases across50 queries,
+  including23 in naive top-four sampling. Cleaned sampling retains2,000 weak
+  pairs. Five grouped partitions frozen for training feasibility.
+- **M4.12 lexical logistic reranker:** grouped OOF nDCG10 0.006309 vs hybrid
+  0.197016. RRF score coefficient is negative in every fold, consistent with
+  top-ranked negative sampling bias. Failed gate. Exact model/metric replay,
+  293 source-enabled tests and metadata-only MLflow verified. See
+  [report](../m4_pair_training_report.md).
+- **M4.13 rank-stratified weak examples:** changed only negative sampling
+  to one hash-selected unique example per rank quartile. OOF nDCG10
+  0.196417 vs old-sampler0.006309 and hybrid0.197016. Paired delta vs hybrid
+  −0.000599, interval[−0.004695,+0.003286]. Gate failed. All five RRF
+  coefficients changed sign. Two full replays and old-control metric parity
+  verified.295 tests passed. See [report](../m4_stratified_pair_report.md).
+- **M4.14 pair-feature ablation:** text-only OOF nDCG10 0.141391,
+  retrieval-only0.197016, all-features0.196417. Text-minus-full interval
+  [−0.072652,−0.037634]. Both retrieval coefficients positive in every
+  fold, preserving baseline order. Full control reproduces M4.13 metrics.
+  Two ablation replays,297 tests and local MLflow verified.
+  See [report](../m4_pair_feature_ablation_report.md).
+- **M4.15 temporal pair features:** added comparable-policy-day indicator
+  and exact-day match to the full stratified learner. OOF nDCG10 0.199088
+  vs non-temporal0.196417 and hybrid0.197016. Incremental delta+0.002671,
+  interval[+0.000339,+0.005338]. Primary interval versus hybrid crosses zero.
+  Coverage596 comparable pairs/187 matches on37 queries. Two model/metric
+  replays, matched control parity and299 tests passed. See
+  [report](../m4_temporal_pair_report.md).
+- **M4.16 temporal permutation:** joint availability/match shuffle within
+  each query preserves596 known pairs/187 matches on37 queries. Actual
+  nDCG10 0.199088 vs shuffled0.196015 and non-temporal0.196417.
+  Actual-minus-shuffled interval[+0.000011,+0.006411] is borderline and
+  conditional on one fixed permutation. Two complete replays, original
+  temporal-control parity and301 tests passed. See
+  [report](../m4_temporal_shuffle_report.md).
+- **M4.17 match-only permutations:** preserve passage availability and shuffle
+  equality only among known-date rows. Three fixed seeds give OOF nDCG10
+  0.197018–0.197723 vs actual0.199088. Two actual-minus-control intervals
+  positive and one crossing zero. Actual-minus-mean-control+0.001833,
+  interval[+0.000482,+0.003369]. Three exact replays and303 tests passed.
+  See [report](../m4_match_shuffle_report.md).
+- **M4.18 availability-only ablation:** OOF nDCG10 0.198127 vs full
+  temporal0.199088 and non-temporal0.196417. Availability-minus-none
+  interval[−0.000190,+0.003905]; full-minus-availability
+  interval[−0.000553,+0.002552]. Primary hybrid interval crosses zero.
+  Two complete replays, full-control parity and305 tests passed.
+  See [report](../m4_availability_ablation_report.md).
+- **M4.19 document-scope sensitivity:** frozen parser applied to all30,000
+  shared corpus IDs. Comparable pairs596→957 and matches187→288 on37 queries.
+  OOF nDCG10 0.198011 vs restricted0.199088. Scope delta−0.001078,
+  interval[−0.002414,−0.000082]. Primary hybrid interval includes zero.
+  Coverage frozen before fitting, five-file replay and307 tests verified.
+  See [report](../m4_document_scope_report.md).
+- **M4.20 frozen confirmation:** fit two models on original train500,
+  evaluate1458 queries/1441 other training groups after excluding recorded
+  inspection groups. Temporal nDCG10 0.190504 vs hybrid0.187935 and
+  non-temporal0.188990. Primary delta+0.002569 interval[+0.000714,+0.004544].
+  Incremental delta+0.001515 interval[+0.000415,+0.002660]. Positive local
+  confirmation. Five-file GPU replay, pre-outcome plan parity and309 tests
+  passed. See [report](../m4_confirmation_report.md).
+- **M4.21 frozen validation495:** exact M4.20 models, original hybrid
+  pools and full-corpus date policy. Temporal nDCG10 0.196970 vs
+  hybrid0.198972 and non-temporal0.196142. Primary delta−0.002002,
+  interval[−0.005049,+0.001034]. Recall10 falls with a negative interval.
+  Gains/regressions/same22/33/440. Four-file replay and314 tests passed.
+  See [report](../m4_frozen_pair_validation_report.md).
+- **M4.22 fixed explicit-date gate:** retrospective training analysis
+  motivated by validation failures. Routes37/500 OOF and118/1458 remaining
+  queries. OOF nDCG0.197779 vs hybrid0.197016, interval crosses zero.
+  Remaining frozen nDCG0.189512 vs hybrid0.187935, delta interval
+  [+0.000498,+0.002773]. Route counts concern cheap linear scoring,
+  with runtime savings unmeasured. Five-file replay and316 tests passed.
+  See [report](../m4_date_gate_report.md).
+- **M4.23 fixed gate validation495:** exact frozen rule/models; routes41/495.
+  nDCG0.200023 vs hybrid0.198972; delta+0.001051, interval
+  [−0.000672,+0.003185]. Recall10 slightly lower; no established hybrid gain.
+  CPU callback mean0.146ms vs always0.879ms, excludes retrieval/cache build.
+  Validation-motivated development provenance retained. Four-file replay,
+  319 tests and Ruff checks passed. See [report](../m4_date_gate_validation_report.md).
+- **M4.24 training-group robustness:** unchanged gate, separate train500 OOF
+  and remaining1458 frozen cohorts. Remaining-train nDCG deltas positive in
+  all5 fixed hash buckets; removing top5 gain groups leaves+0.000762.
+  Train500 removing top3 groups yields−0.000829. Matched random-query-budget
+  control and group weighting reported as retrospective diagnostics.
+  Three-file final-source replay,327 tests and Ruff passed.
+  See [report](../m4_gate_robustness_report.md).
+- **M4.25 frozen protocol/live GPU smoke:** comparison JSON+SHA freeze ranking,
+  gate, metrics and timing.100 known train groups,9 routes. Gated nDCG0.159394
+  vs hybrid0.162288; delta−0.002894 interval[−0.007954,+0.000670].
+  Full-request mean ms: hybrid91.339/always92.419/gated91.923; replay
+  91.938/92.488/91.836. Separate postprocessing savings are small in total.
+  Four-file replay,333 tests and Ruff passed. Test was unevaluated at M4.25.
+  See [report](../m4_live_gate_report.md) and [protocol](../m4_final_comparison_protocol.md).
+- **M4.26 frozen final test447/435 groups:** unchanged M4.25 protocol and
+  M4.20 weights. Routes42/447; gated nDCG0.188200 vs hybrid0.186293,
+  delta+0.001907 interval[−0.000850,+0.005218]. Primary success not met.
+  Always0.190150 also has a hybrid interval crossing zero. Gains/losses/same
+  9/5/433. Full-request mean ms hybrid95.544/always96.581/gated95.791;
+  replay92.733/93.788/93.141. Four-file replay,338 tests and Ruff passed.
+  Test outcomes now observed; no post-test tuning. See [report](../m4_final_gate_test_report.md).
+- **M4.27 TEMPO Iota audit/transfer smoke:** pinned public data/code, declared
+  CC-BY-4.0 data license; code license absent.10 main queries/10372 documents,
+  10 step parents/32 nested steps; no native time fields. Full-corpus nDCG
+  BM250.163208/dense0.293726/hybrid0.342427/always0.330918/gated0.342427.
+  Frozen Korean policy-day extractor has zero query/document coverage:0 routes.
+  Offline benchmark-mask BM25 Recall1000.406667 vs full0.373333; no judge calls
+  or official reproduction. Four-file GPU/cache replay,346 tests and Ruff passed.
+  See [card](../tempo_data_card.md) and [report](../m4_tempo_iota_report.md).
+- **M4.28 English-cue development diagnostic:** Iota lexical/calendar cues10/10,
+  complete calendar day1/10, yearless day1/10, policy-context/day0/10.
+  Documents:569 complete-day/40 policy-context records out of10372; these are
+  mentions/co-occurrences, not validity. Cached top100 has dated documents for
+  all10 queries. New extractor selects no target and changes no ranking/route.
+  Law reserved unopened. Four-file replay,357 tests and Ruff passed.
+  See [report](../m4_english_time_audit_report.md).
+- **Next increment:** freeze Law feature-coverage and cross-domain overlap
+  diagnostics before opening its inputs; apply the exact English cue version
+  without adapting to Law annotations. Any routing experiment remains separate.
 
 ## Verified work log
+
+### 2026-11-30 — M4.28 / English temporal cues on observed Iota
+
+- Froze diagnostic config6441e160bd35e94349ced3d62311b830525dc2acbceed083c2448b93a715cb69
+  with Iota development provenance and Law reserved at the same dataset revision.
+- Added visible-text-only lexical/calendar diagnostics with explicit unknowns.
+  Features precede published-guidance joins; no date target, validity, route,
+  quality scoring, model fitting, download or new GPU work. Reused hybrid IDs.
+- Complete query day is a clock-timestamp example; yearless
+  mention stays yearless. Retained the distinction from policy-effective targets.
+- Four-file replay verified.357 source-enabled tests, Ruff and diff checks pass.
+  FINISHED local MLflow50d19032f00245828f1e5dc402cd16dc logs aggregates only.
+
+### 2026-11-30 — M4.27 / TEMPO Iota audit and frozen transfer smoke
+
+- Verified code8731487254e0988eaf2ca4ae3e93ff587fec64d0 and dataset
+  1dba7027d0afa628993c6dd794e9b68c657a6fac, schema/terms/source protocol,
+  sampled40 document prefixes and all10 main queries; checked all positive IDs.
+- Added strict Iota input adapter, bounded checksum fetch/verify, full-corpus
+  BM25/dense/hybrid and frozen-model transfer. English gate coverage is zero;
+  guide/gold metadata excluded from inference. No new fit or Company test use.
+- Inspected original metric/masking code without importing it. Kept masked BM25
+  diagnostic separate; no temporal LLM judge or paid API. Documented mismatches.
+- Built10372 passage embeddings on RTX5060Ti, replayed from immutable cache.
+  Four stable files match.346 source-enabled tests, Ruff and diff checks passed.
+  FINISHED local MLflow165b4a90a73d4415bb132d632b423230 logs aggregates only.
+
+### 2026-11-30 — M4.26 / frozen all447 final-test evaluation
+
+- Extended the live collector with explicit final-test selection and verified
+  canonical train500 fitting IDs, all447 test IDs/435 groups, disjoint fitting
+  groups, unchanged inference hashes and predictions-before-metrics order.
+- Primary gated-minus-hybrid interval includes zero. Retained all secondary
+  quality/recall outcomes,9 gains/5 regressions, and both full GPU timing runs.
+- Exact four-file replay;338 source-enabled tests and Ruff/diff checks passed.
+  FINISHED local MLflow a4068517c68040d3820d02ea95d32860 logs aggregates only.
+- Marked test outcomes observed; new method selection requires independent
+  evidence. No model/rule/threshold adjustment, service or novelty claim.
+
+### 2026-11-30 — M4.25 / frozen final protocol and live GPU train smoke
+
+- Froze corpus/retrieval/model/parser/gate hashes and the primary quality contrast
+  in comparison protocol SHA758f3fe4cdd58639b1b5d411df360b039ee0569bac11f0abeabe2876e1ff156b.
+- Selected100 remaining-training groups by hash. Independently measured three
+  complete retrieval paths with GPU E5 and CPU BM25/FAISS/scorer, rotating order.
+  Exact prior hybrid/always ranks and candidate parity verified after prediction.
+- Retained negative gated smoke quality and small end-to-end savings. Replayed
+  four deterministic files.333 source-enabled tests, Ruff and diff checks passed.
+  FINISHED local MLflow faa591d8255f4720a4a1e6cde5d1486c logs aggregates only.
+
+### 2026-11-30 — M4.24 / train-group gate robustness
+
+- Checksum-pinned M4.22 outcomes and split; checked canonical train-only cohort
+  membership, group separation, fixed gate parity and candidate Recall100.
+- Added prespecified influence, hash-bucket and matched random-budget diagnostics.
+  No refit, GPU inference, validation or test scoring. Retained OOF fragility.
+- Fixed initial formatting findings, repeated final-source runs at fresh v2
+  paths and verified three deterministic files.327 tests and Ruff passed.
+  FINISHED local MLflow bf8620b87c8441099628f5856e7f16cf logs aggregates only.
+
+### 2026-11-30 — M4.23 / fixed date gate development validation
+
+- Verified original validation pools, train500 frozen states, parser pins,
+  exact always-temporal rank parity and preserved candidate Recall100.
+- Applied the exact M4.22 gate without fitting. Six gains/seven regressions;
+  hybrid nDCG interval includes zero. Retained validation-derived provenance.
+- Measured actual CPU bypass/scoring callbacks and cache construction separately.
+  Replayed four deterministic files; all319 source-enabled tests passed.
+  FINISHED local MLflow f4aec2e4421746139d661fbbc0568158 logs only aggregates.
+
+### 2026-11-30 — M4.22 / explicit policy-day routing gate on training outcomes
+
+- Pinned source predictions, parser implementations and the single rule.
+  Gate sees query text and candidate start dates only. Uses grouped OOF
+  train500 scores and frozen remaining-training scores in separate reports.
+- Evaluated coverage and quality without new fitting, neural inference or
+  validation scoring. Kept retrospective/validation-motivated status clear.
+- Replayed five files exactly. Passed316 tests and Ruff checks.
+  FINISHED local MLflowbb2f5d68f2e14ff8944c6edd6751f915. Evidence stays local.
+
+### 2026-11-30 — M4.21 / frozen validation495 pair scoring
+
+- Verified M4.20 model and fitting-plan hashes, canonical train500 fitting
+  IDs, source validation pool manifest, query selection and date-parser pins.
+  Restored the two frozen scorers without fitting.
+- Temporal model does not establish a hybrid advantage on validation.
+  Kept both the prior positive confirmation and this negative/inconclusive
+  outcome. Inspected deterministic largest regressions and gains.
+- Matched predictions, metrics and plans in two runs. Verified baseline
+  metric parity and unchanged per-query Recall100. Passed314 tests.
+  FINISHED local MLflow5edf51bb76694a9ea3464f1e4600cdec. Evidence stays local.
+
+### 2026-11-30 — M4.20 / prospective remaining-train group confirmation
+
+- Selected1458 training queries outside all train500 groups, M4.4 manual40
+  groups and M0 first50 record groups. Selection-only plan matches the scored
+  run. No outcome-dependent cohort selection. Retained shared-corpus caveats.
+- Fitted frozen non-temporal and temporal models on1663 source pairs:
+  507 positives and1156 weak examples. Saved states before new GPU retrieval.
+  New query judgments enter evaluation after all predictions are saved.
+- Positive paired nDCG intervals versus hybrid and matched learned control.
+  Two full GPU collections reproduce model states, predictions and metrics.
+  Passed309 tests and Ruff. Local MLflowa974a595b1f84ade8c9b7724b05d2780
+  FINISHED. Checkpoint hash and protocol are in the confirmation report.
+
+### 2026-11-30 — M4.19 / full-corpus temporal feature scope
+
+- Applied pinned extractors to the shared corpus with no label-dependent
+  document population selection. Coverage-only plan and counts match the
+  scored experiment exactly. Queries/model supervision remain train500.
+- Full corpus lowers mean quality relative to restricted representatives.
+  Kept scope sensitivity explicit and chose full corpus for subsequent
+  inference-policy checks independently of its lower training score.
+- Replayed five evidence files exactly and matched old restricted-control
+  metric hash. Passed307 tests and Ruff. FINISHED local MLflow
+  `8268ad2a7e6945a490516307a718e7e9`. Evidence remains local.
+
+### 2026-11-30 — M4.18 / availability-only temporal ablation
+
+- Removed the equality column before scaler/model fitting and inference.
+  Models have five input columns rather than six. Retained sampling,
+  parser pins, document scope and fold membership.
+- Measured positive mean marginal deltas with intervals including zero.
+  Kept the original hybrid reference and failed promotion gate.
+- Replayed four evidence files exactly, matched full-control metric hash
+  and verified fitting-set/count equality. Passed305 tests and Ruff.
+  FINISHED local MLflow0a36be9965824cd088c695dbd252cfef. Evidence stays local.
+
+### 2026-11-30 — M4.17 / match-only permutation with availability fixed
+
+- Prespecified three permutation seeds and one-known-date-row-only shuffle
+  policy before outcomes. Preserved each candidate's availability and each
+  query's joint-state counts. Model/fold seed remains1729.
+- Replayed all three arms, including complete model and per-query metrics.
+  Verified unchanged fitting sets and counts against the actual control.
+  Passed303 tests plus Ruff and diff checks.
+- The secondary average-control interval is positive. Recorded individual
+  seed intervals, primary hybrid uncertainty, repeated-training comparison
+  and limited document-scope caveats. Logged aggregate to FINISHED local
+  MLflow227084c84ab74280bbfc5f23e0342ffe. Evidence remains local.
+
+### 2026-11-30 — M4.16 / joint temporal permutation control
+
+- Fixed a label-independent per-query permutation before fitting, moving the
+  two temporal indicators together. Model, sampling and grouped folds match
+  the actual-feature control. Training and held-query features share the
+  same deterministic assignment policy.
+- Shuffled model returns near the non-temporal baseline. The secondary
+  actual-vs-shuffled interval is slightly positive, with a near-zero lower
+  bound. Recorded single-permutation and repeated-train-comparison limits.
+- Replayed four evidence files exactly and reproduced prior actual-control
+  metric checksum. Passed301 tests and Ruff checks. Logged aggregate to
+  FINISHED local MLflowab012bb9026a4b1fbbd922461b46c34f. Evidence stays local.
+
+### 2026-11-30 — M4.15 / learned explicit policy-date features
+
+- Pinned both date parsers and the M4.6 population. Encoded unknown dates
+  with availability0, known nonmatches with availability1/match0.
+  Retained all model, weak-sampling and grouped-fold settings.
+- Temporal model has a positive matched-control interval, while its primary
+  hybrid comparison includes zero and the promotion gate fails. Kept both
+  findings and development/multiple-comparison limitations in the report.
+- Replayed four full evidence files exactly and matched non-temporal control
+  metrics to their prior checksum. Passed299 tests and Ruff checks.
+  FINISHED local MLflow6cfe5279e20448ec8216a7087d8926f1.
+
+### 2026-11-30 — M4.14 / text and retrieval feature ablations
+
+- Fixed two feature ablations with the preceding sampler and model. Three
+  arms share fitting queries, held groups and label counts. Text features
+  exclude rank/RRF and retrieval features exclude text similarities.
+- Both new arms replay plans, models, per-query metrics and summary exactly.
+  The full control matches its prior per-query hash. No arm passes the
+  hybrid promotion gate. Passed297 tests and Ruff checks.
+- Logged metadata aggregate to FINISHED local MLflow
+  `268c5fd734e24618884ce1f8a0d601b6`. Evidence remains local.
+
+### 2026-11-30 — M4.13 / controlled rank-stratified sampling
+
+- Fixed four rank bands and SHA256 selection before scoring. All alias and
+  duplicate-text exclusions remain active. The model and features follow M4.12.
+- Two stratified runs replayed plan, model, per-query metrics and summary exactly.
+  Re-executed top sampling and matched the old per-query hash. Fit-pair counts
+  match across recipes. Feature means and coefficients support rank-sampling bias.
+- OOF primary remains inconclusive versus hybrid. Validation/test stayed outside
+  this stage. Passed295 tests and Ruff checks. Local aggregate logged to FINISHED
+  run4f9a511d36b24998ac844b8f8e51a7df. Evidence remains local.
+
+### 2026-11-30 — M4.11–M4.12 / training pairs and first grouped learned reranker
+
+- Audited original published train positives against frozen train500 pools.
+  Removed positive-text aliases from weak examples using own-query labels.
+  Protected groups with deterministic five-fold splits.
+- Evaluated a fixed scaled logistic pair classifier within training folds.
+  Every held query is scored by a model fitted on other groups. Strongly
+  negative nDCG delta is retained, alongside the unchanged candidate recall.
+- Verified byte-identical audit and learner replays, including fitted model
+  coefficients and per-query metrics. Passed293 tests, Ruff and diff checks.
+  MLflow audit63926fc4dcde4ef9ac8edf67532acb16 and
+  learnerf900bb6410f642d19b139f1e4dc4e83d are FINISHED.
+  Source and aggregates remain local.
+
+### 2026-11-30 — M4.10 / protected hybrid-prefix candidate union
+
+- Pinned both ranking sources and the 50/100 union construction before scoring.
+  Used the previously collected GPU results. No new model job was necessary.
+- The primary Recall100 interval contains zero. Logged 37 added and 23 displaced
+  positive occurrences. Byte-identical replay includes complete candidate IDs
+  and per-query metric rows. All 290 source-enabled tests passed.
+- Local MLflow `1fea5bcfb106480c96a7c9ddd29b8df2` is FINISHED.
+  The aggregate contains summary and file hashes. Full commands and limitations
+  are in the [report](../m4_candidate_union_report.md).
+
+### 2026-11-30 — M4.9 / fixed character-trigram lexical replacement
+
+- Reused BM25 through transformed copies of corpus text and normalized queries.
+  Fixed NFKC/casefold/whitespace removal and trigram width before outcomes.
+  Both RRF inputs and output use top100. No tokenizer grid was evaluated.
+- Verified original baseline rank/score parity on all 500 queries in two GPU
+  collections. Plans, rankings, per-query evaluations and summaries replayed
+  byte-for-byte. Timing files retain each measurement.
+- Recall100 interval includes zero and the train gate failed. Recorded both
+  the 16 rescued queries and 18 queries losing all positives. nDCG10 declined
+  in mean. Kept validation and test outside this experiment.
+- Passed 288 source-enabled tests and Ruff checks. Exported metadata aggregate
+  to local MLflow `4e29d89c11bd4243a919667b4631db07`. Source and results
+  remain local, alongside pending M4.8 changes.
+
+### 2026-11-30 — M4.8 / RRF input depth at fixed candidate budget
+
+- Ran two independent GPU query-encoding collections using the original E5
+  cache. Verified all 500 original rankings and scores and exact replay of
+  the expanded rankings and quality. Passed 286 source-enabled CPU tests.
+- The primary Recall@100 interval included zero. nDCG@10 moved from 0.197016
+  to 0.198408 with a paired interval including zero. None of the 14 recovered
+  queries had a judged positive in top10. The experiment stayed on train.
+- Logged the aggregate to local MLflow `aa24a48bd0c146beaeb22b9b0e0b76dd`.
+  Commands and measured CPU fusion overhead are in the
+  [candidate coverage report](../m4_candidate_depth_report.md).
 
 ### M4.7 / exact policy-start match on train500
 
@@ -998,11 +1370,14 @@ Last verified: **2026-11-28**. Only executed work is recorded below.
    MiniLM reranker regresses on Korean transfer. A separately pinned Korean BGE follow-up
    is now measured and also regresses versus hybrid; neither is adopted as default deep
    path. Its complete fine-tuning corpus is undisclosed; decontamination is not established.
-   TEMPO integration and any judge API are not implemented.
+   A pinned TEMPO Iota adapter and10-query frozen-method GPU smoke are now measured
+   (M4.27), with zero gate coverage. Broad transfer and any judge API remain unimplemented.
 
 ## Recommended next task
 
-Investigate training candidate coverage. Compare a fixed candidate-generation
-alternative with hybrid at the same top100 budget, report pooled positives on
-the previously audited zero-coverage slice, and keep quality and cost separate.
-M4.7 exact-start remains a completed negative promotion result.
+Freeze Law feature-coverage and cross-domain query/document-overlap checks
+before downloading/opening its inputs. Apply the exact M4.28 English cue
+extractor without adapting it to Law annotations. Report lexical/calendar/
+policy-context coverage without calling it date-role or validity accuracy.
+Reserve quality/cost comparisons for a separately fixed routing intervention;
+keep Company Policies test and Iota outcomes out of new independent validation.

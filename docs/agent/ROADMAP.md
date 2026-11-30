@@ -148,6 +148,33 @@ keep hybrid and negative candidates. See [report](../m4_qet_ablation_report.md).
 
 **Acceptance:** no oracle features at inference; held-out evaluation with reproducible scripts and a meaningful conclusion (positive or negative).
 
+M4.26 final comparison measured: all447 test queries/435 groups, exact M4.25
+protocol,42 gated linear-scorer calls. Gated nDCG0.188200 vs hybrid0.186293;
+primary delta+0.001907 interval[−0.000850,+0.005218], success criterion not met.
+Always-temporal0.190150 is secondary and also has an inconclusive hybrid interval.
+Live GPU full-request timing, four-file replay and338 tests are verified.
+Test outcomes are now observed. This closes the declared fixed-gate comparison,
+while expensive-reranker Pareto/learned superiority and independent transfer
+remain open. Preserve the inconclusive result; next audit TEMPO protocol before
+transfer. See [report](../m4_final_gate_test_report.md).
+
+M4.27 initial independent-domain smoke measured: pinned TEMPO Iota has10 main
+queries/10372 documents and32 nested plan steps. GPU dense/hybrid baselines and
+frozen model/gate were replayed. The gate has zero policy-day feature coverage
+and bypasses all queries. Full-corpus hybrid nDCG0.342427; this small descriptive
+result is not broad domain-transfer validation or temporal effectiveness.
+346 tests pass; judge metrics and official baseline reproduction remain unrun.
+Next declare English feature-coverage diagnostics on observed development data
+and reserve a separate domain. See [card](../tempo_data_card.md) and
+[report](../m4_tempo_iota_report.md).
+
+M4.28 English-cue diagnostics on observed Iota: temporal lexical/calendar cues
+10/10, complete days1/10, policy-context/day0/10. Document date mentions do not
+establish applicability. Law is reserved before input access; a future overlap
+check is required before independence claims. No routing or quality intervention.
+Four-file replay and357 tests verified. Next freeze Law coverage/overlap checks
+and apply the exact extractor. See [report](../m4_english_time_audit_report.md).
+
 ## M5 — Minimal production-style service
 
 Tasks:

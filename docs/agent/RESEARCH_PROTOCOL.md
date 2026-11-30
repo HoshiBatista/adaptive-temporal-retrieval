@@ -2,7 +2,7 @@
 
 **Status:** M0–M3, utility pilots, grouped-OOF logistic routing and frozen development validation are measured.
 Measured validation-subset results are in [`docs/m1_bm25_report.md`](../m1_bm25_report.md);
-no final test or official whole-benchmark scores exist. Observed schema and limitations are recorded in
+M4.26 final-test results exist with an inconclusive primary interval; official whole-benchmark scores remain unmeasured. Observed schema and limitations are recorded in
 [`docs/dataset_card.md`](../dataset_card.md); initial metric decisions are in
 [`docs/benchmark_protocol.md`](../benchmark_protocol.md). In particular, Company Policies
 has no explicit event-time fields, 47 unparseable document insertion strings and 1,253
@@ -15,7 +15,7 @@ fixed cross-encoder on frozen candidates and measured incremental cost; see the
 0.190746 versus 0.198972 nDCG@10, paired group interval below zero. No validation
 refit/threshold tuning; see [validation report](../m4_router_validation_report.md). The set
 includes prior model-selection validation100. Final test, valid-time applicability and
-independent transfer evaluation remain pending.
+broad independent transfer evaluation remain pending; M4.27 adds a small TEMPO Iota technical smoke.
 
 ## 1. Primary research question
 
@@ -289,3 +289,221 @@ ranked 2–20. The insertion-date control uses the same scope and swap.
 Primary full-qrel nDCG@10 gain over hybrid is +0.000076, with paired group
 interval [−0.001052, +0.001424]. The train gate failed. Candidate coverage
 was unchanged. Keep the result as evidence about this fixed-pool intervention.
+
+## M4.8: Candidate depth comparison
+
+Both RRF arms use the same retriever scores at depth100 or depth300 per input
+and produce 100 candidates. Report Recall@100, nDCG@10, recovered queries on
+the reference zero-positive slice and queries that lose all positives. Paired
+source-group resampling on train500 found an interval including zero for
+Recall@100. The primary promotion gate failed. See the
+[candidate coverage report](../m4_candidate_depth_report.md).
+
+## M4.9: Fixed character-trigram lexical replacement
+
+The training experiment replaces whitespace BM25 with NFKC/casefold character
+trigrams after whitespace removal. Both inputs and the fused output retain
+top100. RRF offset and BM25 parameters follow the existing baseline. Keep
+the scalar Recall@100 and nDCG results, displaced positives and the
+original zero-positive slice. The character lexical replacement failed the
+predeclared positive Recall@100 lower-bound gate. See the
+[character retrieval report](../m4_character_retrieval_report.md).
+
+## M4.10: Protected-prefix candidate union
+
+Keep the first50 hybrid candidates, then fill to100 with distinct character
+candidates and baseline fallback. Pin both input rankings before evaluating.
+The Recall100 training interval included zero. Protected prefix metrics are
+equal by construction. Record rescued queries, lost-all queries and displaced
+positives. See the [report](../m4_candidate_union_report.md).
+
+## M4.11–M4.12: Weak pairs and grouped learned reranking
+
+Published positives and unjudged candidate pairs have different supervision
+status. Remove own-positive normalized text aliases from weak sampling.
+Fit scalers and models inside query-group folds and evaluate all held queries,
+including those with no retrieved positive. The first top-ranked weak sampler
+and logistic feature model strongly regressed. Preserve the result and test
+rank-stratified sampling as a new training intervention. See the
+[report](../m4_pair_training_report.md).
+
+## M4.13: Controlled rank-stratified weak sampling
+
+Fix one admissible weak example per25-rank band using deterministic hashes.
+Hold model, features, grouped folds and fitting eligibility fixed. The new
+sampler recovered OOF nDCG but did not pass the gate versus hybrid. Reproduce
+the old control and inspect fitting class-conditional feature means when
+diagnosing sampling bias. See [report](../m4_stratified_pair_report.md).
+
+## M4.14: Controlled pair-feature ablations
+
+Keep sampler, groups and fitting labels fixed when removing text or
+retrieval features. Fit each scaler within the training fold. Both
+retrieval coefficients were positive, explaining baseline-order preservation.
+Text-only quality regressed. Keep this scope when interpreting the result
+and avoid attributing the full model's near-baseline quality to lexical
+similarities alone. See [report](../m4_pair_feature_ablation_report.md).
+
+## M4.15: Explicit policy-date pair features
+
+Use frozen query and document parsers, audited document representatives and
+separate availability/exact-match features. Train scalers and models within
+the grouped folds. The temporal learner has a positive matched-control
+interval on train and an inconclusive primary comparison with hybrid.
+Preserve coverage limits, prior training-text engineering and repeated
+comparisons when interpreting this secondary signal.
+See [report](../m4_temporal_pair_report.md).
+
+## M4.16: Joint temporal permutation control
+
+A fixed label-independent within-query permutation moves availability and
+match together, preserving their joint counts. Refit under the same folds.
+The actual-minus-shuffled interval is borderline positive on train. Interpret
+it conditional on one permutation, repeated development comparisons and
+restricted document scope. Match-only shuffling with availability fixed is
+a separate narrower intervention. See [report](../m4_temporal_shuffle_report.md).
+
+## M4.17: Match-only temporal permutation
+
+Preserve availability at its original candidate. Shuffle exact-match
+values only within known-date rows. Three seeds fixed before outcomes
+support individual paired comparisons and a clearly labeled mean-control
+metric diagnostic. Neither three controls nor their bootstrap intervals
+form a full permutation test. The actual model's hybrid comparison remains
+inconclusive. See [report](../m4_match_shuffle_report.md).
+
+## M4.18: Availability-only temporal ablation
+
+Physically remove equality from the feature matrix before fitting the
+scaler/model or predicting held groups. Verify the five-column model
+contract and unchanged fitting sets. Both marginal feature comparisons
+have intervals including zero on train. Audit document-scope sensitivity
+before generalization checks. See [report](../m4_availability_ablation_report.md).
+
+## M4.19: Document scope sensitivity
+
+Apply frozen date extraction to the shared unlabeled corpus and record
+coverage before fitting. Corpus text can include documents associated
+with held-out records, while evaluation and supervision stay on train.
+Full-corpus scope gave lower training quality than the restricted
+representatives. Keep this sensitivity visible and define subsequent
+inference scope independently of training-score selection.
+See [report](../m4_document_scope_report.md).
+
+## M4.20: Prospective remaining-train group confirmation
+
+Freeze models fitted on train500 and select remaining training groups before
+observing retrieval outcomes. Exclude groups intersecting the fitting IDs
+and recorded manual-query samples. Use the full shared-corpus inference
+policy. M4.20 has positive paired nDCG intervals versus hybrid and the
+non-temporal model. Retain training-text/parser-development and residual
+semantic-overlap caveats. Freeze exact model states for validation.
+See [report](../m4_confirmation_report.md).
+
+## M4.21: Frozen pair validation
+
+Verify exact saved model states, training IDs, original candidate pools
+and date-parser pins before validation scoring. Temporal-model validation
+did not establish a hybrid quality gain, and Recall10 regressed.
+Retain this outcome beside positive remaining-train confirmation. A new
+gate motivated by validation failures requires a separately predeclared
+training experiment and explicit development provenance.
+See [report](../m4_frozen_pair_validation_report.md).
+
+## M4.22: Validation-motivated explicit-date gate
+
+Declare one query/known-candidate date rule before calculating gated quality.
+Use training outcomes with separate OOF and frozen-model cohort labels.
+Gate features exclude judgments and realized model outcomes. Counts refer
+to cheap linear-scorer calls; measure runtime before claiming speedups.
+Further validation is development transfer of a validation-motivated rule.
+See [report](../m4_date_gate_report.md).
+
+## M4.23: Fixed-gate development transfer and actual callback timing
+
+Preserve the M4.22 rule and exact M4.20 weights. Check original source pools,
+parser pins and always-score parity before accepting results. Save predictions
+before reading evaluation outcomes. Closed gates skip pair features/scoring.
+Validation nDCG point gain over hybrid is inconclusive; Recall10 stays lower.
+Treat this as validation-motivated development evidence, with unadjusted fixed-
+prediction bootstrap intervals. CPU callback timing excludes retrieval/cache
+build; it does not establish neural reranker or service throughput gains.
+See [report](../m4_date_gate_validation_report.md). Final test stays closed.
+
+## M4.24: Retrospective train-group robustness
+
+Keep OOF train500 and frozen remaining-training cohorts separate. Verify source
+hashes and train-only membership before influence diagnostics. Fixed group-hash
+buckets partition existing predictions without refitting. Outcome-based removal
+of top positive groups is a sensitivity diagnostic, never a routing rule or
+production exclusion. Compare random routing at the exact query call count;
+its policy-draw range is distinct from a group-bootstrap interval. Preserve
+train500 fragility alongside remaining-train robustness and earlier validation
+limitations. No new inference, validation or test evaluation is performed.
+See [report](../m4_gate_robustness_report.md).
+
+## M4.25: Frozen final protocol and live train smoke
+
+The immutable comparison specification pins candidate generation, exact
+weights/parsers/gate, primary contrast, secondary metrics and timing boundaries.
+Validate its SHA and inference-module pins before collection. Train smoke selects
+whole remaining-training groups by an outcome-free hash and verifies prior rank
+parity after saving predictions. Independently rerun GPU/CPU retrieval per method;
+rotate execution order and separate startup/cache builds from request timings.
+Preserve the smoke's negative quality result and small full-request time delta.
+Final test remains unevaluated. Any subsequent test collector must use all447
+queries and fixed fitting-group separation without post-outcome tuning.
+See [protocol](../m4_final_comparison_protocol.md) and [report](../m4_live_gate_report.md).
+
+## M4.26: Frozen final-test evaluation and reuse boundary
+
+All447 test queries/435 groups were evaluated under the unchanged M4.25
+protocol with canonical fit-ID verification, group separation and predictions
+saved before metrics. Primary gated-minus-hybrid nDCG interval includes zero;
+the predeclared success criterion is not met. Retain always-temporal and recall
+secondary outcomes without changing the primary. Two full GPU collections
+match exact ranks/quality; both runtime profiles remain visible. This is
+reproduction of one fixed test, not a new independent sample.
+
+Test outcomes are now observed. Do not select new models/rules/thresholds with
+these outcomes and describe the same test as unseen. Preserve its negative/
+inconclusive conclusion. Further independent transfer requires auditing TEMPO
+availability, schema, license, splits and relevance/judge protocol first.
+See [report](../m4_final_gate_test_report.md). No expensive-reranker advantage
+or end-to-end speed advantage over hybrid is established.
+
+## M4.27: TEMPO Iota audit and zero-shot coverage boundary
+
+Pin code/data revisions, file checksums and declared dataset license. Distinguish
+HF domain splits from train/validation/test and parent steps rows from nested
+retrieval steps. Iota has10 main queries,10372 documents and32 nested plan steps.
+There are no native document validity/publication/ingestion fields. Keep raw
+text/reference code local. Do not execute the downloaded vendor-heavy evaluator
+or silently assume its BM25/checkpoint matches our local baseline.
+
+Full-corpus primary inference retains published negatives and excludes all
+judgment/guide annotations from routes/features. Apply the reference negative-ID
+mask only as a separately labeled offline BM25 diagnostic after predictions.
+Ordinary qrel nDCG/recall are distinct from unexecuted LLM-judge temporal metrics.
+The frozen Korean policy-day extractor has0 query/document coverage and the gate
+bypasses all10 queries. Preserve this transfer failure mode, not an adaptive gain.
+This small observed domain is development data for any subsequent changed method;
+reserve a different domain and predeclare its evaluation before new fitting.
+See [card](../tempo_data_card.md) and [report](../m4_tempo_iota_report.md).
+
+## M4.28: English cue coverage without silently changing the time task
+
+Use observed Iota as development. Reserve Law at the pinned dataset revision
+before query/annotation/outcome access; domain reservation still requires an
+overlap audit before independence claims. New text-only diagnostics separate
+lexical temporal cues, full/yearless/ambiguous/invalid calendar mentions and
+policy-word co-occurrence. They select no target or document validity and
+must not silently replace the frozen Korean model's known-start features.
+
+Save all text-only features before annotation cross-tabs. Published guidance
+is descriptive, never an inference feature; the ten all-positive examples
+support no classifier accuracy claim. Cached hybrid IDs are pre-deep evidence,
+not realized expensive outcomes. No ranking/quality/model fitting occurs.
+Law feature coverage and overlap checks must be fixed before opening it;
+any changed routing policy needs a separate quality/cost evaluation.
+See [report](../m4_english_time_audit_report.md).

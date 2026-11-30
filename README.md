@@ -4,7 +4,7 @@
 
 > A research-oriented, version-aware retrieval system designed to find evidence that is both semantically relevant and temporally appropriate, while adapting its retrieval and reranking effort to the query.
 
-**Project status:** M0–M3 and M4 routing/blending/native TimelyRAG code evaluated locally; no established adaptive advantage, final test remains unevaluated.
+**Project status:** M0–M3 and M4 routing/blending/native TimelyRAG code evaluated locally; no established adaptive expensive-reranking advantage; the frozen fixed-gate final test is evaluated with an inconclusive primary result.
 **Academic context:** Undergraduate thesis / applied machine-learning research.  
 **Primary focus:** Adaptive semantic–temporal information retrieval.  
 **Secondary product feature:** ChangeImpact, a conservative evidence-dependency notification mechanism.  
@@ -18,8 +18,8 @@
 The repository includes a typed Company Policies loader, metadata-only audit CLI,
 frozen grouped split, CPU BM25 evaluation and tested retrieval metrics. On 100 fixed
 validation queries over 30,000 passages, BM25 measured nDCG@10 **0.175959** and Recall@10
-**0.230000**. These are local development-subset scores; final test and official
-whole-benchmark results have not been measured. M2 adds pinned GPU multilingual E5,
+**0.230000**. These are local development-subset scores. The later M4.26 fixed-gate test is
+reported below; official whole-benchmark results remain unmeasured. M2 adds pinned GPU multilingual E5,
 FAISS cosine search, hybrid RRF and an insertion-time heuristic on the same validation IDs.
 Hybrid measured nDCG@10 **0.207685**; the paired interval versus BM25 includes zero.
 Dense alone and the added insertion heuristic did not improve mean quality over their
@@ -41,7 +41,7 @@ The frozen train500 model was then evaluated on all **495 development validation
 nDCG@10 **0.190746**, below hybrid **0.198972** and matched agreement **0.198817**,
 with 49 deep calls. Its paired group interval against hybrid is wholly negative;
 matched-control intervals include zero. See the [validation report](docs/m4_router_validation_report.md).
-No validation refit/threshold tuning; test remains unevaluated. Hybrid stays the reference.
+No validation refit/threshold tuning; test was unevaluated at that stage. Hybrid stays the reference.
 A CPU-only conservative rank blend then selected deep weight **0.20** using train groups.
 Grouped OOF reaches **0.196354** versus hybrid **0.197016**; frozen validation blend
 **0.196351** versus hybrid **0.198972**. Reusing old 49-query logistic routes with the
@@ -55,7 +55,7 @@ BM25 **0.154621 → 0.146812**, CUDA E5 **0.141065 → 0.131546**, hybrid
 automatic top10s match the original function. The native tie policy and reference-prefix
 metrics are kept explicit. This is matched local code reproduction with E5 transfers,
 not reproduction of published whole-benchmark/BGE-M3 numbers. See the
-[M4.3 reference report](docs/m4_timelyrag_reference_report.md). Final test remains closed.
+[M4.3 reference report](docs/m4_timelyrag_reference_report.md). Final test remained closed at that stage.
 A train-only date-role audit now covers all2,058 training queries and a forty-group
 inspection. A conservative text-only policy identifies267 precise query anchors and
 otherwise preserves fast ranking; these are heuristic coverage counts, not accuracy or
@@ -74,7 +74,90 @@ passages. In **1,029** cases it differed from insertion day. The
 extractor, coverage and limitations. M4.7 tested one-position promotion for exact
 policy-start matches on train500. It scored **0.197092** versus hybrid **0.197016**
 nDCG@10 and missed its promotion gate. See the [comparison](docs/m4_exact_start_report.md).
-API, product UI and final test remain planned.
+M4.8 expanded the two RRF inputs from 100 to 300 on train500 at a fixed top100
+budget. Recall@100 moved from **0.426433 to 0.434400**, and the paired interval
+included zero. See the [candidate coverage report](docs/m4_candidate_depth_report.md).
+M4.9 replaced whitespace BM25 with character-trigram BM25 in the hybrid.
+Train500 Recall@100 was **0.429767**, versus **0.426433**, while nDCG@10
+was **0.191396**, versus **0.197016**. The primary interval included zero.
+See the [character retrieval report](docs/m4_character_retrieval_report.md).
+M4.10 kept the hybrid top50 and filled the candidate pool from character
+retrieval. Train Recall@100 was **0.436100**, versus **0.426433**. The paired
+interval included zero. See the [union report](docs/m4_candidate_union_report.md).
+M4.11–M4.12 audited training-pair sampling and evaluated a grouped logistic
+reranker. Positive-text aliases occur among unjudged candidates. The first
+top-ranked weak-negative recipe regressed to nDCG@10 **0.006309** and is
+retained as a failed baseline. See the [training report](docs/m4_pair_training_report.md).
+M4.13 changed weak-example sampling to four rank bands. Grouped OOF nDCG@10
+recovered to **0.196417**, versus hybrid **0.197016**. The paired interval
+includes zero. See the [sampling experiment](docs/m4_stratified_pair_report.md).
+M4.14 ablated pair features. Text-only OOF nDCG@10 was **0.141391**,
+retrieval-only **0.197016** and all-features **0.196417**. The retrieval
+arm preserves baseline order. See the [feature report](docs/m4_pair_feature_ablation_report.md).
+M4.15 added explicit policy-date pair features. OOF nDCG@10 reached **0.199088**
+versus **0.196417** for the matched learner. The incremental interval was positive,
+while the primary interval versus hybrid included zero. See the
+[temporal pair report](docs/m4_temporal_pair_report.md).
+M4.16 shuffled temporal indicators within each query. OOF nDCG@10 was
+**0.196015**, versus **0.199088** with actual indicators. The paired interval
+was slightly positive and conditional on one fixed permutation. See the
+[control report](docs/m4_temporal_shuffle_report.md).
+M4.17 preserved passage-level date availability and shuffled exact-match
+indicators under three fixed seeds. Controls scored **0.197018–0.197723**
+OOF nDCG@10 versus actual **0.199088**. See the
+[match-only control report](docs/m4_match_shuffle_report.md).
+M4.18 removed the exact-match feature. Availability-only OOF nDCG@10 was
+**0.198127**, compared with full temporal **0.199088**. Both marginal
+feature contrasts had intervals including zero. See the
+[availability ablation](docs/m4_availability_ablation_report.md).
+M4.19 applied the frozen date parser to the full shared corpus. Coverage grew,
+while OOF nDCG@10 was **0.198011** versus restricted-scope **0.199088**.
+The primary interval versus hybrid still included zero. See the
+[document-scope report](docs/m4_document_scope_report.md).
+M4.20 froze train500 models and checked1458 other training queries.
+Temporal nDCG@10 **0.190504** exceeded hybrid **0.187935**, with a positive
+paired group interval. The new-query outcome protocol and its shared-corpus
+limits are in the [confirmation report](docs/m4_confirmation_report.md).
+M4.21 evaluated the same frozen models on validation495. Temporal nDCG@10
+was **0.196970**, versus hybrid **0.198972**. The positive training
+confirmation did not establish an advantage on validation. See the
+[frozen validation report](docs/m4_frozen_pair_validation_report.md).
+M4.22 tested an explicit-policy-day gate retrospectively on training groups.
+It routed **7.4–8.1%** of queries to the linear scorer. Quality increased
+versus hybrid on the remaining-training cohort, while train500 OOF was
+inconclusive. See the [date-gate report](docs/m4_date_gate_report.md).
+M4.23 transferred that exact gate to development validation495: nDCG@10
+**0.200023** versus hybrid **0.198972**, with an inconclusive paired interval.
+The gate routed **41/495** queries; mean incremental CPU callback time was
+**0.146 ms**, versus **0.879 ms** for always scoring. This rule was motivated
+by validation failures; see the [development gate report](docs/m4_date_gate_validation_report.md).
+M4.24 checked training-group robustness of the unchanged gate. Remaining-train
+nDCG deltas stayed positive in all five fixed hash buckets and after removing
+the five largest positive-contribution groups. Train500 OOF changed sign after
+removing three such groups. See the [robustness report](docs/m4_gate_robustness_report.md).
+M4.25 froze the [final comparison protocol](docs/m4_final_comparison_protocol.md)
+and ran live GPU retrieval on100 known train groups. Full-request means were
+**91.339 ms hybrid**, **92.419 ms always** and **91.923 ms gated**; gated
+nDCG **0.159394** was below hybrid **0.162288** on this subset. See the
+[live smoke report](docs/m4_live_gate_report.md). That stage did not evaluate test.
+M4.26 evaluated all **447 test queries / 435 groups** under the frozen protocol.
+Gated nDCG@10 **0.188200** versus hybrid **0.186293** has primary delta
+**+0.001907**, 95% interval **[−0.000850, +0.005218]**: the success criterion
+is not met. The gate routes **42/447** queries. Full-request means are
+**95.544 ms hybrid**, **96.581 ms always**, **95.791 ms gated**. Exact replay,
+338 tests and local MLflow are verified. See the [final-test report](docs/m4_final_gate_test_report.md).
+Test outcomes are now observed; future method selection needs independent evaluation.
+M4.27 audited [TEMPO Iota](docs/tempo_data_card.md) and ran frozen-method GPU
+transfer over **10 queries / 10,372 documents**. Full-corpus nDCG@10 was
+**0.163208 BM25**, **0.293726 dense**, **0.342427 hybrid**. The frozen Korean
+policy-day gate routed **0/10**, so gated ranks equal hybrid; this is a coverage
+limitation, not an adaptive gain. See the [transfer smoke report](docs/m4_tempo_iota_report.md).
+M4.28 added a separate English-cue development diagnostic. Lexical/calendar
+cues appear in **10/10 Iota queries**, complete days in **1/10**, and policy-day
+co-occurrences in **0/10**. No target time or routing/ranking change is introduced.
+Law is reserved, unopened, for a subsequent domain check. See the
+[English coverage report](docs/m4_english_time_audit_report.md).
+API and product UI remain planned.
 See the [M2 report](docs/m2_retrieval_report.md) for all results and regressions.
 See the [M1 report](docs/m1_bm25_report.md), [data card](docs/dataset_card.md),
 [benchmark protocol](docs/benchmark_protocol.md) and [current status](docs/agent/CURRENT_STATUS.md).
@@ -1424,7 +1507,7 @@ This sequence provides a path to a finished thesis even if later models or optio
 
 ## Project Status and Acknowledgments
 
-**Current state:** M0 audit, M1 CPU BM25 and M2 GPU dense/hybrid/insertion baselines are implemented with validation-subset results, replay checks and local MLflow. Adaptive reranking/router, services and deployment remain planned; final test and official whole-benchmark scores have not been measured.
+**Current state:** Retrieval baselines, routing experiments and a frozen fixed-gate final test are implemented with reproducible evidence and local MLflow. The final primary interval includes zero; an adaptive expensive-reranking advantage is unestablished. Services, deployment and official whole-benchmark reproduction remain open.
 
 The project builds on publicly released research and benchmark resources from the TimelyRAG/TimelyQABench and TEMPO teams. Their work should be cited appropriately in reports and any future publications. TemporalProof is a separate student project and is not affiliated with those research teams.
 
