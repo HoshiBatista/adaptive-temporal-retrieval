@@ -267,12 +267,28 @@ Last verified: **2026-11-30**. Only executed work is recorded below. Earlier mil
   internal-dev dense nDCG@10 0.1332→0.2969 (selection metric only). Two earlier full runs
   failed with MPS OOM and are retained locally. Validation pending.
   See [protocol](../r2b_e5_finetune_report.md).
+- **R3 cross-encoder fine-tuning (queued, development only):** same pinned M3 mMARCO
+  MiniLM (1427fd65, checksums verified after download), listwise loss over 1 positive + 7
+  R2b-policy negatives, reranking the frozen R2b fine-tuned hybrid top100. Config
+  `r3_cross_encoder.json` frozen. Only CPU smoke runs executed (pipeline check). The full
+  MPS run is chained after R2b. See [protocol](../r3_cross_encoder_report.md).
 - **Next increment (user-prioritized research track, Mac/MPS only):** strengthen the
   first stage on train only — an in-domain fine-tuned compact bi-encoder (pinned E5-small
   downloaded and verified on the Mac) with mined hard negatives — then a sibling-aware fine-tuned
   cross-encoder and a revived router. TEMPO Law coverage checks are deferred.
 
 ## Verified work log
+
+### 2026-11-30 — R3 / portable cross-encoder fine-tuning setup
+
+- `uv run --frozen temporalproof-fetch-reranker --download` fetched pinned mMARCO
+  MiniLM; six asset checksums verified.
+- Added `retrieval/portable_reranker.py`, `training/listwise.py`,
+  `evaluation/rerank_finetune.py`, the frozen config and 14 CPU tests.
+- CPU smoke: `uv run --frozen python -m temporalproof.evaluation.rerank_finetune --config
+  configs/experiments/r3_cross_encoder.json --r2b-dir artifacts/r2b/smoke_v1 --output-dir
+  artifacts/r3/smoke_cpu_v2 --smoke --device cpu`. The first smoke run exposed a
+  pool-contrast key mismatch; it is fixed and tested. Recall@100 equality across arms holds.
 
 ### 2026-11-30 — R2b / portable E5 and contrastive fine-tuning setup
 

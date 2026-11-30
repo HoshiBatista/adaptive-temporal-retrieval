@@ -1,0 +1,53 @@
+# R3 — In-domain listwise fine-tuning of the M3 cross-encoder (train only)
+
+**Status: protocol frozen before the full run; no full-run result yet.** The full MPS run
+starts automatically after R2b writes its summary. Only CPU smoke runs (3 steps on 20
+queries) have executed. They verify the pipeline and are not results.
+
+## Why this experiment
+
+M3 found that the zero-shot mMARCO MiniLM cross-encoder lowers nDCG@10 from 0.208 to
+0.110 on hybrid candidates. R1 then showed that much of the remaining loss is version
+selection among near-duplicate policy passages, which a generic relevance model is not
+trained to resolve. R3 keeps **the same model and revision** and adds only in-domain
+listwise supervision from the train split. That isolates the effect of fine-tuning.
+
+## Protocol (fixed before any full run)
+
+- **Config:** [`configs/experiments/r3_cross_encoder.json`](../configs/experiments/r3_cross_encoder.json).
+- **Model:** `cross-encoder/mmarco-mMiniLMv2-L12-H384-v1` at 1427fd65, the same pinned
+  checksums as M3. It produces one logit, uses FP32 and eager attention, and runs on Apple
+  MPS through the new device-explicit `PortableCrossEncoder`. The M3 CUDA module is unchanged.
+- **Data roles.** The fit, internal-dev and validation roles match R2b. Fit is 1,868 train
+  queries. Internal dev is 190 train queries, selected by the same group hash, and is used
+  only for epoch selection. Validation is 495 queries, scored once. Test is not loaded
+  for labels.
+- **Training groups.** Each training group is one published positive plus 7 negatives,
+  mined with the R2b policy: 2 record siblings and 5 from the Kiwi BM25 top100,
+  re-drawn per epoch. Positives and their text aliases are never negatives. Groups whose
+  pool cannot supply 7 negatives are dropped and counted. Kiwi candidates are used rather
+  than R2b fine-tuned candidates. Fine-tuned candidates would be biased toward the
+  encoder's own training queries.
+- **Loss and optimization.** Softmax cross-entropy with the positive in column 0. AdamW at
+  lr 2e-5 with weight decay 0.01, 16 groups (128 pairs) per step, 10% warmup then linear
+  decay, at most 2 epochs. Pairs are truncated to 384 tokens, passage side only.
+  Gradient checkpointing, a forward chunk of 64 and padding to multiples of 32 are used
+  for memory only.
+- **Reranking.** The candidate pool is the frozen R2b fine-tuned hybrid top300 (SHA-256
+  recorded). The top 100 are reordered by logit, ties keep first-stage order, and ranks
+  101–300 are unchanged. Recall@100 is therefore preserved by construction.
+- **Pre-registered contrasts on validation.**
+  - Primary: fine-tuned CE minus the fast path (R2b fine-tuned hybrid), nDCG@10.
+  - Secondary: zero-shot CE vs the fast path, and fine-tuned vs zero-shot CE.
+  - Diagnostic: version selection inside each record's ten passages (R1 oracle pool),
+    fine-tuned vs zero-shot.
+  - All use a paired group bootstrap with 2,000 draws and seed 1729.
+- **Cost.** Per-query deep-path latency is recorded on MPS: tokenization, forward of
+  100 pairs and synchronization. This is an input for the R4 router. It is not
+  reference-hardware latency.
+
+## Engineering notes
+
+- The CPU smoke runs (64 fit queries, 3 steps, 20 dev and 20 validation queries) consume
+  the R2b smoke output and only verify the pipeline. The first smoke run exposed a
+  key-name mismatch in the pool-contrast assembly. The fix is covered by a unit test.
