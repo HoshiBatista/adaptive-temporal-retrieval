@@ -295,6 +295,16 @@ Last verified: **2026-11-30**. Only executed work is recorded below. Earlier mil
 
 ## Verified work log
 
+### 2026-11-30 — Pause of T1 and final test; VAR plan
+
+- At the user's decision, T1 and the final test were removed from the night queue
+  before either started. No transfer or test447 outcome exists for pipeline v1. Both
+  protocols stay frozen. A combined pre-registration with the new VAR method will precede
+  them. The night queue is now `artifacts/chain_night_v2.sh`: R3 → R4 → R2b-A
+  ablations → comparison → E1.
+- Plan: `docs/var_plan.md` (V0 date normalization, V1 CE–fast fusion, V2
+  date-counterfactual negatives, V3 version families + as-of selector, V4 seeds).
+
 ### 2026-11-30 — Final-test protocol and runner (test not run)
 
 - Added `docs/final_test_protocol.md`, `configs/experiments/f1_final_test.json`,
