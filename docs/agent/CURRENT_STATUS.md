@@ -295,6 +295,14 @@ Last verified: **2026-11-30**. Only executed work is recorded below. Earlier mil
 
 ## Verified work log
 
+### 2026-11-30 — VAR-CE on internal dev
+
+- `uv run --frozen python -m temporalproof.evaluation.var_ce --config
+  configs/experiments/var_ce_v1.json --partition internal_dev --output-dir artifacts/var_ce/dev_v1`
+  (config committed in `a047b01` before scoring): nDCG@10 0.3237 vs fast 0.3174,
+  Δ +0.0063 [−0.0115, +0.0239], 30/24/136; R3 full rerank on the same set was 0.2228.
+  17.3 CE pairs per query instead of 100, 1.13 s/query on CPU. Development check only.
+
 ### 2026-11-30 — V3 version-family diagnostics (code; full run in progress)
 
 - Added `retrieval/version_families.py` (label-free near-duplicate families, slot-preserving
