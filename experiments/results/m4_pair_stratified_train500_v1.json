@@ -1,0 +1,309 @@
+{
+  "byte_identical_files_sha256": {
+    "models.json": "dbe49907edfc73669f3878f310c93067d628674e72da4147ca117df0d0052a06",
+    "per_query.jsonl": "653b3a1da5af93a3f3e0ac2e28aa71d4f7b907e291d434efef4659c06317edf5",
+    "plan.json": "1c860341ad17e1db0e177af4a3b947e00c2cc8d8bd513d5df46f82610426414c",
+    "summary.json": "4bb32b8dd6c2f56c54ae6a937d78f662bc59c22b40e999fc71ac39139a9ae97b"
+  },
+  "comparison_to_top_sampler": {
+    "delta": 0.1901081305310122,
+    "paired_group_95_interval": [
+      0.16328140159092558,
+      0.21649451593036884
+    ]
+  },
+  "fit_feature_diagnostics": {
+    "stratified": [
+      {
+        "fold": 0,
+        "positive_feature_means": [
+          0.26513897926310614,
+          0.2321137963361003,
+          0.30455655898135203,
+          0.022421854093609264
+        ],
+        "rrf_coefficient": 1.100589139211281,
+        "weak_feature_means": [
+          0.18729384994965198,
+          0.1580737338701512,
+          0.052706708664019775,
+          0.01336741428516965
+        ]
+      },
+      {
+        "fold": 1,
+        "positive_feature_means": [
+          0.26609906841029773,
+          0.23184536161840896,
+          0.27827717364511834,
+          0.021880965272781442
+        ],
+        "rrf_coefficient": 1.053446799368619,
+        "weak_feature_means": [
+          0.18910926716867965,
+          0.15950692595679988,
+          0.05205281479938252,
+          0.013358827191272526
+        ]
+      },
+      {
+        "fold": 2,
+        "positive_feature_means": [
+          0.2654658113212143,
+          0.23287434817014624,
+          0.31126791782810054,
+          0.02241299204531206
+        ],
+        "rrf_coefficient": 1.0999718010103192,
+        "weak_feature_means": [
+          0.1903675706000531,
+          0.15968649786330283,
+          0.055091805753786215,
+          0.013438708458975768
+        ]
+      },
+      {
+        "fold": 3,
+        "positive_feature_means": [
+          0.26688773260753673,
+          0.23383892366712275,
+          0.29336356012183545,
+          0.021940754873942647
+        ],
+        "rrf_coefficient": 1.017740376126872,
+        "weak_feature_means": [
+          0.19008671215246162,
+          0.15837947742804348,
+          0.05076856177864076,
+          0.013364998745592112
+        ]
+      },
+      {
+        "fold": 4,
+        "positive_feature_means": [
+          0.27306092705764107,
+          0.2412932625401977,
+          0.30410688052276497,
+          0.02248390711945245
+        ],
+        "rrf_coefficient": 1.1344039797158845,
+        "weak_feature_means": [
+          0.19268169028347873,
+          0.1629653082556237,
+          0.05241072701871804,
+          0.013317948643411381
+        ]
+      }
+    ],
+    "top": [
+      {
+        "fold": 0,
+        "positive_feature_means": [
+          0.26513897926310614,
+          0.2321137963361003,
+          0.30455655898135203,
+          0.022421854093609264
+        ],
+        "rrf_coefficient": -0.7568779686380606,
+        "weak_feature_means": [
+          0.2725447646454928,
+          0.23781476539565866,
+          0.4257864357864346,
+          0.026578494866153848
+        ]
+      },
+      {
+        "fold": 1,
+        "positive_feature_means": [
+          0.26609906841029773,
+          0.23184536161840896,
+          0.27827717364511834,
+          0.021880965272781442
+        ],
+        "rrf_coefficient": -0.7876747877253204,
+        "weak_feature_means": [
+          0.2775858694607537,
+          0.24243199269224205,
+          0.4340219827453856,
+          0.026575796401255118
+        ]
+      },
+      {
+        "fold": 2,
+        "positive_feature_means": [
+          0.2654658113212143,
+          0.23287434817014624,
+          0.31126791782810054,
+          0.02241299204531206
+        ],
+        "rrf_coefficient": -0.7037815434588112,
+        "weak_feature_means": [
+          0.2744536445577274,
+          0.23850545253983016,
+          0.4241517356100677,
+          0.026356539419917047
+        ]
+      },
+      {
+        "fold": 3,
+        "positive_feature_means": [
+          0.26688773260753673,
+          0.23383892366712275,
+          0.29336356012183545,
+          0.021940754873942647
+        ],
+        "rrf_coefficient": -0.8565080995611934,
+        "weak_feature_means": [
+          0.2771077071375948,
+          0.23916024729179328,
+          0.43098373553160635,
+          0.026594041376463696
+        ]
+      },
+      {
+        "fold": 4,
+        "positive_feature_means": [
+          0.27306092705764107,
+          0.2412932625401977,
+          0.30410688052276497,
+          0.02248390711945245
+        ],
+        "rrf_coefficient": -0.7369892992479047,
+        "weak_feature_means": [
+          0.2831894184643469,
+          0.24659505283695077,
+          0.42620168870168756,
+          0.0266760608797556
+        ]
+      }
+    ]
+  },
+  "summary": {
+    "features": [
+      "word_jaccard",
+      "character_trigram_jaccard",
+      "inverse_fast_rank",
+      "fast_rrf_score"
+    ],
+    "fit_pair_counts": [
+      1322,
+      1359,
+      1343,
+      1349,
+      1279
+    ],
+    "fit_positives": "published positives inside each fit query top100",
+    "fit_weak_examples": "one hash-selected unique unjudged text per rank band 1-25/26-50/51-75/76-100",
+    "folds": 5,
+    "gate": "positive_paired_group_interval_lower_bound",
+    "metrics": {
+      "ndcg_at_10": {
+        "baseline": 0.19701582649882068,
+        "delta": -0.0005988455598307725,
+        "learned": 0.1964169809389899,
+        "paired_group_95_interval": [
+          -0.0046952406937916,
+          0.003285727012341286
+        ]
+      },
+      "recall_at_10": {
+        "baseline": 0.2511333333333333,
+        "delta": -0.0009999999999999996,
+        "learned": 0.2501333333333333,
+        "paired_group_95_interval": [
+          -0.009372161264104036,
+          0.006793255768119158
+        ]
+      },
+      "recall_at_100": {
+        "baseline": 0.42643333333333333,
+        "delta": 0.0,
+        "learned": 0.42643333333333333,
+        "paired_group_95_interval": [
+          0.0,
+          0.0
+        ]
+      },
+      "recall_at_20": {
+        "baseline": 0.30676666666666663,
+        "delta": -0.004,
+        "learned": 0.30276666666666663,
+        "paired_group_95_interval": [
+          -0.013026052104208416,
+          0.00501002004008016
+        ]
+      },
+      "reference_prefix_ndcg_at_10": {
+        "baseline": 0.2644245761046718,
+        "delta": -0.0017607253188984295,
+        "learned": 0.26266385078577337,
+        "paired_group_95_interval": [
+          -0.00744450356042469,
+          0.003946944218305785
+        ]
+      }
+    },
+    "model": "StandardScaler plus balanced LogisticRegression C1 max_iter2000",
+    "partition": "train",
+    "primary": "grouped_OOF_ndcg10",
+    "queries_without_pool_positive": "excluded from fit, retained in held-out evaluation",
+    "query_count": 500,
+    "sampler": "stratified",
+    "seed": 1729,
+    "source_manifest_sha256": "b3f0738a8e635f09930ae7aff8dfd368502ba73695c56fcedffe2a3f1d213049",
+    "source_snapshot_sha256": "4fece773ddd7a9b88272f875f7764ee7b27617bb4e6c989a0299b0c14d1f70bc",
+    "split_sha256": "4aab958538041f019363a8ffcc5c5d15d030ebe408d869c17063bf9c3c566fa7",
+    "stage": "M4.13",
+    "test_evaluated": false,
+    "train_gate_passed": false,
+    "validation_evaluated": false
+  },
+  "top_control_metrics": {
+    "ndcg_at_10": {
+      "baseline": 0.19701582649882068,
+      "delta": -0.19070697609084294,
+      "learned": 0.006308850407977719,
+      "paired_group_95_interval": [
+        -0.21765876723518893,
+        -0.16384095753925337
+      ]
+    },
+    "recall_at_10": {
+      "baseline": 0.2511333333333333,
+      "delta": -0.24039999999999997,
+      "learned": 0.010733333333333333,
+      "paired_group_95_interval": [
+        -0.2725221618515956,
+        -0.20814714965472456
+      ]
+    },
+    "recall_at_100": {
+      "baseline": 0.42643333333333333,
+      "delta": 0.0,
+      "learned": 0.42643333333333333,
+      "paired_group_95_interval": [
+        0.0,
+        0.0
+      ]
+    },
+    "recall_at_20": {
+      "baseline": 0.30676666666666663,
+      "delta": -0.2805333333333333,
+      "learned": 0.026233333333333334,
+      "paired_group_95_interval": [
+        -0.3166683433936955,
+        -0.24412234349677514
+      ]
+    },
+    "reference_prefix_ndcg_at_10": {
+      "baseline": 0.2644245761046718,
+      "delta": -0.2522609637845449,
+      "learned": 0.012163612320126955,
+      "paired_group_95_interval": [
+        -0.2848078953312814,
+        -0.21849289081660622
+      ]
+    }
+  },
+  "top_control_per_query_sha256": "dadc242a830a2e65cd9c9ded2e7cc23263fe922f86014ea69601c05aa136f579"
+}
