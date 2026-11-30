@@ -1,0 +1,580 @@
+{
+  "byte_identical_files_sha256": {
+    "per_group.jsonl": "d6512fd6dc727a642edb0eebc24b65381651a31be7487c5f5a59bdefd154169e",
+    "plan.json": "f0cd166e982656e99abeec0c1c5423bd93084a7f28aeaeb1e9db4e850695d4a2",
+    "summary.json": "552fa45dc11050673985b4c4936a55de2a6c68b08d28e5e4648328c1831e7e06"
+  },
+  "influence": "outcome-based exclusions are diagnostic only; deployed gate unchanged",
+  "random_control": "uniform query selection without replacement at exactly the observed call count; fixed cached outcomes, not a group-bootstrap interval or an inference feature",
+  "scope": "retrospective train diagnostics; separate OOF and frozen cohorts",
+  "summary": {
+    "cohorts": {
+      "remaining_train_frozen": {
+        "fixed_hash_buckets": [
+          {
+            "bucket": 0,
+            "groups": 287,
+            "ndcg_delta": 0.0016384959748684722,
+            "queries": 289,
+            "routed": 24
+          },
+          {
+            "bucket": 1,
+            "groups": 281,
+            "ndcg_delta": 0.001510349426812016,
+            "queries": 284,
+            "routed": 17
+          },
+          {
+            "bucket": 2,
+            "groups": 317,
+            "ndcg_delta": 0.0030098011872486436,
+            "queries": 321,
+            "routed": 19
+          },
+          {
+            "bucket": 3,
+            "groups": 268,
+            "ndcg_delta": 0.0003670259813072728,
+            "queries": 272,
+            "routed": 29
+          },
+          {
+            "bucket": 4,
+            "groups": 288,
+            "ndcg_delta": 0.001130937857964705,
+            "queries": 292,
+            "routed": 29
+          }
+        ],
+        "metrics": {
+          "ndcg_at_10": {
+            "equal_group_weighted_delta": 0.0015951947789727187,
+            "group_count": 1441,
+            "leave_one_group_out_range": [
+              0.001371067728782228,
+              0.0017177662135120315
+            ],
+            "matched_random_query_budget": {
+              "calls": 118,
+              "empirical_mean_delta": 0.0001995181221316216,
+              "expected_delta": 0.00020792225735166724,
+              "random_policy_95_percent_range": [
+                -0.0003368793704301714,
+                0.0007591775325024432
+              ],
+              "samples": 2000
+            },
+            "paired_group_95_interval": [
+              0.0004980922538970037,
+              0.0027725450889818214
+            ],
+            "positive_negative_zero_groups": [
+              25,
+              9,
+              1407
+            ],
+            "query_weighted_delta": 0.0015765951141973166,
+            "remove_largest_positive_group_sums": {
+              "1": {
+                "delta": 0.001371067728782228,
+                "remaining_queries": 1457,
+                "removed_groups": 1
+              },
+              "3": {
+                "delta": 0.0010561594036380836,
+                "remaining_queries": 1455,
+                "removed_groups": 3
+              },
+              "5": {
+                "delta": 0.0007624307380936317,
+                "remaining_queries": 1453,
+                "removed_groups": 5
+              }
+            }
+          },
+          "recall_at_10": {
+            "equal_group_weighted_delta": 0.0017349063150589867,
+            "group_count": 1441,
+            "leave_one_group_out_range": [
+              0.001029512697323267,
+              0.002059025394646534
+            ],
+            "matched_random_query_budget": {
+              "calls": 118,
+              "empirical_mean_delta": 0.00028489368998628256,
+              "expected_delta": 0.0003053019996575349,
+              "random_policy_95_percent_range": [
+                -0.0006858710562414266,
+                0.0014860539551897576
+              ],
+              "samples": 2000
+            },
+            "paired_group_95_interval": [
+              -0.00011346167002700343,
+              0.0037620342774424124
+            ],
+            "positive_negative_zero_groups": [
+              6,
+              1,
+              1434
+            ],
+            "query_weighted_delta": 0.0017146776406035665,
+            "remove_largest_positive_group_sums": {
+              "1": {
+                "delta": 0.001029512697323267,
+                "remaining_queries": 1457,
+                "removed_groups": 1
+              },
+              "3": {
+                "delta": 0.0003436426116838488,
+                "remaining_queries": 1455,
+                "removed_groups": 3
+              },
+              "5": {
+                "delta": -0.00011470520761642569,
+                "remaining_queries": 1453,
+                "removed_groups": 5
+              }
+            }
+          },
+          "recall_at_100": {
+            "equal_group_weighted_delta": 0.0,
+            "group_count": 1441,
+            "leave_one_group_out_range": [
+              0.0,
+              0.0
+            ],
+            "matched_random_query_budget": {
+              "calls": 118,
+              "empirical_mean_delta": 0.0,
+              "expected_delta": 0.0,
+              "random_policy_95_percent_range": [
+                0.0,
+                0.0
+              ],
+              "samples": 2000
+            },
+            "paired_group_95_interval": [
+              0.0,
+              0.0
+            ],
+            "positive_negative_zero_groups": [
+              0,
+              0,
+              1441
+            ],
+            "query_weighted_delta": 0.0,
+            "remove_largest_positive_group_sums": {
+              "1": {
+                "delta": 0.0,
+                "remaining_queries": 1458,
+                "removed_groups": 0
+              },
+              "3": {
+                "delta": 0.0,
+                "remaining_queries": 1458,
+                "removed_groups": 0
+              },
+              "5": {
+                "delta": 0.0,
+                "remaining_queries": 1458,
+                "removed_groups": 0
+              }
+            }
+          },
+          "recall_at_20": {
+            "equal_group_weighted_delta": 0.0029493407356002777,
+            "group_count": 1441,
+            "leave_one_group_out_range": [
+              0.002230610844200412,
+              0.002920962199312715
+            ],
+            "matched_random_query_budget": {
+              "calls": 118,
+              "empirical_mean_delta": 0.0002488854595336077,
+              "expected_delta": 0.00027292148454234177,
+              "random_policy_95_percent_range": [
+                -0.0009144947416552356,
+                0.0014288980338363056
+              ],
+              "samples": 2000
+            },
+            "paired_group_95_interval": [
+              0.0010822326011875193,
+              0.005116136526289893
+            ],
+            "positive_negative_zero_groups": [
+              9,
+              0,
+              1432
+            ],
+            "query_weighted_delta": 0.002914951989026063,
+            "remove_largest_positive_group_sums": {
+              "1": {
+                "delta": 0.002230610844200412,
+                "remaining_queries": 1457,
+                "removed_groups": 1
+              },
+              "3": {
+                "delta": 0.0015463917525773195,
+                "remaining_queries": 1455,
+                "removed_groups": 3
+              },
+              "5": {
+                "delta": 0.0008602890571231934,
+                "remaining_queries": 1453,
+                "removed_groups": 5
+              }
+            }
+          },
+          "reference_prefix_ndcg_at_10": {
+            "equal_group_weighted_delta": 0.002432722293396225,
+            "group_count": 1441,
+            "leave_one_group_out_range": [
+              0.002062836530393933,
+              0.002594561009778583
+            ],
+            "matched_random_query_budget": {
+              "calls": 118,
+              "empirical_mean_delta": 0.00026074460162652386,
+              "expected_delta": 0.0002607754879018168,
+              "random_policy_95_percent_range": [
+                -0.0004864245245984199,
+                0.001059767125575116
+              ],
+              "samples": 2000
+            },
+            "paired_group_95_interval": [
+              0.000850799147371308,
+              0.004047811046028029
+            ],
+            "positive_negative_zero_groups": [
+              25,
+              9,
+              1407
+            ],
+            "query_weighted_delta": 0.0024043572186446915,
+            "remove_largest_positive_group_sums": {
+              "1": {
+                "delta": 0.002062836530393933,
+                "remaining_queries": 1457,
+                "removed_groups": 1
+              },
+              "3": {
+                "delta": 0.0015671995816133302,
+                "remaining_queries": 1455,
+                "removed_groups": 3
+              },
+              "5": {
+                "delta": 0.0011327681089126503,
+                "remaining_queries": 1453,
+                "removed_groups": 5
+              }
+            }
+          }
+        },
+        "queries": 1458,
+        "routed": 118
+      },
+      "train500_oof": {
+        "fixed_hash_buckets": [
+          {
+            "bucket": 0,
+            "groups": 111,
+            "ndcg_delta": 0.001995084353446309,
+            "queries": 111,
+            "routed": 8
+          },
+          {
+            "bucket": 1,
+            "groups": 105,
+            "ndcg_delta": 0.0039059232832230058,
+            "queries": 107,
+            "routed": 13
+          },
+          {
+            "bucket": 2,
+            "groups": 86,
+            "ndcg_delta": 0.0,
+            "queries": 86,
+            "routed": 2
+          },
+          {
+            "bucket": 3,
+            "groups": 100,
+            "ndcg_delta": 0.0016014171751146658,
+            "queries": 103,
+            "routed": 9
+          },
+          {
+            "bucket": 4,
+            "groups": 91,
+            "ndcg_delta": -0.004546127251684412,
+            "queries": 93,
+            "routed": 5
+          }
+        ],
+        "metrics": {
+          "ndcg_at_10": {
+            "equal_group_weighted_delta": 0.0007739235074392746,
+            "group_count": 493,
+            "leave_one_group_out_range": [
+              0.00015024186930828265,
+              0.0012023080681076682
+            ],
+            "matched_random_query_budget": {
+              "calls": 37,
+              "empirical_mean_delta": 7.721046855494816e-05,
+              "expected_delta": 7.362219617600163e-05,
+              "random_policy_95_percent_range": [
+                -0.0011135276703055893,
+                0.0012534812614750852
+              ],
+              "samples": 2000
+            },
+            "paired_group_95_interval": [
+              -0.0014315771402798223,
+              0.0032718493907769723
+            ],
+            "positive_negative_zero_groups": [
+              6,
+              6,
+              481
+            ],
+            "query_weighted_delta": 0.0007630885783351245,
+            "remove_largest_positive_group_sums": {
+              "1": {
+                "delta": 0.00015024186930828265,
+                "remaining_queries": 499,
+                "removed_groups": 1
+              },
+              "3": {
+                "delta": -0.0008294499061858876,
+                "remaining_queries": 497,
+                "removed_groups": 3
+              },
+              "5": {
+                "delta": -0.0013729161361134147,
+                "remaining_queries": 495,
+                "removed_groups": 5
+              }
+            }
+          },
+          "recall_at_10": {
+            "equal_group_weighted_delta": 0.0005070993914807302,
+            "group_count": 493,
+            "leave_one_group_out_range": [
+              -0.000501002004008016,
+              0.001503006012024048
+            ],
+            "matched_random_query_budget": {
+              "calls": 37,
+              "empirical_mean_delta": 9.141666666666668e-05,
+              "expected_delta": 8.633333333333335e-05,
+              "random_policy_95_percent_range": [
+                -0.0023375,
+                0.0023333333333333335
+              ],
+              "samples": 2000
+            },
+            "paired_group_95_interval": [
+              -0.003992015968063872,
+              0.005040577142391657
+            ],
+            "positive_negative_zero_groups": [
+              3,
+              3,
+              487
+            ],
+            "query_weighted_delta": 0.0005,
+            "remove_largest_positive_group_sums": {
+              "1": {
+                "delta": -0.000501002004008016,
+                "remaining_queries": 499,
+                "removed_groups": 1
+              },
+              "3": {
+                "delta": -0.0025150905432595573,
+                "remaining_queries": 497,
+                "removed_groups": 3
+              },
+              "5": {
+                "delta": -0.0025150905432595573,
+                "remaining_queries": 497,
+                "removed_groups": 3
+              }
+            }
+          },
+          "recall_at_100": {
+            "equal_group_weighted_delta": 0.0,
+            "group_count": 493,
+            "leave_one_group_out_range": [
+              0.0,
+              0.0
+            ],
+            "matched_random_query_budget": {
+              "calls": 37,
+              "empirical_mean_delta": 0.0,
+              "expected_delta": 0.0,
+              "random_policy_95_percent_range": [
+                0.0,
+                0.0
+              ],
+              "samples": 2000
+            },
+            "paired_group_95_interval": [
+              0.0,
+              0.0
+            ],
+            "positive_negative_zero_groups": [
+              0,
+              0,
+              493
+            ],
+            "query_weighted_delta": 0.0,
+            "remove_largest_positive_group_sums": {
+              "1": {
+                "delta": 0.0,
+                "remaining_queries": 500,
+                "removed_groups": 0
+              },
+              "3": {
+                "delta": 0.0,
+                "remaining_queries": 500,
+                "removed_groups": 0
+              },
+              "5": {
+                "delta": 0.0,
+                "remaining_queries": 500,
+                "removed_groups": 0
+              }
+            }
+          },
+          "recall_at_20": {
+            "equal_group_weighted_delta": 0.00033806626098715353,
+            "group_count": 493,
+            "leave_one_group_out_range": [
+              -0.000668002672010688,
+              0.0013360053440213762
+            ],
+            "matched_random_query_budget": {
+              "calls": 37,
+              "empirical_mean_delta": -0.00025666666666666665,
+              "expected_delta": -0.00027133333333333333,
+              "random_policy_95_percent_range": [
+                -0.003,
+                0.002
+              ],
+              "samples": 2000
+            },
+            "paired_group_95_interval": [
+              -0.0030120481927710845,
+              0.004016064257028112
+            ],
+            "positive_negative_zero_groups": [
+              2,
+              2,
+              489
+            ],
+            "query_weighted_delta": 0.0003333333333333334,
+            "remove_largest_positive_group_sums": {
+              "1": {
+                "delta": -0.000668002672010688,
+                "remaining_queries": 499,
+                "removed_groups": 1
+              },
+              "3": {
+                "delta": -0.0016733601070950466,
+                "remaining_queries": 498,
+                "removed_groups": 2
+              },
+              "5": {
+                "delta": -0.0016733601070950466,
+                "remaining_queries": 498,
+                "removed_groups": 2
+              }
+            }
+          },
+          "reference_prefix_ndcg_at_10": {
+            "equal_group_weighted_delta": 0.0011530395381595885,
+            "group_count": 493,
+            "leave_one_group_out_range": [
+              0.00013717132727991409,
+              0.001853017393628656
+            ],
+            "matched_random_query_budget": {
+              "calls": 37,
+              "empirical_mean_delta": 0.00013861345519113099,
+              "expected_delta": 0.00013465237369048619,
+              "random_policy_95_percent_range": [
+                -0.0015187989663562127,
+                0.0018574987669665993
+              ],
+              "samples": 2000
+            },
+            "paired_group_95_interval": [
+              -0.0022341468889856813,
+              0.004858909368568089
+            ],
+            "positive_negative_zero_groups": [
+              6,
+              6,
+              481
+            ],
+            "query_weighted_delta": 0.0011368969846253542,
+            "remove_largest_positive_group_sums": {
+              "1": {
+                "delta": 0.00013717132727991409,
+                "remaining_queries": 499,
+                "removed_groups": 1
+              },
+              "3": {
+                "delta": -0.0011846854938819442,
+                "remaining_queries": 497,
+                "removed_groups": 3
+              },
+              "5": {
+                "delta": -0.0019638962994523107,
+                "remaining_queries": 495,
+                "removed_groups": 5
+              }
+            }
+          }
+        },
+        "queries": 500,
+        "routed": 37
+      }
+    },
+    "plan": {
+      "bootstrap_samples": 2000,
+      "cohort_query_counts": {
+        "remaining_train_frozen": 1458,
+        "train500_oof": 500
+      },
+      "hash_bucket_count": 5,
+      "influence_removal_changes_policy": false,
+      "new_fit": false,
+      "partition": "train",
+      "primary_metric": "ndcg_at_10",
+      "provenance": "retrospective robustness; validation-motivated fixed M4.22 gate",
+      "random_query_budget_samples": 2000,
+      "remove_largest_positive_group_counts": [
+        1,
+        3,
+        5
+      ],
+      "seed": 1729,
+      "source_pins": {
+        "plan.json": "b79efcc5a9258d303b4a42c28eeeb09aebf056df644874a82bf54e9f6a0c7160",
+        "remaining_train_frozen_per_query.jsonl": "e65b2d60f94db9fec8d7439508bafc008f414efb4866521560ee39df3c0e5fbe",
+        "train500_oof_per_query.jsonl": "3831c119c60ff32846cd507c675ba5c1bea8f7e8f8e4d382a65ae87d792b3aa7"
+      },
+      "source_snapshot_sha256": "17c9ce442dbb1b6dabf761239d01ce4b80c2085ee7cfc345ab28178fce119048",
+      "split_sha256": "4aab958538041f019363a8ffcc5c5d15d030ebe408d869c17063bf9c3c566fa7",
+      "stage": "M4.24",
+      "test_scored": false,
+      "validation_scored": false
+    }
+  }
+}
