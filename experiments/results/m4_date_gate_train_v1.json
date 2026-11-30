@@ -1,0 +1,350 @@
+{
+  "byte_identical_files_sha256": {
+    "decisions.jsonl": "c45caf089e2189c4e61a41a47815a9006381ee32f0929621b8aa1cc4218656ff",
+    "plan.json": "b79efcc5a9258d303b4a42c28eeeb09aebf056df644874a82bf54e9f6a0c7160",
+    "remaining_train_frozen_per_query.jsonl": "e65b2d60f94db9fec8d7439508bafc008f414efb4866521560ee39df3c0e5fbe",
+    "summary.json": "152e10918404453aae977e44634fe35daedcc36dea79fcdb5c58b7cdedf6e779",
+    "train500_oof_per_query.jsonl": "3831c119c60ff32846cd507c675ba5c1bea8f7e8f8e4d382a65ae87d792b3aa7"
+  },
+  "summary": {
+    "cohorts": {
+      "combined_training_diagnostic": {
+        "gains_regressions_unchanged": [
+          31,
+          15,
+          1912
+        ],
+        "metrics": {
+          "gated_vs_always": {
+            "ndcg_at_10": {
+              "candidate": 0.1916228800457328,
+              "control": 0.19242111099551026,
+              "delta": -0.0007982309497774951,
+              "paired_group_95_interval": [
+                -0.002497708092633329,
+                0.0007562439327486295
+              ]
+            },
+            "recall_at_10": {
+              "candidate": 0.23897684712291453,
+              "control": 0.24067926455566904,
+              "delta": -0.0017024174327545112,
+              "paired_group_95_interval": [
+                -0.0050474107588539974,
+                0.0013668204339654874
+              ]
+            },
+            "recall_at_100": {
+              "candidate": 0.4117381681988424,
+              "control": 0.4117381681988424,
+              "delta": 0.0,
+              "paired_group_95_interval": [
+                0.0,
+                0.0
+              ]
+            },
+            "recall_at_20": {
+              "candidate": 0.29233912155260466,
+              "control": 0.29165815457950284,
+              "delta": 0.0006809669731018045,
+              "paired_group_95_interval": [
+                -0.002769327848281434,
+                0.004287983589785237
+              ]
+            },
+            "reference_prefix_ndcg_at_10": {
+              "candidate": 0.26024955211468875,
+              "control": 0.2610328356557666,
+              "delta": -0.0007832835410779107,
+              "paired_group_95_interval": [
+                -0.0029788373924647207,
+                0.0014594158222438688
+              ]
+            }
+          },
+          "gated_vs_baseline": {
+            "ndcg_at_10": {
+              "candidate": 0.1916228800457328,
+              "control": 0.19025402408778222,
+              "delta": 0.0013688559579505875,
+              "paired_group_95_interval": [
+                0.00036238582622595485,
+                0.0024588225270108445
+              ]
+            },
+            "recall_at_10": {
+              "candidate": 0.23897684712291453,
+              "control": 0.23757235274089206,
+              "delta": 0.0014044943820224719,
+              "paired_group_95_interval": [
+                -0.00038304881562375553,
+                0.0033606010159234687
+              ]
+            },
+            "recall_at_100": {
+              "candidate": 0.4117381681988424,
+              "control": 0.4117381681988424,
+              "delta": 0.0,
+              "paired_group_95_interval": [
+                0.0,
+                0.0
+              ]
+            },
+            "recall_at_20": {
+              "candidate": 0.29233912155260466,
+              "control": 0.290083418454205,
+              "delta": 0.002255703098399727,
+              "paired_group_95_interval": [
+                0.0005117576446406406,
+                0.004081632653061224
+              ]
+            },
+            "reference_prefix_ndcg_at_10": {
+              "candidate": 0.26024955211468875,
+              "control": 0.2581688568557017,
+              "delta": 0.0020806952589870462,
+              "paired_group_95_interval": [
+                0.000680929857953363,
+                0.0035903176756154846
+              ]
+            }
+          }
+        },
+        "positive_hybrid_interval": true,
+        "query_count": 1958,
+        "route_fraction": 0.07916241062308478,
+        "routed_queries": 155
+      },
+      "remaining_train_frozen": {
+        "gains_regressions_unchanged": [
+          25,
+          9,
+          1424
+        ],
+        "metrics": {
+          "gated_vs_always": {
+            "ndcg_at_10": {
+              "candidate": 0.18951175692110211,
+              "control": 0.1905042351223178,
+              "delta": -0.0009924782012156567,
+              "paired_group_95_interval": [
+                -0.0025374649481810993,
+                0.0006245134473971273
+              ]
+            },
+            "recall_at_10": {
+              "candidate": 0.23463648834019207,
+              "control": 0.23669410150891634,
+              "delta": -0.00205761316872428,
+              "paired_group_95_interval": [
+                -0.0055442195003921274,
+                0.0011385310509106838
+              ]
+            },
+            "recall_at_100": {
+              "candidate": 0.4066986739826246,
+              "control": 0.4066986739826246,
+              "delta": 0.0,
+              "paired_group_95_interval": [
+                0.0,
+                0.0
+              ]
+            },
+            "recall_at_20": {
+              "candidate": 0.28727709190672157,
+              "control": 0.28773433927754916,
+              "delta": -0.00045724737082761756,
+              "paired_group_95_interval": [
+                -0.004458238361140062,
+                0.0034134966995461847
+              ]
+            },
+            "reference_prefix_ndcg_at_10": {
+              "candidate": 0.2584279056899259,
+              "control": 0.25924567272010196,
+              "delta": -0.0008177670301760617,
+              "paired_group_95_interval": [
+                -0.003144478138717732,
+                0.0014615744734877863
+              ]
+            }
+          },
+          "gated_vs_baseline": {
+            "ndcg_at_10": {
+              "candidate": 0.18951175692110211,
+              "control": 0.1879351618069048,
+              "delta": 0.0015765951141973166,
+              "paired_group_95_interval": [
+                0.0004980922538970037,
+                0.0027725450889818214
+              ]
+            },
+            "recall_at_10": {
+              "candidate": 0.23463648834019207,
+              "control": 0.2329218106995885,
+              "delta": 0.0017146776406035665,
+              "paired_group_95_interval": [
+                -0.00011346167002700343,
+                0.0037620342774424124
+              ]
+            },
+            "recall_at_100": {
+              "candidate": 0.4066986739826246,
+              "control": 0.4066986739826246,
+              "delta": 0.0,
+              "paired_group_95_interval": [
+                0.0,
+                0.0
+              ]
+            },
+            "recall_at_20": {
+              "candidate": 0.28727709190672157,
+              "control": 0.2843621399176955,
+              "delta": 0.002914951989026063,
+              "paired_group_95_interval": [
+                0.0010822326011875193,
+                0.005116136526289893
+              ]
+            },
+            "reference_prefix_ndcg_at_10": {
+              "candidate": 0.2584279056899259,
+              "control": 0.25602354847128117,
+              "delta": 0.0024043572186446915,
+              "paired_group_95_interval": [
+                0.000850799147371308,
+                0.004047811046028029
+              ]
+            }
+          }
+        },
+        "positive_hybrid_interval": true,
+        "query_count": 1458,
+        "route_fraction": 0.08093278463648834,
+        "routed_queries": 118
+      },
+      "train500_oof": {
+        "gains_regressions_unchanged": [
+          6,
+          6,
+          488
+        ],
+        "metrics": {
+          "gated_vs_always": {
+            "ndcg_at_10": {
+              "candidate": 0.19777891507715578,
+              "control": 0.1980107210417396,
+              "delta": -0.00023180596458381665,
+              "paired_group_95_interval": [
+                -0.0038432742051863365,
+                0.0034595219139740663
+              ]
+            },
+            "recall_at_10": {
+              "candidate": 0.2516333333333333,
+              "control": 0.25229999999999997,
+              "delta": -0.000666666666666667,
+              "paired_group_95_interval": [
+                -0.007849656004923232,
+                0.006680698754988175
+              ]
+            },
+            "recall_at_100": {
+              "candidate": 0.42643333333333333,
+              "control": 0.42643333333333333,
+              "delta": 0.0,
+              "paired_group_95_interval": [
+                0.0,
+                0.0
+              ]
+            },
+            "recall_at_20": {
+              "candidate": 0.30710000000000004,
+              "control": 0.30310000000000004,
+              "delta": 0.004,
+              "paired_group_95_interval": [
+                -0.004366014569263766,
+                0.012948207171314742
+              ]
+            },
+            "reference_prefix_ndcg_at_10": {
+              "candidate": 0.2655614730892972,
+              "control": 0.2662442027761649,
+              "delta": -0.0006827296868677024,
+              "paired_group_95_interval": [
+                -0.0057636796499582555,
+                0.0047763012258425965
+              ]
+            }
+          },
+          "gated_vs_baseline": {
+            "ndcg_at_10": {
+              "candidate": 0.19777891507715578,
+              "control": 0.19701582649882068,
+              "delta": 0.0007630885783351247,
+              "paired_group_95_interval": [
+                -0.0014315771402798223,
+                0.0032718493907769723
+              ]
+            },
+            "recall_at_10": {
+              "candidate": 0.2516333333333333,
+              "control": 0.2511333333333333,
+              "delta": 0.0005,
+              "paired_group_95_interval": [
+                -0.003992015968063872,
+                0.005040577142391657
+              ]
+            },
+            "recall_at_100": {
+              "candidate": 0.42643333333333333,
+              "control": 0.42643333333333333,
+              "delta": 0.0,
+              "paired_group_95_interval": [
+                0.0,
+                0.0
+              ]
+            },
+            "recall_at_20": {
+              "candidate": 0.30710000000000004,
+              "control": 0.30676666666666663,
+              "delta": 0.0003333333333333334,
+              "paired_group_95_interval": [
+                -0.0030120481927710845,
+                0.004016064257028112
+              ]
+            },
+            "reference_prefix_ndcg_at_10": {
+              "candidate": 0.2655614730892972,
+              "control": 0.2644245761046718,
+              "delta": 0.0011368969846253542,
+              "paired_group_95_interval": [
+                -0.0022341468889856813,
+                0.004858909368568089
+              ]
+            }
+          }
+        },
+        "positive_hybrid_interval": false,
+        "query_count": 500,
+        "route_fraction": 0.074,
+        "routed_queries": 37
+      }
+    },
+    "document_scope": "full shared unlabeled corpus",
+    "motivation": "M4.21 validation failures; retrospective training analysis",
+    "new_fit": false,
+    "partition": "train",
+    "rule": "explicit policy-day query and at least one candidate with explicit start",
+    "source_pins": {
+      "confirmation_train_remaining_v1/per_query.jsonl": "d998b96691b26b6c19bff032f39f0e77adffc15d89031928d17ffd85605e3aab",
+      "confirmation_train_remaining_v1/plan.json": "ff5f328c234ded9690bfc70cedae8a2ea0bb0f13c5633321079383982b0b1915",
+      "confirmation_train_remaining_v1/predictions.jsonl": "2a1ec0cc06fecab849df6a737cbc343134864e7f947a85fe871341a5652de6af",
+      "pair_corpus_train500_v1/per_query.jsonl": "7c4c333f25669f2f64d6e0d01443eff782c687d798d4e7b41990d09934424612"
+    },
+    "source_snapshot_sha256": "bdb66a5e38d5250666d7db34c30794271470969bc69772f4b255695328992978",
+    "split_sha256": "4aab958538041f019363a8ffcc5c5d15d030ebe408d869c17063bf9c3c566fa7",
+    "stage": "M4.22",
+    "test_scored": false,
+    "validation_scored": false
+  }
+}
