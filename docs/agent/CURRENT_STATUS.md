@@ -295,6 +295,17 @@ Last verified: **2026-11-30**. Only executed work is recorded below. Earlier mil
 
 ## Verified work log
 
+### 2026-11-30 — R2b-A ablation design (pre-registered, queued)
+
+- Added `stop_after_epoch` and `alias_protection` to `FinetuneConfig`. Defaults reproduce
+  R2b exactly and the committed R2b config loads unchanged. Added
+  `evaluation/r2b_ablation.py`, five configs `configs/experiments/r2b_ablation_*.json` and
+  tests (456 tests pass).
+- Protocol `docs/r2b_ablation_protocol.md`: epoch-1 control versus no siblings, no lexical
+  negatives, in-batch only and no alias protection; primary metric is validation dense
+  nDCG@10 with Bonferroni (4) intervals. The runs are queued on MPS after T1; no ablation
+  result exists yet.
+
 ### 2026-11-30 — Thesis draft and T1 smoke
 
 - Started the Russian thesis draft in `docs/thesis/` (introduction, review, data and

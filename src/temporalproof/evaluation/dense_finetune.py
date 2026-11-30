@@ -116,10 +116,14 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("--archive", type=Path, default=DEFAULT_ARCHIVE)
     parser.add_argument("--split", type=Path, default=DEFAULT_SPLIT)
     parser.add_argument("--smoke", action="store_true", help="64 fit queries, 3 steps, 1 epoch")
+    parser.add_argument("--device", choices=("mps", "cpu"), help="smoke-only device override")
     args = parser.parse_args(argv)
     config = FinetuneConfig.model_validate_json(args.config.read_text())
+    if args.device and not args.smoke:
+        parser.error("--device overrides are for smoke runs; set the device in the config")
     if args.smoke:
-        config = config.model_copy(update={"max_epochs": 1})
+        update = {"max_epochs": 1, "stop_after_epoch": None}
+        config = config.model_copy(update=update | ({"device": args.device} if args.device else {}))
     split_hash = sha256_file(args.split)
     if split_hash != SPLIT_SHA256:
         parser.error("R2b requires the frozen Company Policies split")
@@ -145,6 +149,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     passage_text = {d.global_doc_id: d.text for d in documents}
     corpus_texts = [d.text for d in documents]
     text_key = {d.global_doc_id: normalize(d.text) for d in documents}
+    train_key = config.training_key(text_key)
     by_id = {r.index: r for r in records}
 
     train_ids = split.query_ids("train")
@@ -220,7 +225,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     fit_queries = {q: by_id[q].query_ko for q in fit_ids}
     fit_rankings = {q: [h.doc_id for h in lexical[q]] for q in fit_ids}
     steps_per_epoch = math.ceil(
-        len(build_examples(fit_queries, relevant, siblings, fit_rankings, text_key, config, 1))
+        len(build_examples(fit_queries, relevant, siblings, fit_rankings, train_key, config, 1))
         / config.batch_size
     )
     if args.smoke:
@@ -254,15 +259,16 @@ def main(argv: Sequence[str] | None = None) -> int:
     encoder.enable_gradient_checkpointing()
     states = {0: zero_shot}
     checkpoints = {}
-    for epoch in range(1, config.max_epochs + 1):
+    last_epoch = config.stop_after_epoch or config.max_epochs
+    for epoch in range(1, last_epoch + 1):
         examples = build_examples(
-            fit_queries, relevant, siblings, fit_rankings, text_key, config, epoch
+            fit_queries, relevant, siblings, fit_rankings, train_key, config, epoch
         )
         batches = make_batches(examples, config.batch_size, config.seed, epoch)[:steps_per_epoch]
         encoder.model.train()
         started = time.perf_counter()
         losses = train_epoch(
-            batches, embed, passage_text, relevant, text_key, step, config.temperature, progress
+            batches, embed, passage_text, relevant, train_key, step, config.temperature, progress
         )
         encoder.release_cache()
         timings[f"train_epoch_{epoch}_seconds"] = time.perf_counter() - started

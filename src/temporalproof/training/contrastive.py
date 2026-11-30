@@ -7,8 +7,9 @@ the model so they can be tested on CPU without weights.
 import hashlib
 from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass
+from typing import Self
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 
 class FinetuneConfig(BaseModel):
@@ -32,6 +33,21 @@ class FinetuneConfig(BaseModel):
     internal_dev_modulus: int = Field(10, ge=2)
     rrf_offset: int = Field(60, ge=1)
     candidate_depth: int = Field(300, ge=1)
+    # Ablation controls; defaults reproduce R2b exactly.
+    stop_after_epoch: int | None = Field(None, ge=1)
+    alias_protection: bool = True
+
+    @model_validator(mode="after")
+    def stop_within_schedule(self) -> Self:
+        if self.stop_after_epoch is not None and self.stop_after_epoch > self.max_epochs:
+            raise ValueError("stop_after_epoch must not exceed the scheduled max_epochs")
+        return self
+
+    def training_key(self, text_key: Mapping[int, str]) -> dict[int, str]:
+        """Alias key for mining/masking; without protection only identical IDs collide."""
+        if self.alias_protection:
+            return dict(text_key)
+        return {doc_id: f"id:{doc_id}" for doc_id in text_key}
 
 
 @dataclass(frozen=True)

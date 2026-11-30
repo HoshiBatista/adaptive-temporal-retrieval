@@ -114,3 +114,43 @@ def test_fusion_and_contrast_helpers():
 def test_config_rejects_unknown_keys():
     with pytest.raises(ValueError):
         FinetuneConfig.model_validate({"unknown": 1})
+
+
+def test_default_config_keeps_r2b_behaviour_and_validates_stop_epoch():
+    config = FinetuneConfig()
+    assert config.alias_protection and config.stop_after_epoch is None
+    assert FinetuneConfig(max_epochs=3, stop_after_epoch=1).stop_after_epoch == 1
+    with pytest.raises(ValueError):
+        FinetuneConfig(max_epochs=2, stop_after_epoch=3)
+
+
+def test_alias_ablation_lets_text_copies_become_negatives():
+    protected = FinetuneConfig().training_key(KEYS)
+    unprotected = FinetuneConfig(alias_protection=False).training_key(KEYS)
+    assert protected == KEYS
+    kwargs = {"sibling_count": 0, "rank_count": 6, "max_rank": 10, "seed": 1}
+    ranking = [2, 3, 4, 5, 6, 7]
+    assert 2 not in mine_negatives(0, ranking, {1}, [], protected, **kwargs)
+    assert 2 in mine_negatives(0, ranking, {1}, [], unprotected, **kwargs)
+    assert 1 not in mine_negatives(0, [1, *ranking], {1}, [], unprotected, **kwargs)
+
+
+def test_in_batch_only_ablation_builds_examples_without_negatives_and_a_valid_loss():
+    torch = pytest.importorskip("torch")
+    from temporalproof.training.contrastive import info_nce
+
+    config = FinetuneConfig(sibling_negatives=0, rank_negatives=0)
+    examples = build_examples(
+        {0: "q0", 9: "q9"},
+        {0: {1}, 9: {5}},
+        {0: [3], 9: [4]},
+        {0: [3, 4], 9: [3, 6]},
+        KEYS,
+        config,
+        epoch=1,
+    )
+    assert all(e.negatives == () for e in examples)
+    passages, positives, mask = batch_layout(examples, {0: {1}, 9: {5}}, KEYS)
+    assert passages == [1, 5] and positives == [0, 1]
+    loss = info_nce(torch.eye(2), torch.eye(2), positives, mask, 0.05)
+    assert torch.isfinite(loss)
