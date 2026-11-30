@@ -1,0 +1,14 @@
+{
+  "seed": 1729,
+  "device": "mps",
+  "logistic_c": 1.0,
+  "budgets": [
+    0.1,
+    0.25,
+    0.5
+  ],
+  "primary_budget": 0.25,
+  "curve_step": 0.05,
+  "feature_depth": 100,
+  "bootstrap_samples": 2000
+}

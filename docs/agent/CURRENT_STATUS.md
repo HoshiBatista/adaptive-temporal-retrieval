@@ -272,12 +272,26 @@ Last verified: **2026-11-30**. Only executed work is recorded below. Earlier mil
   R2b-policy negatives, reranking the frozen R2b fine-tuned hybrid top100. Config
   `r3_cross_encoder.json` frozen. Only CPU smoke runs executed (pipeline check). The full
   MPS run is chained after R2b. See [protocol](../r3_cross_encoder_report.md).
+- **R4 adaptive router (queued, development only):** `pre_deep_v2` features (M4 v1 + four
+  R1 version-ambiguity features), balanced logistic router fitted on R3 internal-dev
+  outcomes only, internal-dev-quantile budget thresholds, validation comparison against
+  matched-fraction random routing and three rules. Strict fast-ranking parity in full
+  runs. Only CPU smoke executed. See [protocol](../r4_router_report.md).
 - **Next increment (user-prioritized research track, Mac/MPS only):** strengthen the
   first stage on train only — an in-domain fine-tuned compact bi-encoder (pinned E5-small
   downloaded and verified on the Mac) with mined hard negatives — then a sibling-aware fine-tuned
   cross-encoder and a revived router. TEMPO Law coverage checks are deferred.
 
 ## Verified work log
+
+### 2026-11-30 — R4 / adaptive router implementation and smoke
+
+- Added `routing/adaptive.py`, `evaluation/router_r4.py`, `configs/experiments/r4_router.json`
+  and 9 CPU tests (407 tests pass in total).
+- Smoke: `uv run --frozen python -m temporalproof.evaluation.router_r4 --config
+  configs/experiments/r4_router.json --r2b-dir artifacts/r2b/smoke_v1 --r3-dir
+  artifacts/r3/smoke_cpu_v3 --output-dir artifacts/r4/smoke_cpu_v2 --smoke --device cpu`.
+  The first smoke run aborted on strict parity (CPU vs MPS); smoke now reports mismatches.
 
 ### 2026-11-30 — R3 amendment before the full run
 
