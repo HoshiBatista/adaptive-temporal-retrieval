@@ -1,0 +1,464 @@
+{
+  "archive_sha256": "a006481ffdf723d4b15554da2c621ebdfefd59b78ad37c58a633b3b71de247ad",
+  "bootstrap": {
+    "samples": 2000,
+    "seed": 1729,
+    "unit": "split group"
+  },
+  "first_stage": "bm25_whitespace_k1_1.5_b_0.75_full_domain_corpus",
+  "git_commit": "ebc8e6ea18d3b17cbbabf649733f0fa19550d86d",
+  "git_dirty": true,
+  "jaccard": "character trigrams after whitespace removal",
+  "module_sha256": "c9e2e30edbfaa555ca58aad6b9fb8e72e80aad5e42f6e6590aacf43c06d59ea5",
+  "neural_inference": false,
+  "oracle_pool": "record-local docs_ko; diagnostic only, never an inference input",
+  "partitions": [
+    "train",
+    "validation"
+  ],
+  "pool_depth": 100,
+  "results": {
+    "train": {
+      "by_category": {
+        "Emergency or temporary policies": {
+          "bm25_ndcg_at_10": 0.21853725014997935,
+          "pool_ceiling_ndcg_at_10": 0.9843953407152493,
+          "pool_date_overlap_ndcg_at_10": 0.7280657824050732,
+          "query_count": 326
+        },
+        "Exemptions": {
+          "bm25_ndcg_at_10": 0.2089903510114843,
+          "pool_ceiling_ndcg_at_10": 0.9756634344953727,
+          "pool_date_overlap_ndcg_at_10": 0.7383823601570637,
+          "query_count": 356
+        },
+        "Historical, retrospective fact": {
+          "bm25_ndcg_at_10": 0.12587452673455757,
+          "pool_ceiling_ndcg_at_10": 0.9814602610718999,
+          "pool_date_overlap_ndcg_at_10": 0.7422913320230797,
+          "query_count": 325
+        },
+        "Name/code/content changes of policies": {
+          "bm25_ndcg_at_10": 0.16519039366914098,
+          "pool_ceiling_ndcg_at_10": 0.9766500522540885,
+          "pool_date_overlap_ndcg_at_10": 0.737974387395584,
+          "query_count": 208
+        },
+        "Policies with multiple versions": {
+          "bm25_ndcg_at_10": 0.15881684673717097,
+          "pool_ceiling_ndcg_at_10": 0.9790928397521051,
+          "pool_date_overlap_ndcg_at_10": 0.7280360825676357,
+          "query_count": 350
+        },
+        "Queries requiring implicit time context": {
+          "bm25_ndcg_at_10": 0.12919326937677447,
+          "pool_ceiling_ndcg_at_10": 0.9793479868168489,
+          "pool_date_overlap_ndcg_at_10": 0.6871740582288136,
+          "query_count": 374
+        },
+        "content changes of policies": {
+          "bm25_ndcg_at_10": 0.16015935756473876,
+          "pool_ceiling_ndcg_at_10": 0.9774303373802878,
+          "pool_date_overlap_ndcg_at_10": 0.7294964723008861,
+          "query_count": 103
+        },
+        "contents changes of policies": {
+          "bm25_ndcg_at_10": 0.0,
+          "pool_ceiling_ndcg_at_10": 0.9598603945740939,
+          "pool_date_overlap_ndcg_at_10": 0.8772153153380493,
+          "query_count": 1
+        },
+        "내용 변경": {
+          "bm25_ndcg_at_10": 0.3740328583135366,
+          "pool_ceiling_ndcg_at_10": 0.9596028165565936,
+          "pool_date_overlap_ndcg_at_10": 0.7755603631666071,
+          "query_count": 15
+        }
+      },
+      "contrasts": {
+        "corpus_ceiling_minus_bm25_ndcg": {
+          "mean": 0.8106776991463568,
+          "paired_group_95_interval": [
+            0.7985026343455898,
+            0.8228139991883231
+          ]
+        },
+        "pool_bm25_minus_random_ndcg": {
+          "mean": 0.115007245549828,
+          "paired_group_95_interval": [
+            0.10658822822234003,
+            0.12370207119616607
+          ]
+        },
+        "pool_ceiling_minus_bm25_ndcg": {
+          "mean": 0.2678193880811718,
+          "paired_group_95_interval": [
+            0.2586579544864778,
+            0.2767561660650502
+          ]
+        },
+        "pool_date_overlap_minus_bm25_ndcg": {
+          "mean": 0.01469338079509578,
+          "paired_group_95_interval": [
+            0.010294299755223515,
+            0.019517492515892344
+          ]
+        },
+        "pool_recency_minus_bm25_ndcg": {
+          "mean": -0.01823733370923843,
+          "paired_group_95_interval": [
+            -0.028638567386962407,
+            -0.007300311346321858
+          ]
+        }
+      },
+      "group_count": 1994,
+      "metrics": {
+        "bm25.ndcg_at_10": {
+          "group_95_interval": [
+            0.1567189753174,
+            0.18058305247827028
+          ],
+          "mean": 0.1685731862923658
+        },
+        "bm25.recall_at_10": {
+          "group_95_interval": [
+            0.20439818914918953,
+            0.23489330325005187
+          ],
+          "mean": 0.21978458049886618
+        },
+        "bm25.recall_at_100": {
+          "group_95_interval": [
+            0.35507520669001313,
+            0.3917772606233968
+          ],
+          "mean": 0.373607061872368
+        },
+        "corpus_ceiling.ndcg_at_10": {
+          "group_95_interval": [
+            0.9766598569380213,
+            0.9818195476694427
+          ],
+          "mean": 0.9792508854387226
+        },
+        "corpus_ceiling.recall_at_10": {
+          "group_95_interval": [
+            1.0,
+            1.0
+          ],
+          "mean": 1.0
+        },
+        "pool.bm25.ndcg_at_10": {
+          "group_95_interval": [
+            0.7029305470869799,
+            0.7200711442413239
+          ],
+          "mean": 0.7114589053331006
+        },
+        "pool.bm25.success_at_1": {
+          "group_95_interval": [
+            0.46663339225905565,
+            0.5097849753992
+          ],
+          "mean": 0.4878522837706511
+        },
+        "pool.date_overlap.ndcg_at_10": {
+          "group_95_interval": [
+            0.7179318467414935,
+            0.7346913973828267
+          ],
+          "mean": 0.7261522861281965
+        },
+        "pool.date_overlap.success_at_1": {
+          "group_95_interval": [
+            0.4919442821545219,
+            0.5340466926070039
+          ],
+          "mean": 0.5126336248785228
+        },
+        "pool.known_at_recency.ndcg_at_10": {
+          "group_95_interval": [
+            0.6853661296114805,
+            0.7009864594399533
+          ],
+          "mean": 0.6932215716238622
+        },
+        "pool.known_at_recency.success_at_1": {
+          "group_95_interval": [
+            0.40438602060424444,
+            0.44701925028266604
+          ],
+          "mean": 0.42565597667638483
+        },
+        "pool.random_expected.ndcg_at_10": {
+          "group_95_interval": [
+            0.5939983936522847,
+            0.5988619220517197
+          ],
+          "mean": 0.5964516597832725
+        },
+        "pool.random_expected.success_at_1": {
+          "group_95_interval": [
+            0.246764670360898,
+            0.2527305367290251
+          ],
+          "mean": 0.2497084548104956
+        },
+        "pool.text_identity_ceiling.ndcg_at_10": {
+          "group_95_interval": [
+            0.9766872257713617,
+            0.981824783802101
+          ],
+          "mean": 0.9792782934142724
+        },
+        "pool.text_identity_ceiling.success_at_1": {
+          "group_95_interval": [
+            0.9628315547315173,
+            0.9737431709355102
+          ],
+          "mean": 0.9684024403412158
+        }
+      },
+      "outcomes": {
+        "no_positive_in_pool": 978,
+        "positive_in_pool_below_top10": 371,
+        "positive_in_top10": 709
+      },
+      "query_count": 2058,
+      "top10_confusion": {
+        "jaccard_at_least_share": {
+          "0.3": 0.1278473219782475,
+          "0.5": 0.08326492920172378,
+          "0.7": 0.0568438333675354
+        },
+        "same_record_share": 0.1229735276010671,
+        "top10_nonrelevant_total": 19492
+      }
+    },
+    "validation": {
+      "by_category": {
+        "Emergency or temporary policies": {
+          "bm25_ndcg_at_10": 0.19517430425268667,
+          "pool_ceiling_ndcg_at_10": 0.9793548219046143,
+          "pool_date_overlap_ndcg_at_10": 0.7444550784795287,
+          "query_count": 86
+        },
+        "Exemptions": {
+          "bm25_ndcg_at_10": 0.19114927013820973,
+          "pool_ceiling_ndcg_at_10": 0.977650811829889,
+          "pool_date_overlap_ndcg_at_10": 0.738595007327919,
+          "query_count": 80
+        },
+        "Historical, retrospective fact": {
+          "bm25_ndcg_at_10": 0.11399943829415732,
+          "pool_ceiling_ndcg_at_10": 0.9753065048805263,
+          "pool_date_overlap_ndcg_at_10": 0.7316483737345468,
+          "query_count": 83
+        },
+        "Name/code/content changes of policies": {
+          "bm25_ndcg_at_10": 0.14983975390986115,
+          "pool_ceiling_ndcg_at_10": 0.9699498911123311,
+          "pool_date_overlap_ndcg_at_10": 0.7065868435324368,
+          "query_count": 47
+        },
+        "Policies with multiple versions": {
+          "bm25_ndcg_at_10": 0.1153881316641642,
+          "pool_ceiling_ndcg_at_10": 0.9688742430386552,
+          "pool_date_overlap_ndcg_at_10": 0.6806381202484443,
+          "query_count": 77
+        },
+        "Queries requiring implicit time context": {
+          "bm25_ndcg_at_10": 0.16505058012983345,
+          "pool_ceiling_ndcg_at_10": 0.9730748643059437,
+          "pool_date_overlap_ndcg_at_10": 0.7082295879620256,
+          "query_count": 99
+        },
+        "content changes of policies": {
+          "bm25_ndcg_at_10": 0.21868662868493605,
+          "pool_ceiling_ndcg_at_10": 0.998287788604693,
+          "pool_date_overlap_ndcg_at_10": 0.714654874427581,
+          "query_count": 19
+        },
+        "내용 변경": {
+          "bm25_ndcg_at_10": 0.39780880120575696,
+          "pool_ceiling_ndcg_at_10": 1.0,
+          "pool_date_overlap_ndcg_at_10": 0.8228168400536923,
+          "query_count": 3
+        },
+        "쿼리에서 암시적 시간 맥락이 필요한 경우": {
+          "bm25_ndcg_at_10": 0.0,
+          "pool_ceiling_ndcg_at_10": 1.0,
+          "pool_date_overlap_ndcg_at_10": 0.5430667908374095,
+          "query_count": 1
+        }
+      },
+      "contrasts": {
+        "corpus_ceiling_minus_bm25_ndcg": {
+          "mean": 0.8156063458034619,
+          "paired_group_95_interval": [
+            0.7897677688145707,
+            0.8384329205883267
+          ]
+        },
+        "pool_bm25_minus_random_ndcg": {
+          "mean": 0.11034573911309173,
+          "paired_group_95_interval": [
+            0.09481836421869691,
+            0.12700015004361065
+          ]
+        },
+        "pool_ceiling_minus_bm25_ndcg": {
+          "mean": 0.2686579758668812,
+          "paired_group_95_interval": [
+            0.25103195360083436,
+            0.2851813380316283
+          ]
+        },
+        "pool_date_overlap_minus_bm25_ndcg": {
+          "mean": 0.012660193468200165,
+          "paired_group_95_interval": [
+            0.002702154511469951,
+            0.02190457217923103
+          ]
+        },
+        "pool_recency_minus_bm25_ndcg": {
+          "mean": -0.02532686743494851,
+          "paired_group_95_interval": [
+            -0.046070910887942775,
+            -0.004566789743957957
+          ]
+        }
+      },
+      "group_count": 462,
+      "metrics": {
+        "bm25.ndcg_at_10": {
+          "group_95_interval": [
+            0.1373422808509276,
+            0.18476522966728595
+          ],
+          "mean": 0.15990852425978094
+        },
+        "bm25.recall_at_10": {
+          "group_95_interval": [
+            0.17763725785406,
+            0.23797691822011902
+          ],
+          "mean": 0.2074074074074074
+        },
+        "bm25.recall_at_100": {
+          "group_95_interval": [
+            0.3319747142729132,
+            0.40733119952484265
+          ],
+          "mean": 0.36892255892255893
+        },
+        "corpus_ceiling.ndcg_at_10": {
+          "group_95_interval": [
+            0.9697411352704496,
+            0.9809209483183675
+          ],
+          "mean": 0.9755148700632429
+        },
+        "corpus_ceiling.recall_at_10": {
+          "group_95_interval": [
+            1.0,
+            1.0
+          ],
+          "mean": 1.0
+        },
+        "pool.bm25.ndcg_at_10": {
+          "group_95_interval": [
+            0.6916567090920033,
+            0.7229520775097024
+          ],
+          "mean": 0.7068568941963618
+        },
+        "pool.bm25.success_at_1": {
+          "group_95_interval": [
+            0.425700736831624,
+            0.5081325905851651
+          ],
+          "mean": 0.4666666666666667
+        },
+        "pool.date_overlap.ndcg_at_10": {
+          "group_95_interval": [
+            0.7037260321355967,
+            0.7359600772013711
+          ],
+          "mean": 0.7195170876645619
+        },
+        "pool.date_overlap.success_at_1": {
+          "group_95_interval": [
+            0.45049740432210555,
+            0.5383143435584887
+          ],
+          "mean": 0.494949494949495
+        },
+        "pool.known_at_recency.ndcg_at_10": {
+          "group_95_interval": [
+            0.665652104155865,
+            0.6979698985560793
+          ],
+          "mean": 0.6815300267614133
+        },
+        "pool.known_at_recency.success_at_1": {
+          "group_95_interval": [
+            0.33782874489396225,
+            0.42268091673895936
+          ],
+          "mean": 0.3797979797979798
+        },
+        "pool.random_expected.ndcg_at_10": {
+          "group_95_interval": [
+            0.5912319690678858,
+            0.6018317419095994
+          ],
+          "mean": 0.59651115508327
+        },
+        "pool.random_expected.success_at_1": {
+          "group_95_interval": [
+            0.24383770911472288,
+            0.25685553251926346
+          ],
+          "mean": 0.2503030303030303
+        },
+        "pool.text_identity_ceiling.ndcg_at_10": {
+          "group_95_interval": [
+            0.9697411352704496,
+            0.9809209483183675
+          ],
+          "mean": 0.9755148700632429
+        },
+        "pool.text_identity_ceiling.success_at_1": {
+          "group_95_interval": [
+            0.9467881454720617,
+            0.9711398621403662
+          ],
+          "mean": 0.9591582491582492
+        }
+      },
+      "outcomes": {
+        "no_positive_in_pool": 240,
+        "positive_in_pool_below_top10": 86,
+        "positive_in_top10": 169
+      },
+      "query_count": 495,
+      "top10_confusion": {
+        "jaccard_at_least_share": {
+          "0.3": 0.13283740701381508,
+          "0.5": 0.07800212539851221,
+          "0.7": 0.047396386822529224
+        },
+        "same_record_share": 0.11370882040382571,
+        "top10_nonrelevant_total": 4705
+      }
+    }
+  },
+  "revision": "5213a0c1743f23fd52a258005c3887aaf7e8cd0f",
+  "source_snapshot_sha256": "9cf549cb0f9e64b1c071b71234ad190d36b314f4a76e695b1766f75945ae97ab",
+  "split_sha256": "4aab958538041f019363a8ffcc5c5d15d030ebe408d869c17063bf9c3c566fa7",
+  "stage": "R1",
+  "test_partition_analyzed": false,
+  "text_identity": "NFKC casefold collapsed-whitespace exact text (splits.normalize)"
+}

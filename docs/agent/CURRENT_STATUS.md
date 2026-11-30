@@ -95,6 +95,10 @@ Last verified: **2026-11-30**. Only executed work is recorded below. Earlier mil
 - **Environment:** `pyproject.toml`, `uv.lock`, Python >=3.11 declared; validation executed
   on Linux x86-64, CPython 3.13.11. Actual locked versions include Pydantic 2.14.4,
   pytest 9.2.0, Ruff 0.16.10, rank-bm25 0.2.2, NumPy 2.5.5 and sklearn 1.9.1 (routing extra).
+  Second workstation verified 2026-11-30: macOS 26.5.1 arm64, uv-selected CPython 3.12.13,
+  same lock with all extras (torch 2.10.0 MPS available, no CUDA; faiss-cpu 1.16.0).
+  CPU BM25 validation100 `run.trec`/`qrels.tsv` are byte-identical to the Linux run.
+  GPU (CUDA) experiments have not been replayed on this machine.
 - **Research results:** M1–M3 validation-subset baselines, M4 train utility targets and
   grouped-OOF routing/control, blending, native auto-code validation and the frozen
   M4.26 test447 comparison. Its primary interval includes zero. No live routed-service
@@ -244,11 +248,41 @@ Last verified: **2026-11-30**. Only executed work is recorded below. Earlier mil
   all10 queries. New extractor selects no target and changes no ranking/route.
   Law reserved unopened. Four-file replay,357 tests and Ruff passed.
   See [report](../m4_english_time_audit_report.md).
-- **Next increment:** freeze Law feature-coverage and cross-domain overlap
-  diagnostics before opening its inputs; apply the exact English cue version
-  without adapting to Law annotations. Any routing experiment remains separate.
+- **R1 error decomposition (development only):** CPU BM25 on train2058/validation495.
+  978/2058 train queries have no positive in top100; only 12.3% of nonrelevant top10
+  passages are record-local siblings. Text-identity ceiling nDCG@10 0.979. Oracle-pool
+  version selection: BM25 0.712, date overlap 0.726 (+0.0147 [+0.0103,+0.0195]),
+  insertion recency 0.693 (negative interval), ceiling 0.979. First-stage recall is the
+  dominant loss; version selection a second gap. Test refused in code; 366 tests pass, 5 optional skips.
+  See [report](../r1_error_decomposition_report.md).
+- **Next increment (user-prioritized research track, Mac/MPS only):** strengthen the
+  first stage on train only — Korean morphology-aware BM25 and an in-domain fine-tuned
+  compact bi-encoder with mined hard negatives — then a sibling-aware fine-tuned
+  cross-encoder and a revived router. TEMPO Law coverage checks are deferred.
 
 ## Verified work log
+
+### 2026-11-30 — R1 / error decomposition on development partitions
+
+- Added `evaluation/error_decomposition.py` (pure tie-aware ceiling, confusion and
+  oracle-pool rankers; refuses `test`) and 14 CPU tests.
+- `OMP_NUM_THREADS=1 uv run --frozen python -m temporalproof.evaluation.error_decomposition
+  --output artifacts/r1/r1_error_decomposition_v1.json --per-query artifacts/r1/r1_per_query_v1.jsonl`
+  ran in 154 s; a second run to new `_replay` paths is byte-identical (summary and per-query).
+- Aggregate summary committed as `experiments/results/r1_error_decomposition_v1.json`.
+  No model fit, neural inference, download or test-partition access.
+
+### 2026-11-30 — macOS arm64 environment setup and CPU replay
+
+- `uv sync --frozen --all-extras` installed the unchanged lock on macOS 26.5.1 arm64
+  (CPython 3.12.13). `uv run --frozen pytest -q`: 352 passed, 5 optional skips.
+  `ruff check .` and `ruff format --check .` pass.
+- `uv run --frozen temporalproof-audit --download` fetched the pinned archive; SHA-256
+  `a006481f…247ad` matches. Two audits produce byte-identical reports.
+- `temporalproof-prepare-split` reproduced the frozen manifest (train2058/validation495/
+  test447) without git changes. Single-thread `temporalproof-bm25` validation100: nDCG@10
+  0.175959, Recall@10 0.230000, Recall@100 0.393333; `run.trec` and `qrels.tsv` SHA-256
+  equal the committed manifest. No new research result, GPU work or test-split use.
 
 ### 2026-11-30 — M4.28 / English temporal cues on observed Iota
 
