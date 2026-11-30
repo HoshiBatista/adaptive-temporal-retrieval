@@ -49,6 +49,34 @@ class VarCeConfig(BaseModel):
     device: str
     seed: int
     bootstrap_samples: int = Field(ge=100)
+    # Within-family fusion weights for z(CE); 1.0 is pure CE (the v1 behaviour).
+    alphas: tuple[float, ...] = (1.0,)
+
+
+def fused_scores(
+    ranking: Sequence[int],
+    labels: Sequence[int],
+    ce: dict[int, float],
+    alpha: float,
+) -> dict[int, float]:
+    """alpha*z(CE) + (1-alpha)*z(-fast rank), standardized within each scored family."""
+    if not 0 <= alpha <= 1:
+        raise ValueError("alpha must lie in [0, 1]")
+    rank = {d: i for i, d in enumerate(ranking)}
+    by_family: dict[int, list[int]] = {}
+    for d in ce:
+        by_family.setdefault(labels[rank[d]], []).append(d)
+
+    def z(values: np.ndarray) -> np.ndarray:
+        spread = values.std()
+        return (values - values.mean()) / spread if spread > 0 else np.zeros_like(values)
+
+    out: dict[int, float] = {}
+    for members in by_family.values():
+        ce_z = z(np.array([ce[d] for d in members]))
+        fast_z = z(-np.array([rank[d] for d in members], dtype=np.float64))
+        out |= dict(zip(members, (alpha * ce_z + (1 - alpha) * fast_z).tolist(), strict=True))
+    return out
 
 
 def families_to_score(labels: Sequence[int], touch_top: int, min_size: int) -> set[int]:
@@ -129,7 +157,8 @@ def main(argv: Sequence[str] | None = None) -> int:
     batch = r3["config"]["inference_batch_size"]
 
     # All rankings first; labels are read only after the loop.
-    reranked, pairs_scored, seconds = {}, {}, {}
+    reranked = {alpha: {} for alpha in config.alphas}
+    pairs_scored, seconds = {}, {}
     for q in ids:
         ranking = candidates[q][: config.family_depth]
         started = time.perf_counter()
@@ -141,10 +170,13 @@ def main(argv: Sequence[str] | None = None) -> int:
         values, _ = model.score(
             by_id[q].query_ko, [texts[d] for d in members], max_length=pair_max, batch_size=batch
         )
-        scores = dict(zip(members, values.tolist(), strict=True))
-        reranked[q] = (
-            family_rerank(ranking, labels, selected, scores) + candidates[q][config.family_depth :]
-        )
+        ce = dict(zip(members, values.tolist(), strict=True))
+        for alpha in config.alphas:
+            scores = fused_scores(ranking, labels, ce, alpha)
+            reranked[alpha][q] = (
+                family_rerank(ranking, labels, selected, scores)
+                + candidates[q][config.family_depth :]
+            )
         seconds[q] = time.perf_counter() - started
         pairs_scored[q] = len(members)
 
@@ -158,9 +190,12 @@ def main(argv: Sequence[str] | None = None) -> int:
                     "ndcg_at_10": ndcg_at_k(candidates[q], gold, 10),
                     "recall_at_10": recall_at_k(candidates[q], gold, 10),
                 },
-                "var_ce": {
-                    "ndcg_at_10": ndcg_at_k(reranked[q], gold, 10),
-                    "recall_at_10": recall_at_k(reranked[q], gold, 10),
+                **{
+                    f"var_ce_a{alpha}": {
+                        "ndcg_at_10": ndcg_at_k(reranked[alpha][q], gold, 10),
+                        "recall_at_10": recall_at_k(reranked[alpha][q], gold, 10),
+                    }
+                    for alpha in config.alphas
                 },
                 "pairs_scored": pairs_scored[q],
                 "seconds": seconds[q],
@@ -168,22 +203,29 @@ def main(argv: Sequence[str] | None = None) -> int:
         )
     labels_g = [groups[r["query_id"]] for r in rows]
     result = {}
-    for metric in ("ndcg_at_10", "recall_at_10"):
-        fast = np.array([r["fast"][metric] for r in rows])
-        var = np.array([r["var_ce"][metric] for r in rows])
-        result[metric] = {
-            "fast": float(fast.mean()),
-            "var_ce": float(var.mean()),
-            "delta": float((var - fast).mean()),
-            "interval_95": grouped_interval(
-                var - fast, labels_g, config.seed, config.bootstrap_samples
-            ),
-            "gains_regressions_unchanged": [
-                int((var - fast > 1e-12).sum()),
-                int((var - fast < -1e-12).sum()),
-                int((np.abs(var - fast) <= 1e-12).sum()),
-            ],
-        }
+    for alpha in config.alphas:
+        arm = f"var_ce_a{alpha}"
+        result[arm] = {}
+        for metric in ("ndcg_at_10", "recall_at_10"):
+            fast = np.array([r["fast"][metric] for r in rows])
+            var = np.array([r[arm][metric] for r in rows])
+            result[arm][metric] = {
+                "fast": float(fast.mean()),
+                "var_ce": float(var.mean()),
+                "delta": float((var - fast).mean()),
+                "interval_95": grouped_interval(
+                    var - fast, labels_g, config.seed, config.bootstrap_samples
+                ),
+                "gains_regressions_unchanged": [
+                    int((var - fast > 1e-12).sum()),
+                    int((var - fast < -1e-12).sum()),
+                    int((np.abs(var - fast) <= 1e-12).sum()),
+                ],
+            }
+    # Pre-declared rule: highest mean nDCG@10; ties go to the smaller alpha (closer to fast).
+    selected_alpha = max(
+        config.alphas, key=lambda a: (round(result[f"var_ce_a{a}"]["ndcg_at_10"]["var_ce"], 12), -a)
+    )
     pairs = np.array([r["pairs_scored"] for r in rows])
     summary = {
         "stage": STAGE,
@@ -194,6 +236,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         "r3_checkpoint_sha256": expected,
         "r2b_candidates_sha256": sha256_file(candidates_path),
         "result": result,
+        "selected_alpha": selected_alpha,
+        "alpha_selection": "max mean nDCG@10 on this partition; ties -> smaller alpha",
         "pairs_scored": {
             "mean": float(pairs.mean()),
             "median": float(np.median(pairs)),
@@ -213,7 +257,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     with (args.output_dir / "per_query.jsonl").open("x") as stream:
         for row in rows:
             stream.write(json.dumps(row, sort_keys=True) + "\n")
-    print(json.dumps({"ndcg": result["ndcg_at_10"], "pairs": summary["pairs_scored"]}))
+    print(json.dumps({a: v["ndcg_at_10"]["delta"] for a, v in result.items()}))
     return 0
 
 
