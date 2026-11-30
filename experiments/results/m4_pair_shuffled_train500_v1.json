@@ -1,0 +1,319 @@
+{
+  "actual_control_per_query_sha256": "e951904bb72ce6b16ced60c1cfaffae7e4570236d7d2a31ed526f55618b1acd8",
+  "byte_identical_files_sha256": {
+    "models.json": "98f9fe01c10d3e18caad57b4aa8f8a616c6b29e68c997248db4cb51fb3f09bfb",
+    "per_query.jsonl": "200aaa3fdaff6e0310cc4a95841149824982b5139a665d125baf7e29bae05ed1",
+    "plan.json": "a1de2342e716758c1f9d0fb8ebe6b491cfd7a8704f7cfa82aca6e3ca469ec4ec",
+    "summary.json": "f58bd98ef8d756f9ea519cd95fecd0082de2ed0b5c90183a963e70729500447e"
+  },
+  "comparisons": {
+    "actual_vs_shuffled": {
+      "delta": 0.0030730746457550123,
+      "paired_group_95_interval": [
+        1.0642790140739298e-05,
+        0.00641076094546824
+      ]
+    },
+    "shuffled_vs_non_temporal": {
+      "delta": -0.0004015965156971562,
+      "paired_group_95_interval": [
+        -0.002111302313151421,
+        0.0013195222757008082
+      ]
+    }
+  },
+  "control_summaries": {
+    "actual": {
+      "feature_set": "all",
+      "features": [
+        "word_jaccard",
+        "character_trigram_jaccard",
+        "inverse_fast_rank",
+        "fast_rrf_score",
+        "both_policy_days_available",
+        "exact_policy_start_day_match"
+      ],
+      "fit_pair_counts": [
+        1322,
+        1359,
+        1343,
+        1349,
+        1279
+      ],
+      "fit_positives": "published positives inside each fit query top100",
+      "fit_weak_examples": "one hash-selected unique unjudged text per rank band 1-25/26-50/51-75/76-100",
+      "folds": 5,
+      "gate": "positive_paired_group_interval_lower_bound",
+      "metrics": {
+        "ndcg_at_10": {
+          "baseline": 0.19701582649882068,
+          "delta": 0.002072632570227084,
+          "learned": 0.19908845906904776,
+          "paired_group_95_interval": [
+            -0.002410219033847271,
+            0.00638506145358908
+          ]
+        },
+        "recall_at_10": {
+          "baseline": 0.2511333333333333,
+          "delta": 0.003166666666666667,
+          "learned": 0.25429999999999997,
+          "paired_group_95_interval": [
+            -0.005333333333333332,
+            0.011741175387320588
+          ]
+        },
+        "recall_at_100": {
+          "baseline": 0.42643333333333333,
+          "delta": 0.0,
+          "learned": 0.42643333333333333,
+          "paired_group_95_interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "recall_at_20": {
+          "baseline": 0.30676666666666663,
+          "delta": -0.002,
+          "learned": 0.30476666666666663,
+          "paired_group_95_interval": [
+            -0.011643379906852958,
+            0.0073775989268947025
+          ]
+        },
+        "reference_prefix_ndcg_at_10": {
+          "baseline": 0.2644245761046718,
+          "delta": 0.003381338369469896,
+          "learned": 0.2678059144741417,
+          "paired_group_95_interval": [
+            -0.003044447747859796,
+            0.009474315407789372
+          ]
+        }
+      },
+      "model": "StandardScaler plus balanced LogisticRegression C1 max_iter2000",
+      "partition": "train",
+      "primary": "grouped_OOF_ndcg10",
+      "queries_without_pool_positive": "excluded from fit, retained in held-out evaluation",
+      "query_count": 500,
+      "sampler": "stratified",
+      "seed": 1729,
+      "source_manifest_sha256": "b3f0738a8e635f09930ae7aff8dfd368502ba73695c56fcedffe2a3f1d213049",
+      "source_snapshot_sha256": "57e2ba4422a35d386480c2bb4c7bcad49f3c29d33ea2ef42b6e10bc82cb28b99",
+      "split_sha256": "4aab958538041f019363a8ffcc5c5d15d030ebe408d869c17063bf9c3c566fa7",
+      "stage": "M4.15",
+      "temporal": {
+        "document_scope": "M4.6 train-only normalized-text representatives",
+        "features": [
+          "both_policy_days_available",
+          "exact_policy_start_day_match"
+        ],
+        "parser_pins": {
+          "contract": "document_rule_start_v1",
+          "date_parser_sha256": "6fccdecf951acdb64cff94c6854cd05d4e2fb5472e51428e407ffc99f6837c4e",
+          "insertion_fallback": false,
+          "module_sha256": "ca244b5f9033dbd48d528cf14b6ccf6df0f9055f6318bdd7a31c5d43545625a7",
+          "output": "unique explicitly stated rule-start day or unknown",
+          "validity_interval_inference": false
+        },
+        "query_scope": "unique explicit policy-day target only"
+      },
+      "temporal_coverage": {
+        "comparable_pair_occurrences": 596,
+        "matched_pair_occurrences": 187,
+        "queries_with_comparable_pairs": 37
+      },
+      "temporal_permutation": null,
+      "test_evaluated": false,
+      "train_gate_passed": false,
+      "validation_evaluated": false
+    },
+    "non_temporal": {
+      "feature_set": "all",
+      "features": [
+        "word_jaccard",
+        "character_trigram_jaccard",
+        "inverse_fast_rank",
+        "fast_rrf_score"
+      ],
+      "fit_pair_counts": [
+        1322,
+        1359,
+        1343,
+        1349,
+        1279
+      ],
+      "fit_positives": "published positives inside each fit query top100",
+      "fit_weak_examples": "one hash-selected unique unjudged text per rank band 1-25/26-50/51-75/76-100",
+      "folds": 5,
+      "gate": "positive_paired_group_interval_lower_bound",
+      "metrics": {
+        "ndcg_at_10": {
+          "baseline": 0.19701582649882068,
+          "delta": -0.0005988455598307725,
+          "learned": 0.1964169809389899,
+          "paired_group_95_interval": [
+            -0.0046952406937916,
+            0.003285727012341286
+          ]
+        },
+        "recall_at_10": {
+          "baseline": 0.2511333333333333,
+          "delta": -0.0009999999999999996,
+          "learned": 0.2501333333333333,
+          "paired_group_95_interval": [
+            -0.009372161264104036,
+            0.006793255768119158
+          ]
+        },
+        "recall_at_100": {
+          "baseline": 0.42643333333333333,
+          "delta": 0.0,
+          "learned": 0.42643333333333333,
+          "paired_group_95_interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "recall_at_20": {
+          "baseline": 0.30676666666666663,
+          "delta": -0.004,
+          "learned": 0.30276666666666663,
+          "paired_group_95_interval": [
+            -0.013026052104208416,
+            0.00501002004008016
+          ]
+        },
+        "reference_prefix_ndcg_at_10": {
+          "baseline": 0.2644245761046718,
+          "delta": -0.0017607253188984295,
+          "learned": 0.26266385078577337,
+          "paired_group_95_interval": [
+            -0.00744450356042469,
+            0.003946944218305785
+          ]
+        }
+      },
+      "model": "StandardScaler plus balanced LogisticRegression C1 max_iter2000",
+      "partition": "train",
+      "primary": "grouped_OOF_ndcg10",
+      "queries_without_pool_positive": "excluded from fit, retained in held-out evaluation",
+      "query_count": 500,
+      "sampler": "stratified",
+      "seed": 1729,
+      "source_manifest_sha256": "b3f0738a8e635f09930ae7aff8dfd368502ba73695c56fcedffe2a3f1d213049",
+      "source_snapshot_sha256": "000471af79ba859efb3d49813bf8dcc085571811ee39af0d54a2593db118edbd",
+      "split_sha256": "4aab958538041f019363a8ffcc5c5d15d030ebe408d869c17063bf9c3c566fa7",
+      "stage": "M4.13",
+      "temporal": {},
+      "test_evaluated": false,
+      "train_gate_passed": false,
+      "validation_evaluated": false
+    }
+  },
+  "summary": {
+    "feature_set": "all",
+    "features": [
+      "word_jaccard",
+      "character_trigram_jaccard",
+      "inverse_fast_rank",
+      "fast_rrf_score",
+      "both_policy_days_available",
+      "exact_policy_start_day_match"
+    ],
+    "fit_pair_counts": [
+      1322,
+      1359,
+      1343,
+      1349,
+      1279
+    ],
+    "fit_positives": "published positives inside each fit query top100",
+    "fit_weak_examples": "one hash-selected unique unjudged text per rank band 1-25/26-50/51-75/76-100",
+    "folds": 5,
+    "gate": "positive_paired_group_interval_lower_bound",
+    "metrics": {
+      "ndcg_at_10": {
+        "baseline": 0.19701582649882068,
+        "delta": -0.0010004420755279288,
+        "learned": 0.19601538442329275,
+        "paired_group_95_interval": [
+          -0.005166597267767288,
+          0.0031416053443555254
+        ]
+      },
+      "recall_at_10": {
+        "baseline": 0.2511333333333333,
+        "delta": -0.0023,
+        "learned": 0.2488333333333333,
+        "paired_group_95_interval": [
+          -0.01097834528961878,
+          0.005927414021164014
+        ]
+      },
+      "recall_at_100": {
+        "baseline": 0.42643333333333333,
+        "delta": 0.0,
+        "learned": 0.42643333333333333,
+        "paired_group_95_interval": [
+          0.0,
+          0.0
+        ]
+      },
+      "recall_at_20": {
+        "baseline": 0.30676666666666663,
+        "delta": -0.0058,
+        "learned": 0.30096666666666666,
+        "paired_group_95_interval": [
+          -0.015303359145163486,
+          0.0032408960648633426
+        ]
+      },
+      "reference_prefix_ndcg_at_10": {
+        "baseline": 0.2644245761046718,
+        "delta": -0.0015546498334618058,
+        "learned": 0.26286992627121003,
+        "paired_group_95_interval": [
+          -0.007307626718680129,
+          0.004232005287664155
+        ]
+      }
+    },
+    "model": "StandardScaler plus balanced LogisticRegression C1 max_iter2000",
+    "partition": "train",
+    "primary": "grouped_OOF_ndcg10",
+    "queries_without_pool_positive": "excluded from fit, retained in held-out evaluation",
+    "query_count": 500,
+    "sampler": "stratified",
+    "seed": 1729,
+    "source_manifest_sha256": "b3f0738a8e635f09930ae7aff8dfd368502ba73695c56fcedffe2a3f1d213049",
+    "source_snapshot_sha256": "57e2ba4422a35d386480c2bb4c7bcad49f3c29d33ea2ef42b6e10bc82cb28b99",
+    "split_sha256": "4aab958538041f019363a8ffcc5c5d15d030ebe408d869c17063bf9c3c566fa7",
+    "stage": "M4.16",
+    "temporal": {
+      "document_scope": "M4.6 train-only normalized-text representatives",
+      "features": [
+        "both_policy_days_available",
+        "exact_policy_start_day_match"
+      ],
+      "parser_pins": {
+        "contract": "document_rule_start_v1",
+        "date_parser_sha256": "6fccdecf951acdb64cff94c6854cd05d4e2fb5472e51428e407ffc99f6837c4e",
+        "insertion_fallback": false,
+        "module_sha256": "ca244b5f9033dbd48d528cf14b6ccf6df0f9055f6318bdd7a31c5d43545625a7",
+        "output": "unique explicitly stated rule-start day or unknown",
+        "validity_interval_inference": false
+      },
+      "query_scope": "unique explicit policy-day target only"
+    },
+    "temporal_coverage": {
+      "comparable_pair_occurrences": 596,
+      "matched_pair_occurrences": 187,
+      "queries_with_comparable_pairs": 37
+    },
+    "temporal_permutation": "joint within-query rows using SeedSequence([1729,query_id])",
+    "test_evaluated": false,
+    "train_gate_passed": false,
+    "validation_evaluated": false
+  }
+}
