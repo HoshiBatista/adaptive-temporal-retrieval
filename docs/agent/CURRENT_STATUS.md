@@ -266,11 +266,11 @@ Last verified: **2026-11-30**. Only executed work is recorded below. Earlier mil
   [+0.1271,+0.1699]**; Recall@100 0.4394→0.6519; queries without a positive in top100
   87/495 (Kiwi 208). One seed; transfer to unseen domains pending.
   See [report](../r2b_e5_finetune_report.md).
-- **R3 cross-encoder fine-tuning (queued, development only):** same pinned M3 mMARCO
-  MiniLM (1427fd65, checksums verified after download), listwise loss over 1 positive + 7
-  R2b-policy negatives, reranking the frozen R2b fine-tuned hybrid top100. Config
-  `r3_cross_encoder.json` frozen. Only CPU smoke runs executed (pipeline check). The full
-  MPS run is chained after R2b. See [protocol](../r3_cross_encoder_report.md).
+- **R3 cross-encoder fine-tuning (development, validation scored once):** epoch 2 selected
+  (internal dev 0.2228 vs fast 0.3174). Validation rerank nDCG@10 0.2052 vs fast 0.3407,
+  primary Δ −0.1355 [−0.1636,−0.1089]; vs zero-shot +0.0931. Record-pool version
+  selection 0.7882 (zero-shot 0.7305; R1 BM25 0.707), success@1 0.642. Mean deep latency
+  1,451 ms on M3 MPS. See [report](../r3_cross_encoder_report.md).
 - **R4 adaptive router (queued, development only):** `pre_deep_v2` features (M4 v1 + four
   R1 version-ambiguity features), balanced logistic router fitted on R3 internal-dev
   outcomes only, internal-dev-quantile budget thresholds, validation comparison against

@@ -1,8 +1,23 @@
 # R3 — In-domain listwise fine-tuning of the M3 cross-encoder (train only)
 
-**Status: protocol frozen before the full run; no full-run result yet.** The full MPS run
-starts automatically after R2b writes its summary. Only CPU smoke runs (3 steps on 20
-queries) have executed. They verify the pipeline and are not results.
+**Primary result is negative. The model is the strongest version selector so far.** On
+validation (495 queries / 462 groups, scored once), reranking the R2b fast top100 with the
+fine-tuned cross-encoder lowers nDCG@10 from **0.3407 to 0.2052**: Δ **−0.1355
+[−0.1636, −0.1089]**, with 81 gains, 238 regressions and 176 unchanged queries.
+Fine-tuning still helps relative to the zero-shot model (0.1121): +0.0931
+[+0.0673, +0.1195]. Inside each record's own ten versions, however, the fine-tuned model
+is the best version selector measured in the project: pool nDCG@10 **0.7882** against
+0.7305 zero-shot, Δ +0.0577 [+0.0410, +0.0742]. Success@1 is 0.642 versus 0.501. The R1
+validation references are 0.707 for BM25 and 0.720 for explicit-date overlap.
+
+**Interpretation.** The cross-encoder separates revisions of one document well. Reordering
+all 100 candidates, however, destroys the fast path's strong ordering *between*
+documents. This motivates applying it only inside near-duplicate version families
+(VAR/V3) and keeping the fast path's inter-family order.
+
+Selection: epoch 2 on internal dev (0.0990 → 0.2007 → **0.2228**; fast path 0.3174).
+Deep-path latency on Apple M3 MPS: mean **1,451 ms** per query for 100 pairs (p50 1,363,
+p95 2,327). Training took about 55 min per epoch (292 steps).
 
 ## Why this experiment
 
