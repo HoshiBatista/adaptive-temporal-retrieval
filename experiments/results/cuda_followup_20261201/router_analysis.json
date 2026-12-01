@@ -1,0 +1,153 @@
+{
+  "company_learned_minus_matched_density": {
+    "0.1": {
+      "delta": 0.0006307265237389921,
+      "interval_95": [
+        -0.0010490550290564724,
+        0.00265381606283901
+      ],
+      "matched_calls": 70
+    },
+    "0.25": {
+      "delta": -0.0007890307453591914,
+      "interval_95": [
+        -0.003165599667811006,
+        0.001466140032913103
+      ],
+      "matched_calls": 155
+    },
+    "0.5": {
+      "delta": 0.0006034209889710189,
+      "interval_95": [
+        -0.001870941490081957,
+        0.003169610747191368
+      ],
+      "matched_calls": 262
+    }
+  },
+  "cost_scope": "matched call counts, not equal realized GPU time",
+  "scope": "frozen Company-trained policies; cached analysis, no inference or tuning",
+  "stage": "FAMILY_ROUTER_ANALYSIS",
+  "transfer_primary": {
+    "law": {
+      "P5_family_router_random": {
+        "candidate": 0.2553723473553566,
+        "control": 0.25481793639441724,
+        "delta": 0.0005544109609393814,
+        "family_positive": false,
+        "gains_regressions_unchanged": [
+          80,
+          70,
+          2850
+        ],
+        "interval_0.9833": [
+          -0.00025666099207680203,
+          0.001437237876773239
+        ],
+        "interval_95": [
+          -0.0001214620211751768,
+          0.0012848579692145443
+        ]
+      },
+      "P6_family_router_density": {
+        "candidate": 0.2553723473553566,
+        "control": 0.25557857765303704,
+        "delta": -0.0002062302976804606,
+        "family_positive": false,
+        "gains_regressions_unchanged": [
+          23,
+          28,
+          2949
+        ],
+        "interval_0.9833": [
+          -0.0012081020681726493,
+          0.0008178473074217077
+        ],
+        "interval_95": [
+          -0.0010489140493263832,
+          0.0006285185710471104
+        ]
+      }
+    },
+    "terms_of_service": {
+      "P5_family_router_random": {
+        "candidate": 0.09252325948685552,
+        "control": 0.09245559946162606,
+        "delta": 6.766002522945413e-05,
+        "family_positive": false,
+        "gains_regressions_unchanged": [
+          84,
+          79,
+          2837
+        ],
+        "interval_0.9833": [
+          -0.0008369606253546834,
+          0.0008678404706605886
+        ],
+        "interval_95": [
+          -0.0006810612138543227,
+          0.0007008422667913515
+        ]
+      },
+      "P6_family_router_density": {
+        "candidate": 0.09252325948685552,
+        "control": 0.09243008131799005,
+        "delta": 9.31781688654429e-05,
+        "family_positive": false,
+        "gains_regressions_unchanged": [
+          21,
+          24,
+          2955
+        ],
+        "interval_0.9833": [
+          -0.0009766505703357954,
+          0.001693794812467441
+        ],
+        "interval_95": [
+          -0.0007978071248658599,
+          0.0014064830637697536
+        ]
+      }
+    },
+    "university": {
+      "P5_family_router_random": {
+        "candidate": 0.22766167668684473,
+        "control": 0.22732536197633157,
+        "delta": 0.0003363147105131272,
+        "family_positive": false,
+        "gains_regressions_unchanged": [
+          45,
+          74,
+          2881
+        ],
+        "interval_0.9833": [
+          -0.00037045305813216854,
+          0.0011512923134277312
+        ],
+        "interval_95": [
+          -0.0002668711753053977,
+          0.0009943470861343187
+        ]
+      },
+      "P6_family_router_density": {
+        "candidate": 0.22766167668684473,
+        "control": 0.22816778966555873,
+        "delta": -0.0005061129787139954,
+        "family_positive": false,
+        "gains_regressions_unchanged": [
+          7,
+          15,
+          2978
+        ],
+        "interval_0.9833": [
+          -0.0013667178243186727,
+          0.0003600750154491252
+        ],
+        "interval_95": [
+          -0.0011843840301089443,
+          0.0001940936579865788
+        ]
+      }
+    }
+  }
+}

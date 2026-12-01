@@ -1,0 +1,44 @@
+{
+  "finished_utc": "2026-12-01T11:09:33.618227+00:00",
+  "jobs": 11,
+  "new_company_test_inference": false,
+  "preregistered_commit": "b6529c76e956947a233c2bbfdc501f86a5089d84",
+  "public_aggregates_checked": [
+    "classic_router_company.json",
+    "family_router_company.json",
+    "request_latency.json",
+    "seed1729_var_ce.json",
+    "seed1730_r2b.json",
+    "seed1730_r3.json",
+    "seed1730_var_ce.json",
+    "seed1731_r2b.json",
+    "seed1731_r3.json",
+    "seed1731_var_ce.json",
+    "transfer.json",
+    "var_ce_company.json"
+  ],
+  "queue_status_sha256": "0b6a72a9683e49582a112b69780399fd4718f5bf0ccb5311f3d9c0c5613033ca",
+  "selected_checkpoint_sha256": {
+    "seed1730_r2b": "8a7b8b595fed9f0154a9293f1006e315cdd606b26aca67d772a9d022f8a22d3e",
+    "seed1730_r3": "4a428c0b7d60c3ec772a794eb93b506b1fa50e77aad70a487a9a9feaa68f813b",
+    "seed1731_r2b": "f4a673500c6e2ffef07a95f59dbe817f7201742624fbcb894930bf70d775e881",
+    "seed1731_r3": "5c0174190cf740845bd60affa44ff305f001804acd647f35ef039c8ccfffa344"
+  },
+  "source_snapshot_sha256": "47da5d66c1d446b062a3e95b1761f345040daaa099d5794859fdda64b6f446a2",
+  "stage": "CUDA_FOLLOWUP_VERIFIED",
+  "started_utc": "2026-12-01T08:25:00.071563+00:00",
+  "summary_sha256": {
+    "latency_analysis": "ad1229b158cddcabc15b88052e6e6d1d88d16a216e4fd965ec084bab9110a07d",
+    "request_latency": "081f7efffe898c03102081983c6531c1ae083ebd65759318901dadc09e336e37",
+    "robustness_analysis": "f1084d9702d06b10dd59a74ba2fa1283a6183f0813548a6e0426d238314b0191",
+    "router_analysis": "c827cf1afe0ecdf8ab0ca81bbcc93b993bf9f8042877c8884bbd4ddfd080cba4",
+    "seed1730_r2b": "a31f495688d8b580027e8d5f16d79b5be681210555248e246f19722449a718d1",
+    "seed1730_r3": "87cef9f1009360aa61b5588a9724f1224f54f5a6996b8bf967128f5e24e2d4a0",
+    "seed1730_var_ce": "84518dcec43575eae51935072fa9099eee85d24198a447c4a50578f775fc212c",
+    "seed1731_r2b": "d6ce67857b2e47dffab08c305d5db7f6d3e90bb0815e580912b0a5bc31e35fa4",
+    "seed1731_r3": "6b8a955df8fb98b9b5a988b8e17cecb7e887c38a1f4c0078f68f3628c3c2cd66",
+    "seed1731_var_ce": "0980cff88b9b4a9b8beb269e469865a5b3ad26e25714ea6e04cd808d1cba8e5a",
+    "transfer": "d169f421c533711330d67c005d804c5c0efb9e2392635a41f7bd43e9f41a5a39"
+  },
+  "wall_seconds": 9873.546664
+}
