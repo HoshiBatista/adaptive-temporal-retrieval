@@ -26,6 +26,7 @@ TRANSFER = "cuda_followup_20261201/transfer.json"
 POWER = "fc_power_v1.json"
 CAT = "category_slices_mac_v1/validation_r2b_ft_vs_zero_shot.json"
 R1 = "r1_error_decomposition_v1.json"
+SVC = "service_benchmark_v1.json"
 
 R2B_NDCG = ("results", "validation", "primary", "ndcg_at_10")
 R3_VS_FAST = ("validation", "primary")
@@ -56,6 +57,14 @@ def lat(method: str, stat: str = "p50_ms") -> Value:
 def abl(name: str, digits: int = 4) -> Value:
     path = tuple(name if part == "{}" else part for part in ABL_NDCG)
     return Value(ABL, path, digits, signed=True)
+
+
+def svc(mode: str) -> tuple[Value, Value, Value]:
+    return (
+        Value(SVC, ("load", mode, "p50_ms"), 0),
+        Value(SVC, ("load", mode, "p95_ms"), 0),
+        Value(SVC, ("load", mode, "requests_per_second"), 1),
+    )
 
 
 def p1(domain: str) -> Value:
@@ -209,6 +218,15 @@ CLAIMS = (
         "07_results.md",
         "| Несколько версий | 77 | 0,143 → 0,325 | +0,182 [+0,123; +0,242] | {} % |",
         (Value(CAT, ("slices", "multiple_versions", "relative_delta"), 0, signed=True, scale=100),),
+    ),
+    Claim(
+        "06_implementation.md",
+        "совпали с файлом кандидатов R2b в {} случаях из 495",
+        (Value(SVC, ("parity", "fast_top50_identical_to_r2b_candidates"), 0),),
+    ),
+    Claim("06_implementation.md", "| Быстрый путь | 1 | {} | {} | {} |", svc("fast@1")),
+    Claim(
+        "06_implementation.md", "| Быстрый путь + VAR-CE | 1 | {} | {} | {} |", svc("fast+var_ce@1")
     ),
     Claim(
         "04_diagnosis.md",

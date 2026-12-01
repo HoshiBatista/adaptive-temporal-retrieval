@@ -14,7 +14,7 @@ uv run --frozen temporalproof-audit --download                 # архив Time
 uv run --frozen temporalproof-prepare-split                    # групповое разбиение 2058/495/447
 uv run --frozen temporalproof-fetch-encoder                    # multilingual-e5-small по SHA-256
 uv run --frozen temporalproof-fetch-reranker                   # mMARCO MiniLM по SHA-256
-uv run --frozen pytest -q                                      # 575 тестов, CPU, без сети
+uv run --frozen pytest -q                                      # 612 тестов, CPU, без сети
 ```
 
 Этапы с обучением и кросс-энкодером запускаются с дополнительными зависимостями
@@ -50,6 +50,7 @@ uv run --frozen pytest -q                                      # 575 тесто�
 | VAR-M метаанализ | `var_meta` (`--output`) | — | `var_meta_v1.json` | `var_meta_report.md` |
 | CAT срезы по типам | `category_slices` | — | `category_slices_mac_v1/*.json` | `category_slices_report.md` |
 | FC-P мощность | `fc_power` (`--output`) | — | `fc_power_v1.json` | `fc_power_note.md` |
+| SVC сервис: совпадение и задержка | `experiments/service_benchmark.py` (`--output`) | — | `service_benchmark_v1.json` | `service.md` |
 | FC итоговое сравнение | `experiments/run_final_cuda.sh` → `final_cuda` | `cuda_20261201/final_cuda_fc.json` | `final_cuda_v1/*.json` (TBD) | `final_cuda_protocol.md`, `final_cuda_runbook_ru.md` |
 
 Проверка CUDA-результатов, перенесённых в репозиторий, по контрольным суммам:
@@ -59,7 +60,7 @@ uv run --frozen pytest -q                                      # 575 тесто�
 
 | Проверка | Команда | Что проверяет |
 |---|---|---|
-| Числа в тексте | `uv run --frozen python -m temporalproof.evaluation.thesis_numbers` | 20 ключевых чисел глав совпадают с агрегатами в `experiments/results/` |
+| Числа в тексте | `uv run --frozen python -m temporalproof.evaluation.thesis_numbers` | 23 ключевых числа глав совпадают с агрегатами в `experiments/results/` |
 | Список литературы | `uv run --frozen python -m temporalproof.evaluation.thesis_refs` | каждый источник процитирован, нумерация — в порядке первого упоминания |
 | Рисунки | `uv run --frozen python experiments/make_thesis_figures.py` | рисунки 6.1–6.6 строятся только из закоммиченных агрегатов |
 | Текст FC | `uv run --frozen python -m temporalproof.evaluation.fc_fill --output <новый файл>` | таблица и формулировки раздела 6.6 из сводок FC, правила чтения заданы до запуска |
