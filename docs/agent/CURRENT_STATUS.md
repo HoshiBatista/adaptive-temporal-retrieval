@@ -1,5 +1,18 @@
 # TemporalProof — verified project status and agent handoff
 
+### 2026-12-01 — Thesis polish, README, defense Q&A and deck (Mac, no inference)
+
+- Rewrote the CUDA-written thesis blocks (§6.2.1 results, §6.5 results, §6.9–6.11,
+  conclusion, Appendix A rows) for consistent typography and terminology. Fixed a factual
+  caption error (full CE is about 3×, not 2×, slower than the fast path). Added
+  `docs/thesis/00b_abbreviations.md` (GOST list of abbreviations).
+- Replaced the outdated README header with a measured results summary, figures,
+  reproduction steps and a repository map. The original specification is kept below a note.
+- Added `docs/thesis/defense_qa_ru.md` (17 likely committee questions with data-grounded
+  answers, including how to read each FC outcome).
+- Built a 16-slide defense deck as a private claude.ai artifact; the FC slide keeps `[__]`
+  placeholders until FC runs. 563 tests pass. Nothing is running.
+
 ### 2026-12-01 — E1 measured, thesis figures, FC power, references (Mac)
 
 - E1 idle run: `OMP_NUM_THREADS=1 uv run --frozen python -m
