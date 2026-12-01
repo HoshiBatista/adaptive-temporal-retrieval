@@ -33,6 +33,7 @@ from temporalproof.evaluation.metrics import ndcg_at_k, recall_at_k
 from temporalproof.retrieval.bm25 import Hit
 from temporalproof.retrieval.fusion import reciprocal_rank_fusion
 from temporalproof.retrieval.korean_bm25 import TOKENIZER_VERSION, KiwiTokenizer, TokenizedBM25
+from temporalproof.retrieval.portable_device import device_profile
 from temporalproof.routing.cross_validation import grouped_interval
 from temporalproof.training.contrastive import (
     FinetuneConfig,
@@ -116,7 +117,9 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("--archive", type=Path, default=DEFAULT_ARCHIVE)
     parser.add_argument("--split", type=Path, default=DEFAULT_SPLIT)
     parser.add_argument("--smoke", action="store_true", help="64 fit queries, 3 steps, 1 epoch")
-    parser.add_argument("--device", choices=("mps", "cpu"), help="smoke-only device override")
+    parser.add_argument(
+        "--device", choices=("mps", "cpu", "cuda"), help="smoke-only device override"
+    )
     args = parser.parse_args(argv)
     config = FinetuneConfig.model_validate_json(args.config.read_text())
     if args.device and not args.smoke:
@@ -329,6 +332,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     source = source_snapshot(Path.cwd())
     summary = {
         "stage": STAGE,
+        "device_profile": device_profile(torch, config.device),
         "smoke": args.smoke,
         "revision": REVISION,
         "archive_sha256": ARCHIVE_SHA256,
@@ -356,7 +360,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         "train_pad_multiple": TRAIN_PAD_MULTIPLE,
         "mps_cache_release": "after every optimizer step and every encoding pass",
         "timings": timings,
-        "timing_scope": "single process on the stated device; not reference hardware",
+        "timing_scope": "single process on the explicitly recorded device; not a service benchmark",
         "test_partition_analyzed": False,
         "primary_contrast": f"{PRIMARY[0]} minus {PRIMARY[1]} on validation",
         "results": results,

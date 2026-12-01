@@ -30,6 +30,7 @@ from temporalproof.evaluation.error_decomposition import char_trigrams
 from temporalproof.evaluation.metrics import ndcg_at_k
 from temporalproof.evaluation.rerank_finetune import pool_ndcg
 from temporalproof.evaluation.var_ce import families_to_score, family_rerank, fused_scores
+from temporalproof.retrieval.portable_device import device_profile
 from temporalproof.retrieval.version_families import families_from_pairs, pair_similarities
 from temporalproof.training.contrastive import internal_dev_groups, make_batches
 from temporalproof.training.listwise import train_epoch
@@ -68,7 +69,9 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("--archive", type=Path, default=DEFAULT_ARCHIVE)
     parser.add_argument("--split", type=Path, default=DEFAULT_SPLIT)
     parser.add_argument("--smoke", action="store_true", help="3 steps, 10 dev queries")
-    parser.add_argument("--device", choices=("mps", "cpu"), help="smoke-only device override")
+    parser.add_argument(
+        "--device", choices=("mps", "cpu", "cuda"), help="smoke-only device override"
+    )
     args = parser.parse_args(argv)
     config = VersionCeConfig.model_validate_json(args.config.read_text())
     if args.device and not args.smoke:
@@ -233,6 +236,7 @@ def main(argv: Sequence[str] | None = None) -> int:
 
     summary = {
         "stage": STAGE,
+        "device_profile": device_profile(torch, config.device),
         "smoke": args.smoke,
         "config": config.model_dump(),
         "config_file_sha256": sha256_file(args.config),

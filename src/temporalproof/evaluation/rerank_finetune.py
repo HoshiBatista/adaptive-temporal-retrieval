@@ -29,6 +29,7 @@ from temporalproof.evaluation.baseline import source_snapshot
 from temporalproof.evaluation.dense_finetune import contrast, metrics
 from temporalproof.evaluation.metrics import ndcg_at_k
 from temporalproof.retrieval.korean_bm25 import KiwiTokenizer, TokenizedBM25
+from temporalproof.retrieval.portable_device import device_profile
 from temporalproof.retrieval.reranker import MINILM
 from temporalproof.training.contrastive import (
     FinetuneConfig,
@@ -118,7 +119,9 @@ def main(argv: Sequence[str] | None = None) -> int:
         action="store_true",
         help="pipeline check: 64 fit queries, 3 steps, 1 epoch, 20 dev/validation queries",
     )
-    parser.add_argument("--device", choices=("mps", "cpu"), help="smoke-only device override")
+    parser.add_argument(
+        "--device", choices=("mps", "cpu", "cuda"), help="smoke-only device override"
+    )
     args = parser.parse_args(argv)
     config = RerankConfig.model_validate_json(args.config.read_text())
     if args.device and not args.smoke:
@@ -364,6 +367,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     source = source_snapshot(Path.cwd())
     summary = {
         "stage": STAGE,
+        "device_profile": device_profile(torch, config.device),
         "smoke": args.smoke,
         "revision": REVISION,
         "archive_sha256": ARCHIVE_SHA256,

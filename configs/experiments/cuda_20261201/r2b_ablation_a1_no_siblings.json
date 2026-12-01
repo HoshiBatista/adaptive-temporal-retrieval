@@ -1,0 +1,22 @@
+{
+  "seed": 1729,
+  "device": "cuda",
+  "max_epochs": 3,
+  "batch_size": 32,
+  "sibling_negatives": 0,
+  "rank_negatives": 7,
+  "negative_max_rank": 100,
+  "learning_rate": 2e-05,
+  "weight_decay": 0.01,
+  "warmup_fraction": 0.1,
+  "temperature": 0.05,
+  "query_max_length": 128,
+  "passage_train_max_length": 256,
+  "passage_inference_max_length": 512,
+  "inference_batch_size": 64,
+  "internal_dev_modulus": 10,
+  "rrf_offset": 60,
+  "candidate_depth": 300,
+  "stop_after_epoch": 1,
+  "alias_protection": true
+}

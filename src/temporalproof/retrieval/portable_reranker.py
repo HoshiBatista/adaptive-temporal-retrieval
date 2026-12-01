@@ -1,4 +1,4 @@
-"""Device-explicit cross-encoder for MPS/CPU inference and fine-tuning.
+"""Device-explicit cross-encoder for MPS/CPU/CUDA inference and fine-tuning.
 
 The CUDA-only `CrossEncoder` stays untouched for historical manifests. The tokenizer comes
 from the checksum-pinned base directory; weights come from the base or a checkpoint.
@@ -12,9 +12,8 @@ import numpy as np
 
 from temporalproof.data.source import sha256_file
 from temporalproof.data.timelyqa import DatasetError
+from temporalproof.retrieval.portable_device import prepare_device, release_device_cache
 from temporalproof.retrieval.reranker import MINILM, ModelSpec, verify_model
-
-DEVICES = ("mps", "cpu")
 
 
 class PortableCrossEncoder:
@@ -32,11 +31,7 @@ class PortableCrossEncoder:
         import torch
         from transformers import AutoModelForSequenceClassification, AutoTokenizer
 
-        if device not in DEVICES:
-            raise ValueError(f"device must be one of {DEVICES}")
-        if device == "mps" and not torch.backends.mps.is_available():
-            raise DatasetError("MPS unavailable; refusing an unreported CPU fallback")
-        torch.manual_seed(seed)
+        prepare_device(torch, device, seed)
         weights = weights or spec.directory
         self.torch, self.device = torch, device
         self.tokenizer = AutoTokenizer.from_pretrained(
@@ -116,8 +111,7 @@ class PortableCrossEncoder:
         return (np.concatenate(parts) if parts else np.empty(0, np.float32)), seconds
 
     def release_cache(self) -> None:
-        if self.device == "mps":
-            self.torch.mps.empty_cache()
+        release_device_cache(self.torch, self.device)
 
     def save(self, directory: Path) -> str:
         directory.mkdir(parents=True, exist_ok=False)

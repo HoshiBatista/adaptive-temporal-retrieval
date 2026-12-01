@@ -1,4 +1,4 @@
-"""Device-explicit E5 bi-encoder for MPS/CPU inference and fine-tuning.
+"""Device-explicit E5 bi-encoder for MPS/CPU/CUDA inference and fine-tuning.
 
 The CUDA-only `E5Encoder` stays untouched for historical manifests. The tokenizer always
 comes from the checksum-pinned base directory; model weights come from the base or a
@@ -11,10 +11,9 @@ from pathlib import Path
 import numpy as np
 
 from temporalproof.data.source import sha256_file
-from temporalproof.data.timelyqa import DatasetError
 from temporalproof.retrieval.encoder import DEFAULT_MODEL, verify_model
+from temporalproof.retrieval.portable_device import prepare_device, release_device_cache
 
-DEVICES = ("mps", "cpu")
 DIMENSION = 384
 
 
@@ -33,11 +32,7 @@ class PortableE5:
         import torch
         from transformers import AutoModel, AutoTokenizer
 
-        if device not in DEVICES:
-            raise ValueError(f"device must be one of {DEVICES}")
-        if device == "mps" and not torch.backends.mps.is_available():
-            raise DatasetError("MPS unavailable; refusing an unreported CPU fallback")
-        torch.manual_seed(seed)
+        prepare_device(torch, device, seed)
         self.torch, self.device = torch, device
         self.tokenizer = AutoTokenizer.from_pretrained(
             base, local_files_only=True, trust_remote_code=False, use_fast=True
@@ -122,8 +117,7 @@ class PortableE5:
         return output
 
     def release_cache(self) -> None:
-        if self.device == "mps":
-            self.torch.mps.empty_cache()
+        release_device_cache(self.torch, self.device)
 
     def save(self, directory: Path) -> str:
         directory.mkdir(parents=True, exist_ok=False)
