@@ -1,5 +1,20 @@
 # TemporalProof — verified project status and agent handoff
 
+### 2026-12-01 — Demo service, stage 1 (FastAPI + React + Docker)
+
+- `src/temporalproof/service/` (engine, loader, settings, schemas, research, api) and the
+  `service` extra (fastapi==0.165.0, uvicorn==0.54.0, already in the lock; `uv lock --offline`).
+  CLI: `temporalproof-serve`. 22 service tests on fakes and one on real `TokenizedBM25`.
+- Real-data smoke on Mac (MPS, `artifacts/r2b/full_v3`, `artifacts/r3/full_v1`): ready in
+  124 s; 2,553 non-test queries; fast + VAR-CE stages 3 / 7 / 3 / 22 / 159 ms (CE, 17 pairs).
+  The smoke found and fixed a loader bug (BM25 backends need `Document`).
+- `web/` React client (search page, family diff dialog, research page), `docker/api.Dockerfile`,
+  `web/Dockerfile`, `web/nginx.conf`, `compose.yaml`, `.dockerignore`; `docker compose config`
+  passes. ADR-025, `docs/service.md`.
+- **Not run (user chose code only, no downloads):** `npm install`, `npm run build`,
+  `vitest`, `docker compose build/up`. No `package-lock.json` yet.
+- `uv run --frozen pytest -q`: 597 passed, 5 skipped; ruff clean.
+
 ### 2026-12-01 — FC text generator, thesis number/citation checks, Appendix B (Mac, no inference)
 
 - `evaluation/fc_fill.py` (+5 tests): renders §6.6 table, abstract/conclusion/appendix/slide

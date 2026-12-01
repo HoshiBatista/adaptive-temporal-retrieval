@@ -483,3 +483,22 @@ Fixed final neural epochs avoid selecting on a score fold. Code and CPU tests en
 partition coverage, label access and predictions-before-metrics. Historical train
 exposure is explicit; this is procedural isolation, not a fresh final test. See
 `../router_nested_protocol.md`. No change to historical R2b/R3 runners or product APIs.
+
+### ADR-025: Local demo service (FastAPI + React) over the frozen research pipeline
+Date: 2026-12-01
+Status: ACCEPTED for a local demonstration; no throughput, latency SLO or production claim
+
+Context: the user asked for a web service; the research milestones it depends on (R2b, R3,
+VAR-CE, transfer) are measured. Decision:
+- `temporalproof.service` with FastAPI (already locked via mlflow; pinned in a `service`
+  extra) and the research ranking functions reused unchanged; a test asserts equality with
+  `var_components.component_rankings`;
+- no database in this stage (read-only benchmark corpus); a single uvicorn worker with an
+  inference lock;
+- React 19 + TypeScript + Vite + Tailwind v4 + Radix primitives, served by unprivileged nginx;
+- Docker Compose with data, models and checkpoints mounted read-only, since TimelyRAG
+  redistribution terms are unresolved; nothing from data/, models/ or artifacts/ is baked in;
+- Company test-partition queries are never indexed.
+Consequences / reversal: the second stage (user documents, revisions, as-of search,
+`review_required`) adds persistence with migrations behind the same engine interface. The
+service can be removed without touching research code. See `../service.md`.

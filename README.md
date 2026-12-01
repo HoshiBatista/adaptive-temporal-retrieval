@@ -59,12 +59,24 @@ Every experiment is a module under `src/temporalproof/evaluation/` with a commit
 [CURRENT_STATUS](docs/agent/CURRENT_STATUS.md). Aggregate results (no benchmark text) are in
 `experiments/results/`, and thesis figures are rebuilt by `experiments/make_thesis_figures.py`.
 
+## Demo service
+
+A local web demo of the thesis pipeline: FastAPI over the frozen models and a React client.
+It compares the fast path, VAR-CE, global fusion and full CE, and shows version families
+with revision diffs. Data and models are mounted read-only. Details and verified numbers:
+[docs/service.md](docs/service.md).
+
+```bash
+docker compose up --build    # http://localhost:8080, API docs at http://localhost:8000/docs
+```
+
 ## Repository map
 
 | Path | Contents |
 |---|---|
 | `src/temporalproof/` | data adapters, retrieval (BM25, E5, CE, families), training, routing, evaluation |
 | `rust/bm25/` | bit-exact Rust BM25 (PyO3), optional `rust` extra |
+| `src/temporalproof/service/`, `web/` | demo API (FastAPI) and web client (React, Vite, Tailwind) |
 | `docs/thesis/` | thesis text (Russian), figures and bibliography |
 | `docs/*_report.md` | one report per experiment, with protocol, results and limitations |
 | `docs/agent/` | status, roadmap, protocols and agent instructions |
