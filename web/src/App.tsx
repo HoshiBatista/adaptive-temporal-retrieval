@@ -1,14 +1,30 @@
 import { useQuery } from "@tanstack/react-query";
 import { Loader2, Moon, Sun, TriangleAlert } from "lucide-react";
+import { type ReactNode, useEffect, useState } from "react";
 
+import { ResearchPage } from "@/components/ResearchPage";
 import { SearchPage } from "@/components/SearchPage";
 import { Button } from "@/components/ui/button";
 import { Card, TipProvider } from "@/components/ui/primitives";
 import { useTheme } from "@/hooks/useTheme";
 import { api } from "@/lib/api";
+import { cn } from "@/lib/utils";
+
+type Page = "search" | "research";
+const PAGES: [Page, string][] = [
+  ["search", "Поиск"],
+  ["research", "Исследование"],
+];
+const fromHash = (): Page => (window.location.hash === "#research" ? "research" : "search");
 
 export function App() {
   const { theme, toggle } = useTheme();
+  const [page, setPage] = useState<Page>(fromHash);
+  useEffect(() => {
+    const sync = () => setPage(fromHash());
+    window.addEventListener("hashchange", sync);
+    return () => window.removeEventListener("hashchange", sync);
+  }, []);
   const health = useQuery({
     queryKey: ["health"],
     queryFn: api.health,
@@ -25,6 +41,21 @@ export function App() {
             T
           </span>
           <span className="font-display text-lg font-semibold tracking-tight">TemporalProof</span>
+          <nav className="ml-4 flex gap-1" aria-label="Разделы">
+            {PAGES.map(([key, label]) => (
+              <a
+                key={key}
+                href={`#${key}`}
+                aria-current={page === key ? "page" : undefined}
+                className={cn(
+                  "rounded-lg px-3 py-1.5 text-sm font-medium transition",
+                  page === key ? "bg-paper-2 text-ink" : "text-ink-soft hover:text-ink",
+                )}
+              >
+                {label}
+              </a>
+            ))}
+          </nav>
           <span className="ml-3 hidden items-center gap-1.5 text-xs text-ink-soft sm:inline-flex">
             <span className={ready ? "size-2 rounded-full bg-good" : "size-2 animate-pulse rounded-full bg-change"} />
             {ready ? Object.values(health.data?.models ?? {}).join(" · ") : health.data?.stage ?? "подключение"}
@@ -35,7 +66,9 @@ export function App() {
         </div>
       </header>
       <main>
-        {health.data?.status === "failed" ? (
+        {page === "research" ? (
+          <ResearchPage />
+        ) : health.data?.status === "failed" ? (
           <Gate icon={<TriangleAlert className="size-6 text-change" />} title="Модели не загрузились">
             {health.data.stage}
           </Gate>
@@ -54,7 +87,7 @@ export function App() {
   );
 }
 
-function Gate({ icon, title, children }: { icon: React.ReactNode; title: string; children: React.ReactNode }) {
+function Gate({ icon, title, children }: { icon: ReactNode; title: string; children: ReactNode }) {
   return (
     <div className="mx-auto grid min-h-[70vh] max-w-md place-items-center px-4">
       <Card className="w-full p-8 text-center">
