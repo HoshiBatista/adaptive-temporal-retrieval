@@ -1,0 +1,86 @@
+{
+  "stage": "SVC",
+  "environment": {
+    "machine": "macOS-26.5.1-arm64-arm-64bit",
+    "processor": "arm",
+    "device": "mps",
+    "torch": "2.10.0",
+    "models": {
+      "lexical": "Kiwi BM25 (Rust)",
+      "encoder": "multilingual-e5-small + R2b (3d8be58ff7fe)",
+      "reranker": "mMARCO MiniLM + R3 (8afe24c84f66)"
+    },
+    "server": "uvicorn, 1 worker, inference serialised by a lock; client on the same host",
+    "ready_seconds_with_cached_vectors": 25.431236028671265
+  },
+  "parity": {
+    "queries": 495,
+    "fast_top50_identical_to_r2b_candidates": 493,
+    "ndcg_at_10_identical_per_query": {
+      "fast": 495,
+      "var_ce": 495
+    },
+    "mean_ndcg_at_10": {
+      "fast": 0.34066420476933534,
+      "var_ce": 0.3461157493680457
+    },
+    "reference_mean_ndcg_at_10": {
+      "fast": 0.34066420476933534,
+      "var_ce": 0.3461157493680457
+    },
+    "reference": "experiments/results/var_ce_validation_v2.json (CE on CPU)",
+    "client_latency": {
+      "n": 495,
+      "mean_ms": 199.3448306545388,
+      "p50_ms": 179.14600000040082,
+      "p95_ms": 363.408124999296,
+      "max_ms": 692.5936659999934
+    },
+    "server_stage_mean_ms": {
+      "lexical": 3.4303636363636363,
+      "query_encoding": 16.221151515151515,
+      "dense_and_fusion": 3.4091313131313132,
+      "version_families": 22.990525252525252,
+      "cross_encoder": 150.63024242424243
+    }
+  },
+  "load": {
+    "fast@1": {
+      "n": 150,
+      "mean_ms": 41.87208722665673,
+      "p50_ms": 41.56029200021294,
+      "p95_ms": 47.39629200048512,
+      "max_ms": 50.231999999596155,
+      "concurrency": 1,
+      "requests_per_second": 23.859554390272447
+    },
+    "fast@4": {
+      "n": 150,
+      "mean_ms": 165.66360527334837,
+      "p50_ms": 165.19424999933108,
+      "p95_ms": 175.00762500003475,
+      "max_ms": 270.9287090001453,
+      "concurrency": 4,
+      "requests_per_second": 23.89562883296292
+    },
+    "fast+var_ce@1": {
+      "n": 150,
+      "mean_ms": 173.7329008533258,
+      "p50_ms": 159.85879199979536,
+      "p95_ms": 317.55045800036896,
+      "max_ms": 407.69875000023603,
+      "concurrency": 1,
+      "requests_per_second": 5.754224691828863
+    },
+    "fast+var_ce@4": {
+      "n": 150,
+      "mean_ms": 680.6036905333289,
+      "p50_ms": 675.237541999195,
+      "p95_ms": 934.8475410006358,
+      "max_ms": 1094.7878329998275,
+      "concurrency": 4,
+      "requests_per_second": 5.808914461540777
+    }
+  },
+  "note": "single local host; not an SLO; validation queries only, no test data"
+}

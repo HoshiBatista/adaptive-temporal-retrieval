@@ -154,6 +154,29 @@ Environment variables:
 - `TP_DB_URL` (default `sqlite:///artifacts/kb/kb.sqlite3`; `none` disables `/api/kb`);
 - `TP_R2B_RUN` and `TP_R3_RUN`; the value `none` disables that stage.
 
+## Parity and latency over HTTP (`experiments/service_benchmark.py`, `service_benchmark_v1.json`)
+
+The benchmark sent all 495 Company validation queries to the running server (MPS, local
+checkpoints `full_v3` / `full_v1`, Rust BM25).
+
+**Parity with the research runs:**
+- **per-query nDCG@10 identical for all 495 queries** for both fast and VAR-CE; means
+  0.3407 / 0.3461, equal to `var_ce_validation_v2.json`;
+- the fast top-50 is identical to the R2b candidate file in 493/495 queries. The other two
+  differ in near-tie order below rank 10, which does not affect nDCG@10.
+
+**Latency.** Client on the same host, 150 queries, single worker with serialised inference:
+
+| Mode | Concurrency | p50 ms | p95 ms | req/s |
+|---|---:|---:|---:|---:|
+| fast | 1 | 42 | 47 | 23.9 |
+| fast | 4 | 165 | 175 | 23.9 |
+| fast + VAR-CE | 1 | 160 | 318 | 5.8 |
+| fast + VAR-CE | 4 | 675 | 935 | 5.8 |
+
+Throughput does not grow with concurrency because inference is serialised. These are
+single-laptop numbers, not an SLO. Ready time with cached corpus vectors: 25 s.
+
 ## Verified so far (2026-12-01, Mac M3, MPS, local checkpoints)
 
 - `pytest`: the service engine and API contract tests run on fakes, without models.
@@ -164,4 +187,4 @@ Environment variables:
   - fast + VAR-CE stages: BM25 (Rust) 3 ms, query encoding 7 ms, dense + RRF 3 ms,
     families 22 ms, CE 159 ms for 17 pairs. Full CE took 1.4 s for 100 pairs on MPS.
 - **Not yet run:** `npm install` / `npm run build` / `vitest`, `docker compose build`, and the
-  container on CPU. The web client has no `package-lock.json` until the first install.
+  container on CPU (the numbers above are MPS outside Docker). The web client has no `package-lock.json` until the first install.
