@@ -161,6 +161,10 @@ The 2026-12-01 CUDA training queue is complete: R2b hybrid validation nDCG
 **0.345107**, full CE **0.214872** (regression), VCE pool gains with lower
 alpha0.25 VAR development quality, and all A0–A4 ablations. These are separate
 CUDA reconstructions; see the [verified results](docs/cuda_pending_runs_20261201.md).
+VCE-A1 matched four negative policies on identical training-positive support.
+Date-only edits hurt the alpha0.25 internal-dev retrieval endpoint versus real
+siblings; duration-only/mixed contrasts are inconclusive after correction.
+No new VCE is adopted. See the [ablation report](docs/vce_negative_ablation_report.md).
 API and product UI remain planned.
 See the [M2 report](docs/m2_retrieval_report.md) for all results and regressions.
 See the [M1 report](docs/m1_bm25_report.md), [data card](docs/dataset_card.md),

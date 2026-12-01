@@ -1,0 +1,39 @@
+{
+  "comparisons": {
+    "date_only": {
+      "declared_2000_interval": [
+        -0.01076217598695227,
+        -0.00018705424730293562
+      ],
+      "sensitivity_20000_interval": [
+        -0.01044199154610975,
+        -0.00024768818946010383
+      ]
+    },
+    "duration_only": {
+      "declared_2000_interval": [
+        -0.020623425029381977,
+        0.0025726694818442204
+      ],
+      "sensitivity_20000_interval": [
+        -0.020538292174792177,
+        0.0024880471533841424
+      ]
+    },
+    "mixed": {
+      "declared_2000_interval": [
+        -0.0034908250548400417,
+        0.0001540259760561146
+      ],
+      "sensitivity_20000_interval": [
+        -0.0036226766673742856,
+        0.00011137157736482476
+      ]
+    }
+  },
+  "level": 0.9833333333333333,
+  "samples": 20000,
+  "scope": "post-hoc bootstrap-draw sensitivity, not new model evaluation or primary selection",
+  "seed": 1729,
+  "source_summary_sha256": "e0b8cb09b049e9d6c61e23c15536c670b4d8c5e193cd2a7109695ad8de719478"
+}

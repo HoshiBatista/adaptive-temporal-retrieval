@@ -4,6 +4,14 @@ Last verified: **2026-12-01**. Only executed work is recorded below. Earlier mil
 
 ## Current state
 
+- **VCE-A1 matched-support negative ablation:**4 sequential CUDA trainings,
+  identical1318 positives/717 fit queries, width4 and83 steps each. Evaluated
+  190 internal-dev queries/184 groups. Date-only minus real-sibling VAR-alpha0.25
+  delta−0.004675,98.3333% interval[−0.010762,−0.000187]. Duration/mixed
+  primary intervals include zero. All new arms trail frozen R3 in point mean;
+  none adopted.20000-draw post-hoc sensitivity preserves decisions. All four
+  weights/budgets/IDs verified;477 tests pass/1 Rust skip. See [report](../vce_negative_ablation_report.md).
+
 - **VCE-D1 paired GPU diagnosis:**190 internal-dev training queries/184 groups;
   original means reproduced exactly. VCE-minus-R3 VAR-alpha0.25 delta−0.010507,
   interval[−0.017958,−0.003518]. Pool gain+0.011248 interval crosses zero.
@@ -1646,9 +1654,9 @@ Last verified: **2026-12-01**. Only executed work is recorded below. Earlier mil
 
 ## Recommended next task
 
-Predeclare a train-only VCE negative-policy ablation isolating real siblings,
-date shifts and duration shifts. Preserve the same R3 CUDA initialization,
-R2b candidates/families and alpha0.25 retrieval endpoint. Select no model on
-validation/test outcomes. VCE-D1 did not establish the local-pool gain and
-confirmed an internal-dev retrieval loss. T1/F1 remain paused until combined
-pre-registration; E1 CPU timing remains pending.
+Reproduce the original frozen R3-based VAR-CE alpha0.25 validation comparison
+on CUDA using the reconstructed R2b/R3 checkpoints, without selecting a new
+VCE or alpha from these results. Preserve original Mac results and report
+hardware/candidate differences. Then freeze the combined held-out evaluation
+before T1/F1. Synthetic VCE is not adopted; historical test447 exposure remains
+explicit. E1 CPU timing remains pending on an idle machine.

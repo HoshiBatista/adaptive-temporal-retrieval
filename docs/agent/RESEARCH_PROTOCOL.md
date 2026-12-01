@@ -535,3 +535,20 @@ counts explicitly post-hoc and do not call source records gold version chains.
 No model training, validation or transfer/test inference occurs. New negative-
 policy experiments require a separate train-only declaration.
 See [report](../vce_diagnostic_report.md).
+
+## VCE-A1 matched-support negative-policy study
+
+Fix common positive support and negative count before training:1318 positives,
+717 fit queries, four policies, three negatives each, one epoch/83 steps from
+the same CUDA R3 state. Calendar edits and duration-pattern edits remain weak
+synthetic negatives, never new temporal gold labels. Exclude real-text aliases;
+preserve legacy generators and all original datasets. Group selection and
+training use fit labels only. Save predictions before per-arm development metrics.
+
+Three primary alpha0.25 VAR nDCG contrasts use Bonferroni98.3333% intervals.
+Only date-only versus real-only is negative at that threshold. Duration/mixed
+are inconclusive; secondary pool effects do not change primary decisions.
+Keep the20000-draw sensitivity separate and explicitly post-hoc. No new VCE
+checkpoint is adopted. The matched support/width differs from legacy VCE and
+cannot establish its full causal failure mechanism. No held-out inference.
+See [protocol](../vce_negative_ablation_protocol.md) and [report](../vce_negative_ablation_report.md).
