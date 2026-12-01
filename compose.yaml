@@ -1,0 +1,37 @@
+# Local demo: `docker compose up --build`, then open http://localhost:8080.
+# Data, models and checkpoints stay on the host and are mounted read-only; nothing from
+# data/, models/ or artifacts/ is copied into an image (see docs/service.md).
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: docker/api.Dockerfile
+    environment:
+      TP_DOMAINS: ${TP_DOMAINS:-company_policies}
+      TP_DEVICE: cpu
+    volumes:
+      - ./data:/app/data:ro
+      - ./models:/app/models:ro
+      - ./artifacts/r2b/full_v3:/app/artifacts/r2b/full_v3:ro
+      - ./artifacts/r3/full_v1:/app/artifacts/r3/full_v1:ro
+      # corpus vectors survive restarts; the first start encodes the corpus once
+      - ./artifacts/service_cache:/app/artifacts/service_cache
+    ports:
+      - "127.0.0.1:8000:8000"  # OpenAPI docs at /docs; loopback only
+    read_only: true
+    tmpfs: [/tmp]
+    security_opt: [no-new-privileges:true]
+    restart: unless-stopped
+
+  web:
+    build: ./web
+    depends_on:
+      api:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8080:8080"
+    read_only: true
+    tmpfs: [/tmp]
+    security_opt: [no-new-privileges:true]
+    restart: unless-stopped
