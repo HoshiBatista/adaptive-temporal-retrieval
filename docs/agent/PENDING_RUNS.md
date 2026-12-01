@@ -1,5 +1,13 @@
 # Pending runs — what still has to be executed
 
+## Current (2026-12-01, evening)
+
+1. **CUDA machine:** follow `docs/final_cuda_runbook_ru.md`: category slices for CUDA
+   per-query files (CPU), FC GPU smoke, then `bash experiments/run_final_cuda.sh`
+   (transfer×3 → validation → test447 once, under 1 h). Push the aggregates.
+2. **Idle CPU:** E1 Rust latency benchmark (section 3 below).
+Everything else below is historical.
+
 State on 2026-11-30 at 23:40: **nothing is running.** The night queue was stopped at the
 user's request after the A0 ablation control finished. Run the jobs below one at a time
 on MPS (16 GB unified memory fits a single training job). Each command writes to a new

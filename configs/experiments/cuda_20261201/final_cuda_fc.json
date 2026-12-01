@@ -1,0 +1,14 @@
+{
+  "seed": 1729,
+  "device": "cuda",
+  "r2b_run": "artifacts/cuda_20261201/r2b_full_v1",
+  "r3_run": "artifacts/cuda_20261201/r3_full_v1",
+  "alpha": 0.25,
+  "tau": 0.5,
+  "head_depth": 100,
+  "touch_top": 10,
+  "min_family_size": 2,
+  "bootstrap_samples": 2000,
+  "family_alpha": 0.05,
+  "family_size": 3
+}
