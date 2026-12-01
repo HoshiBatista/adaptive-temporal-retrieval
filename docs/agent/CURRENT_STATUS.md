@@ -1,5 +1,24 @@
 # TemporalProof — verified project status and agent handoff
 
+### 2026-12-01 — VAR meta-analysis, category slices, FC prepared (Mac, no inference)
+
+- VAR-M (`evaluation/var_meta.py`, committed aggregates only): pooled VAR-CE over the three
+  independent transfer domains +0.0022 [+0.0012,+0.0031], I² ≈ 1%, 284/148 changed queries.
+  Post hoc summary; seeds summarized descriptively, not pooled. Report `docs/var_meta_report.md`.
+- CAT (`evaluation/category_slices.py`): Mac validation slices; R2b significant in all six
+  canonical question types, largest relative gain on multiple-versions (+127%). VAR-CE
+  positive in all six, none significant alone. Report `docs/category_slices_report.md`.
+  Transfer/CUDA slices need CUDA-only per-query files (runbook step 1).
+- FC prepared, **not run**: `evaluation/final_cuda.py`, config
+  `configs/experiments/cuda_20261201/final_cuda_fc.json`, protocol `docs/final_cuda_protocol.md`
+  (supersedes the never-run Mac `final_test_protocol.md`), launcher
+  `experiments/run_final_cuda.sh` (refuses dirty/unpushed trees; test last with
+  `--confirm-single-use`), Russian runbook `docs/final_cuda_runbook_ru.md`. CPU smoke on a
+  validation subset passed; fast/zero-shot rankings match the old final_test runner.
+- Thesis: VAR-CE claim corrected for the CUDA non-replication; new §4.8, §6.12, §6.13; §6.6
+  rewritten for FC; abstract, conclusion, limitations and Appendix A updated.
+  561 tests pass, Ruff clean. Nothing is running.
+
 ### 2026-12-01 — N1 completed; primary routing advantage unestablished
 
 - All9 jobs finished13:34:24–15:30:38 UTC (16:34–18:30 Moscow),1h56m14s;
