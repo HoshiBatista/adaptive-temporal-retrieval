@@ -14,9 +14,13 @@
 > This README specifies what we intend to build, how we will evaluate it, and what we will consider a successful research result. No benchmark scores, performance improvements, model quality claims, or production-readiness guarantees are asserted before the corresponding experiments have been completed.
 
 The [CUDA VAR validation replication](docs/var_ce_cuda_validation_report.md) is
-inconclusive. The [frozen follow-up protocol](docs/combined_cuda_protocol.md) specifies
-ordered transfer, router comparisons, seed robustness and complete request timing;
-preparation does not establish those results.
+inconclusive on Company validation. The frozen CUDA follow-up is now complete:
+[transfer](docs/cuda_followup_transfer_report.md), [three procedure seeds](docs/cuda_followup_seed_report.md)
+and [complete request timing](docs/cuda_followup_latency_report.md). FT hybrid improves
+on all three transfer domains; fixed VAR has a small confirmed gain on two. Learned
+family routing superiority remains unestablished. No new test447 evaluation. A subsequent [train-only error analysis](docs/var_train_error_report.md)
+and [fixed-logit component ablation](docs/var_component_ablation_report.md) isolate
+family constraints and CE signal; they do not establish learned routing superiority.
 
 ### Available now: retrieval baselines and M4 experiments
 

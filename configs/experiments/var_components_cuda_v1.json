@@ -1,0 +1,49 @@
+{
+  "alpha": 0.25,
+  "batch_size": 64,
+  "bootstrap_samples": 5000,
+  "device": "cuda",
+  "expected_queries": 190,
+  "family_depth": 100,
+  "internal_dev_modulus": 10,
+  "min_family_size": 2,
+  "no_fit": true,
+  "pair_max_length": 384,
+  "partition": "internal_dev_train",
+  "paths": {
+    "candidates": "artifacts/cuda_20261201/r2b_full_v1/candidates_e5_ft_hybrid.jsonl",
+    "features": "artifacts/cuda_20261201/r4_full_v1/per_query.jsonl",
+    "r2b_summary": "artifacts/cuda_20261201/r2b_full_v1/summary.json",
+    "r3_summary": "artifacts/cuda_20261201/r3_full_v1/summary.json",
+    "reference_predictions": "artifacts/cuda_20261201/vce_diagnostic_v1/predictions.jsonl"
+  },
+  "primary_contrasts": {
+    "ce_signal": [
+      "family_fused",
+      "shuffled_family_fused"
+    ],
+    "family_constraint": [
+      "family_ce",
+      "global_ce"
+    ],
+    "fusion": [
+      "family_fused",
+      "family_ce"
+    ]
+  },
+  "provenance": "retrospective exploratory train internal-dev; reused for model selection, no method adoption",
+  "r3_weights": "artifacts/cuda_20261201/r3_full_v1/checkpoint_epoch2",
+  "r3_weights_sha256": "c8f22b72b41bdbe902f4a8606a7af636f44c9aea3db49c6fbc8d20c17e598afd",
+  "seed": 1729,
+  "sha256": {
+    "candidates": "ae226b9aa7f0b51501d7dd8811e165264fbc4074f1b74a197224366cb19e2442",
+    "features": "5db69c1fadee490e46a7653c86704131166d9db1d7a111e6281bc53da7a2befe",
+    "r2b_summary": "0b2a6e22fb8a6c65231e07c8eacc1da092c5a7be72d69909581a1d2776db596e",
+    "r3_summary": "9537803b27b6588172cbff119ac74d97b34595564a873cda5a169469d187a423",
+    "reference_predictions": "53f879496aaa143bac42bb79b91eba08abe09dbf7125b244c959728709844bf2"
+  },
+  "shuffle_replicates": 50,
+  "tau": 0.5,
+  "touch_top": 10,
+  "validation_transfer_test_scored": false
+}

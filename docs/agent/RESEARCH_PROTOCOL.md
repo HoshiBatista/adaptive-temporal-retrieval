@@ -564,3 +564,16 @@ each predeclared comparison family, not global across all hypotheses. Procedure 
 also alter internal-dev/mining; do not claim optimization-only variance. Full request
 latency runs last at concurrency1 with true selective CE skipping. New F1 remains paused;
 historical M4.26 test447 outcomes cannot be treated as unseen.
+
+
+### Retrospective VAR component diagnosis, 2026-12-01
+
+`../var_components_protocol.md` uses only reused Company train internal-dev190.
+Full-head CE logits are held constant across family/global/pure/fused controls;
+50 fixed within-family shuffles form a finite Monte Carlo negative control.
+The three exploratory contrasts have grouped95%/Bonferroni98.3333% intervals;
+none establishes fresh generalization. Gold-derived opportunity slices (candidate
+coverage, mixed judgments) may only diagnose errors, never enter online routing.
+Global fusion's higher train point mean is not a new selected deployment method.
+No new validation/transfer/test inference or model training. Secondary recall is
+computed by CPU replay from saved predictions, with unchanged top100 membership.

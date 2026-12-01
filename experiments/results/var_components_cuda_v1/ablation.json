@@ -1,0 +1,171 @@
+{
+  "cpu_replayed": true,
+  "exporter_sha256": "83ab9c85e432aeb3f7e508dab9b04aa783b2935d94f7e06010df5d473d04e6aa",
+  "per_query_sha256": "392260f21b62e5a8c4db244055895cca2b12fdd91abb22269f61f79944617b27",
+  "plan_sha256": "70fe764986890bf2750a6ecd08bbfe40dfca21440556bed9b3580744fe9f471b",
+  "predictions_sha256": "42273dac420602428a9b8855bc08161950147fed38c79476298022e96ee0a34b",
+  "secondary_recall": {
+    "all_arms_top100_membership_identical": true,
+    "definition": "binary published positives; nonjudged relevance is unknown",
+    "recall_at_100": 0.6090350877192983,
+    "recall_at_10_means": {
+      "family_ce": 0.40324561403508774,
+      "family_fast_only": 0.39798245614035094,
+      "family_fused": 0.4006140350877193,
+      "fast": 0.39798245614035094,
+      "global_ce": 0.28859649122807013,
+      "global_fused": 0.4229824561403509,
+      "independent_family_fused": 0.4006140350877193,
+      "shuffled_family_fused": 0.39246491228070174
+    },
+    "recall_at_300": 0.736578947368421,
+    "scope": "secondary CPU analysis of saved training predictions, no added inference"
+  },
+  "source_summary_sha256": "acc5580b7506350f7a699c623f2dd5aacdec430dd8b4c12c2ec1eee6ddb019e4",
+  "summary": {
+    "config": {
+      "alpha": 0.25,
+      "batch_size": 64,
+      "bootstrap_samples": 5000,
+      "device": "cuda",
+      "expected_queries": 190,
+      "family_depth": 100,
+      "internal_dev_modulus": 10,
+      "min_family_size": 2,
+      "no_fit": true,
+      "pair_max_length": 384,
+      "partition": "internal_dev_train",
+      "paths": {
+        "candidates": "artifacts/cuda_20261201/r2b_full_v1/candidates_e5_ft_hybrid.jsonl",
+        "features": "artifacts/cuda_20261201/r4_full_v1/per_query.jsonl",
+        "r2b_summary": "artifacts/cuda_20261201/r2b_full_v1/summary.json",
+        "r3_summary": "artifacts/cuda_20261201/r3_full_v1/summary.json",
+        "reference_predictions": "artifacts/cuda_20261201/vce_diagnostic_v1/predictions.jsonl"
+      },
+      "primary_contrasts": {
+        "ce_signal": [
+          "family_fused",
+          "shuffled_family_fused"
+        ],
+        "family_constraint": [
+          "family_ce",
+          "global_ce"
+        ],
+        "fusion": [
+          "family_fused",
+          "family_ce"
+        ]
+      },
+      "provenance": "retrospective exploratory train internal-dev; reused for model selection, no method adoption",
+      "r3_weights": "artifacts/cuda_20261201/r3_full_v1/checkpoint_epoch2",
+      "r3_weights_sha256": "c8f22b72b41bdbe902f4a8606a7af636f44c9aea3db49c6fbc8d20c17e598afd",
+      "seed": 1729,
+      "sha256": {
+        "candidates": "ae226b9aa7f0b51501d7dd8811e165264fbc4074f1b74a197224366cb19e2442",
+        "features": "5db69c1fadee490e46a7653c86704131166d9db1d7a111e6281bc53da7a2befe",
+        "r2b_summary": "0b2a6e22fb8a6c65231e07c8eacc1da092c5a7be72d69909581a1d2776db596e",
+        "r3_summary": "9537803b27b6588172cbff119ac74d97b34595564a873cda5a169469d187a423",
+        "reference_predictions": "53f879496aaa143bac42bb79b91eba08abe09dbf7125b244c959728709844bf2"
+      },
+      "shuffle_replicates": 50,
+      "tau": 0.5,
+      "touch_top": 10,
+      "validation_transfer_test_scored": false
+    },
+    "config_sha256": "97ce8855469f10af913811b8b89efb7fa75949c26db1985e334012d335be7eda",
+    "contrasts": {
+      "ce_signal": {
+        "adjusted_level": 0.9833333333333333,
+        "candidate": "family_fused",
+        "control": "shuffled_family_fused",
+        "delta": 0.022214898902279373,
+        "gains_regressions_unchanged": [
+          52,
+          16,
+          122
+        ],
+        "groups": 184,
+        "interval_95": [
+          0.013561018121484254,
+          0.031885041385396024
+        ],
+        "interval_adjusted": [
+          0.011988262845953177,
+          0.03405646280530386
+        ],
+        "queries": 190
+      },
+      "family_constraint": {
+        "adjusted_level": 0.9833333333333333,
+        "candidate": "family_ce",
+        "control": "global_ce",
+        "delta": 0.10146144426193797,
+        "gains_regressions_unchanged": [
+          77,
+          28,
+          85
+        ],
+        "groups": 184,
+        "interval_95": [
+          0.06042433983106051,
+          0.14383954501162852
+        ],
+        "interval_adjusted": [
+          0.05076503871353972,
+          0.15439073779277152
+        ],
+        "queries": 190
+      },
+      "fusion": {
+        "adjusted_level": 0.9833333333333333,
+        "candidate": "family_fused",
+        "control": "family_ce",
+        "delta": 0.008511762026193932,
+        "gains_regressions_unchanged": [
+          21,
+          22,
+          147
+        ],
+        "groups": 184,
+        "interval_95": [
+          -0.005136328658514031,
+          0.02345297017016736
+        ],
+        "interval_adjusted": [
+          -0.007695144070022687,
+          0.027175260430384193
+        ],
+        "queries": 190
+      }
+    },
+    "group_count": 184,
+    "means": {
+      "family_ce": 0.32126497193767695,
+      "family_fast_only": 0.31950373581967956,
+      "family_fused": 0.32977673396387097,
+      "fast": 0.31950373581967956,
+      "global_ce": 0.21980352767573902,
+      "global_fused": 0.35371913459595583,
+      "independent_family_fused": 0.32977673396387097,
+      "shuffled_family_fused": 0.30756183506159157
+    },
+    "no_fit": true,
+    "parity": {
+      "cached_family_full_rank_mismatches": 0,
+      "cached_family_metric_mismatches": 0,
+      "cached_global_ce_metric_mismatches": 0,
+      "family_fast_only_rank_mismatches": 0
+    },
+    "query_count": 190,
+    "scope": "reused train dev; shared full-head logits, no independent confirmation or selective-latency claim; all contrasts exploratory",
+    "shuffle_control": {
+      "mean": 0.30756183506159157,
+      "monte_carlo_se_of_control_mean": 0.0007957941375763202,
+      "replicate_mean_sd": 0.005627114311087164,
+      "replicates": 50
+    },
+    "source_snapshot_sha256": "189af7480af47ec846149be74d33efff2359f5d3262d5ed883a3bb79758709a4",
+    "stage": "VAR_COMPONENT_ABLATION",
+    "validation_transfer_test_scored": false
+  }
+}

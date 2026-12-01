@@ -1,5 +1,50 @@
 # TemporalProof — verified project status and agent handoff
 
+### 2026-12-01 — train VAR error analysis and component ablation completed
+
+- Completed accepted steps1–3: documented/export-verified prior CUDA results, analyzed
+  fixed R3 VAR on training internal-dev190/184groups, and ran shared-logit CUDA ablations.
+- Error analysis:17 nDCG gains/4 losses/169 unchanged,144 full-rank changes.90 queries
+  have no selected mixed-judgment family and cannot change nDCG under this reordering;
+  all190 have date mentions. These are exploratory observations; gold-derived slices
+  are prohibited as inference-time routing features. Raw cases/text remain ignored.
+- Component means: fast0.319504, globalCE0.219804, familyCE0.321265,
+  family fused0.329777, global fused0.353719, shuffled family fused0.307562.
+  Family constraint delta+0.101461,98.3333% CI[+0.050765,+0.154391]; real-minus-shuffle
+  +0.022215 CI[+0.011988,+0.034056]. Fusion-minus-familyCE interval crosses zero.
+  These are reused train-dev contrasts, not fresh generalization evidence.
+- Global fusion is a secondary training hypothesis; no new policy/checkpoint/alpha
+  adopted or inferred on already observed validation/transfer/test. No larger router fit.
+- All190 independent cached family ranks and original full-CE metrics reproduce exactly;
+  fast-only preserves ranks. CPU replay verified all component ranks/means/primary CIs;
+  secondary Recall@10 and unchanged candidate Recall@100/300 exported separately.
+- Validation:500 CPU tests pass with reviewed reference checks;1 optional Rust skip,
+  existing SQLAlchemy warning. Ruff lint/format pass. GPU run and CPU evidence replay done.
+- Evidence: `docs/var_train_error_report.md`, `docs/var_component_ablation_report.md`,
+  config/protocol `var_components_cuda_v1.json`/`docs/var_components_protocol.md`;
+  aggregate-only `experiments/results/var_components_cuda_v1/`. No task job running.
+
+
+### 2026-12-01 — CUDA follow-up completed and verified
+
+- All11 jobs finished08:25–11:09 UTC,2h44m34s; preregistration `b6529c7`.
+  Git-tree source/config/protocol/input hashes, all trained epoch weights and
+  R2b→R3→VAR dependencies verified by `experiments/verify_cuda_followup.py`.
+- T1: all9000 queries/3 separate30000-passage corpora. FT hybrid vs zero-shot positive
+  at corrected98.3333% on3/3 domains. Fixed VAR positive on University/Law, ToS inconclusive.
+  Learned family router beats neither random nor matched-call density conclusively.
+- Procedure seeds1729/1730/1731: VAR point deltas positive in all, only1731 conditional95%
+  interval above zero. No best-seed replacement; changes include internal-dev/mining.
+- Full warm CUDA request val495, concurrency1: fast p50/p95 92.05/127.29ms,
+  VAR143.66/191.72ms, learned105.07/168.09ms, density103.77/167.84ms.
+  Batch1 vs cached64 differs on11 rankings; metrics computed on saved live predictions.
+- No new test447 inference. All results, including negative/inconclusive findings,
+  exported without raw text/weights under `experiments/results/cuda_followup_20261201/`.
+- Reports: `docs/cuda_followup_{transfer,seed,latency}_report.md`; thesis §6.9 updated.
+  Next authorized increment: train-only VAR error analysis and component ablations;
+  broader cross-fitted router training is a later task.
+
+
 ### 2026-12-01 — frozen CUDA VAR replication and prepared ordered follow-up
 
 - Completed original R3-based alpha0.25 VAR on Company validation495: nDCG0.3456712887
@@ -1678,9 +1723,9 @@ Last verified: **2026-12-01**. Only executed work is recorded below. Earlier mil
 
 ## Recommended next task
 
-Execute and monitor the preregistered ordered CUDA follow-up with
-`experiments/run_cuda_followup.py`; inspect its durable status before starting anything.
-Do not duplicate completed transfer-domain inference, tune policies on transfer outcomes,
-or compete with its final idle timing. Aggregate exports are generated per analysis
-phase. After completion, report all domains/seeds/budgets, paired uncertainty, regressions
-and timing scope, then update thesis evidence. No new F1/test447 in this queue.
+Design a separately frozen, grouped cross-fitted training-target protocol for a larger
+router. Compare fast, full/global fusion and family fusion at explicit measured budgets;
+models producing each held-out-fold outcome must not train on that fold. Current
+internal-dev has been repeatedly reused, and all three T1 domains are now observed.
+Do not retune on them or relabel them untouched confirmation. New F1/test447 remains
+paused; E1 Rust CPU timing is separate. Current accepted steps1–3 are complete.
