@@ -4,6 +4,13 @@ Last verified: **2026-12-01**. Only executed work is recorded below. Earlier mil
 
 ## Current state
 
+- **VCE-D1 paired GPU diagnosis:**190 internal-dev training queries/184 groups;
+  original means reproduced exactly. VCE-minus-R3 VAR-alpha0.25 delta−0.010507,
+  interval[−0.017958,−0.003518]. Pool gain+0.011248 interval crosses zero.
+  7 retrieval gains/17 regressions/166 unchanged; source-record mixture does
+  not fully explain the loss. No fit or held-out inference.471 tests pass,
+  1 optional Rust skip; see [diagnostic](../vce_diagnostic_report.md).
+
 - **2026-12-01 CUDA queue completed:** pulled34 commits to42e2fba; reproduced
   missing Mac R2b/R3 as new CUDA checkpoints and finished VCE plus A0–A4 and
   comparison,9/9 successful jobs,1h43m24s. R2b selected epoch3: hybrid validation
@@ -1639,9 +1646,9 @@ Last verified: **2026-12-01**. Only executed work is recorded below. Earlier mil
 
 ## Recommended next task
 
-Diagnose CUDA VCE's improved record-local version selection versus worse
-family-restricted retrieval on the same190 internal-dev training queries.
-Freeze the diagnostic before scoring, preserve exact CUDA checkpoints/pools/
-family settings and both fixed alphas, save paired per-query evidence and
-report grouped intervals. No new training or held-out inference. T1/F1 remain
-paused until their combined pre-registration; E1 CPU timing remains pending.
+Predeclare a train-only VCE negative-policy ablation isolating real siblings,
+date shifts and duration shifts. Preserve the same R3 CUDA initialization,
+R2b candidates/families and alpha0.25 retrieval endpoint. Select no model on
+validation/test outcomes. VCE-D1 did not establish the local-pool gain and
+confirmed an internal-dev retrieval loss. T1/F1 remain paused until combined
+pre-registration; E1 CPU timing remains pending.

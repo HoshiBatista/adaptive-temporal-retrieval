@@ -1,0 +1,39 @@
+{
+  "alphas": [
+    0.25,
+    1.0
+  ],
+  "batch_size": 64,
+  "bootstrap_samples": 2000,
+  "candidate_path": "artifacts/cuda_20261201/r2b_full_v1/candidates_e5_ft_hybrid.jsonl",
+  "candidate_sha256": "ae226b9aa7f0b51501d7dd8811e165264fbc4074f1b74a197224366cb19e2442",
+  "descriptive": [
+    "source-record mixture of selected text families",
+    "pool/retrieval delta quadrants"
+  ],
+  "device": "cuda",
+  "expected_queries": 190,
+  "family_depth": 100,
+  "internal_dev_modulus": 10,
+  "min_family_size": 2,
+  "no_new_fit": true,
+  "pair_max_length": 384,
+  "partition": "internal_dev_train",
+  "primary": "VCE minus R3 VAR nDCG10 at fixed alpha0.25",
+  "provenance": "retrospective diagnosis of observed internal-dev means; no fresh confirmation",
+  "r3_sha256": "c8f22b72b41bdbe902f4a8606a7af636f44c9aea3db49c6fbc8d20c17e598afd",
+  "r3_weights": "artifacts/cuda_20261201/r3_full_v1/checkpoint_epoch2",
+  "secondary": [
+    "record-pool nDCG10",
+    "record-pool success1",
+    "VAR nDCG10 alpha1.0"
+  ],
+  "seed": 1729,
+  "stage": "VCE-D1",
+  "tau": 0.5,
+  "touch_top": 10,
+  "validation_or_test_scored": false,
+  "vce_sha256": "9a4fff2f83f81c353626079c429d57cef2544bc530493fa5bcc94b696b059ce0",
+  "vce_summary_sha256": "ede7c7fb0e542648c6cef63aacff84d83efb1d4c5d0883652e0dbe42a505c381",
+  "vce_weights": "artifacts/cuda_20261201/vce_full_v1/checkpoint"
+}

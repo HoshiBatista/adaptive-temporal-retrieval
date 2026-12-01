@@ -523,3 +523,15 @@ R3 still regresses versus fast. VCE pool gains do not establish end-to-end
 utility; its alpha0.25 development score falls. A1/A3 primary dense ablations
 are harmful after correction, A2/A4 inconclusive. Keep Mac results and all
 CUDA negatives. See [execution record](../cuda_pending_runs_20261201.md).
+
+## VCE-D1 paired development diagnosis
+
+Freeze the exact CUDA weights, candidates, family settings and original alphas
+before collecting paired internal-dev predictions. Save both models' outputs
+before evaluating qrels and require parity with the original aggregate means.
+Primary VCE-minus-R3 VAR-alpha0.25 is negative with a wholly negative group
+interval. Pool gains remain inconclusive. Keep exploratory source-record/rank
+counts explicitly post-hoc and do not call source records gold version chains.
+No model training, validation or transfer/test inference occurs. New negative-
+policy experiments require a separate train-only declaration.
+See [report](../vce_diagnostic_report.md).

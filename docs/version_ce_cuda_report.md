@@ -43,3 +43,11 @@ uv run --frozen --extra dense --extra routing --extra tracking --extra korean py
 ```
 
 Use fresh outputs; see [execution record](cuda_pending_runs_20261201.md).
+
+## Paired follow-up
+
+[VCE-D1](vce_diagnostic_report.md) now exports paired internal-dev evidence and
+reproduces these means. Pool nDCG delta interval[−0.007670,+0.029581] includes
+zero; alpha0.25 retrieval delta interval[−0.017958,−0.003518] is negative.
+The original aggregate-only limitation above describes the first runner;
+paired uncertainty is now measured without retraining or held-out scoring.
