@@ -1,0 +1,59 @@
+{
+  "archive_sha256": "a006481ffdf723d4b15554da2c621ebdfefd59b78ad37c58a633b3b71de247ad",
+  "bm25": {
+    "b": 0.75,
+    "epsilon": 0.25,
+    "k1": 1.5
+  },
+  "build_seconds": {
+    "kiwi_corpus_tokenization": 17.062148584000056,
+    "python_index": 0.09800704100007351,
+    "rust_index": 0.10885195799994563
+  },
+  "corpus_passages": 30000,
+  "depth": 300,
+  "kiwipiepy": "0.25.1",
+  "machine": {
+    "platform": "macOS-26.5.1-arm64-arm-64bit",
+    "processor": "arm"
+  },
+  "parity": {
+    "average_idf_equal": true,
+    "queries_with_any_score_bit_difference": 0,
+    "queries_with_top300_id_or_score_difference": 0
+  },
+  "per_query_ms": {
+    "kiwi_query_tokenization": {
+      "mean": 0.38532527222826707,
+      "p50": 0.36666700009391207,
+      "p95": 0.6173917999831247,
+      "p99": 0.7501349999893137
+    },
+    "python_score_and_top300": {
+      "mean": 57.886727301999976,
+      "p50": 56.71629199991912,
+      "p95": 83.91233279999142,
+      "p99": 98.64027832004467
+    },
+    "rust_score_and_top300": {
+      "mean": 0.3991287618528483,
+      "p50": 0.3958340000735916,
+      "p95": 0.5004580001013893,
+      "p99": 0.5517498400149634
+    }
+  },
+  "qrels_read": false,
+  "query_count": 2553,
+  "query_partitions": [
+    "train",
+    "validation"
+  ],
+  "rank_bm25": "0.2.2",
+  "source_snapshot_sha256": "53b96ba310a58ef400b1b555637679f3508eede4e8e118674301d1b862d33add",
+  "speedup_mean": 145.0327133361083,
+  "speedup_p95": 167.67107885774902,
+  "stage": "E1",
+  "temporalproof_bm25": "0.1.0",
+  "timing_scope": "single process, sequential queries, alternating order per query, 20 warmup queries; excludes I/O; machine shared with other jobs if noted",
+  "tokenizer": "kiwi_content_morphemes_number_unit_v1"
+}

@@ -1,6 +1,26 @@
 # E1 — Rust BM25: bit-exact parity with rank_bm25 and lexical-path latency
 
-**Status: implementation and parity verified; reference latency pending an idle machine.**
+**Result: bit-identical scores, 145× faster lexical scoring.** On all 2,553 Company train +
+validation queries over the full 30,000-passage corpus (Kiwi tokens), the Rust index produced
+**0 queries with any score-bit difference** and **0 top300 differences** against
+`rank_bm25`, and `average_idf` is equal. Single-thread score + top300 per query:
+
+| Implementation | Mean | p50 | p95 | p99 |
+|---|---:|---:|---:|---:|
+| Python `rank_bm25` | 57.89 ms | 56.72 ms | 83.91 ms | 98.64 ms |
+| **Rust (PyO3)** | **0.40 ms** | 0.40 ms | 0.50 ms | 0.55 ms |
+| Kiwi query tokenization (shared) | 0.39 ms | 0.37 ms | 0.62 ms | 0.75 ms |
+
+Speed-up: **145× (mean), 168× (p95)**. The whole lexical step (tokenization + scoring) costs
+about 0.8 ms instead of 58 ms. Index build takes 0.10 s for Python and 0.11 s for Rust;
+corpus tokenization (17.1 s) is shared.
+
+Machine: Apple M3, macOS 26.5.1. No project job was running, and the system load average
+was about 2.3 from desktop applications. There were 20 warm-up queries, the call order
+alternated per query, and `OMP_NUM_THREADS=1`. This is a development-machine measurement,
+not the reference GPU host. The CUDA full-request latency (fast path p50 92 ms) used the
+Python index. The share of that latency the Rust index would remove there has not been
+measured on that host. Aggregate: `experiments/results/e1_rust_bm25_v1.json`.
 
 ## Why
 
@@ -46,7 +66,7 @@ added for its own sake: the project rules allow it only with benchmark justifica
   versus 1.9 ms (Rust) mean per query for score + top300. These loaded-machine numbers
   are **not** the reported result.
 
-## Pending
+## Pending (historical note)
 
 The full E1 run uses all 2,553 train + validation queries on an idle machine. It covers
 build times, Kiwi query tokenization and score + top300 latency (mean/p50/p95/p99),

@@ -1,0 +1,73 @@
+{
+  "contrasts": {
+    "F1_fast_vs_zero_shot_hybrid": {
+      "groups": 462,
+      "interval_95": [
+        0.12707777843704296,
+        0.16992560142824656
+      ],
+      "mde_80": 0.036448696319808405,
+      "plausible_effects": {
+        "validation estimate": 0.14792355883133204
+      },
+      "power": {
+        "validation estimate": 1.0
+      },
+      "se_dev": 0.010930767945018832,
+      "se_test": 0.011264892038189386,
+      "source": "R2b validation primary (Mac)",
+      "z_bonferroni": 2.39397979981851
+    },
+    "F2_var_ce_vs_fast": {
+      "groups": 462,
+      "interval_95": [
+        -0.004119435679573948,
+        0.005193692360131866
+      ],
+      "mde_80": 0.007922254901408108,
+      "plausible_effects": {
+        "Mac validation": 0.0055,
+        "mean of three CUDA seeds": 0.0035,
+        "pooled transfer (VAR-M)": 0.0022
+      },
+      "power": {
+        "Mac validation": 0.44129995363536734,
+        "mean of three CUDA seeds": 0.16739449994856925,
+        "pooled transfer (VAR-M)": 0.06739753493478784
+      },
+      "se_dev": 0.0023758416259601154,
+      "se_test": 0.0024484646962497493,
+      "source": "CUDA seed-1729 VAR validation",
+      "z_bonferroni": 2.39397979981851
+    },
+    "F3_global_fused_vs_fast": {
+      "groups": 399,
+      "interval_95": [
+        0.012942886730325655,
+        0.0373647146119887
+      ],
+      "mde_80": 0.019306202816944115,
+      "plausible_effects": {
+        "N1 outer": 0.025115372089555457,
+        "internal dev": 0.034215
+      },
+      "power": {
+        "N1 outer": 0.9652535890928339,
+        "internal dev": 0.9995814760693511
+      },
+      "se_dev": 0.006230172613961103,
+      "se_test": 0.005966805739553169,
+      "source": "N1 procedural outer holdout (train)",
+      "z_bonferroni": 2.39397979981851
+    }
+  },
+  "inputs_sha256": {
+    "cuda_followup_20261201/seed1729_var_ce.json": "9e4d7a17191e9293d9c3db7aee3293596c2e855d3e335558079e94c22035bb98",
+    "r2b_e5_finetune_v1.json": "0ada6878a07ba4a431ad33e029e19465189985c25866e7cf15c26a2a2d847072",
+    "router_nested_cuda_v1/evaluation.json": "3d899b250d6d34f5d94643273ee4066c415d51ababd281d0b59617776d2e07a1"
+  },
+  "level": "two-sided Bonferroni 1-0.05/3",
+  "note": "planning approximation written after the FC freeze, before FC inference",
+  "stage": "FC-P",
+  "test_groups": 435
+}
