@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Design tokens: warm paper / deep ink, blue for the method, orange for change. */
+@theme {
+  --font-sans: "Inter", "Noto Sans KR", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Fraunces", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --color-paper: #f6f4ef;
+  --color-paper-2: #eeebe3;
+  --color-card: #fdfcf9;
+  --color-ink: #141b2b;
+  --color-ink-soft: #4a5568;
+  --color-ink-faint: #8a8f99;
+  --color-line: #dedad0;
+  --color-accent: #2a6fd0;
+  --color-accent-soft: #dce8fa;
+  --color-change: #d9561f;
+  --color-change-soft: #fbe3d7;
+  --color-good: #12865c;
+  --color-good-soft: #d7f2e6;
+
+  --animate-rise: rise 420ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
+
+.dark {
+  --color-paper: #0e1320;
+  --color-paper-2: #131a2b;
+  --color-card: #161e31;
+  --color-ink: #eef1f7;
+  --color-ink-soft: #b4bccb;
+  --color-ink-faint: #7d879a;
+  --color-line: #263149;
+  --color-accent: #6aa5f5;
+  --color-accent-soft: #1b2d4d;
+  --color-change: #f08a55;
+  --color-change-soft: #3d2418;
+  --color-good: #44c991;
+  --color-good-soft: #12352a;
+}
+
+html { background: var(--color-paper); }
+body {
+  @apply bg-paper text-ink font-sans antialiased;
+  font-feature-settings: "cv11", "ss01";
+}
+::selection { background: var(--color-accent-soft); }
+
+:lang(ko), .korean { font-family: "Noto Sans KR", var(--font-sans); word-break: keep-all; }
+
+/* Version families: identity is always also given as text ("Семья 2"). */
+.fam-1 { --fam: #2a6fd0; } .fam-2 { --fam: #d9561f; } .fam-3 { --fam: #12865c; }
+.fam-4 { --fam: #8a4fd0; } .fam-5 { --fam: #c8891a; } .fam-6 { --fam: #c03d74; }
+.fam-7 { --fam: #1d8ea3; } .fam-8 { --fam: #6b7a2a; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 1ms !important; transition-duration: 1ms !important; }
+}
