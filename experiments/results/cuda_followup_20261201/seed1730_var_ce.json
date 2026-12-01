@@ -1,0 +1,70 @@
+{
+  "summary": {
+    "alpha_selection": "max mean nDCG@10 on this partition; ties -> smaller alpha",
+    "config": {
+      "alphas": [
+        0.25
+      ],
+      "bootstrap_samples": 2000,
+      "device": "cuda",
+      "family_depth": 100,
+      "min_family_size": 2,
+      "r2b_run": "artifacts/cuda_20261201/robustness/seed1730/r2b",
+      "r3_run": "artifacts/cuda_20261201/robustness/seed1730/r3",
+      "seed": 1730,
+      "tau": 0.5,
+      "touch_top": 10
+    },
+    "config_file_sha256": "3abf23af5bee54df1d7e44df33644368a1b29c47e3c49f9ab6eaea3fe557d74a",
+    "pairs_scored": {
+      "full_rerank_pairs": 100,
+      "mean": 17.082828282828284,
+      "median": 16.0,
+      "queries_with_no_family_scored": 1
+    },
+    "partition": "validation",
+    "query_count": 495,
+    "r2b_candidates_sha256": "2019ef262b3440000fcd86b27292ec034fd92585b1257700f8e6695c6f821fbc",
+    "r3_checkpoint_sha256": "4a428c0b7d60c3ec772a794eb93b506b1fa50e77aad70a487a9a9feaa68f813b",
+    "result": {
+      "var_ce_a0.25": {
+        "ndcg_at_10": {
+          "delta": 0.0046601095328476306,
+          "fast": 0.34601368661064125,
+          "gains_regressions_unchanged": [
+            40,
+            22,
+            433
+          ],
+          "interval_95": [
+            -0.0008550666824165592,
+            0.010268911597786267
+          ],
+          "var_ce": 0.35067379614348887
+        },
+        "recall_at_10": {
+          "delta": 0.005555555555555556,
+          "fast": 0.42491582491582486,
+          "gains_regressions_unchanged": [
+            6,
+            1,
+            488
+          ],
+          "interval_95": [
+            0.000501858624976095,
+            0.011806842852371404
+          ],
+          "var_ce": 0.43047138047138045
+        }
+      }
+    },
+    "seconds_per_query": {
+      "device": "cuda",
+      "mean": 0.045949127775633994
+    },
+    "selected_alpha": 0.25,
+    "source_snapshot_sha256": "47da5d66c1d446b062a3e95b1761f345040daaa099d5794859fdda64b6f446a2",
+    "stage": "VAR-CE"
+  },
+  "summary_sha256": "84518dcec43575eae51935072fa9099eee85d24198a447c4a50578f775fc212c"
+}

@@ -1,0 +1,70 @@
+{
+  "summary": {
+    "alpha_selection": "max mean nDCG@10 on this partition; ties -> smaller alpha",
+    "config": {
+      "alphas": [
+        0.25
+      ],
+      "bootstrap_samples": 2000,
+      "device": "cuda",
+      "family_depth": 100,
+      "min_family_size": 2,
+      "r2b_run": "artifacts/cuda_20261201/r2b_full_v1",
+      "r3_run": "artifacts/cuda_20261201/r3_full_v1",
+      "seed": 1729,
+      "tau": 0.5,
+      "touch_top": 10
+    },
+    "config_file_sha256": "c286066d1eacd44376c3a9948d64ccce69aba380b0983da0e27d1e8061eb486f",
+    "pairs_scored": {
+      "full_rerank_pairs": 100,
+      "mean": 17.157575757575756,
+      "median": 16.0,
+      "queries_with_no_family_scored": 1
+    },
+    "partition": "validation",
+    "query_count": 495,
+    "r2b_candidates_sha256": "ae226b9aa7f0b51501d7dd8811e165264fbc4074f1b74a197224366cb19e2442",
+    "r3_checkpoint_sha256": "c8f22b72b41bdbe902f4a8606a7af636f44c9aea3db49c6fbc8d20c17e598afd",
+    "result": {
+      "var_ce_a0.25": {
+        "ndcg_at_10": {
+          "delta": 0.000564400417927656,
+          "fast": 0.34510688826220487,
+          "gains_regressions_unchanged": [
+            31,
+            25,
+            439
+          ],
+          "interval_95": [
+            -0.004119435679573948,
+            0.005193692360131866
+          ],
+          "var_ce": 0.34567128868013247
+        },
+        "recall_at_10": {
+          "delta": -0.001851851851851852,
+          "fast": 0.4212121212121212,
+          "gains_regressions_unchanged": [
+            3,
+            4,
+            488
+          ],
+          "interval_95": [
+            -0.007389922610566313,
+            0.002868184335584376
+          ],
+          "var_ce": 0.4193602693602693
+        }
+      }
+    },
+    "seconds_per_query": {
+      "device": "cuda",
+      "mean": 0.04803318330099997
+    },
+    "selected_alpha": 0.25,
+    "source_snapshot_sha256": "22fdda6dfb97d66ca11aac6520c4f339f2cf0447bc86b48526a609eff9bc33d0",
+    "stage": "VAR-CE"
+  },
+  "summary_sha256": "74c1a78d599fedaa9e49c0a24f08fb6c9ca342b859623327cd906fd26f54ce44"
+}

@@ -1,0 +1,107 @@
+{
+  "dispersion": {
+    "fast": {
+      "max": 0.34601368661064125,
+      "mean": 0.3369981305998977,
+      "min": 0.31987381692684685,
+      "sample_sd": 0.014837019912737117
+    },
+    "var_ce": {
+      "max": 0.35067379614348887,
+      "mean": 0.3405105361315363,
+      "min": 0.3251865235709876,
+      "sample_sd": 0.01350463960819115
+    }
+  },
+  "scope": "procedure seeds change internal-dev partition, mining and optimization; validation split stays fixed. No best-seed selection for transfer. Three seeds are descriptive; no population seed-confidence claim.",
+  "seeds": [
+    {
+      "conditional_group_ci": {
+        "fast": [
+          0.3165646406412161,
+          0.3753639818538787
+        ],
+        "var_ce_a0.25": [
+          0.3166592083958644,
+          0.3763926331336029
+        ]
+      },
+      "fast": 0.34510688826220487,
+      "seed": 1729,
+      "var_ce": 0.34567128868013247,
+      "var_minus_fast": {
+        "delta": 0.000564400417927656,
+        "fast": 0.34510688826220487,
+        "gains_regressions_unchanged": [
+          31,
+          25,
+          439
+        ],
+        "interval_95": [
+          -0.004119435679573948,
+          0.005193692360131866
+        ],
+        "var_ce": 0.34567128868013247
+      }
+    },
+    {
+      "conditional_group_ci": {
+        "fast": [
+          0.3177635233883305,
+          0.37687923354600344
+        ],
+        "var_ce_a0.25": [
+          0.3221530271456397,
+          0.3815708088674856
+        ]
+      },
+      "fast": 0.34601368661064125,
+      "seed": 1730,
+      "var_ce": 0.35067379614348887,
+      "var_minus_fast": {
+        "delta": 0.0046601095328476306,
+        "fast": 0.34601368661064125,
+        "gains_regressions_unchanged": [
+          40,
+          22,
+          433
+        ],
+        "interval_95": [
+          -0.0008550666824165592,
+          0.010268911597786267
+        ],
+        "var_ce": 0.35067379614348887
+      }
+    },
+    {
+      "conditional_group_ci": {
+        "fast": [
+          0.2903159209180542,
+          0.35109823613837265
+        ],
+        "var_ce_a0.25": [
+          0.2958648192720412,
+          0.3558925617550317
+        ]
+      },
+      "fast": 0.31987381692684685,
+      "seed": 1731,
+      "var_ce": 0.3251865235709876,
+      "var_minus_fast": {
+        "delta": 0.00531270664414071,
+        "fast": 0.31987381692684685,
+        "gains_regressions_unchanged": [
+          40,
+          26,
+          429
+        ],
+        "interval_95": [
+          0.00024355955409398547,
+          0.01066830333811261
+        ],
+        "var_ce": 0.3251865235709876
+      }
+    }
+  ],
+  "stage": "PROCEDURE_SEED_ROBUSTNESS"
+}
