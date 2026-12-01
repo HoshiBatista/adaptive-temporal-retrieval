@@ -1,7 +1,6 @@
 # Аннотация
 
-*Черновик. Не хватает результатов итогового сравнения FC на test447 и замера E1
-(помечены TBD).*
+*Черновик. Не хватает результатов итогового сравнения FC на test447 (помечены TBD).*
 
 Выпускная квалификационная работа посвящена поиску фрагментов-свидетельств в базах
 знаний, где одновременно хранятся несколько редакций одного документа. Цель работы —
@@ -41,10 +40,10 @@ TimelyQABench / TimelyRAG. Протокол оценки включает гру
 между быстрым и дорогим путём в трёх постановках не превзошла случайную. На одной
 RTX 5060 Ti медиана полного запроса составляет 92 мс для быстрого пути и 144 мс для VAR-CE.
 Итоговое сравнение на отложенной тестовой выборке: TBD. Лексический поиск дополнительно
-реализован на Rust с побитово идентичными оценками. Ускорение: TBD.
+реализован на Rust с побитово идентичными оценками и ускорен в 145 раз (0,40 мс против 58 мс на запрос).
 
-Работа содержит 6 глав и приложение. Объём — TBD страниц, TBD таблиц, TBD рисунков,
-31 источник.
+Работа содержит 6 глав и приложение: около 50 страниц основного текста (уточняется после
+вёрстки по ГОСТ), 24 таблицы, 6 рисунков, 31 источник.
 
 **Ключевые слова:** информационный поиск, поиск с учётом времени, версионированные
 документы, плотный поиск, трудные негативы, кросс-энкодер, адаптивная маршрутизация,
@@ -52,7 +51,7 @@ RTX 5060 Ti медиана полного запроса составляет 92
 
 # Abstract
 
-*Draft. The final frozen comparison (FC, test447) and the E1 speed-up are still TBD.*
+*Draft. The final frozen comparison (FC, test447) is still TBD.*
 
 This thesis studies evidence retrieval in knowledge bases that hold several revisions of
 the same document. The goal is to choose the applicable revision more reliably and to
@@ -81,7 +80,8 @@ benchmark domains (+0.030 to +0.064). Full cross-encoder reranking hurts (0.205)
 the cross-encoder selects revisions best. Restricting it to near-duplicate families
 (VAR-CE) yields a small but systematic gain, pooled over the three domains +0.0022
 [+0.0012, +0.0031]. Learned fast/deep routing did not beat random routing in three
-settings. The final frozen test comparison and the Rust speed-up remain TBD.
+settings. A bit-exact Rust BM25 is 145x faster than the Python reference (0.40 vs 58 ms).
+The final frozen test comparison remains TBD.
 
 **Keywords:** information retrieval, temporal retrieval, versioned documents, dense
 retrieval, hard negatives, cross-encoder, adaptive routing, retrieval-augmented generation.

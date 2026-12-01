@@ -1,8 +1,8 @@
 # Список литературы
 
-> Черновик. Перед сдачей каждую позицию нужно сверить с первоисточником (страницы, тома,
-> DOI) и оформить по ГОСТ Р 7.0.100–2018. Позиции с пометкой **[проверить]** содержат
-> поля, которые требуют уточнения.
+> Позиции 23, 24 и 27 сверены с первоисточниками 01.12.2026 (ACL Anthology, arXiv, KJDH).
+> Перед сдачей оформить по ГОСТ Р 7.0.100–2018 и проставить DOI статей ACL Anthology
+> со страниц статей (формат 10.18653/v1/…).
 
 ## Информационный поиск и ранжирование
 
@@ -63,11 +63,15 @@
 
 ## Бенчмарки и данные
 
-23. **[проверить: авторы и точное название]** TimelyRAG / TimelyQABench // Findings of EMNLP
-    2026. URL: https://aclanthology.org/2026.findings-emnlp.398.pdf. Репозиторий:
+23. Nam Y., Kim J., Song H., Yoon S., Lee J.-G., Lee B. S. TimelyRAG: Semantic-Temporal Hybrid
+    Retrieval for Time-Critical Question Answering in Overlapping-Evolving Documents //
+    Findings of the Association for Computational Linguistics: EMNLP 2026. P. 8414–8430.
+    URL: https://aclanthology.org/2026.findings-emnlp.398/. Репозиторий:
     https://github.com/kaist-dmlab/TimelyRAG (ревизия 5213a0c1).
-24. **[проверить: публикация]** TEMPO benchmark. URL: https://github.com/tempo-bench/Tempo
-    (ревизия 8731487).
+24. Abdallah A., Ali M., Abdul-Mageed M., Jatowt A. TEMPO: Realistic Multi-Domain Benchmark for
+    Temporal Reasoning-Intensive Retrieval // Proc. EMNLP 2026. P. 6657–6709.
+    URL: https://aclanthology.org/2026.emnlp-main.291/ (препринт arXiv:2601.09523).
+    Репозиторий: https://github.com/tempo-bench/Tempo (ревизия 8731487).
 
 ## Статистика и методология
 
@@ -78,7 +82,9 @@
 
 ## Программное обеспечение
 
-27. **[проверить: публикация]** Kiwi — корейский морфологический анализатор. URL:
+27. Lee M. Kiwi: Developing a Korean Morphological Analyzer Based on Statistical Language
+    Models and Skip-Bigram // Korean Journal of Digital Humanities. 2024. Vol. 1, No. 1.
+    P. 109–136. DOI: 10.23287/KJDH.2024.1.1.6. Программная реализация:
     https://github.com/bab2min/Kiwi (kiwipiepy 0.25.1).
 28. rank_bm25 0.2.2. URL: https://github.com/dorianbrown/rank_bm25.
 29. PyO3 0.30 — Rust bindings for Python. URL: https://github.com/PyO3/pyo3.

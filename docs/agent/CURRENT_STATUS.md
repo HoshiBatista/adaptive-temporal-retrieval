@@ -1,5 +1,22 @@
 # TemporalProof — verified project status and agent handoff
 
+### 2026-12-01 — E1 measured, thesis figures, FC power, references (Mac)
+
+- E1 idle run: `OMP_NUM_THREADS=1 uv run --frozen python -m
+  temporalproof.evaluation.rust_bm25_benchmark --output artifacts/e1/e1_v1.json` on all 2,553
+  train+validation queries: 0 score-bit and 0 top300 differences; Python 57.89 ms vs Rust
+  0.40 ms mean (×145; p95 ×168). Aggregate `experiments/results/e1_rust_bm25_v1.json`.
+- Six thesis figures from committed aggregates via `experiments/make_thesis_figures.py`
+  (validated palette, light/print). Plotted numbers in `docs/thesis/figures/figure_data.json`.
+  Figures inserted in chapter 6 with captions.
+- FC power (`evaluation/fc_power.py`, written after the freeze, before FC inference):
+  MDE80 F1 0.036, F2 0.0079 (power 0.07 at the pooled VAR effect), F3 0.019 (power 0.97 at
+  N1's +0.025). Note `docs/fc_power_note.md`; FC decisions are unchanged.
+- References 23/24/27 verified against ACL Anthology, arXiv and KJDH; four uncited entries now
+  cited. Novelty paragraph written within measured evidence. The docx build was not run:
+  pandoc is not installed and fetching a bundled pandoc was not authorized.
+  563 tests pass, Ruff clean. Nothing is running.
+
 ### 2026-12-01 — VAR meta-analysis, category slices, FC prepared (Mac, no inference)
 
 - VAR-M (`evaluation/var_meta.py`, committed aggregates only): pooled VAR-CE over the three
