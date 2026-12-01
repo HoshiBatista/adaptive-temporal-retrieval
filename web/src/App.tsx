@@ -2,6 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { Loader2, Moon, Sun, TriangleAlert } from "lucide-react";
 import { type ReactNode, useEffect, useState } from "react";
 
+import { KnowledgePage } from "@/components/KnowledgePage";
 import { ResearchPage } from "@/components/ResearchPage";
 import { SearchPage } from "@/components/SearchPage";
 import { Button } from "@/components/ui/button";
@@ -10,12 +11,16 @@ import { useTheme } from "@/hooks/useTheme";
 import { api } from "@/lib/api";
 import { cn } from "@/lib/utils";
 
-type Page = "search" | "research";
+type Page = "search" | "kb" | "research";
 const PAGES: [Page, string][] = [
   ["search", "Поиск"],
+  ["kb", "База знаний"],
   ["research", "Исследование"],
 ];
-const fromHash = (): Page => (window.location.hash === "#research" ? "research" : "search");
+const fromHash = (): Page => {
+  const hash = window.location.hash.slice(1);
+  return hash === "research" || hash === "kb" ? hash : "search";
+};
 
 export function App() {
   const { theme, toggle } = useTheme();
@@ -68,6 +73,8 @@ export function App() {
       <main>
         {page === "research" ? (
           <ResearchPage />
+        ) : page === "kb" ? (
+          <KnowledgePage />
         ) : health.data?.status === "failed" ? (
           <Gate icon={<TriangleAlert className="size-6 text-change" />} title="Модели не загрузились">
             {health.data.stage}

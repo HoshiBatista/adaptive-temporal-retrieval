@@ -10,6 +10,7 @@ services:
     environment:
       TP_DOMAINS: ${TP_DOMAINS:-company_policies}
       TP_DEVICE: cpu
+      TP_DB_URL: sqlite:///artifacts/kb/kb.sqlite3
     volumes:
       - ./data:/app/data:ro
       - ./models:/app/models:ro
@@ -17,6 +18,8 @@ services:
       - ./artifacts/r3/full_v1:/app/artifacts/r3/full_v1:ro
       # corpus vectors survive restarts; the first start encodes the corpus once
       - ./artifacts/service_cache:/app/artifacts/service_cache
+      # knowledge base (SQLite, migrated on start); your documents stay on the host
+      - ./artifacts/kb:/app/artifacts/kb
     ports:
       - "127.0.0.1:8000:8000"  # OpenAPI docs at /docs; loopback only
     read_only: true

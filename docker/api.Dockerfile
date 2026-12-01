@@ -28,7 +28,7 @@ WORKDIR /app
 COPY --from=build /opt/venv /opt/venv
 # Committed aggregates only (no benchmark text) for the /api/research page.
 COPY experiments/results ./experiments/results
-RUN mkdir -p artifacts/service_cache && chown -R app:app artifacts
+RUN mkdir -p artifacts/service_cache artifacts/kb && chown -R app:app artifacts
 ENV PATH=/opt/venv/bin:$PATH \
     PYTHONUNBUFFERED=1 \
     HF_HUB_OFFLINE=1 \
