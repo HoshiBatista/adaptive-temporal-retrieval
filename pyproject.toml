@@ -15,6 +15,7 @@ routing = ["scikit-learn==1.9.1"]
 dense = ["torch==2.10.0", "transformers==5.5.0", "faiss-cpu==1.16.0"]
 korean = ["kiwipiepy==0.25.1"]
 rust = ["temporalproof-bm25"]
+service = ["fastapi==0.165.0", "uvicorn==0.54.0"]
 
 [project.scripts]
 temporalproof-audit = "temporalproof.data.audit:main"
@@ -27,6 +28,7 @@ temporalproof-fetch-reranker = "temporalproof.retrieval.reranker:main"
 temporalproof-rerank = "temporalproof.evaluation.reranking:main"
 temporalproof-pilot = "temporalproof.evaluation.pilot:main"
 temporalproof-router-cv = "temporalproof.evaluation.router_cv:main"
+temporalproof-serve = "temporalproof.service.api:main"
 
 [tool.uv.sources]
 temporalproof-bm25 = { path = "rust/bm25" }

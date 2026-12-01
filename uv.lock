@@ -3757,6 +3757,10 @@ routing = [
 rust = [
     { name = "temporalproof-bm25" },
 ]
+service = [
+    { name = "fastapi" },
+    { name = "uvicorn" },
+]
 tracking = [
     { name = "mlflow" },
 ]
@@ -3770,6 +3774,7 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "faiss-cpu", marker = "extra == 'dense'", specifier = "==1.16.0" },
+    { name = "fastapi", marker = "extra == 'service'", specifier = "==0.165.0" },
     { name = "kiwipiepy", marker = "extra == 'korean'", specifier = "==0.25.1" },
     { name = "mlflow", marker = "extra == 'tracking'", specifier = "==3.18.0" },
     { name = "numpy", specifier = ">=2,<3" },
@@ -3779,8 +3784,9 @@ requires-dist = [
     { name = "temporalproof-bm25", marker = "extra == 'rust'", directory = "rust/bm25" },
     { name = "torch", marker = "extra == 'dense'", specifier = "==2.10.0" },
     { name = "transformers", marker = "extra == 'dense'", specifier = "==5.5.0" },
+    { name = "uvicorn", marker = "extra == 'service'", specifier = "==0.54.0" },
 ]
-provides-extras = ["tracking", "routing", "dense", "korean", "rust"]
+provides-extras = ["tracking", "routing", "dense", "korean", "rust", "service"]
 
 [package.metadata.requires-dev]
 dev = [
