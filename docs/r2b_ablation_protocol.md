@@ -48,3 +48,12 @@ run-to-run reproducibility check on MPS.
 The runs are queued after the T1 transfer run because MPS has room for one training job
 at a time. The comparison is made with
 `python -m temporalproof.evaluation.r2b_ablation --runs artifacts/r2b_ablation --output ...`.
+
+## CUDA results — 2026-12-01
+
+The frozen one-epoch study has now completed on the reference GPU, with its
+own A0. See [CUDA report](r2b_ablation_cuda_report.md). A1/A3 have negative
+primary98.75% intervals; A2/A4 intervals include zero. Hybrid remains secondary.
+A0 exactly matches the full CUDA R2b epoch1 checkpoint. These are separate
+CUDA weights, not a claim of MPS bit equality. No model is selected from these
+validation contrasts; all source summaries/checkpoints are retained locally.
