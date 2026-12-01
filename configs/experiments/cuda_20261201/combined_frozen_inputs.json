@@ -1,0 +1,10 @@
+{
+  "artifacts/cuda_20261201/family_router_v1/router_model.json": "29855e3627bda434923979357657cf9c1e23f6696e66b0fd662190f8555ce9d1",
+  "artifacts/cuda_20261201/family_router_v1/summary.json": "b1c7b554ab02e9b8fbc36e2870475c050d83dfa5f423951763e561566f026627",
+  "artifacts/cuda_20261201/r2b_full_v1/summary.json": "0b2a6e22fb8a6c65231e07c8eacc1da092c5a7be72d69909581a1d2776db596e",
+  "artifacts/cuda_20261201/r3_full_v1/summary.json": "9537803b27b6588172cbff119ac74d97b34595564a873cda5a169469d187a423",
+  "artifacts/cuda_20261201/r4_full_v1/router_model.json": "c06e67a27624caa470473700b701a2ee4b5c53eacef7df9e679da5c6e75884dc",
+  "artifacts/cuda_20261201/r4_full_v1/summary.json": "965982b43d898bfbef6cbc3c34fdc5665d63b962a883f36ed0aa6d9e613caf8d",
+  "artifacts/cuda_20261201/var_ce_validation_v1/summary.json": "74c1a78d599fedaa9e49c0a24f08fb6c9ca342b859623327cd906fd26f54ce44",
+  "configs/experiments/cuda_20261201/t1_combined.json": "36527f46a2e06fb8af940112545fd2be916265953ed91c126b7a7fa4420ccac3"
+}

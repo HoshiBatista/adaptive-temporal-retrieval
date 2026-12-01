@@ -11,7 +11,10 @@ SPEC.loader.exec_module(queue)
 
 
 def test_frozen_gpu_configs_only_change_device_and_checkpoint_paths():
-    for path in Path("configs/experiments/cuda_20261201").glob("*.json"):
+    for job in queue.jobs():
+        if "config" not in job:
+            continue
+        path = Path(job["config"])
         gpu = json.loads(path.read_text())
         mac = json.loads((Path("configs/experiments") / path.name).read_text())
         assert gpu["device"] == "cuda"

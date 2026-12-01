@@ -1,0 +1,15 @@
+{
+  "budgets": [
+    0.1,
+    0.25,
+    0.5
+  ],
+  "deep_definition": "R3 family-only tau0.5/depth100/touch10/min2, alpha0.25",
+  "dev_outcomes": "artifacts/cuda_20261201/vce_diagnostic_v1/per_query.jsonl",
+  "fit_partition": "Company internal-dev training only; freeze before transfer domains",
+  "logistic_c": 1.0,
+  "primary": "learned minus random at achieved calls; learned minus density at matched calls",
+  "r4_run": "artifacts/cuda_20261201/r4_full_v1",
+  "seed": 1729,
+  "validation_outcomes": "artifacts/cuda_20261201/var_ce_validation_v1/per_query.jsonl"
+}

@@ -1,0 +1,14 @@
+{
+  "bootstrap_samples": 2000,
+  "budgets": [
+    0.1,
+    0.25,
+    0.5
+  ],
+  "curve_step": 0.05,
+  "device": "cuda",
+  "feature_depth": 100,
+  "logistic_c": 1.0,
+  "primary_budget": 0.25,
+  "seed": 1729
+}

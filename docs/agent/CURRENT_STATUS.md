@@ -1,5 +1,29 @@
 # TemporalProof — verified project status and agent handoff
 
+### 2026-12-01 — frozen CUDA VAR replication and prepared ordered follow-up
+
+- Completed original R3-based alpha0.25 VAR on Company validation495: nDCG0.3456712887
+  versus fast0.3451068883, delta+0.0005644004, group95% CI[-0.0041194357,+0.0051936924].
+  Mac positive validation advantage is not confirmed; no alpha/VCE reselection.
+- Completed CUDA R4 feature reconstruction, all685 fast rankings match saved R2b.
+- Fitted family-CE logistic only on Company train internal-dev190 (17 gains), froze
+  all policies/quantile thresholds before any new transfer inference. Reused dev is
+  selection-biased. Validation learned0.3461812, density matched-calls0.3469702; learned
+  superiority is not established.
+- Code/config/protocol prepared for ordered T1 University/ToS/Law → cached router
+  analysis → procedure seeds1730/1731 → idle complete GPU request latency. The queue
+  requires clean pushed HEAD and frozen input digests before inference, saves durable
+  per-job status, stops on failure/source drift and never runs two GPU jobs concurrently.
+- Preparation is not completion: consult
+  `artifacts/cuda_20261201/followup_queue_v1/status.json` for execution state. Transfer,
+  seed robustness and full-request results are TBD until their summaries exist.
+- Validation:488 CPU tests pass with reviewed reference checks;1 optional Rust skip.
+  Ruff lint/format pass; queue dry-plan and real frozen-dependency hashes validated.
+- New F1/test447 remains excluded; historical M4.26 exposure is explicit.
+- Evidence: `docs/var_ce_cuda_validation_report.md`, `docs/combined_cuda_protocol.md`,
+  `experiments/results/cuda_followup_20261201/`; raw runs/weights stay ignored.
+
+
 Last verified: **2026-12-01**. Only executed work is recorded below. Earlier milestone entries describe their historical state; M4.26 has now evaluated final test.
 
 ## Current state
@@ -1654,9 +1678,9 @@ Last verified: **2026-12-01**. Only executed work is recorded below. Earlier mil
 
 ## Recommended next task
 
-Reproduce the original frozen R3-based VAR-CE alpha0.25 validation comparison
-on CUDA using the reconstructed R2b/R3 checkpoints, without selecting a new
-VCE or alpha from these results. Preserve original Mac results and report
-hardware/candidate differences. Then freeze the combined held-out evaluation
-before T1/F1. Synthetic VCE is not adopted; historical test447 exposure remains
-explicit. E1 CPU timing remains pending on an idle machine.
+Execute and monitor the preregistered ordered CUDA follow-up with
+`experiments/run_cuda_followup.py`; inspect its durable status before starting anything.
+Do not duplicate completed transfer-domain inference, tune policies on transfer outcomes,
+or compete with its final idle timing. Aggregate exports are generated per analysis
+phase. After completion, report all domains/seeds/budgets, paired uncertainty, regressions
+and timing scope, then update thesis evidence. No new F1/test447 in this queue.

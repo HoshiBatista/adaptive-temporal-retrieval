@@ -1,0 +1,14 @@
+{
+  "alphas": [
+    0.25
+  ],
+  "bootstrap_samples": 2000,
+  "device": "cuda",
+  "family_depth": 100,
+  "min_family_size": 2,
+  "r2b_run": "artifacts/cuda_20261201/robustness/seed1730/r2b",
+  "r3_run": "artifacts/cuda_20261201/robustness/seed1730/r3",
+  "seed": 1730,
+  "tau": 0.5,
+  "touch_top": 10
+}

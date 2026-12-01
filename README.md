@@ -13,6 +13,11 @@
 > [!IMPORTANT]
 > This README specifies what we intend to build, how we will evaluate it, and what we will consider a successful research result. No benchmark scores, performance improvements, model quality claims, or production-readiness guarantees are asserted before the corresponding experiments have been completed.
 
+The [CUDA VAR validation replication](docs/var_ce_cuda_validation_report.md) is
+inconclusive. The [frozen follow-up protocol](docs/combined_cuda_protocol.md) specifies
+ordered transfer, router comparisons, seed robustness and complete request timing;
+preparation does not establish those results.
+
 ### Available now: retrieval baselines and M4 experiments
 
 The repository includes a typed Company Policies loader, metadata-only audit CLI,

@@ -1,0 +1,18 @@
+{
+  "seed": 1731,
+  "device": "cuda",
+  "max_epochs": 2,
+  "batch_groups": 16,
+  "sibling_negatives": 2,
+  "rank_negatives": 5,
+  "negative_max_rank": 100,
+  "learning_rate": 2e-05,
+  "weight_decay": 0.01,
+  "warmup_fraction": 0.1,
+  "pair_max_length": 384,
+  "rerank_depth": 100,
+  "inference_batch_size": 64,
+  "internal_dev_modulus": 10,
+  "train_forward_chunk": 64,
+  "train_pad_multiple": 32
+}

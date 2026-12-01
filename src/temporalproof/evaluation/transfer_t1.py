@@ -21,10 +21,15 @@ from temporalproof.data.splits import build_groups
 from temporalproof.data.timelyqa import DatasetError, QueryRecord
 from temporalproof.evaluation.baseline import source_snapshot
 from temporalproof.evaluation.dense_finetune import metrics
+from temporalproof.evaluation.error_decomposition import char_trigrams
+from temporalproof.evaluation.family_router import matched_top
+from temporalproof.evaluation.pilot import write_rows
 from temporalproof.evaluation.rerank_finetune import latency_summary, pool_ndcg
+from temporalproof.evaluation.var_ce import families_to_score, family_rerank, fused_scores
 from temporalproof.retrieval.bm25 import Hit
 from temporalproof.retrieval.fusion import reciprocal_rank_fusion
 from temporalproof.retrieval.korean_bm25 import TOKENIZER_VERSION, KiwiTokenizer, TokenizedBM25
+from temporalproof.retrieval.version_families import families_from_pairs, pair_similarities
 from temporalproof.routing.adaptive import (
     feature_row,
     matrix,
@@ -60,6 +65,12 @@ class TransferConfig(BaseModel):
     family_alpha: float = Field(0.05, gt=0, lt=1)
     family_size: int = Field(3, ge=1)
     grouping: str
+    var_alpha: float | None = Field(None, ge=0, le=1)
+    var_tau: float = Field(0.5, ge=0, le=1)
+    family_depth: int = Field(100, ge=2)
+    touch_top: int = Field(10, ge=1)
+    min_family_size: int = Field(2, ge=2)
+    family_router_run: str | None = None
 
 
 def grouped_interval_at(
@@ -133,7 +144,32 @@ def frozen_inputs(config: TransferConfig, allow_smoke: bool) -> dict:
     router = json.loads((r4_dir / "router_model.json").read_text())
     if r3["config"]["rerank_depth"] != config.rerank_depth:
         raise DatasetError("T1 rerank depth differs from R3")
+    extra = {}
+    if config.family_router_run:
+        root = Path(config.family_router_run)
+        family = json.loads((root / "summary.json").read_text())
+        if (
+            family["stage"] != "FAMILY_ROUTER"
+            or family["test_or_transfer_used"]
+            or family["inputs"]["r2b_candidates_sha256"] != sha256_file(candidates)
+            or r4["inputs"]["r3_summary_sha256"] != sha256_file(r3_dir / "summary.json")
+        ):
+            raise DatasetError("family router provenance mismatch")
+        if (
+            config.var_alpha != 0.25
+            or config.var_tau != 0.5
+            or config.family_depth != 100
+            or config.touch_top != 10
+            or config.min_family_size != 2
+        ):
+            raise DatasetError("family router requires frozen VAR definition")
+        extra = {
+            "family_router": json.loads((root / "router_model.json").read_text()),
+            "family_router_summary_sha256": sha256_file(root / "summary.json"),
+            "family_router_sha256": sha256_file(root / "router_model.json"),
+        }
     return {
+        **extra,
         "r2b": r2b,
         "r2b_checkpoint": r2b_dir / f"checkpoint_epoch{r2b['selected_epoch']}",
         "r2b_checkpoint_sha256": r2b["selected_checkpoint_sha256"],
@@ -159,6 +195,7 @@ def evaluate_domain(
     note,
     query_ids: Sequence[int] | None = None,
     groups: Mapping[int, str] | None = None,
+    prediction_path: Path | None = None,
 ) -> tuple[dict, list[dict]]:
     """Evaluate one corpus. By default every record is a query (T1); the final test passes
     its frozen query IDs and split groups while keeping the full corpus."""
@@ -245,6 +282,45 @@ def evaluate_domain(
     router_scores = score_router(inputs["router"], matrix(rows))
     routed = router_scores > inputs["router_threshold"]
 
+    family_routes = {}
+    family_scores = None
+    if config.family_router_run:
+        from temporalproof.evaluation.router_r4 import rule_scores
+        from temporalproof.routing.adaptive import route
+
+        params = inputs["family_router"]
+        family_scores = score_router(params, matrix(rows))
+        density_scores = rule_scores(rows)["rule_near_duplicate_density"]
+        for budget, threshold in params["budget_thresholds"].items():
+            selected = route(family_scores, threshold)
+            family_routes[budget] = {
+                "learned": selected,
+                "density_matched_calls": matched_top(density_scores, ids, int(selected.sum())),
+                "density_frozen_threshold": route(
+                    density_scores, params["rule_thresholds"]["rule_near_duplicate_density"][budget]
+                ),
+            }
+    if prediction_path:
+        write_rows(
+            prediction_path.with_name(prediction_path.stem + "_predeep.jsonl"),
+            [
+                {
+                    "query_id": q,
+                    "features": rows[i],
+                    "router_score": float(router_scores[i]),
+                    "family_router_score": None
+                    if family_scores is None
+                    else float(family_scores[i]),
+                    "family_routes": {
+                        b: {n: bool(mask[i]) for n, mask in policies.items()}
+                        for b, policies in family_routes.items()
+                    },
+                }
+                for i, q in enumerate(ids)
+            ],
+        )
+    var_ranks, var_seconds, var_pairs = {}, {}, {}
+
     def cross_encode(weights, expected, query_ids):
         model = (
             PortableCrossEncoder(weights, device=config.device, seed=config.seed)
@@ -269,7 +345,30 @@ def evaluate_domain(
                 max_length=inputs["r3"]["config"]["pair_max_length"],
                 batch_size=inputs["r3"]["config"]["inference_batch_size"],
             )
-            pools[q] = pool_ndcg(by_id[q], local.tolist())
+            pools[q] = local.tolist()
+            if weights and config.var_alpha is not None:
+                started_var = time.perf_counter()
+                ranking = fast[q][: config.family_depth]
+                grams = [char_trigrams(doc_map[d].text) for d in ranking]
+                labels = families_from_pairs(len(ranking), pair_similarities(grams), config.var_tau)
+                selected = families_to_score(labels, config.touch_top, config.min_family_size)
+                members = [d for d, lab in zip(ranking, labels, strict=True) if lab in selected]
+                ce = {}
+                if members:
+                    values_var, _ = model.score(
+                        by_id[q].query_ko,
+                        [doc_map[d].text for d in members],
+                        max_length=inputs["r3"]["config"]["pair_max_length"],
+                        batch_size=inputs["r3"]["config"]["inference_batch_size"],
+                    )
+                    ce = dict(zip(members, values_var.tolist(), strict=True))
+                scores = fused_scores(ranking, labels, ce, config.var_alpha)
+                var_ranks[q] = (
+                    family_rerank(ranking, labels, selected, scores)
+                    + fast[q][config.family_depth :]
+                )
+                var_seconds[q] = time.perf_counter() - started_var
+                var_pairs[q] = len(members)
         model.release_cache()
         return out, pools, seconds, model.truncated_pairs
 
@@ -299,16 +398,44 @@ def evaluate_domain(
         "e5_ft_hybrid": fast,
         "ce_ft": ce_ft,
     }
+    if config.var_alpha is not None:
+        arms["var_ce"] = var_ranks
+    if prediction_path:
+        write_rows(
+            prediction_path,
+            [
+                {
+                    "query_id": q,
+                    "rankings": {name: rankings[q] for name, rankings in arms.items()},
+                    "ce_zero_shot": ce_zs.get(q),
+                    "routed": bool(routed[i]),
+                    "family_routes": {
+                        b: {n: bool(mask[i]) for n, mask in policies.items()}
+                        for b, policies in family_routes.items()
+                    },
+                }
+                for i, q in enumerate(ids)
+            ],
+        )
     per_query = []
     for i, q in enumerate(ids):
         row = {"query_id": q, "category": by_id[q].category, "routed": bool(routed[i])}
         row |= {arm: metrics(lists[q], relevant[q]) for arm, lists in arms.items()}
         row["router_score"] = float(router_scores[i])
         row["deep_rerank_seconds"] = ft_seconds[q]
-        row["pool_ce_ft"] = ft_pools[q]
+        row["pool_ce_ft"] = pool_ndcg(by_id[q], ft_pools[q])
+        if config.var_alpha is not None:
+            row["var_seconds"] = var_seconds[q]
+            row["var_pairs"] = var_pairs[q]
+        if family_routes:
+            row["family_router_score"] = float(family_scores[i])
+            row["family_routes"] = {
+                b: {n: bool(mask[i]) for n, mask in policies.items()}
+                for b, policies in family_routes.items()
+            }
         if q in ce_zs:
             row["ce_zero_shot"] = metrics(ce_zs[q], relevant[q])
-            row["pool_ce_zero_shot"] = zs_pools[q]
+            row["pool_ce_zero_shot"] = pool_ndcg(by_id[q], zs_pools[q])
         per_query.append(row)
 
     labels = [groups[q] for q in ids]
@@ -331,6 +458,60 @@ def evaluate_domain(
     families["P3_router"]["added_deep_ms_per_query"] = float(
         1000 * np.mean([ft_seconds[q] * r for q, r in zip(ids, routed, strict=True)])
     )
+    budget_curves = {}
+    if config.var_alpha is not None:
+        var_q = column("var_ce")
+        families["P4_var_ce"] = paired(var_q, fast_q, labels, config)
+        secondary_var = {
+            "mean_pairs": float(np.mean(list(var_pairs.values()))),
+            "incremental_latency": latency_summary(list(var_seconds.values())),
+            "largest_regressions": [
+                {"query_id": ids[i], "ndcg_delta": float(var_q[i] - fast_q[i])}
+                for i in sorted(range(len(ids)), key=lambda i: (var_q[i] - fast_q[i], ids[i]))[:5]
+                if var_q[i] < fast_q[i] - 1e-12
+            ],
+        }
+        for budget, policies in family_routes.items():
+            outcomes = {name: mixed_quality(fast_q, var_q, mask) for name, mask in policies.items()}
+            fraction_var = float(policies["learned"].mean())
+            budget_curves[budget] = {
+                name: {
+                    "ndcg_at_10": float(outcome.mean()),
+                    "routed_fraction": float(policies[name].mean()),
+                    "vs_fast": paired(outcome, fast_q, labels, config),
+                    "vs_random_same_calls": paired(
+                        outcome,
+                        random_expectation(fast_q, var_q, float(policies[name].mean())),
+                        labels,
+                        config,
+                    ),
+                    "modeled_added_ms_per_query": float(
+                        np.mean([var_seconds[q] * policies[name][i] for i, q in enumerate(ids)])
+                        * 1000
+                    ),
+                }
+                for name, outcome in outcomes.items()
+            }
+            budget_curves[budget]["random_same_learned_calls"] = {
+                "ndcg_at_10": float(random_expectation(fast_q, var_q, fraction_var).mean()),
+                "routed_fraction": fraction_var,
+                "modeled_added_ms_per_query": float(
+                    fraction_var * np.mean(list(var_seconds.values())) * 1000
+                ),
+            }
+            budget_curves[budget]["learned_vs_density_matched_calls"] = paired(
+                outcomes["learned"], outcomes["density_matched_calls"], labels, config
+            )
+            if budget == str(config.router_budget):
+                families["P5_family_router_random"] = paired(
+                    outcomes["learned"],
+                    random_expectation(fast_q, var_q, fraction_var),
+                    labels,
+                    config,
+                )
+                families["P6_family_router_density"] = paired(
+                    outcomes["learned"], outcomes["density_matched_calls"], labels, config
+                )
     sample_rows = [r for r in per_query if "ce_zero_shot" in r]
     sample_labels = [groups[r["query_id"]] for r in sample_rows]
     secondary = {
@@ -358,6 +539,8 @@ def evaluate_domain(
         "corpus_passages": len(documents),
         "means": means,
         "families": families,
+        "family_router_budget_curves": budget_curves,
+        "var_ce_diagnostics": secondary_var if config.var_alpha is not None else None,
         "secondary": secondary,
         "reference": {
             "all_deep_ndcg_at_10": float(deep_q.mean()),
@@ -369,6 +552,10 @@ def evaluate_domain(
         "deep_rerank_latency": latency_summary(list(ft_seconds.values())),
         "truncated_inputs": {**truncated, "ce_ft_pairs": ft_truncated},
         "timings": timings,
+        "timing_scope": (
+            "offline all-arm pass; ce_ft_seconds includes head100, record-pool probes "
+            "and separate VAR calls; per-query full-CE latency excludes other arms"
+        ),
         "ce_zero_shot_sample_size": len(sample),
     }, per_query
 
@@ -382,7 +569,9 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("--smoke-r2b", type=str)
     parser.add_argument("--smoke-r3", type=str)
     parser.add_argument("--smoke-r4", type=str)
-    parser.add_argument("--device", choices=("mps", "cpu"), help="smoke-only device override")
+    parser.add_argument(
+        "--device", choices=("mps", "cpu", "cuda"), help="smoke-only device override"
+    )
     parser.add_argument("--smoke-records", type=int, default=60, help="smoke corpus records")
     args = parser.parse_args(argv)
     config = TransferConfig.model_validate_json(args.config.read_text())
@@ -418,8 +607,16 @@ def main(argv: Sequence[str] | None = None) -> int:
         records, adapters[domain] = load_domain_records_with_report(args.archive, domain)
         if args.smoke:
             records = sorted(records, key=lambda r: r.index)[: args.smoke_records]
-        result, per_query = evaluate_domain(domain, records, inputs, config, note)
+        result, per_query = evaluate_domain(
+            domain,
+            records,
+            inputs,
+            config,
+            note,
+            prediction_path=args.output_dir / f"{domain}_predictions.jsonl",
+        )
         results[domain] = result
+        (args.output_dir / f"{domain}_summary.json").write_text(json.dumps(result, indent=2) + "\n")
         with (args.output_dir / f"{domain}_per_query.jsonl").open("x") as stream:
             for row in per_query:
                 stream.write(json.dumps(row, sort_keys=True) + "\n")
@@ -433,11 +630,21 @@ def main(argv: Sequence[str] | None = None) -> int:
         "config": config.model_dump(),
         "config_file_sha256": sha256_file(args.config),
         "protocol_sha256": sha256_file(Path("docs/t1_transfer_protocol.md")),
+        "combined_protocol_sha256": (
+            sha256_file(Path("docs/combined_cuda_protocol.md"))
+            if config.var_alpha is not None
+            else None
+        ),
         "inputs": {
             **inputs["hashes"],
             "r2b_checkpoint_sha256": inputs["r2b_checkpoint_sha256"],
             "r3_checkpoint_sha256": inputs["r3_checkpoint_sha256"],
             "router_threshold": inputs["router_threshold"],
+            **{
+                k: v
+                for k, v in inputs.items()
+                if k.startswith("family_router") and k.endswith("sha256")
+            },
         },
         "lexical_arm": TOKENIZER_VERSION,
         "adapters": adapters,

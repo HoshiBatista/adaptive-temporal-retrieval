@@ -22,6 +22,16 @@ its adoption is not automatic. First diagnose that discrepancy on internal
 dev with paired per-query evidence. No T1/F1 inference is authorized by this
 completion note, and the historical M4.26 test exposure remains documented.
 
+## Ordered CUDA follow-up — prepared 2026-12-01
+
+R3-based alpha0.25 validation replication and R4 CUDA parity reconstruction are now
+completed; see `../var_ce_cuda_validation_report.md`. The new combined protocol is
+`../combined_cuda_protocol.md`, and execution is `experiments/run_cuda_followup.py`.
+It must be committed/pushed before T1 inference. Runtime state lives in
+`artifacts/cuda_20261201/followup_queue_v1/status.json`; do not infer that it is idle
+from the historical notes above. The new queue includes T1, cached router analysis,
+procedure seeds and complete GPU timing; **new F1 is still excluded**.
+
 ## Already done (for reference)
 
 R1, R2a, R2b (`artifacts/r2b/full_v3`), R3 (`artifacts/r3/full_v1`), R4

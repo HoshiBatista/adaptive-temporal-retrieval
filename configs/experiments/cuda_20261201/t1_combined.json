@@ -1,0 +1,25 @@
+{
+  "seed": 1729,
+  "device": "cuda",
+  "domains": [
+    "university",
+    "terms_of_service",
+    "law"
+  ],
+  "r2b_run": "artifacts/cuda_20261201/r2b_full_v1",
+  "r3_run": "artifacts/cuda_20261201/r3_full_v1",
+  "r4_run": "artifacts/cuda_20261201/r4_full_v1",
+  "rerank_depth": 100,
+  "ce_zero_shot_sample_per_domain": 500,
+  "router_budget": 0.25,
+  "bootstrap_samples": 2000,
+  "family_alpha": 0.05,
+  "family_size": 3,
+  "grouping": "splits.build_groups (Company split policy) applied within each domain",
+  "var_alpha": 0.25,
+  "var_tau": 0.5,
+  "family_depth": 100,
+  "touch_top": 10,
+  "min_family_size": 2,
+  "family_router_run": "artifacts/cuda_20261201/family_router_v1"
+}

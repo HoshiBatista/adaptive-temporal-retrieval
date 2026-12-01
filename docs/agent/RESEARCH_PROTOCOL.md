@@ -552,3 +552,15 @@ Keep the20000-draw sensitivity separate and explicitly post-hoc. No new VCE
 checkpoint is adopted. The matched support/width differs from legacy VCE and
 cannot establish its full causal failure mechanism. No held-out inference.
 See [protocol](../vce_negative_ablation_protocol.md) and [report](../vce_negative_ablation_report.md).
+
+
+### Frozen CUDA follow-up, 2026-12-01
+
+See `../combined_cuda_protocol.md`: preserve original v1 arms, add fixed R3 family
+VAR alpha0.25 and Company-trained family router, random and simple density controls.
+Commit/push the protocol and source before T1 inference. No refit on transfer domains;
+Company validation is reused development evidence. Three-domain correction is within
+each predeclared comparison family, not global across all hypotheses. Procedure seeds
+also alter internal-dev/mining; do not claim optimization-only variance. Full request
+latency runs last at concurrency1 with true selective CE skipping. New F1 remains paused;
+historical M4.26 test447 outcomes cannot be treated as unseen.
