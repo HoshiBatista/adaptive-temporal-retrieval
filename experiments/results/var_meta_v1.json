@@ -1,0 +1,123 @@
+{
+  "inputs_sha256": {
+    "1729": "9e4d7a17191e9293d9c3db7aee3293596c2e855d3e335558079e94c22035bb98",
+    "1730": "75a6026d1e79c31f3fdb86d14361ec9d772cca386b2059e13c93e2c3b29a001c",
+    "1731": "6317d3ed61700d81f11483406ae49c37ca30d94dbbaa7e849d6e52a2488b7ce3",
+    "transfer": "bda3b30c762cbb4cae7f0aa377bc22ac18934cb22eff43b53b7d9ef8c662618e"
+  },
+  "method_notes": [
+    "SE approximated from 95% percentile group-bootstrap interval half-width / 1.96",
+    "pooled intervals are normal approximations",
+    "post hoc summary of already-reported pre-registered contrasts; no new inference"
+  ],
+  "seeds_descriptive": {
+    "caveat": "seeds share the 495 validation queries; not pooled as independent",
+    "max_delta": 0.00531270664414071,
+    "mean_delta": 0.0035124055316386655,
+    "min_delta": 0.000564400417927656,
+    "per_seed": {
+      "1729": {
+        "delta": 0.000564400417927656,
+        "fast": 0.34510688826220487,
+        "interval_95": [
+          -0.004119435679573948,
+          0.005193692360131866
+        ],
+        "var_ce": 0.34567128868013247
+      },
+      "1730": {
+        "delta": 0.0046601095328476306,
+        "fast": 0.34601368661064125,
+        "interval_95": [
+          -0.0008550666824165592,
+          0.010268911597786267
+        ],
+        "var_ce": 0.35067379614348887
+      },
+      "1731": {
+        "delta": 0.00531270664414071,
+        "fast": 0.31987381692684685,
+        "interval_95": [
+          0.00024355955409398547,
+          0.01066830333811261
+        ],
+        "var_ce": 0.3251865235709876
+      }
+    },
+    "positive_point_estimates": 3
+  },
+  "stage": "VAR-M",
+  "transfer_changed_query_sign_test": {
+    "caveat": "queries within a domain are grouped, so this p is descriptive only",
+    "gains": 284,
+    "regressions": 148,
+    "two_sided_p": 5.803634750887201e-11
+  },
+  "transfer_domains": {
+    "law": {
+      "delta": 0.0020850025811590157,
+      "gains_regressions_unchanged": [
+        97,
+        53,
+        2850
+      ],
+      "groups": 2957,
+      "interval_95": [
+        0.0007471676248293979,
+        0.003404626234629
+      ],
+      "se": 0.00067793557197002
+    },
+    "terms_of_service": {
+      "delta": 0.0008752673037049096,
+      "gains_regressions_unchanged": [
+        103,
+        60,
+        2837
+      ],
+      "groups": 2089,
+      "interval_95": [
+        -0.0017128030686785,
+        0.0029116907403410742
+      ],
+      "se": 0.0011797394864132686
+    },
+    "university": {
+      "delta": 0.0029115569221507577,
+      "gains_regressions_unchanged": [
+        84,
+        35,
+        2881
+      ],
+      "groups": 2962,
+      "interval_95": [
+        0.0012613735525319517,
+        0.004514368595827991
+      ],
+      "se": 0.0008298609231994181
+    }
+  },
+  "transfer_pooled": {
+    "cochran_q": 2.018334085562925,
+    "fixed_effect": {
+      "delta": 0.0021611628734508246,
+      "interval_95": [
+        0.0012210428322631443,
+        0.003101282914638505
+      ],
+      "se": 0.0004796618961385144,
+      "two_sided_p": 6.618680817541841e-06
+    },
+    "i_squared": 0.009083771459872837,
+    "random_effects": {
+      "delta": 0.002160277079789445,
+      "interval_95": [
+        0.00121468009263948,
+        0.00310587406693941
+      ],
+      "se": 0.0004824563076713212,
+      "two_sided_p": 7.546436834990673e-06
+    },
+    "tau_squared": 6.909968688566569e-09
+  }
+}

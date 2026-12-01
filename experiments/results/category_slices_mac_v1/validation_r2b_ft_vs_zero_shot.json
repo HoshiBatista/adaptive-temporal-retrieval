@@ -1,0 +1,134 @@
+{
+  "candidate": "e5_ft_hybrid",
+  "category_mapping": {
+    "Emergency or temporary policies": "emergency_temporary",
+    "Exemptions": "exemptions",
+    "Historical, retrospective fact": "historical",
+    "Name/code/content changes of policies": "content_changes",
+    "Policies with multiple versions": "multiple_versions",
+    "Queries requiring implicit time context": "implicit_time",
+    "content changes of policies": "content_changes",
+    "내용 변경": "content_changes",
+    "쿼리에서 암시적 시간 맥락이 필요한 경우": "implicit_time"
+  },
+  "control": "e5_zero_shot_hybrid",
+  "domain": "company_policies",
+  "metric": "ndcg_at_10",
+  "note": "descriptive per-category slices; no multiplicity correction",
+  "per_query_file_sha256": "d892a9cba40df01fabd4a572d41b6612afd8c2fc8265679a3d285e5087781db9",
+  "slices": {
+    "all": {
+      "candidate": 0.34066420476933534,
+      "control": 0.1927406459380033,
+      "delta": 0.14792355883133204,
+      "gains_regressions": [
+        240,
+        36
+      ],
+      "groups": 462,
+      "interval_95": [
+        0.12707777843704296,
+        0.16992560142824656
+      ],
+      "queries": 495,
+      "relative_delta": 0.767474645067408
+    },
+    "content_changes": {
+      "candidate": 0.3269769325681284,
+      "control": 0.1699016959159385,
+      "delta": 0.15707523665218978,
+      "gains_regressions": [
+        37,
+        4
+      ],
+      "groups": 69,
+      "interval_95": [
+        0.10242338479101794,
+        0.21770891521071012
+      ],
+      "queries": 69,
+      "relative_delta": 0.9245065848542512
+    },
+    "emergency_temporary": {
+      "candidate": 0.3913243333080179,
+      "control": 0.2787659800808378,
+      "delta": 0.11255835322718018,
+      "gains_regressions": [
+        34,
+        11
+      ],
+      "groups": 85,
+      "interval_95": [
+        0.06816949463265241,
+        0.15765745011561175
+      ],
+      "queries": 86,
+      "relative_delta": 0.4037736354864392
+    },
+    "exemptions": {
+      "candidate": 0.38361892387653646,
+      "control": 0.2225882252938482,
+      "delta": 0.16103069858268823,
+      "gains_regressions": [
+        44,
+        4
+      ],
+      "groups": 79,
+      "interval_95": [
+        0.1110826557542393,
+        0.21172453455586746
+      ],
+      "queries": 80,
+      "relative_delta": 0.723446617044117
+    },
+    "historical": {
+      "candidate": 0.2958240051875463,
+      "control": 0.1590318585304329,
+      "delta": 0.13679214665711345,
+      "gains_regressions": [
+        36,
+        5
+      ],
+      "groups": 66,
+      "interval_95": [
+        0.08384393126342114,
+        0.19162410507542693
+      ],
+      "queries": 83,
+      "relative_delta": 0.8601556186362271
+    },
+    "implicit_time": {
+      "candidate": 0.3213830022719842,
+      "control": 0.17666499698696833,
+      "delta": 0.14471800528501583,
+      "gains_regressions": [
+        46,
+        7
+      ],
+      "groups": 97,
+      "interval_95": [
+        0.10125527916168708,
+        0.1932367323698792
+      ],
+      "queries": 100,
+      "relative_delta": 0.8191662624356252
+    },
+    "multiple_versions": {
+      "candidate": 0.3250944646914663,
+      "control": 0.14332891498609351,
+      "delta": 0.18176554970537276,
+      "gains_regressions": [
+        43,
+        5
+      ],
+      "groups": 77,
+      "interval_95": [
+        0.12253699393625503,
+        0.24247613589284592
+      ],
+      "queries": 77,
+      "relative_delta": 1.2681708343568256
+    }
+  },
+  "stage": "CAT"
+}
