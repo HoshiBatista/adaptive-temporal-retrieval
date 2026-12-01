@@ -92,3 +92,84 @@
     2020: System Demonstrations. P. 38–45.
 31. Paszke A. et al. PyTorch: An Imperative Style, High-Performance Deep Learning Library //
     Proc. NeurIPS 2019.
+
+## Дополнительные источники обзора (глава 1)
+
+> Позиции 32–57 сверены с первоисточниками 01.12.2026 (ACL Anthology, ACM, dblp, arXiv,
+> издательства). Нумерация продолжает список в порядке добавления.
+
+### Временной поиск и вопросы, зависящие от времени
+
+32. Kanhabua N., Blanco R., Nørvåg K. Temporal Information Retrieval // Foundations and Trends
+    in Information Retrieval. 2015. Vol. 9, No. 2. P. 91–208. DOI: 10.1561/1500000043.
+33. Elsas J. L., Dumais S. T. Leveraging Temporal Dynamics of Document Content in Relevance
+    Ranking // Proc. WSDM 2010. P. 1–10. DOI: 10.1145/1718487.1718489.
+34. Berberich K., Bedathur S., Neumann T., Weikum G. A Time Machine for Text Search // Proc.
+    SIGIR 2007. P. 519–526. DOI: 10.1145/1277741.1277831.
+35. Dhingra B., Cole J. R., Eisenschlos J. M., Gillick D., Eisenstein J., Cohen W. W.
+    Time-Aware Language Models as Temporal Knowledge Bases // Transactions of the
+    Association for Computational Linguistics. 2022. Vol. 10. P. 257–273.
+    DOI: 10.1162/tacl_a_00459.
+36. Chen W., Wang X., Wang W. Y. A Dataset for Answering Time-Sensitive Questions // Proc.
+    NeurIPS 2021 Datasets and Benchmarks Track. arXiv:2108.06314.
+37. Zhang M. J. Q., Choi E. SituatedQA: Incorporating Extra-Linguistic Contexts into QA //
+    Proc. EMNLP 2021. P. 7371–7387. DOI: 10.18653/v1/2021.emnlp-main.586.
+38. Vu T. et al. FreshLLMs: Refreshing Large Language Models with Search Engine Augmentation
+    // Findings of the Association for Computational Linguistics: ACL 2024. P. 13697–13720.
+39. Gade A., Jetcheva J. It's About Time: Incorporating Temporality in Retrieval Augmented
+    Language Models // Proc. IEEE Conference on Artificial Intelligence (CAI) 2025.
+    arXiv:2401.13222.
+
+### Обучение плотного поиска и переносимость
+
+40. Qu Y. et al. RocketQA: An Optimized Training Approach to Dense Passage Retrieval for
+    Open-Domain Question Answering // Proc. NAACL 2021. P. 5835–5847.
+41. Zhan J., Mao J., Liu Y., Guo J., Zhang M., Ma S. Optimizing Dense Retrieval Model Training
+    with Hard Negatives // Proc. SIGIR 2021. P. 1503–1512.
+42. Izacard G. et al. Unsupervised Dense Information Retrieval with Contrastive Learning //
+    Transactions on Machine Learning Research. 2022. arXiv:2112.09118.
+43. Thakur N., Reimers N., Rücklé A., Srivastava A., Gurevych I. BEIR: A Heterogeneous
+    Benchmark for Zero-shot Evaluation of Information Retrieval Models // Proc. NeurIPS 2021
+    Datasets and Benchmarks Track. arXiv:2104.08663.
+
+### Обучение ранжированию, переранжирование и каскады
+
+44. Cao Z., Qin T., Liu T.-Y., Tsai M.-F., Li H. Learning to Rank: From Pairwise Approach to
+    Listwise Approach // Proc. ICML 2007. P. 129–136. DOI: 10.1145/1273496.1273513.
+45. Nogueira R., Jiang Z., Pradeep R., Lin J. Document Ranking with a Pretrained
+    Sequence-to-Sequence Model // Findings of the Association for Computational Linguistics:
+    EMNLP 2020. P. 708–718. DOI: 10.18653/v1/2020.findings-emnlp.63.
+46. Lin J., Nogueira R., Yates A. Pretrained Transformers for Text Ranking: BERT and Beyond.
+    Morgan & Claypool, 2021. 325 p. (Synthesis Lectures on Human Language Technologies).
+47. Matveeva I., Burges C., Burkard T., Laucius A., Wong L. High Accuracy Retrieval with
+    Multiple Nested Ranker // Proc. SIGIR 2006. P. 437–444. DOI: 10.1145/1148170.1148246.
+
+### Адаптивный поиск в генерации
+
+48. Mallen A. et al. When Not to Trust Language Models: Investigating Effectiveness of
+    Parametric and Non-Parametric Memories // Proc. ACL 2023 (Vol. 1: Long Papers).
+    P. 9802–9822.
+49. Asai A., Wu Z., Wang Y., Sil A., Hajishirzi H. Self-RAG: Learning to Retrieve, Generate,
+    and Critique through Self-Reflection // Proc. ICLR 2024.
+
+### Обнаружение почти-дубликатов
+
+50. Broder A. Z. On the Resemblance and Containment of Documents // Proc. Compression and
+    Complexity of Sequences 1997. IEEE Computer Society, 1997. P. 21–29.
+51. Manku G. S., Jain A., Das Sarma A. Detecting Near-Duplicates for Web Crawling // Proc.
+    WWW 2007. P. 141–150. DOI: 10.1145/1242572.1242592.
+
+### Статистика и методология оценки
+
+52. Smucker M. D., Allan J., Carterette B. A Comparison of Statistical Significance Tests for
+    Information Retrieval Evaluation // Proc. CIKM 2007. P. 623–632.
+53. Lin J. The Neural Hype and Comparisons Against Weak Baselines // ACM SIGIR Forum. 2018.
+    Vol. 52, No. 2. P. 40–51.
+54. Dunn O. J. Multiple Comparisons Among Means // Journal of the American Statistical
+    Association. 1961. Vol. 56, No. 293. P. 52–64.
+55. DerSimonian R., Laird N. Meta-Analysis in Clinical Trials // Controlled Clinical Trials.
+    1986. Vol. 7. P. 177–188.
+56. Higgins J. P. T., Thompson S. G. Quantifying Heterogeneity in a Meta-Analysis //
+    Statistics in Medicine. 2002. Vol. 21. P. 1539–1558.
+57. Kapoor S., Narayanan A. Leakage and the Reproducibility Crisis in Machine-Learning-Based
+    Science // Patterns. 2023. Vol. 4, No. 9. Art. 100804.
