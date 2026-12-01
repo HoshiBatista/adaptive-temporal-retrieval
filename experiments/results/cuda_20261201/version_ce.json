@@ -1,0 +1,74 @@
+{
+  "finished_utc": "2026-12-01T06:16:47.712713+00:00",
+  "provenance": "CUDA reconstruction; original Mac checkpoints unavailable; no weight-identity claim",
+  "scope_clarification": "Actual hardware is CUDA per device_profile. Legacy mps_cache_release/MPS latency text labels in raw summaries are historical naming; no raw summary is rewritten. This export contains no weights or per-query text.",
+  "selected_checkpoint_sha256": "9a4fff2f83f81c353626079c429d57cef2544bc530493fa5bcc94b696b059ce0",
+  "source_summary_sha256": "ede7c7fb0e542648c6cef63aacff84d83efb1d4c5d0883652e0dbe42a505c381",
+  "started_utc": "2026-12-01T06:11:00.274968+00:00",
+  "summary": {
+    "archive_sha256": "a006481ffdf723d4b15554da2c621ebdfefd59b78ad37c58a633b3b71de247ad",
+    "checkpoint_sha256": "9a4fff2f83f81c353626079c429d57cef2544bc530493fa5bcc94b696b059ce0",
+    "config": {
+      "batch_groups": 16,
+      "device": "cuda",
+      "epochs": 1,
+      "group_width": 8,
+      "inference_batch_size": 64,
+      "internal_dev_modulus": 10,
+      "learning_rate": 1e-05,
+      "max_siblings": 4,
+      "pair_max_length": 384,
+      "r2b_run": "artifacts/cuda_20261201/r2b_full_v1",
+      "r3_run": "artifacts/cuda_20261201/r3_full_v1",
+      "seed": 1729,
+      "tau": 0.5,
+      "train_forward_chunk": 64,
+      "train_pad_multiple": 32,
+      "var_ce_alphas": [
+        0.25,
+        1.0
+      ],
+      "warmup_fraction": 0.1,
+      "weight_decay": 0.01
+    },
+    "config_file_sha256": "a19622622923d2db9d03a9d68a474ef6b9465e76523f27129af50b7d39716629",
+    "device_profile": {
+      "cuda_runtime": "12.8",
+      "device": "cuda",
+      "dtype": "float32",
+      "gpu": "NVIDIA GeForce RTX 5060 Ti",
+      "memory_scope": "PyTorch process peaks; includes training/inference in this run",
+      "peak_allocated_bytes": 4433996800,
+      "peak_reserved_bytes": 6155141120,
+      "tf32_cudnn": false,
+      "tf32_matmul": false,
+      "torch": "2.10.0+cu128"
+    },
+    "groups": 4263,
+    "internal_dev_after": {
+      "fast_ndcg_at_10": 0.31950373581967956,
+      "pool_ndcg_at_10": 0.7841072910558418,
+      "pool_success_at_1": 0.6526315789473685,
+      "var_ce_a0.25_ndcg_at_10": 0.3192699150979287,
+      "var_ce_a1.0_ndcg_at_10": 0.3201543613578519
+    },
+    "internal_dev_before": {
+      "fast_ndcg_at_10": 0.31950373581967956,
+      "pool_ndcg_at_10": 0.7728588551107314,
+      "pool_success_at_1": 0.6,
+      "var_ce_a0.25_ndcg_at_10": 0.32977673396387097,
+      "var_ce_a1.0_ndcg_at_10": 0.32126497193767695
+    },
+    "internal_dev_queries": 190,
+    "mean_loss": 1.6543302661024228,
+    "mean_real_siblings": 2.2990851513019,
+    "smoke": false,
+    "source_snapshot_sha256": "903670f474792d919c3583e1dad515ff6f7fa367e1e800fb202a37c731ce2984",
+    "stage": "VCE",
+    "start_checkpoint_sha256": "c8f22b72b41bdbe902f4a8606a7af636f44c9aea3db49c6fbc8d20c17e598afd",
+    "steps": 267,
+    "synthetic_counterfactuals": 20040,
+    "train_seconds": 290.3317873850001,
+    "validation_or_test_used": false
+  }
+}
