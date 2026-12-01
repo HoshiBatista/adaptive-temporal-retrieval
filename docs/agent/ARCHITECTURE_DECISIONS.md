@@ -469,3 +469,17 @@ Consequences and reversal plan:
 ```
 
 Do not mark provisional decisions accepted solely because a code agent likes a particular technology.
+
+### ADR-024: Separate inner router targets from procedural outer evaluation
+Date: 2026-12-01
+Status: ACCEPTED as an experiment data boundary; no method-superiority claim
+
+A router evaluation split must be excluded from every neural fit that produces its
+training targets, not only from the router estimator. The N1 runner reserves408
+Company train queries by existing group, generates1650 targets using four inner
+base-model fits, freezes gain/cost/logistic models, then runs the final outer model.
+Fit qrel maps contain fit IDs only; inference feature columns are whitelisted.
+Fixed final neural epochs avoid selecting on a score fold. Code and CPU tests enforce
+partition coverage, label access and predictions-before-metrics. Historical train
+exposure is explicit; this is procedural isolation, not a fresh final test. See
+`../router_nested_protocol.md`. No change to historical R2b/R3 runners or product APIs.

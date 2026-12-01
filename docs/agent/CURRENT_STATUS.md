@@ -1,5 +1,28 @@
 # TemporalProof — verified project status and agent handoff
 
+### 2026-12-01 — N1 nested router training prepared
+
+- Implemented a train-only procedural outer holdout408 queries and inner cross-fitting
+  for1650 router targets. All inner neural fits exclude the outer groups. Four inner
+  fits plus one outer fit each start from pinned base E5/CE, fixed3/2 epochs without
+  fold-score epoch selection. Historical Company data exposure remains explicit.
+- Added portable gain Ridge/log-cost Ridge and logistic controls from pre-deep features,
+  plus no-explicit-temporal-feature ablation. Predictions and frozen decisions precede
+  metrics; router parameters freeze before outer model inference. Global/family fusion
+  and all budgets retained. Four fixed primary contrasts use group98.75% intervals.
+- Durable sequential queue: `experiments/run_nested_router.py`; config and query/group
+  plan: `router_nested_cuda_v1.json`, `configs/splits/router_nested_train_v1.json`.
+  Status after launch: `artifacts/router_nested_cuda_v1/queue/status.json`.
+- Preparation is not a measured result: neural fits/outer scores remain TBD until their
+  summaries exist. No validation495, test447 or transfer rerun in this experiment.
+- CPU tests cover split leakage/coverage, fit-only gold access, fixed-epoch loops with
+  tiny CPU models, portable-score parity, feature whitelist, pre-CE decisions and
+  predictions-before-label-access. No datasets/weights downloaded by tests.
+- Validation:516 tests pass,1 optional Rust skip, existing SQLAlchemy warning.
+  Ruff lint/format pass; group-plan dry-run and pinned base weights verified offline.
+- Protocol: `docs/router_nested_protocol.md`; architecture boundary ADR-024.
+
+
 ### 2026-12-01 — train VAR error analysis and component ablation completed
 
 - Completed accepted steps1–3: documented/export-verified prior CUDA results, analyzed
@@ -1724,9 +1747,9 @@ Last verified: **2026-12-01**. Only executed work is recorded below. Earlier mil
 
 ## Recommended next task
 
-Design a separately frozen, grouped cross-fitted training-target protocol for a larger
-router. Compare fast, full/global fusion and family fusion at explicit measured budgets;
-models producing each held-out-fold outcome must not train on that fold. Current
-internal-dev has been repeatedly reused, and all three T1 domains are now observed.
-Do not retune on them or relabel them untouched confirmation. New F1/test447 remains
-paused; E1 Rust CPU timing is separate. Current accepted steps1–3 are complete.
+Run/monitor the frozen N1 queue; inspect `artifacts/router_nested_cuda_v1/queue/status.json`
+before starting competing GPU work. Do not change experiment source/config during the
+queue, duplicate completed folds, recalibrate on outer outcomes or retune observed T1
+domains. Report all four primary contrasts, cost/call controls and the feature ablation
+with historical exposure and base-fit-size shift disclosed. Full request latency is a
+separate later benchmark. New F1/test447 remains paused; Rust E1 timing is separate.

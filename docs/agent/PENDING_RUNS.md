@@ -96,3 +96,12 @@ T1 transfer (`docs/t1_transfer_protocol.md`) and the final test
 
 - R2b seeds (V4): about 2 h per seed. Needs a seed-variant config.
 - Thesis: fill the remaining TBD in `docs/thesis/` after steps 1–4.
+
+
+## N1 nested router queue — prepared 2026-12-01
+
+Use `experiments/run_nested_router.py` only after its protocol/code/config have been
+committed and pushed. Five sequential fresh E5/CE pairs generate1650 inner OOF targets
+and score408 procedural outer train queries. No validation/test/transfer rerun.
+Durable status: `artifacts/router_nested_cuda_v1/queue/status.json`; consult that state
+before assuming the GPU is idle. Previous CUDA follow-up remains complete; do not rerun it.

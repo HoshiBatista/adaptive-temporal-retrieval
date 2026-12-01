@@ -577,3 +577,17 @@ coverage, mixed judgments) may only diagnose errors, never enter online routing.
 Global fusion's higher train point mean is not a new selected deployment method.
 No new validation/transfer/test inference or model training. Secondary recall is
 computed by CPU replay from saved predictions, with unchanged top100 membership.
+
+
+### N1 nested train-only router training
+
+See `../router_nested_protocol.md`. Reserve408 train queries by existing groups from
+all1650-target inner fits and router/cost/threshold fitting. Plain router CV over OOF
+base rows is not a substitute for this exclusion: its fit targets could depend on
+models trained with evaluation-fold labels. Use fresh base initializers and fixed3/2
+epochs. Router decisions and parameters freeze before outer CE inference. Primary
+utility-minus-random and utility-minus-density contrasts across two deep arms receive
+Bonferroni98.75% intervals; secondary feature/budget/cost controls stay exploratory.
+Cost targets are offline only; inference remains pre-deep. Historical train exposure,
+inner60% versus outer80% base-fit shift and lack of new complete-request timing are
+explicit. No new validation/test/transfer scoring and no held-out winner selection.
