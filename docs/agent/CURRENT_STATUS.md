@@ -1,5 +1,21 @@
 # TemporalProof — verified project status and agent handoff
 
+### 2026-12-01 — Service parity/latency benchmark, thesis §5.8, CI, demo script
+
+- `experiments/service_benchmark.py` → `experiments/results/service_benchmark_v1.json`
+  (MPS, Mac checkpoints, real HTTP): per-query nDCG@10 identical to the research VAR-CE
+  validation run for all 495 queries (fast 0.3407, VAR-CE 0.3461); fast top-50 identical to
+  the R2b candidate file in 493/495 (near-tie order below rank 10). Latency p50/p95/req/s:
+  fast@1 42/47/23.9, fast@4 165/175/23.9, fast+VAR-CE@1 160/318/5.8, @4 675/935/5.8
+  (serialised inference; not an SLO). Ready with cached vectors: 25 s.
+- Thesis: new §5.8 (service, temporal semantics, ChangeImpact, parity, latency), practical
+  significance in the introduction and conclusion, updated counts (612 tests, 27 tables);
+  `thesis_numbers` now checks 23 claims (all match). Appendix B row SVC.
+- `.github/workflows/ci.yml` (pytest + ruff + Rust crate; web build once a lockfile exists;
+  compose validation). **Not yet run on GitHub.**
+- Defense: `docs/thesis/defense_demo_ru.md`, speech slide 14, deck slide «Сервис» published.
+- `uv run --frozen pytest -q`: 612 passed, 5 skipped; ruff clean.
+
 ### 2026-12-01 — Demo service, stage 2: versioned knowledge base and ChangeImpact
 
 - `temporal/validity.py` (pure interval semantics, 5 tests incl. both boundaries) and
