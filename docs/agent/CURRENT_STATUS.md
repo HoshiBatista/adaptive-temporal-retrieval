@@ -1,5 +1,18 @@
 # TemporalProof — verified project status and agent handoff
 
+### 2026-12-01 — Thesis cross-reference check, table captions, error analysis (§6.14)
+
+- `evaluation/thesis_xrefs.py` (+4 tests, in pytest/CI): GOST-style table captions numbered
+  per chapter, figure captions, and existence of every section/chapter/appendix/table/figure
+  reference. It found 30 uncaptioned tables; all now have `Таблица N.M — …` captions
+  (abstract count corrected to 31 incl. the new one). 0 problems.
+- `experiments/error_examples.py` → `experiments/results/error_examples_v1.json`: five
+  validation queries chosen by fixed rules from committed per-query metrics (R2b gain/loss,
+  VAR-CE gain/loss, first fast top-100 miss); rankings rebuilt with the Mac checkpoints
+  (MPS); IDs/ranks only, no benchmark text. Thesis §6.14 paraphrases them in Russian
+  (q26, q338, q1237, q971 incl. an unlabelled-but-correct passage, q41).
+- Appendix B rows ERR and XREF; chapter 5.4 mentions the structure check.
+
 ### 2026-12-01 — Service parity/latency benchmark, thesis §5.8, CI, demo script
 
 - `experiments/service_benchmark.py` → `experiments/results/service_benchmark_v1.json`

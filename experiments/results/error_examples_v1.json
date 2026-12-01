@@ -1,0 +1,235 @@
+{
+  "stage": "ERR",
+  "selection": "Selection uses only committed-protocol per-query metrics of runs already reported\n(R2b validation, VAR-CE validation v2); ties break by the smaller query ID:",
+  "examples": {
+    "r2b_gain": {
+      "query_id": 26,
+      "category": "Policies with multiple versions",
+      "gold": [
+        10261,
+        10264,
+        10266
+      ],
+      "gold_rank": {
+        "zero_shot_hybrid": 12,
+        "lexical": 2,
+        "fast": 1,
+        "var_ce": 1
+      },
+      "top3": {
+        "zero_shot_hybrid": [
+          10269,
+          25564,
+          25995
+        ],
+        "lexical": [
+          10269,
+          10261,
+          10266
+        ],
+        "fast": [
+          10264,
+          10261,
+          10267
+        ],
+        "var_ce": [
+          10264,
+          10261,
+          10267
+        ]
+      },
+      "family_of_gold": [
+        2,
+        1,
+        2
+      ],
+      "ndcg_at_10": {
+        "zero_shot_hybrid": 0.0,
+        "fast": 0.9674679834891693,
+        "var_ce": 0.9674679834891693
+      }
+    },
+    "r2b_loss": {
+      "query_id": 338,
+      "category": "content changes of policies",
+      "gold": [
+        13383,
+        13384,
+        13385
+      ],
+      "gold_rank": {
+        "zero_shot_hybrid": 1,
+        "lexical": 1,
+        "fast": 2,
+        "var_ce": 2
+      },
+      "top3": {
+        "zero_shot_hybrid": [
+          13383,
+          13385,
+          13382
+        ],
+        "lexical": [
+          13383,
+          21400,
+          13380
+        ],
+        "fast": [
+          21400,
+          13385,
+          13382
+        ],
+        "var_ce": [
+          21400,
+          13385,
+          13382
+        ]
+      },
+      "family_of_gold": [
+        1,
+        1,
+        1
+      ],
+      "ndcg_at_10": {
+        "zero_shot_hybrid": 0.9010126104210695,
+        "fast": 0.2960819109658652,
+        "var_ce": 0.2960819109658652
+      }
+    },
+    "var_gain": {
+      "query_id": 1237,
+      "category": "Exemptions",
+      "gold": [
+        22372
+      ],
+      "gold_rank": {
+        "zero_shot_hybrid": 51,
+        "lexical": 123,
+        "fast": 11,
+        "var_ce": 5
+      },
+      "top3": {
+        "zero_shot_hybrid": [
+          22376,
+          35969,
+          22377
+        ],
+        "lexical": [
+          28419,
+          22377,
+          22376
+        ],
+        "fast": [
+          22374,
+          22376,
+          22375
+        ],
+        "var_ce": [
+          22374,
+          22375,
+          22376
+        ]
+      },
+      "family_of_gold": [
+        1
+      ],
+      "ndcg_at_10": {
+        "zero_shot_hybrid": 0.0,
+        "fast": 0.0,
+        "var_ce": 0.38685280723454163
+      }
+    },
+    "var_loss": {
+      "query_id": 971,
+      "category": "Historical, retrospective fact",
+      "gold": [
+        19710,
+        19711,
+        19712
+      ],
+      "gold_rank": {
+        "zero_shot_hybrid": 11,
+        "lexical": 5,
+        "fast": 1,
+        "var_ce": 5
+      },
+      "top3": {
+        "zero_shot_hybrid": [
+          29359,
+          21909,
+          39434
+        ],
+        "lexical": [
+          29359,
+          39434,
+          21909
+        ],
+        "fast": [
+          19712,
+          19713,
+          19711
+        ],
+        "var_ce": [
+          19716,
+          19715,
+          19713
+        ]
+      },
+      "family_of_gold": [
+        1,
+        1,
+        1
+      ],
+      "ndcg_at_10": {
+        "zero_shot_hybrid": 0.0,
+        "fast": 0.7039180890341347,
+        "var_ce": 0.34870224750355494
+      }
+    },
+    "miss": {
+      "query_id": 41,
+      "category": "Name/code/content changes of policies",
+      "gold": [
+        10410,
+        10413
+      ],
+      "gold_rank": {
+        "zero_shot_hybrid": null,
+        "lexical": null,
+        "fast": null,
+        "var_ce": null
+      },
+      "top3": {
+        "zero_shot_hybrid": [
+          23832,
+          16946,
+          35325
+        ],
+        "lexical": [
+          23832,
+          14721,
+          38247
+        ],
+        "fast": [
+          23833,
+          23832,
+          30570
+        ],
+        "var_ce": [
+          23833,
+          23832,
+          30570
+        ]
+      },
+      "family_of_gold": [
+        null,
+        null
+      ],
+      "ndcg_at_10": {
+        "zero_shot_hybrid": 0.0,
+        "fast": 0.0,
+        "var_ce": 0.0
+      }
+    }
+  }
+}
