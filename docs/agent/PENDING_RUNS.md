@@ -5,6 +5,23 @@ user's request after the A0 ablation control finished. Run the jobs below one at
 on MPS (16 GB unified memory fits a single training job). Each command writes to a new
 directory and refuses to overwrite.
 
+## CUDA execution update — 2026-12-01
+
+The original stopped Mac queue below is historical. The new CUDA queue
+**finished successfully**: R2b full → R3 full → Version CE → A0–A4 → comparison.
+Wall time1h43m24s; all checkpoints/config/dependency hashes verified. A0 exactly
+reproduces CUDA R2b epoch1 weights. No job is running. Status/evidence:
+`artifacts/cuda_20261201/queue_v1/status.json` and the
+[completed execution record](../cuda_pending_runs_20261201.md).
+Original MPS configs remain unchanged; CUDA copies/weights are separate.
+
+Sections1–2 below are completed on CUDA; their MPS commands remain historical.
+Remaining: E1 idle CPU timing and a combined T1/F1 pre-registration. VCE's
+record-pool improvement did not transfer to alpha0.25 VAR-CE dev ranking, so
+its adoption is not automatic. First diagnose that discrepancy on internal
+dev with paired per-query evidence. No T1/F1 inference is authorized by this
+completion note, and the historical M4.26 test exposure remains documented.
+
 ## Already done (for reference)
 
 R1, R2a, R2b (`artifacts/r2b/full_v3`), R3 (`artifacts/r3/full_v1`), R4

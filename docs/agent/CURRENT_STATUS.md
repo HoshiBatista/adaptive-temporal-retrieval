@@ -1,8 +1,19 @@
 # TemporalProof — verified project status and agent handoff
 
-Last verified: **2026-11-30**. Only executed work is recorded below. Earlier milestone entries describe their historical state; M4.26 has now evaluated final test.
+Last verified: **2026-12-01**. Only executed work is recorded below. Earlier milestone entries describe their historical state; M4.26 has now evaluated final test.
 
 ## Current state
+
+- **2026-12-01 CUDA queue completed:** pulled34 commits to42e2fba; reproduced
+  missing Mac R2b/R3 as new CUDA checkpoints and finished VCE plus A0–A4 and
+  comparison,9/9 successful jobs,1h43m24s. R2b selected epoch3: hybrid validation
+  nDCG0.345107 vs zero-shot0.192729, delta interval[+0.131010,+0.175212].
+  R3 selected epoch2: CE0.214872 vs fast0.345107, harmful. VCE pool dev improves
+  0.772859→0.784107 but VAR-alpha0.25 falls0.329777→0.319270; no VCE adoption.
+  A1/A3 primary dense ablations are harmful at98.75%; A2/A4 are inconclusive.
+  All epoch/checkpoint/dependency hashes verified; A0 matches full CUDA epoch1.
+  469 tests pass/1 optional Rust skip; Ruff passes. No T1/F1/E1 executed.
+  See [execution/results](../cuda_pending_runs_20261201.md). Training is idle.
 
 - **M0:** reproducible Company Policies data audit, strict typed JSONL adapter, synthetic
   CPU fixture and metric/schema/audit tests implemented and run.
@@ -1628,9 +1639,9 @@ Last verified: **2026-11-30**. Only executed work is recorded below. Earlier mil
 
 ## Recommended next task
 
-Freeze Law feature-coverage and cross-domain query/document-overlap checks
-before downloading/opening its inputs. Apply the exact M4.28 English cue
-extractor without adapting it to Law annotations. Report lexical/calendar/
-policy-context coverage without calling it date-role or validity accuracy.
-Reserve quality/cost comparisons for a separately fixed routing intervention;
-keep Company Policies test and Iota outcomes out of new independent validation.
+Diagnose CUDA VCE's improved record-local version selection versus worse
+family-restricted retrieval on the same190 internal-dev training queries.
+Freeze the diagnostic before scoring, preserve exact CUDA checkpoints/pools/
+family settings and both fixed alphas, save paired per-query evidence and
+report grouped intervals. No new training or held-out inference. T1/F1 remain
+paused until their combined pre-registration; E1 CPU timing remains pending.

@@ -507,3 +507,19 @@ not realized expensive outcomes. No ranking/quality/model fitting occurs.
 Law feature coverage and overlap checks must be fixed before opening it;
 any changed routing policy needs a separate quality/cost evaluation.
 See [report](../m4_english_time_audit_report.md).
+
+## CUDA reconstruction of the pending Mac training queue — 2026-12-01
+
+Missing ignored Mac R2b/R3 checkpoints are reconstructed on the reference GPU
+at the user's request. Keep original MPS configs/artifacts; new configs change
+only device and dependency output paths. Record new hashes, FP32/TF32 settings,
+actual device/memory and source/config identity. Do not claim cross-device
+weight equality. Compare CUDA ablations against a freshly trained CUDA A0.
+Keep selection on internal dev and retain all failures/results. T1/F1 stay
+paused; historical M4.26 test exposure remains part of any later test provenance.
+The queue is now verified complete: all9 jobs, checkpoint hashes and dependency
+summaries pass; A0 matches full CUDA R2b epoch1. Export only aggregate metadata.
+R3 still regresses versus fast. VCE pool gains do not establish end-to-end
+utility; its alpha0.25 development score falls. A1/A3 primary dense ablations
+are harmful after correction, A2/A4 inconclusive. Keep Mac results and all
+CUDA negatives. See [execution record](../cuda_pending_runs_20261201.md).

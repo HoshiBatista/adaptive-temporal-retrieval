@@ -157,6 +157,10 @@ cues appear in **10/10 Iota queries**, complete days in **1/10**, and policy-day
 co-occurrences in **0/10**. No target time or routing/ranking change is introduced.
 Law is reserved, unopened, for a subsequent domain check. See the
 [English coverage report](docs/m4_english_time_audit_report.md).
+The 2026-12-01 CUDA training queue is complete: R2b hybrid validation nDCG
+**0.345107**, full CE **0.214872** (regression), VCE pool gains with lower
+alpha0.25 VAR development quality, and all A0–A4 ablations. These are separate
+CUDA reconstructions; see the [verified results](docs/cuda_pending_runs_20261201.md).
 API and product UI remain planned.
 See the [M2 report](docs/m2_retrieval_report.md) for all results and regressions.
 See the [M1 report](docs/m1_bm25_report.md), [data card](docs/dataset_card.md),

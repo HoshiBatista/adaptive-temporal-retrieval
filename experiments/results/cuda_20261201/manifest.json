@@ -1,0 +1,32 @@
+{
+  "a0_matches_full_r2b_epoch1_weights": true,
+  "finished_utc": "2026-12-01T07:07:17.874559+00:00",
+  "provenance": "CUDA reconstruction; original Mac checkpoints unavailable; no weight-identity claim",
+  "queue_status_sha256": "14fd26078586ff691af4a33d628ae3c9fffbe7df16b5f3504fe596221d87a415",
+  "selected_checkpoints_sha256": {
+    "a0_control": "ecb5b88a500afbd5ba9a1d114b432264ac486301981b666496ed8a04e7afdcd3",
+    "a1_no_siblings": "e420667c9ad37044b3f3cd22ed92702b87fe884dea5dcf91ac9db6517078b8dc",
+    "a2_no_lexical": "049dbf9d113f9bf63084a6b298a4aa4c83d98116fde90feaed70452067eaddae",
+    "a3_in_batch_only": "3b2fd63ece84661c308d824c57fe0da7e1078a9c2c9bc3ae30438218071c9a8f",
+    "a4_no_alias_protection": "737be57d368d1d4e61a864e1183a10283b49c752363144e40c61a56f36eef366",
+    "r2b_full": "c1e1a597e16fe0bd2299d00c8cfdf1e732d56a61d6d5bab4c3a914c7f0cb023b",
+    "r3_full": "c8f22b72b41bdbe902f4a8606a7af636f44c9aea3db49c6fbc8d20c17e598afd",
+    "version_ce": "9a4fff2f83f81c353626079c429d57cef2544bc530493fa5bcc94b696b059ce0"
+  },
+  "source_snapshot_sha256": "903670f474792d919c3583e1dad515ff6f7fa367e1e800fb202a37c731ce2984",
+  "stage": "CUDA_QUEUE_20261201",
+  "started_utc": "2026-12-01T05:23:53.995359+00:00",
+  "summary_sha256": {
+    "a0_control": "ede489cde9324d323e51b5dfcb28f0354242c96c4acf8f7d404a4fb3dab51872",
+    "a1_no_siblings": "20382c389981ba98948dc324ae8abd1b3d389a951db989d0541490fe1f52d521",
+    "a2_no_lexical": "ba8fc73d8c8d3b557c30e28d3942d39c3e81655f8f1cfa5b2ad7d331c3f65a96",
+    "a3_in_batch_only": "cdf0f4d319b490adc40b1d0e269b0409e2864e54069c2b3c68af441f5d8bec3b",
+    "a4_no_alias_protection": "2cb8037f6ab7ba09dd3c1b9b09a7f8ad7e5f42e742f47e8249c70076d0952ebd",
+    "ablation_comparison": "5623456dbb13ca6ec0726ccfff39f8bdafd9d2dc5de29d7d25082edc5ddf1ac4",
+    "r2b_full": "0b2a6e22fb8a6c65231e07c8eacc1da092c5a7be72d69909581a1d2776db596e",
+    "r3_full": "9537803b27b6588172cbff119ac74d97b34595564a873cda5a169469d187a423",
+    "version_ce": "ede7c7fb0e542648c6cef63aacff84d83efb1d4c5d0883652e0dbe42a505c381"
+  },
+  "t1_or_f1_executed": false,
+  "wall_seconds": 6203.8792
+}
