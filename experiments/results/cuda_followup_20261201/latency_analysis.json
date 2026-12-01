@@ -1,0 +1,143 @@
+{
+  "concurrency": 1,
+  "config": {
+    "bootstrap_samples": 2000,
+    "ce_zero_shot_sample_per_domain": 500,
+    "device": "cuda",
+    "domains": [
+      "university",
+      "terms_of_service",
+      "law"
+    ],
+    "family_alpha": 0.05,
+    "family_depth": 100,
+    "family_router_run": "artifacts/cuda_20261201/family_router_v1",
+    "family_size": 3,
+    "grouping": "splits.build_groups (Company split policy) applied within each domain",
+    "min_family_size": 2,
+    "r2b_run": "artifacts/cuda_20261201/r2b_full_v1",
+    "r3_run": "artifacts/cuda_20261201/r3_full_v1",
+    "r4_run": "artifacts/cuda_20261201/r4_full_v1",
+    "rerank_depth": 100,
+    "router_budget": 0.25,
+    "seed": 1729,
+    "touch_top": 10,
+    "var_alpha": 0.25,
+    "var_tau": 0.5
+  },
+  "config_sha256": "36527f46a2e06fb8af940112545fd2be916265953ed91c126b7a7fa4420ccac3",
+  "corpus_encoding_seconds": 19.902713895997294,
+  "gpu": "NVIDIA GeForce RTX 5060 Ti",
+  "inputs": {
+    "r2b_summary": "0b2a6e22fb8a6c65231e07c8eacc1da092c5a7be72d69909581a1d2776db596e",
+    "r3_summary": "9537803b27b6588172cbff119ac74d97b34595564a873cda5a169469d187a423",
+    "r4_summary": "965982b43d898bfbef6cbc3c34fdc5665d63b962a883f36ed0aa6d9e613caf8d",
+    "router_model": "c06e67a27624caa470473700b701a2ee4b5c53eacef7df9e679da5c6e75884dc"
+  },
+  "lexical_index_seconds": 24.262108623999666,
+  "method_order": "rotated by sorted query ordinal",
+  "methods": {
+    "density_rule": {
+      "cached_batch64_candidate_mismatches": 11,
+      "latency": {
+        "mean_ms": 109.64414110301254,
+        "p50_ms": 103.77064899876132,
+        "p95_ms": 167.84013650067206,
+        "queries": 495
+      },
+      "mean_pairs": 5.228282828282828,
+      "quality": {
+        "ndcg_at_10": 0.34697018211168595,
+        "recall_at_10": 0.422053872053872,
+        "recall_at_100": 0.6518518518518518,
+        "recall_at_300": 0.7498653198653199
+      },
+      "routed_fraction": 0.3090909090909091,
+      "sequential_requests_per_second": 9.120414369067682
+    },
+    "family_router": {
+      "cached_batch64_candidate_mismatches": 11,
+      "latency": {
+        "mean_ms": 111.10556191315574,
+        "p50_ms": 105.07342299752054,
+        "p95_ms": 168.0856205013697,
+        "queries": 495
+      },
+      "mean_pairs": 5.02020202020202,
+      "quality": {
+        "ndcg_at_10": 0.3461811513663268,
+        "recall_at_10": 0.4215488215488215,
+        "recall_at_100": 0.6518518518518518,
+        "recall_at_300": 0.7498653198653199
+      },
+      "routed_fraction": 0.31313131313131315,
+      "sequential_requests_per_second": 9.00044950748404
+    },
+    "fast": {
+      "cached_batch64_candidate_mismatches": 11,
+      "latency": {
+        "mean_ms": 92.44695116976432,
+        "p50_ms": 92.0519819992478,
+        "p95_ms": 127.285871699496,
+        "queries": 495
+      },
+      "mean_pairs": 0.0,
+      "quality": {
+        "ndcg_at_10": 0.34510688826220487,
+        "recall_at_10": 0.4212121212121212,
+        "recall_at_100": 0.6518518518518518,
+        "recall_at_300": 0.7498653198653199
+      },
+      "routed_fraction": 0.0,
+      "sequential_requests_per_second": 10.817014377939374
+    },
+    "full_ce": {
+      "cached_batch64_candidate_mismatches": 11,
+      "latency": {
+        "mean_ms": 301.95607812535,
+        "p50_ms": 294.5148600010725,
+        "p95_ms": 449.51993570030027,
+        "queries": 495
+      },
+      "mean_pairs": 100.0,
+      "quality": {
+        "ndcg_at_10": 0.21487217867723105,
+        "recall_at_10": 0.30067340067340065,
+        "recall_at_100": 0.6518518518518518,
+        "recall_at_300": 0.7498653198653199
+      },
+      "routed_fraction": 1.0,
+      "sequential_requests_per_second": 3.311739926575922
+    },
+    "var_ce": {
+      "cached_batch64_candidate_mismatches": 11,
+      "latency": {
+        "mean_ms": 144.47795156358754,
+        "p50_ms": 143.6579349974636,
+        "p95_ms": 191.7171592012891,
+        "queries": 495
+      },
+      "mean_pairs": 17.157575757575756,
+      "quality": {
+        "ndcg_at_10": 0.34567128868013247,
+        "recall_at_10": 0.4193602693602693,
+        "recall_at_100": 0.6518518518518518,
+        "recall_at_300": 0.7498653198653199
+      },
+      "routed_fraction": 1.0,
+      "sequential_requests_per_second": 6.921471333014302
+    }
+  },
+  "model_load_seconds": 5.802526116000081,
+  "peak_cuda_allocated_bytes": 2083620864,
+  "peak_cuda_reserved_bytes": 2162163712,
+  "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "query_count": 495,
+  "scope": "local complete warm request, resident E5+CE; no HTTP, no concurrent load",
+  "setup_seconds": 49.967353738000384,
+  "source_snapshot_sha256": "47da5d66c1d446b062a3e95b1761f345040daaa099d5794859fdda64b6f446a2",
+  "stage": "GPU_REQUEST_LATENCY",
+  "torch": "2.10.0+cu128",
+  "torch_cpu_threads": 1,
+  "warmup_requests_per_method": 3
+}
