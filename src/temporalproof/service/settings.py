@@ -25,6 +25,7 @@ class ServiceSettings(BaseModel):
     cache_dir: Path = Path("artifacts/service_cache")
     results_dir: Path = Path("experiments/results")
     cors_origins: tuple[str, ...] = ()
+    db_url: str | None = "sqlite:///artifacts/kb/kb.sqlite3"  # None disables /api/kb
     examples_per_category: int = Field(8, ge=1, le=50)
 
     @field_validator("domains")
@@ -53,6 +54,8 @@ class ServiceSettings(BaseModel):
         ):
             if name in env:
                 values[field] = env[name]
+        if "TP_DB_URL" in env:
+            values["db_url"] = env["TP_DB_URL"] if env["TP_DB_URL"] not in ("", "none") else None
         for field, name in (("r2b_run", "TP_R2B_RUN"), ("r3_run", "TP_R3_RUN")):
             if name in env:
                 values[field] = path(name)

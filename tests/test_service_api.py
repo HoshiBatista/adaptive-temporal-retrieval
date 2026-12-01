@@ -13,7 +13,7 @@ from temporalproof.service.settings import ServiceSettings  # noqa: E402
 
 @pytest.fixture
 def client(tmp_path):
-    settings = ServiceSettings(results_dir=tmp_path)
+    settings = ServiceSettings(results_dir=tmp_path, db_url=None)
     app = create_app(lambda progress: make_engine(), settings, background=False)
     with TestClient(app) as test_client:
         yield test_client
@@ -94,7 +94,8 @@ def test_not_found_errors(client):
 
 
 def test_unavailable_method_is_rejected(tmp_path):
-    app = create_app(lambda p: make_engine(rerank=False), ServiceSettings(), background=False)
+    settings = ServiceSettings(db_url=None)
+    app = create_app(lambda p: make_engine(rerank=False), settings, background=False)
     with TestClient(app) as client:
         response = client.post(
             "/api/search", json={"query": "a", "domain": "company_policies", "methods": ["var_ce"]}
@@ -110,7 +111,7 @@ def test_loading_and_failed_engine_return_503():
         gate.wait(5)
         return make_engine()
 
-    with TestClient(create_app(slow, ServiceSettings())) as client:
+    with TestClient(create_app(slow, ServiceSettings(db_url=None))) as client:
         health = client.get("/api/health").json()
         assert health["status"] == "loading"
         response = client.post("/api/search", json={"query": "a", "domain": "company_policies"})
@@ -120,22 +121,21 @@ def test_loading_and_failed_engine_return_503():
     def broken(progress):
         raise FileNotFoundError("datasets.zip")
 
-    with TestClient(create_app(broken, ServiceSettings(), background=False)) as client:
+    with TestClient(create_app(broken, ServiceSettings(db_url=None), background=False)) as client:
         health = client.get("/api/health").json()
         assert health["status"] == "failed" and "datasets.zip" in health["stage"]
 
 
 def test_research_summary_reads_committed_aggregates(tmp_path):
-    app = create_app(lambda p: make_engine(), ServiceSettings(), background=False)
+    app = create_app(lambda p: make_engine(), ServiceSettings(db_url=None), background=False)
     with TestClient(app) as client:
         body = client.get("/api/research").json()
     by_key = {m["key"]: m for m in body["metrics"]}
     assert round(by_key["r2b_delta"]["value"], 4) == 0.1479
     assert body["latency_ms"]["fast"]["p50_ms"] > 0
     assert set(body["transfer"]) == {"university", "terms_of_service", "law"}
-    empty = create_app(
-        lambda p: make_engine(), ServiceSettings(results_dir=tmp_path), background=False
-    )
+    settings = ServiceSettings(results_dir=tmp_path, db_url=None)
+    empty = create_app(lambda p: make_engine(), settings, background=False)
     with TestClient(empty) as client:
         metrics = client.get("/api/research").json()["metrics"]
     assert all(m["value"] is None for m in metrics)

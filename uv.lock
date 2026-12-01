@@ -3758,7 +3758,9 @@ rust = [
     { name = "temporalproof-bm25" },
 ]
 service = [
+    { name = "alembic" },
     { name = "fastapi" },
+    { name = "sqlalchemy" },
     { name = "uvicorn" },
 ]
 tracking = [
@@ -3773,6 +3775,7 @@ dev = [
 
 [package.metadata]
 requires-dist = [
+    { name = "alembic", marker = "extra == 'service'", specifier = "==1.20.1" },
     { name = "faiss-cpu", marker = "extra == 'dense'", specifier = "==1.16.0" },
     { name = "fastapi", marker = "extra == 'service'", specifier = "==0.165.0" },
     { name = "kiwipiepy", marker = "extra == 'korean'", specifier = "==0.25.1" },
@@ -3781,6 +3784,7 @@ requires-dist = [
     { name = "pydantic", specifier = ">=2.12,<3" },
     { name = "rank-bm25", specifier = "==0.2.2" },
     { name = "scikit-learn", marker = "extra == 'routing'", specifier = "==1.9.1" },
+    { name = "sqlalchemy", marker = "extra == 'service'", specifier = "==2.1.9" },
     { name = "temporalproof-bm25", marker = "extra == 'rust'", directory = "rust/bm25" },
     { name = "torch", marker = "extra == 'dense'", specifier = "==2.10.0" },
     { name = "transformers", marker = "extra == 'dense'", specifier = "==5.5.0" },

@@ -13,6 +13,7 @@ import time
 import uuid
 from collections.abc import Callable
 from contextlib import asynccontextmanager
+from datetime import date
 from importlib.metadata import PackageNotFoundError, version
 
 from fastapi import FastAPI, HTTPException, Query, Request, Response
@@ -48,7 +49,7 @@ TITLES = {
     "terms_of_service": "Terms of Service",
     "law": "Law",
 }
-ERRORS = {404: "not_found", 422: "invalid_request", 503: "not_ready"}
+ERRORS = {404: "not_found", 409: "conflict", 422: "invalid_request", 503: "not_ready"}
 
 try:
     VERSION = version("temporalproof")
@@ -101,6 +102,7 @@ def create_app(
     settings: ServiceSettings | None = None,
     *,
     background: bool = True,
+    today: Callable[[], date] = date.today,
 ) -> FastAPI:
     settings = settings or ServiceSettings()
     state = EngineState()
@@ -279,6 +281,14 @@ def create_app(
             ce_pairs=len(out.ce_scores),
             gold=None if out.gold is None else sorted(out.gold),
         )
+
+    if settings.db_url:
+        from temporalproof.service.kb.api import build_router
+        from temporalproof.service.kb.db import Database
+        from temporalproof.service.kb.search import KbSearch
+
+        kb_search = KbSearch(lambda: state.engine.encoder if state.engine else None)
+        app.include_router(build_router(Database(settings.db_url), kb_search, today))
 
     @app.get("/api/research", response_model=ResearchSummary, tags=["research"])
     def research() -> ResearchSummary:
