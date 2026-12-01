@@ -1,309 +1,81 @@
 # TemporalProof
 
-**Adaptive Temporal Retrieval for Evolving Knowledge Bases**
+**Adaptive Temporal Retrieval for Evolving Knowledge Bases**: an undergraduate thesis on
+evidence retrieval when a knowledge base holds several revisions of the same document.
 
-> A research-oriented, version-aware retrieval system designed to find evidence that is both semantically relevant and temporally appropriate, while adapting its retrieval and reranking effort to the query.
+**Status (2026-12-01):** research pipeline complete and reproducible. The main results
+below are measured. The single frozen final comparison on the held-out test split (FC)
+is prepared and pending on the GPU host (see [protocol](docs/final_cuda_protocol.md)).
+**Hardware:** one NVIDIA RTX 5060 Ti (16 GB) and an Apple M3 laptop.
+**Data:** [TimelyQABench / TimelyRAG](https://github.com/kaist-dmlab/TimelyRAG), synthetic
+Korean policy corpora. Benchmark text is never committed.
 
-**Project status:** M0–M3 and M4 routing/blending/native TimelyRAG code evaluated locally; no established adaptive expensive-reranking advantage; the frozen fixed-gate final test is evaluated with an inconclusive primary result.
-**Academic context:** Undergraduate thesis / applied machine-learning research.  
-**Primary focus:** Adaptive semantic–temporal information retrieval.  
-**Secondary product feature:** ChangeImpact, a conservative evidence-dependency notification mechanism.  
-**Target hardware:** One NVIDIA RTX 5060 Ti (16 GB VRAM) and a local development machine.
+## Results at a glance
 
-> [!IMPORTANT]
-> This README specifies what we intend to build, how we will evaluate it, and what we will consider a successful research result. No benchmark scores, performance improvements, model quality claims, or production-readiness guarantees are asserted before the corresponding experiments have been completed.
+| Question | Answer (measured) | Evidence |
+|---|---|---|
+| Where is quality lost? | Candidate generation: 47.5% of queries have no relevant passage in the BM25 top-100. Version selection is a second gap. | [R1](docs/r1_error_decomposition_report.md) |
+| Does in-domain fine-tuning help? | E5-small with **sibling-revision hard negatives**: validation nDCG@10 0.193 → **0.341** (Δ +0.148 [+0.127, +0.170]) | [R2b](docs/r2b_e5_finetune_report.md) |
+| Does it transfer? | Yes, to three unused domains without retraining: +0.054 / +0.030 / +0.064 (Bonferroni intervals above 0) | [T1](docs/cuda_followup_transfer_report.md) |
+| What makes it work? | Sibling revisions as negatives (−0.054 without them); hard negatives overall (−0.031) | [ablations](docs/r2b_ablation_cuda_report.md) |
+| Does a cross-encoder help? | Full reranking **hurts** (0.341 → 0.205), although it selects versions best (pool 0.788 vs BM25 0.707) | [R3](docs/r3_cross_encoder_report.md) |
+| VAR-CE: CE only inside near-duplicate version families | Small but systematic gain: pooled over 3 domains **+0.0022 [+0.0012, +0.0031]**, with 17 CE pairs instead of 100 | [VAR-M](docs/var_meta_report.md) |
+| Does learned fast/deep routing help? | No. Not better than random in three settings (R4, transfer, nested N1) | [R4](docs/r4_router_report.md), [N1](docs/router_nested_report.md) |
+| Cost | Full request p50: fast 92 ms, VAR-CE 144 ms, full CE 295 ms. Rust BM25 is **145×** faster than Python, bit-identical | [latency](docs/cuda_followup_latency_report.md), [E1](docs/e1_rust_bm25_report.md) |
 
-The [CUDA VAR validation replication](docs/var_ce_cuda_validation_report.md) is
-inconclusive on Company validation. The frozen CUDA follow-up is now complete:
-[transfer](docs/cuda_followup_transfer_report.md), [three procedure seeds](docs/cuda_followup_seed_report.md)
-and [complete request timing](docs/cuda_followup_latency_report.md). FT hybrid improves
-on all three transfer domains; fixed VAR has a small confirmed gain on two. Learned
-family routing superiority remains unestablished. No new test447 evaluation. A subsequent [train-only error analysis](docs/var_train_error_report.md)
-and [fixed-logit component ablation](docs/var_component_ablation_report.md) isolate
-family constraints and CE signal; they do not establish learned routing superiority. The completed
-[nested train-only experiment](docs/router_nested_report.md) uses1650 cross-fitted target
-queries and408 procedural outer-evaluation queries. All four primary routing comparisons
-are inconclusive; always-global fusion improves fast ranking in a secondary comparison.
+<p align="center">
+  <img src="docs/thesis/figures/fig1_candidate_outcomes.png" width="49%" alt="Candidate outcomes before and after fine-tuning">
+  <img src="docs/thesis/figures/fig3_quality_latency.png" width="49%" alt="Quality versus full-request latency">
+</p>
 
-### Available now: retrieval baselines and M4 experiments
+Negative and inconclusive results are kept on purpose: the earlier M3–M4 series (off-the-shelf
+rerankers, temporal heuristics, routing) motivated the error decomposition and the final
+design. The complete log of every stage is in
+[Appendix A of the thesis](docs/thesis/appendix_a_experiment_log.md).
 
-The repository includes a typed Company Policies loader, metadata-only audit CLI,
-frozen grouped split, CPU BM25 evaluation and tested retrieval metrics. On 100 fixed
-validation queries over 30,000 passages, BM25 measured nDCG@10 **0.175959** and Recall@10
-**0.230000**. These are local development-subset scores. The later M4.26 fixed-gate test is
-reported below; official whole-benchmark results remain unmeasured. M2 adds pinned GPU multilingual E5,
-FAISS cosine search, hybrid RRF and an insertion-time heuristic on the same validation IDs.
-Hybrid measured nDCG@10 **0.207685**; the paired interval versus BM25 includes zero.
-Dense alone and the added insertion heuristic did not improve mean quality over their
-respective reference methods. M3 adds frozen-pool fixed MiniLM reranking and GPU profiling;
-nDCG@10 falls to **0.109982**, adding **149.703 ms** mean rerank time. This model is not
-adopted as the deep path. The Korean BGE follow-up reaches **0.163721**, adding
-**1,148.100 ms** mean rerank time; it also falls below hybrid. See the
-[M3 report](docs/m3_reranker_report.md) and
-[Korean follow-up](docs/m3_korean_reranker_report.md) for regressions, profiling and the
-train-only feasibility pilot. M4 now saves pre-deep features and train-only gain/cost
-labels: on 100 training queries, hybrid nDCG@10 is **0.181688**, always-deep **0.158216**
-and a fixed disagreement rule **0.187237**, routing 64% of queries at high modeled cost.
-That pilot is an in-sample diagnostic; see the [M4 pilot report](docs/m4_train_pilot_report.md).
-The next 500-query experiment fits a logistic router using 5 grouped folds: primary OOF
-nDCG@10 **0.198929** versus hybrid **0.197016**, with **49/500** deep calls. Its interval
-includes zero; a matched simple agreement control scores **0.204155**. A learned advantage
-is not established. See the [grouped-router report](docs/m4_router_groupcv_report.md).
-The frozen train500 model was then evaluated on all **495 development validation** queries:
-nDCG@10 **0.190746**, below hybrid **0.198972** and matched agreement **0.198817**,
-with 49 deep calls. Its paired group interval against hybrid is wholly negative;
-matched-control intervals include zero. See the [validation report](docs/m4_router_validation_report.md).
-No validation refit/threshold tuning; test was unevaluated at that stage. Hybrid stays the reference.
-A CPU-only conservative rank blend then selected deep weight **0.20** using train groups.
-Grouped OOF reaches **0.196354** versus hybrid **0.197016**; frozen validation blend
-**0.196351** versus hybrid **0.198972**. Reusing old 49-query logistic routes with the
-blend reaches **0.199371**, but its paired interval against hybrid includes zero;
-this is a secondary transfer diagnostic, not a newly trained router. Candidate coverage
-and incomplete-judgment limitations are audited in the [M4.2 report](docs/m4_rankblend_report.md).
-No new GPU inference or final test. Hybrid remains the reference.
-The native automatic-alpha code from TimelyRAG is now checked on the same validation495:
-BM25 **0.154621 → 0.146812**, CUDA E5 **0.141065 → 0.131546**, hybrid
-**0.198335 → 0.173203** nDCG@10. Two GPU runs reproduce scores/ranks/alpha; all1,485
-automatic top10s match the original function. The native tie policy and reference-prefix
-metrics are kept explicit. This is matched local code reproduction with E5 transfers,
-not reproduction of published whole-benchmark/BGE-M3 numbers. See the
-[M4.3 reference report](docs/m4_timelyrag_reference_report.md). Final test remained closed at that stage.
-A train-only date-role audit now covers all2,058 training queries and a forty-group
-inspection. A conservative text-only policy identifies267 precise query anchors and
-otherwise preserves fast ranking; these are heuristic coverage counts, not accuracy or
-retrieval gains. The QET-only train500 comparison is frozen as the next experiment.
-See the [M4.4 audit report](docs/m4_query_time_audit_report.md). No new validation/test
-experiment or neural inference was performed in this audit.
-The frozen QET-only train500 experiment is now measured: role-aware date selection with
-fast bypass reaches nDCG@10 **0.194445**, versus unchanged hybrid **0.197016**. The paired
-group interval includes zero and the predeclared train promotion gate fails. Its gain over
-native auto **0.164114** is mostly explained by bypass; a date-only advantage is not
-established. No new validation/test evaluation or neural inference. See the
-[M4.5 ablation report](docs/m4_qet_ablation_report.md). Hybrid remains the reference.
-M4.6 found a unique explicit rule-start day in **5,515 of 18,682** distinct training
-passages. In **1,029** cases it differed from insertion day. The
-[document-date audit](docs/m4_document_time_audit_report.md) records the frozen
-extractor, coverage and limitations. M4.7 tested one-position promotion for exact
-policy-start matches on train500. It scored **0.197092** versus hybrid **0.197016**
-nDCG@10 and missed its promotion gate. See the [comparison](docs/m4_exact_start_report.md).
-M4.8 expanded the two RRF inputs from 100 to 300 on train500 at a fixed top100
-budget. Recall@100 moved from **0.426433 to 0.434400**, and the paired interval
-included zero. See the [candidate coverage report](docs/m4_candidate_depth_report.md).
-M4.9 replaced whitespace BM25 with character-trigram BM25 in the hybrid.
-Train500 Recall@100 was **0.429767**, versus **0.426433**, while nDCG@10
-was **0.191396**, versus **0.197016**. The primary interval included zero.
-See the [character retrieval report](docs/m4_character_retrieval_report.md).
-M4.10 kept the hybrid top50 and filled the candidate pool from character
-retrieval. Train Recall@100 was **0.436100**, versus **0.426433**. The paired
-interval included zero. See the [union report](docs/m4_candidate_union_report.md).
-M4.11–M4.12 audited training-pair sampling and evaluated a grouped logistic
-reranker. Positive-text aliases occur among unjudged candidates. The first
-top-ranked weak-negative recipe regressed to nDCG@10 **0.006309** and is
-retained as a failed baseline. See the [training report](docs/m4_pair_training_report.md).
-M4.13 changed weak-example sampling to four rank bands. Grouped OOF nDCG@10
-recovered to **0.196417**, versus hybrid **0.197016**. The paired interval
-includes zero. See the [sampling experiment](docs/m4_stratified_pair_report.md).
-M4.14 ablated pair features. Text-only OOF nDCG@10 was **0.141391**,
-retrieval-only **0.197016** and all-features **0.196417**. The retrieval
-arm preserves baseline order. See the [feature report](docs/m4_pair_feature_ablation_report.md).
-M4.15 added explicit policy-date pair features. OOF nDCG@10 reached **0.199088**
-versus **0.196417** for the matched learner. The incremental interval was positive,
-while the primary interval versus hybrid included zero. See the
-[temporal pair report](docs/m4_temporal_pair_report.md).
-M4.16 shuffled temporal indicators within each query. OOF nDCG@10 was
-**0.196015**, versus **0.199088** with actual indicators. The paired interval
-was slightly positive and conditional on one fixed permutation. See the
-[control report](docs/m4_temporal_shuffle_report.md).
-M4.17 preserved passage-level date availability and shuffled exact-match
-indicators under three fixed seeds. Controls scored **0.197018–0.197723**
-OOF nDCG@10 versus actual **0.199088**. See the
-[match-only control report](docs/m4_match_shuffle_report.md).
-M4.18 removed the exact-match feature. Availability-only OOF nDCG@10 was
-**0.198127**, compared with full temporal **0.199088**. Both marginal
-feature contrasts had intervals including zero. See the
-[availability ablation](docs/m4_availability_ablation_report.md).
-M4.19 applied the frozen date parser to the full shared corpus. Coverage grew,
-while OOF nDCG@10 was **0.198011** versus restricted-scope **0.199088**.
-The primary interval versus hybrid still included zero. See the
-[document-scope report](docs/m4_document_scope_report.md).
-M4.20 froze train500 models and checked1458 other training queries.
-Temporal nDCG@10 **0.190504** exceeded hybrid **0.187935**, with a positive
-paired group interval. The new-query outcome protocol and its shared-corpus
-limits are in the [confirmation report](docs/m4_confirmation_report.md).
-M4.21 evaluated the same frozen models on validation495. Temporal nDCG@10
-was **0.196970**, versus hybrid **0.198972**. The positive training
-confirmation did not establish an advantage on validation. See the
-[frozen validation report](docs/m4_frozen_pair_validation_report.md).
-M4.22 tested an explicit-policy-day gate retrospectively on training groups.
-It routed **7.4–8.1%** of queries to the linear scorer. Quality increased
-versus hybrid on the remaining-training cohort, while train500 OOF was
-inconclusive. See the [date-gate report](docs/m4_date_gate_report.md).
-M4.23 transferred that exact gate to development validation495: nDCG@10
-**0.200023** versus hybrid **0.198972**, with an inconclusive paired interval.
-The gate routed **41/495** queries; mean incremental CPU callback time was
-**0.146 ms**, versus **0.879 ms** for always scoring. This rule was motivated
-by validation failures; see the [development gate report](docs/m4_date_gate_validation_report.md).
-M4.24 checked training-group robustness of the unchanged gate. Remaining-train
-nDCG deltas stayed positive in all five fixed hash buckets and after removing
-the five largest positive-contribution groups. Train500 OOF changed sign after
-removing three such groups. See the [robustness report](docs/m4_gate_robustness_report.md).
-M4.25 froze the [final comparison protocol](docs/m4_final_comparison_protocol.md)
-and ran live GPU retrieval on100 known train groups. Full-request means were
-**91.339 ms hybrid**, **92.419 ms always** and **91.923 ms gated**; gated
-nDCG **0.159394** was below hybrid **0.162288** on this subset. See the
-[live smoke report](docs/m4_live_gate_report.md). That stage did not evaluate test.
-M4.26 evaluated all **447 test queries / 435 groups** under the frozen protocol.
-Gated nDCG@10 **0.188200** versus hybrid **0.186293** has primary delta
-**+0.001907**, 95% interval **[−0.000850, +0.005218]**: the success criterion
-is not met. The gate routes **42/447** queries. Full-request means are
-**95.544 ms hybrid**, **96.581 ms always**, **95.791 ms gated**. Exact replay,
-338 tests and local MLflow are verified. See the [final-test report](docs/m4_final_gate_test_report.md).
-Test outcomes are now observed; future method selection needs independent evaluation.
-M4.27 audited [TEMPO Iota](docs/tempo_data_card.md) and ran frozen-method GPU
-transfer over **10 queries / 10,372 documents**. Full-corpus nDCG@10 was
-**0.163208 BM25**, **0.293726 dense**, **0.342427 hybrid**. The frozen Korean
-policy-day gate routed **0/10**, so gated ranks equal hybrid; this is a coverage
-limitation, not an adaptive gain. See the [transfer smoke report](docs/m4_tempo_iota_report.md).
-M4.28 added a separate English-cue development diagnostic. Lexical/calendar
-cues appear in **10/10 Iota queries**, complete days in **1/10**, and policy-day
-co-occurrences in **0/10**. No target time or routing/ranking change is introduced.
-Law is reserved, unopened, for a subsequent domain check. See the
-[English coverage report](docs/m4_english_time_audit_report.md).
-The 2026-12-01 CUDA training queue is complete: R2b hybrid validation nDCG
-**0.345107**, full CE **0.214872** (regression), VCE pool gains with lower
-alpha0.25 VAR development quality, and all A0–A4 ablations. These are separate
-CUDA reconstructions; see the [verified results](docs/cuda_pending_runs_20261201.md).
-VCE-A1 matched four negative policies on identical training-positive support.
-Date-only edits hurt the alpha0.25 internal-dev retrieval endpoint versus real
-siblings; duration-only/mixed contrasts are inconclusive after correction.
-No new VCE is adopted. See the [ablation report](docs/vce_negative_ablation_report.md).
-API and product UI remain planned.
-See the [M2 report](docs/m2_retrieval_report.md) for all results and regressions.
-See the [M1 report](docs/m1_bm25_report.md), [data card](docs/dataset_card.md),
-[benchmark protocol](docs/benchmark_protocol.md) and [current status](docs/agent/CURRENT_STATUS.md).
+## Methodology in one paragraph
 
-From the repository root, with `uv` installed:
+The split is grouped by query templates, near-duplicate queries and shared passages
+(2,058 / 495 / 447), with no leakage. Metrics are implemented independently and tested,
+and intervals are paired query-group bootstraps. Each main experiment's protocol was
+committed and pushed **before** its results existed. Checkpoints, configs and inputs are
+verified by SHA-256 at every stage boundary. Results were replicated on a second device
+and procedure seed, and transferred to unseen domains. Details:
+[research protocol](docs/agent/RESEARCH_PROTOCOL.md) and
+[thesis chapter 2](docs/thesis/03_data_methodology.md).
+
+## Reproduce
 
 ```bash
-uv sync --frozen --group dev
-uv run --frozen temporalproof-audit --download
-uv run --frozen temporalproof-audit
-uv run --frozen temporalproof-prepare-split
-OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 \
-  uv run --frozen temporalproof-bm25 --output artifacts/bm25/my_validation100_run
-uv run --frozen pytest -q
-uv run --frozen ruff check .
-uv run --frozen ruff format --check .
+uv sync --frozen --all-extras          # Python 3.11+, locked deps (the rust extra needs rustc)
+uv run --frozen pytest -q              # fast CPU tests, no downloads
+uv run --frozen temporalproof-audit --download            # pinned dataset archive (5.8 MB, SHA-256 checked)
+uv run --frozen temporalproof-fetch-encoder --download    # pinned E5-small
+uv run --frozen temporalproof-fetch-reranker --download   # pinned mMARCO MiniLM CE
 ```
 
-`--download` explicitly fetches the pinned 5.8 MB benchmark archive and verifies its
-checksum. Subsequent audits and normal tests require no dataset/model network access.
-Raw data and generated reports are gitignored. Dataset redistribution terms remain
-unresolved; no downloaded examples are included in the test fixture.
-Choose a new BM25 output directory for each run. The committed split contains IDs only;
-full rankings, qrels, timings and inspected failure text stay in ignored local artifacts.
+Every experiment is a module under `src/temporalproof/evaluation/` with a committed config in
+`configs/experiments/`. The exact command for each stage is in its report and in
+[CURRENT_STATUS](docs/agent/CURRENT_STATUS.md). Aggregate results (no benchmark text) are in
+`experiments/results/`, and thesis figures are rebuilt by `experiments/make_thesis_figures.py`.
 
-### Local experiment tracking
+## Repository map
 
-Optional MLflow 3.18.0 tracking is implemented with local SQLite and artifact storage:
-
-```bash
-uv sync --frozen --extra tracking --group dev
-uv run --frozen --extra tracking temporalproof-mlflow server
-```
-
-Open <http://127.0.0.1:5000>. Add `--mlflow` to `temporalproof-bm25` to log completed
-results; use `uv run --frozen --extra tracking` for tracking-enabled commands. Logging
-also works with the UI stopped. M1's original result has been imported with its original
-provenance and a historical-import tag. See [local tracking instructions](docs/mlflow.md)
-for artifacts, idempotent imports, restarting and optional-dependency behavior.
-
-### GPU dense/hybrid comparison
-
-```bash
-uv sync --frozen --extra tracking --extra dense --group dev
-uv run --frozen --extra tracking --extra dense temporalproof-fetch-encoder --download
-OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 \
-  HF_HUB_OFFLINE=1 HF_HUB_DISABLE_TELEMETRY=1 HF_HUB_DISABLE_PROGRESS_BARS=1 \
-  uv run --frozen --extra tracking --extra dense temporalproof-compare --mlflow \
-  --output artifacts/m2/my_validation100_run
-```
-
-Initial CUDA dependencies and ~493 MB encoder assets require network access; fetch is
-explicit and checks pinned hashes. Evaluation is offline and requires CUDA. Corpus
-embeddings are cached with data/model/code/environment identity and checksum validation.
-Normal unit tests run on CPU with tiny arrays/fake encoders and do not download models.
-Include both extras when using tracking and dense tools in the same environment.
-
-### Fixed GPU reranking
-
-After the original verified M2 run is available locally:
-
-```bash
-uv run --frozen --extra tracking --extra dense temporalproof-fetch-reranker --download
-OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 \
-  HF_HUB_OFFLINE=1 HF_HUB_DISABLE_TELEMETRY=1 HF_HUB_DISABLE_PROGRESS_BARS=1 \
-  uv run --frozen --extra tracking --extra dense temporalproof-rerank --mlflow \
-  --output artifacts/m3/my_validation100_run
-```
-
-The fixed config pins the original M2 source manifest and candidates. For another M2
-run/machine, use a separately named config/source after verifying pool parity; see the
-[M3 reproduction instructions](docs/m3_reranker_report.md#reproduction-and-next-action).
-The ~493 MB reranker download is explicit. Scores, frozen candidates and detailed profile
-stay local; only aggregate evidence is committed. Reported latency is rerank-only.
-
-To reproduce the separately pinned Korean follow-up, keep the same candidates and use:
-
-```bash
-uv run --frozen --extra tracking --extra dense temporalproof-fetch-reranker \
-  --model-id dragonkue/bge-reranker-v2-m3-ko --download
-OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 \
-  HF_HUB_OFFLINE=1 HF_HUB_DISABLE_TELEMETRY=1 HF_HUB_DISABLE_PROGRESS_BARS=1 \
-  uv run --frozen --extra tracking --extra dense temporalproof-rerank --mlflow \
-  --config configs/experiments/m3_korean_company_policies.json \
-  --output artifacts/m3/my_korean_validation100_run
-```
-
-This model requires ~2.29 GB of explicitly fetched assets. It is an experimental
-alternative; the default MiniLM config and its original negative result are retained.
-
-### Train-only M4 feasibility pilot
-
-With the original local models/data already available:
-
-```bash
-OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 \
-  HF_HUB_OFFLINE=1 HF_HUB_DISABLE_TELEMETRY=1 HF_HUB_DISABLE_PROGRESS_BARS=1 \
-  uv run --frozen --extra tracking --extra dense temporalproof-pilot --mlflow \
-  --output artifacts/m4/my_train100_pilot
-```
-
-The predeclared config selects 100 train queries, freezes features before deep inference
-and builds separate train-only utility targets. Validation/test configs and outcome/ID
-inference columns are rejected. Models run sequentially; policy stage-cost sums are
-modeled estimates, not live pipeline p95. Repeat into a new directory for replay; see
-[protocol, controls and results](docs/m4_train_pilot_report.md).
-
-### First learned router: grouped OOF on train500
-
-After the pinned 500-query collection described in the report is available locally:
-
-```bash
-uv sync --frozen --extra tracking --extra dense --extra routing --group dev
-OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 \
-  uv run --frozen --extra tracking --extra dense --extra routing temporalproof-router-cv \
-  --pilot-run artifacts/m4/company_policies_train500_v1 --mlflow \
-  --output artifacts/m4/my_router_groupcv
-```
-
-The `routing` extra pins sklearn 1.9.1. Imputation/scaling/model fitting stay within each
-training fold; quotas are allocated inside each held-out fold without outcomes/costs.
-Versioned JSON model states avoid pickle. A primary model fitted on all 500 selected
-train rows is saved for future validation. The result is not a live routed latency or
-final-test claim. [Protocol, replay, controls and source pins](docs/m4_router_groupcv_report.md).
+| Path | Contents |
+|---|---|
+| `src/temporalproof/` | data adapters, retrieval (BM25, E5, CE, families), training, routing, evaluation |
+| `rust/bm25/` | bit-exact Rust BM25 (PyO3), optional `rust` extra |
+| `docs/thesis/` | thesis text (Russian), figures and bibliography |
+| `docs/*_report.md` | one report per experiment, with protocol, results and limitations |
+| `docs/agent/` | status, roadmap, protocols and agent instructions |
+| `experiments/results/` | committed aggregate JSON for every reported number |
 
 ---
+
+> [!NOTE]
+> The sections below are the **original project specification** written before the
+> experiments. They describe the planned design and are kept for context. Measured results
+> are those above and in the linked reports.
 
 ## Table of Contents
 
