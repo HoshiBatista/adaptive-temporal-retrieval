@@ -20,9 +20,10 @@ and [complete request timing](docs/cuda_followup_latency_report.md). FT hybrid i
 on all three transfer domains; fixed VAR has a small confirmed gain on two. Learned
 family routing superiority remains unestablished. No new test447 evaluation. A subsequent [train-only error analysis](docs/var_train_error_report.md)
 and [fixed-logit component ablation](docs/var_component_ablation_report.md) isolate
-family constraints and CE signal; they do not establish learned routing superiority. The next
-[nested train-only experiment](docs/router_nested_protocol.md) separates1650 cross-fitted
-target queries from408 procedural outer-evaluation queries; results are pending.
+family constraints and CE signal; they do not establish learned routing superiority. The completed
+[nested train-only experiment](docs/router_nested_report.md) uses1650 cross-fitted target
+queries and408 procedural outer-evaluation queries. All four primary routing comparisons
+are inconclusive; always-global fusion improves fast ranking in a secondary comparison.
 
 ### Available now: retrieval baselines and M4 experiments
 

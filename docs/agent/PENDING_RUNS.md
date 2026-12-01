@@ -98,10 +98,16 @@ T1 transfer (`docs/t1_transfer_protocol.md`) and the final test
 - Thesis: fill the remaining TBD in `docs/thesis/` after steps 1–4.
 
 
-## N1 nested router queue — prepared 2026-12-01
+## N1 nested router queue — completed 2026-12-01
 
 Use `experiments/run_nested_router.py` only after its protocol/code/config have been
 committed and pushed. Five sequential fresh E5/CE pairs generate1650 inner OOF targets
 and score408 procedural outer train queries. No validation/test/transfer rerun.
 Durable status: `artifacts/router_nested_cuda_v1/queue/status.json`; consult that state
 before assuming the GPU is idle. Previous CUDA follow-up remains complete; do not rerun it.
+
+
+N1 execution update:all9 jobs finished successfully at15:30:38 UTC (18:30 Moscow),
+1h56m14s. Router's four primary comparisons are inconclusive; secondary always-global
+fusion improves on fast. See `../router_nested_report.md` and verified aggregate exports.
+The N1 queue is idle/completed and must not be launched again into the same outputs.

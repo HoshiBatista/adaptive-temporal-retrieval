@@ -1,5 +1,28 @@
 # TemporalProof — verified project status and agent handoff
 
+### 2026-12-01 — N1 completed; primary routing advantage unestablished
+
+- All9 jobs finished13:34:24–15:30:38 UTC (16:34–18:30 Moscow),1h56m14s;
+  preregistered commit `8eaf2c7`. Four inner model pairs generated1650 OOF targets;
+  frozen router/cost parameters preceded the final outer model's408 queries/399groups.
+- All four primary utility-minus-random/density contrasts have98.75% intervals crossing
+  zero. Global utility nDCG0.315455, family utility0.310315 at nominal25% budget;
+  achieved call fractions23.28%/22.79%. No learned-router superiority established.
+- Secondary always-global fusion0.334494 vs fast0.309379, delta+0.025115,
+  unadjusted descriptive95% interval[+0.012943,+0.037365]. Always-family0.313528,
+  delta+0.004149, interval[-0.000725,+0.009104]. No new winner selected on outer outcomes.
+- Existing Company train has historical exposure; this is procedural isolation for N1,
+  not pristine final-test evidence. Inner/outer base-fit sizes differ. All budgets and
+  both deep arms retained. Cost figures model selective added deep cost, not full p95.
+- Verified all9 queue-summary hashes,5 trained checkpoint pairs, original public-export
+  parity and CPU replay of outer decisions/metrics/paired intervals. No raw text/ranks
+  or neural weights in committed aggregate files. No new validation/test/transfer run.
+- Full code validation at freeze:516 tests pass/1 optional Rust skip. Only result/docs
+  changes in this handoff. No training job is running.
+- Evidence: `docs/router_nested_report.md`, `experiments/results/router_nested_cuda_v1/`;
+  raw ignored status: `artifacts/router_nested_cuda_v1/queue/status.json`.
+
+
 ### 2026-12-01 — N1 nested router training prepared
 
 - Implemented a train-only procedural outer holdout408 queries and inner cross-fitting
@@ -1747,9 +1770,9 @@ Last verified: **2026-12-01**. Only executed work is recorded below. Earlier mil
 
 ## Recommended next task
 
-Run/monitor the frozen N1 queue; inspect `artifacts/router_nested_cuda_v1/queue/status.json`
-before starting competing GPU work. Do not change experiment source/config during the
-queue, duplicate completed folds, recalibrate on outer outcomes or retune observed T1
-domains. Report all four primary contrasts, cost/call controls and the feature ablation
-with historical exposure and base-fit-size shift disclosed. Full request latency is a
-separate later benchmark. New F1/test447 remains paused; Rust E1 timing is separate.
+N1 is complete; do not rerun its training queue. Use `docs/router_nested_report.md` and
+all four primary contrasts as the current evidence: routing superiority remains
+unestablished, while always-global fusion has a positive secondary train-holdout result.
+Any follow-up must retain historical exposure, explicit cost scope and a frozen train-only
+or prospective evaluation protocol. No new full-request latency, F1/test447 or transfer
+rerun is authorized by this completion note; Rust E1 timing remains separately pending.

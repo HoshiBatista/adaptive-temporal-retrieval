@@ -1,0 +1,23 @@
+{
+  "config_sha256": "0d4f0e44fc686aa3e5a4edac0c729d38529bd74627b8d2ba67eaa10ab0fbc89b",
+  "exported_utc": "2026-12-01T15:30:35.731757+00:00",
+  "new_validation_transfer_test_inference": false,
+  "outer_queries": 408,
+  "outer_replay_verified": true,
+  "plan_sha256": "0e13c42130604abb233fb542d5c5c8abcc0e4bb2a18706934ae1f8c2df7645a0",
+  "preregistered_commit": "8eaf2c72b5b86032f69df33949f2926191494528",
+  "protocol_sha256": "ae7a75b81bde77fef8b509c2cbc7bf9286821e2f75ca2f046a1023d1f3873b46",
+  "router_fit_queries": 1650,
+  "source_snapshot_sha256": "070813bb1abd0dbc7ed960c6426e96a4c9caeae093ca58a71eac61f6698ca877",
+  "stage": "NESTED_ROUTER_EXPORTED",
+  "upstream_summary_sha256": {
+    "evaluation": "6dd06e00c07f9bfba8ee16a79fda66e85fbf88898619120e93a88a891aee4c2c",
+    "inner0": "91ba0efe69295d5305cabdd337e240c2ea22d36374e14f59f700f48bf0001759",
+    "inner1": "81fa567dbd97f45dc8a77fdedaa03b78600f89aa9e1e20f658dc15c6e890c6f4",
+    "inner2": "74bb091294d744eedebc5a2a2117768c45acd2539dfb0ea88f12a5995a4845aa",
+    "inner3": "f3de58a275139a2a564b971642ec4bbd11554b0105cbb05dc03cdc5c904e1788",
+    "outer": "430b4659bd48da03c41278afbedfed731b09c5d800572b24d5dc8df49e9b7951",
+    "prepare": "19b544e809d680c68de17a5b40cd3c2760eeae145456db83047cde5a9a86ba0b",
+    "router_fit": "3baf72779809f876d782ed9f076b683dd5fff068cf1cb0bcbc5160d02fbff62a"
+  }
+}

@@ -1,0 +1,3649 @@
+{
+  "source_summary_sha256": "6dd06e00c07f9bfba8ee16a79fda66e85fbf88898619120e93a88a891aee4c2c",
+  "summary": {
+    "always_deep_vs_fast": {
+      "family_fused": {
+        "adjusted_level": 0.95,
+        "candidate": 0.31352770726710716,
+        "control": 0.30937870558320213,
+        "delta": 0.004149001683904989,
+        "gains_regressions_unchanged": [
+          36,
+          22,
+          350
+        ],
+        "interval_95": [
+          -0.0007247812211085612,
+          0.009103525901715193
+        ],
+        "interval_adjusted": [
+          -0.0007247812211085612,
+          0.009103525901715193
+        ]
+      },
+      "global_fused": {
+        "adjusted_level": 0.95,
+        "candidate": 0.3344940776727576,
+        "control": 0.30937870558320213,
+        "delta": 0.025115372089555457,
+        "gains_regressions_unchanged": [
+          119,
+          75,
+          214
+        ],
+        "interval_95": [
+          0.012942886730325655,
+          0.0373647146119887
+        ],
+        "interval_adjusted": [
+          0.012942886730325655,
+          0.0373647146119887
+        ]
+      }
+    },
+    "candidate_recall_at_100": 0.629656862745098,
+    "candidate_recall_at_300": 0.7414624183006535,
+    "config": {
+      "alpha": 0.25,
+      "bootstrap_samples": 5000,
+      "budgets": [
+        0.1,
+        0.25,
+        0.5
+      ],
+      "device": "cuda",
+      "family_depth": 100,
+      "inner_splits": 4,
+      "logistic_c": 1.0,
+      "min_family_size": 2,
+      "outer_splits": 5,
+      "plan": "configs/splits/router_nested_train_v1.json",
+      "plan_sha256": "0e13c42130604abb233fb542d5c5c8abcc0e4bb2a18706934ae1f8c2df7645a0",
+      "primary_budget": 0.25,
+      "r2b_config": "configs/experiments/cuda_20261201/r2b_e5_finetune.json",
+      "r2b_sha256": "e6350d56e14329cf8dbf6fef15a7340a08300054010d4169de258099094e3804",
+      "r3_config": "configs/experiments/cuda_20261201/r3_cross_encoder.json",
+      "r3_sha256": "a362b26cabed4ddd7c62d9dc4883a8c024ed621f8fb7e4fd97797f6fd4417e44",
+      "ridge_alpha": 1.0,
+      "root": "artifacts/router_nested_cuda_v1",
+      "seed": 1729,
+      "split_sha256": "4aab958538041f019363a8ffcc5c5d15d030ebe408d869c17063bf9c3c566fa7",
+      "tau": 0.5,
+      "touch_top": 10
+    },
+    "config_sha256": "0d4f0e44fc686aa3e5a4edac0c729d38529bd74627b8d2ba67eaa10ab0fbc89b",
+    "curves": {
+      "family_fused": {
+        "0.1": {
+          "density_frozen": {
+            "mean_scored_pairs_per_query": 1.2377450980392157,
+            "modeled_added_ms_per_query": 4.093906075949609,
+            "ndcg_at_10": 0.3101299155840508,
+            "random_matched_cost_probability": 0.0853126482971978,
+            "recall_at_10": 0.4018790849673202,
+            "routed_fraction": 0.09313725490196079,
+            "vs_fast": {
+              "adjusted_level": 0.95,
+              "candidate": 0.3101299155840508,
+              "control": 0.30937870558320213,
+              "delta": 0.0007512100008486219,
+              "gains_regressions_unchanged": [
+                10,
+                4,
+                394
+              ],
+              "interval_95": [
+                -0.000699842865507198,
+                0.0021190492532622025
+              ],
+              "interval_adjusted": [
+                -0.000699842865507198,
+                0.0021190492532622025
+              ]
+            },
+            "vs_random_matched_expected_cost": {
+              "adjusted_level": 0.95,
+              "candidate": 0.3101299155840508,
+              "control": 0.3097326679046456,
+              "delta": 0.0003972476794051548,
+              "gains_regressions_unchanged": [
+                28,
+                30,
+                350
+              ],
+              "interval_95": [
+                -0.0009807719240747484,
+                0.0017447766783931491
+              ],
+              "interval_adjusted": [
+                -0.0009807719240747484,
+                0.0017447766783931491
+              ]
+            },
+            "vs_random_same_calls": {
+              "adjusted_level": 0.95,
+              "candidate": 0.3101299155840508,
+              "control": 0.3097651322106247,
+              "delta": 0.00036478337342609856,
+              "gains_regressions_unchanged": [
+                28,
+                30,
+                350
+              ],
+              "interval_95": [
+                -0.0010116452594100586,
+                0.001716243355131489
+              ],
+              "interval_adjusted": [
+                -0.0010116452594100586,
+                0.001716243355131489
+              ]
+            }
+          },
+          "density_matched_calls": {
+            "mean_scored_pairs_per_query": 1.4387254901960784,
+            "modeled_added_ms_per_query": 4.487310414208646,
+            "ndcg_at_10": 0.30987634442195244,
+            "random_matched_cost_probability": 0.09351077627713687,
+            "recall_at_10": 0.4018790849673202,
+            "routed_fraction": 0.10049019607843138,
+            "vs_fast": {
+              "adjusted_level": 0.95,
+              "candidate": 0.30987634442195244,
+              "control": 0.30937870558320213,
+              "delta": 0.0004976388387502638,
+              "gains_regressions_unchanged": [
+                10,
+                5,
+                393
+              ],
+              "interval_95": [
+                -0.0010863024481250012,
+                0.0019575221834011998
+              ],
+              "interval_adjusted": [
+                -0.0010863024481250012,
+                0.0019575221834011998
+              ]
+            },
+            "vs_random_matched_expected_cost": {
+              "adjusted_level": 0.95,
+              "candidate": 0.30987634442195244,
+              "control": 0.30976668195143925,
+              "delta": 0.00010966247051315964,
+              "gains_regressions_unchanged": [
+                27,
+                31,
+                350
+              ],
+              "interval_95": [
+                -0.0013655277513992274,
+                0.0015191299099736176
+              ],
+              "interval_adjusted": [
+                -0.0013655277513992274,
+                0.0015191299099736176
+              ]
+            },
+            "vs_random_same_calls": {
+              "adjusted_level": 0.95,
+              "candidate": 0.30987634442195244,
+              "control": 0.3097956395759475,
+              "delta": 8.070484600490971e-05,
+              "gains_regressions_unchanged": [
+                27,
+                31,
+                350
+              ],
+              "interval_95": [
+                -0.0013950638546956595,
+                0.0014874527968454065
+              ],
+              "interval_adjusted": [
+                -0.0013950638546956595,
+                0.0014874527968454065
+              ]
+            }
+          },
+          "gain": {
+            "mean_scored_pairs_per_query": 1.6666666666666667,
+            "modeled_added_ms_per_query": 4.8796583480853934,
+            "ndcg_at_10": 0.30966323780174765,
+            "random_matched_cost_probability": 0.10168688991335287,
+            "recall_at_10": 0.4018790849673202,
+            "routed_fraction": 0.09803921568627451,
+            "vs_fast": {
+              "adjusted_level": 0.95,
+              "candidate": 0.30966323780174765,
+              "control": 0.30937870558320213,
+              "delta": 0.00028453221854554466,
+              "gains_regressions_unchanged": [
+                5,
+                5,
+                398
+              ],
+              "interval_95": [
+                -0.0013523674259614722,
+                0.0018655547801337245
+              ],
+              "interval_adjusted": [
+                -0.0013523674259614722,
+                0.0018655547801337245
+              ]
+            },
+            "vs_random_matched_expected_cost": {
+              "adjusted_level": 0.95,
+              "candidate": 0.30966323780174765,
+              "control": 0.3098006046606837,
+              "delta": -0.00013736685893601757,
+              "gains_regressions_unchanged": [
+                22,
+                36,
+                350
+              ],
+              "interval_95": [
+                -0.001688419487852116,
+                0.0013554091788773373
+              ],
+              "interval_adjusted": [
+                -0.001688419487852116,
+                0.0013554091788773373
+              ]
+            },
+            "vs_random_same_calls": {
+              "adjusted_level": 0.95,
+              "candidate": 0.30966323780174765,
+              "control": 0.3097854704541732,
+              "delta": -0.00012223265242553187,
+              "gains_regressions_unchanged": [
+                22,
+                36,
+                350
+              ],
+              "interval_95": [
+                -0.0016780960914806512,
+                0.0013688531149997577
+              ],
+              "interval_adjusted": [
+                -0.0016780960914806512,
+                0.0013688531149997577
+              ]
+            }
+          },
+          "logistic": {
+            "mean_scored_pairs_per_query": 1.1740196078431373,
+            "modeled_added_ms_per_query": 3.8040992695980593,
+            "ndcg_at_10": 0.31047349997765034,
+            "random_matched_cost_probability": 0.0792733826946842,
+            "recall_at_10": 0.40310457516339865,
+            "routed_fraction": 0.0857843137254902,
+            "vs_fast": {
+              "adjusted_level": 0.95,
+              "candidate": 0.31047349997765034,
+              "control": 0.30937870558320213,
+              "delta": 0.0010947943944481676,
+              "gains_regressions_unchanged": [
+                8,
+                4,
+                396
+              ],
+              "interval_95": [
+                -0.000388139876532869,
+                0.0026514128737666186
+              ],
+              "interval_adjusted": [
+                -0.000388139876532869,
+                0.0026514128737666186
+              ]
+            },
+            "vs_random_matched_expected_cost": {
+              "adjusted_level": 0.95,
+              "candidate": 0.31047349997765034,
+              "control": 0.30970761098149124,
+              "delta": 0.0007658889961590775,
+              "gains_regressions_unchanged": [
+                26,
+                32,
+                350
+              ],
+              "interval_95": [
+                -0.00061550166838717,
+                0.0022399518662943392
+              ],
+              "interval_adjusted": [
+                -0.00061550166838717,
+                0.0022399518662943392
+              ]
+            },
+            "vs_random_same_calls": {
+              "adjusted_level": 0.95,
+              "candidate": 0.31047349997765034,
+              "control": 0.30973462484530184,
+              "delta": 0.0007388751323484756,
+              "gains_regressions_unchanged": [
+                26,
+                32,
+                350
+              ],
+              "interval_95": [
+                -0.0006413721700000495,
+                0.0022100663816013457
+              ],
+              "interval_adjusted": [
+                -0.0006413721700000495,
+                0.0022100663816013457
+              ]
+            }
+          },
+          "logistic_matched_calls": {
+            "mean_scored_pairs_per_query": 1.4558823529411764,
+            "modeled_added_ms_per_query": 4.695391460807193,
+            "ndcg_at_10": 0.3104076411300932,
+            "random_matched_cost_probability": 0.09784696397085599,
+            "recall_at_10": 0.40310457516339865,
+            "routed_fraction": 0.10049019607843138,
+            "vs_fast": {
+              "adjusted_level": 0.95,
+              "candidate": 0.3104076411300932,
+              "control": 0.30937870558320213,
+              "delta": 0.0010289355468910727,
+              "gains_regressions_unchanged": [
+                8,
+                5,
+                395
+              ],
+              "interval_95": [
+                -0.00045109093883850045,
+                0.002593266174757309
+              ],
+              "interval_adjusted": [
+                -0.00045109093883850045,
+                0.002593266174757309
+              ]
+            },
+            "vs_random_matched_expected_cost": {
+              "adjusted_level": 0.95,
+              "candidate": 0.3104076411300932,
+              "control": 0.30978467280148225,
+              "delta": 0.0006229683286110002,
+              "gains_regressions_unchanged": [
+                25,
+                33,
+                350
+              ],
+              "interval_95": [
+                -0.000763474161221047,
+                0.0020913499571729253
+              ],
+              "interval_adjusted": [
+                -0.000763474161221047,
+                0.0020913499571729253
+              ]
+            },
+            "vs_random_same_calls": {
+              "adjusted_level": 0.95,
+              "candidate": 0.3104076411300932,
+              "control": 0.3097956395759475,
+              "delta": 0.0006120015541457186,
+              "gains_regressions_unchanged": [
+                25,
+                33,
+                350
+              ],
+              "interval_95": [
+                -0.000772136653939803,
+                0.002075967578146834
+              ],
+              "interval_adjusted": [
+                -0.000772136653939803,
+                0.002075967578146834
+              ]
+            }
+          },
+          "no_temporal": {
+            "mean_scored_pairs_per_query": 1.5441176470588236,
+            "modeled_added_ms_per_query": 4.529779588255241,
+            "ndcg_at_10": 0.3108955817827705,
+            "random_matched_cost_probability": 0.09439578869356591,
+            "recall_at_10": 0.4043300653594771,
+            "routed_fraction": 0.08823529411764706,
+            "vs_fast": {
+              "adjusted_level": 0.95,
+              "candidate": 0.3108955817827705,
+              "control": 0.30937870558320213,
+              "delta": 0.001516876199568385,
+              "gains_regressions_unchanged": [
+                7,
+                3,
+                398
+              ],
+              "interval_95": [
+                -4.547434667447487e-05,
+                0.0033833596696891334
+              ],
+              "interval_adjusted": [
+                -4.547434667447487e-05,
+                0.0033833596696891334
+              ]
+            },
+            "vs_random_matched_expected_cost": {
+              "adjusted_level": 0.95,
+              "candidate": 0.3108955817827705,
+              "control": 0.30977035386944535,
+              "delta": 0.0011252279133252407,
+              "gains_regressions_unchanged": [
+                26,
+                32,
+                350
+              ],
+              "interval_95": [
+                -0.00035696436737161607,
+                0.0028436907212709274
+              ],
+              "interval_adjusted": [
+                -0.00035696436737161607,
+                0.0028436907212709274
+              ]
+            },
+            "vs_random_same_calls": {
+              "adjusted_level": 0.95,
+              "candidate": 0.3108955817827705,
+              "control": 0.30974479396707616,
+              "delta": 0.0011507878156944145,
+              "gains_regressions_unchanged": [
+                26,
+                32,
+                350
+              ],
+              "interval_95": [
+                -0.0003276231875103488,
+                0.0028731280285771545
+              ],
+              "interval_adjusted": [
+                -0.0003276231875103488,
+                0.0028731280285771545
+              ]
+            }
+          },
+          "no_temporal_matched_calls": {
+            "mean_scored_pairs_per_query": 1.7818627450980393,
+            "modeled_added_ms_per_query": 5.052725134816023,
+            "ndcg_at_10": 0.3106420106206722,
+            "random_matched_cost_probability": 0.10529341767299415,
+            "recall_at_10": 0.4043300653594771,
+            "routed_fraction": 0.10049019607843138,
+            "vs_fast": {
+              "adjusted_level": 0.95,
+              "candidate": 0.3106420106206722,
+              "control": 0.30937870558320213,
+              "delta": 0.001263305037470027,
+              "gains_regressions_unchanged": [
+                7,
+                4,
+                397
+              ],
+              "interval_95": [
+                -0.0003506406965583315,
+                0.0031982371605944345
+              ],
+              "interval_adjusted": [
+                -0.0003506406965583315,
+                0.0031982371605944345
+              ]
+            },
+            "vs_random_matched_expected_cost": {
+              "adjusted_level": 0.95,
+              "candidate": 0.3106420106206722,
+              "control": 0.30981556815043154,
+              "delta": 0.0008264424702406631,
+              "gains_regressions_unchanged": [
+                25,
+                33,
+                350
+              ],
+              "interval_95": [
+                -0.0007038550631861635,
+                0.0026356985215095345
+              ],
+              "interval_adjusted": [
+                -0.0007038550631861635,
+                0.0026356985215095345
+              ]
+            },
+            "vs_random_same_calls": {
+              "adjusted_level": 0.95,
+              "candidate": 0.3106420106206722,
+              "control": 0.3097956395759475,
+              "delta": 0.0008463710447246729,
+              "gains_regressions_unchanged": [
+                25,
+                33,
+                350
+              ],
+              "interval_95": [
+                -0.0006820729268499971,
+                0.002648993991950287
+              ],
+              "interval_adjusted": [
+                -0.0006820729268499971,
+                0.002648993991950287
+              ]
+            }
+          },
+          "utility": {
+            "mean_scored_pairs_per_query": 1.7083333333333333,
+            "modeled_added_ms_per_query": 4.937619576005947,
+            "ndcg_at_10": 0.3106329601635178,
+            "random_matched_cost_probability": 0.1028947402549885,
+            "recall_at_10": 0.4043300653594771,
+            "routed_fraction": 0.10049019607843138,
+            "vs_fast": {
+              "adjusted_level": 0.95,
+              "candidate": 0.3106329601635178,
+              "control": 0.30937870558320213,
+              "delta": 0.0012542545803156718,
+              "gains_regressions_unchanged": [
+                6,
+                4,
+                398
+              ],
+              "interval_95": [
+                -0.00026436352281201096,
+                0.0030597418153730746
+              ],
+              "interval_adjusted": [
+                -0.00026436352281201096,
+                0.0030597418153730746
+              ]
+            },
+            "vs_random_matched_expected_cost": {
+              "adjusted_level": 0.95,
+              "candidate": 0.3106329601635178,
+              "control": 0.3098056160337851,
+              "delta": 0.0008273441297327575,
+              "gains_regressions_unchanged": [
+                24,
+                34,
+                350
+              ],
+              "interval_95": [
+                -0.0006258111270854921,
+                0.002498648887243024
+              ],
+              "interval_adjusted": [
+                -0.0006258111270854921,
+                0.002498648887243024
+              ]
+            },
+            "vs_random_same_calls": {
+              "adjusted_level": 0.95,
+              "candidate": 0.3106329601635178,
+              "control": 0.3097956395759475,
+              "delta": 0.0008373205875703176,
+              "gains_regressions_unchanged": [
+                24,
+                34,
+                350
+              ],
+              "interval_95": [
+                -0.0006213167663768764,
+                0.0025094586643509553
+              ],
+              "interval_adjusted": [
+                -0.0006213167663768764,
+                0.0025094586643509553
+              ]
+            }
+          },
+          "utility_vs_density_matched_calls": {
+            "adjusted_level": 0.95,
+            "candidate": 0.3106329601635178,
+            "control": 0.30987634442195244,
+            "delta": 0.0007566157415654079,
+            "gains_regressions_unchanged": [
+              4,
+              7,
+              397
+            ],
+            "interval_95": [
+              -0.0008844872709696394,
+              0.002736731947652302
+            ],
+            "interval_adjusted": [
+              -0.0008844872709696394,
+              0.002736731947652302
+            ]
+          },
+          "utility_vs_logistic_matched_calls": {
+            "adjusted_level": 0.95,
+            "candidate": 0.3106329601635178,
+            "control": 0.3104076411300932,
+            "delta": 0.00022531903342459897,
+            "gains_regressions_unchanged": [
+              2,
+              3,
+              403
+            ],
+            "interval_95": [
+              -0.0009294900006323223,
+              0.001688787431010348
+            ],
+            "interval_adjusted": [
+              -0.0009294900006323223,
+              0.001688787431010348
+            ]
+          },
+          "utility_vs_no_temporal_matched_calls": {
+            "adjusted_level": 0.95,
+            "candidate": 0.3106329601635178,
+            "control": 0.3106420106206722,
+            "delta": -9.050457154355319e-06,
+            "gains_regressions_unchanged": [
+              1,
+              2,
+              405
+            ],
+            "interval_95": [
+              -0.0005984584316774224,
+              0.0006948546387379797
+            ],
+            "interval_adjusted": [
+              -0.0005984584316774224,
+              0.0006948546387379797
+            ]
+          }
+        },
+        "0.25": {
+          "density_frozen": {
+            "mean_scored_pairs_per_query": 4.0661764705882355,
+            "modeled_added_ms_per_query": 11.461434142249487,
+            "ndcg_at_10": 0.31157635908303727,
+            "random_matched_cost_probability": 0.23884409701129183,
+            "recall_at_10": 0.4018790849673202,
+            "routed_fraction": 0.2549019607843137,
+            "vs_fast": {
+              "adjusted_level": 0.95,
+              "candidate": 0.31157635908303727,
+              "control": 0.30937870558320213,
+              "delta": 0.0021976534998351003,
+              "gains_regressions_unchanged": [
+                21,
+                11,
+                376
+              ],
+              "interval_95": [
+                -0.0008293171287111486,
+                0.00530347510927884
+              ],
+              "interval_adjusted": [
+                -0.0008293171287111486,
+                0.00530347510927884
+              ]
+            },
+            "vs_random_matched_expected_cost": {
+              "adjusted_level": 0.95,
+              "candidate": 0.31157635908303727,
+              "control": 0.3103696701438928,
+              "delta": 0.0012066889391444847,
+              "gains_regressions_unchanged": [
+                32,
+                26,
+                350
+              ],
+              "interval_95": [
+                -0.001343374170241907,
+                0.0037201846350140722
+              ],
+              "interval_adjusted": [
+                -0.001343374170241907,
+                0.0037201846350140722
+              ]
+            },
+            "vs_random_same_calls": {
+              "adjusted_level": 0.95,
+              "candidate": 0.31157635908303727,
+              "control": 0.310436294247727,
+              "delta": 0.0011400648353102998,
+              "gains_regressions_unchanged": [
+                32,
+                26,
+                350
+              ],
+              "interval_95": [
+                -0.001380846954282683,
+                0.003625637623478434
+              ],
+              "interval_adjusted": [
+                -0.001380846954282683,
+                0.003625637623478434
+              ]
+            }
+          },
+          "density_matched_calls": {
+            "mean_scored_pairs_per_query": 3.625,
+            "modeled_added_ms_per_query": 10.304373110343208,
+            "ndcg_at_10": 0.31134365470801545,
+            "random_matched_cost_probability": 0.21473217576978745,
+            "recall_at_10": 0.4018790849673202,
+            "routed_fraction": 0.22794117647058823,
+            "vs_fast": {
+              "adjusted_level": 0.95,
+              "candidate": 0.31134365470801545,
+              "control": 0.30937870558320213,
+              "delta": 0.0019649491248132697,
+              "gains_regressions_unchanged": [
+                19,
+                11,
+                378
+              ],
+              "interval_95": [
+                -0.0010315902945002993,
+                0.005047018483178152
+              ],
+              "interval_adjusted": [
+                -0.0010315902945002993,
+                0.005047018483178152
+              ]
+            },
+            "vs_random_matched_expected_cost": {
+              "adjusted_level": 0.95,
+              "candidate": 0.31134365470801545,
+              "control": 0.31026962974205957,
+              "delta": 0.0010740249659558399,
+              "gains_regressions_unchanged": [
+                30,
+                28,
+                350
+              ],
+              "interval_95": [
+                -0.001450493289150246,
+                0.003629001428944173
+              ],
+              "interval_adjusted": [
+                -0.001450493289150246,
+                0.003629001428944173
+              ]
+            },
+            "vs_random_same_calls": {
+              "adjusted_level": 0.95,
+              "candidate": 0.31134365470801545,
+              "control": 0.3103244339082099,
+              "delta": 0.001019220799805514,
+              "gains_regressions_unchanged": [
+                30,
+                28,
+                350
+              ],
+              "interval_95": [
+                -0.001495158298817421,
+                0.0035479731207927064
+              ],
+              "interval_adjusted": [
+                -0.001495158298817421,
+                0.0035479731207927064
+              ]
+            }
+          },
+          "gain": {
+            "mean_scored_pairs_per_query": 3.7941176470588234,
+            "modeled_added_ms_per_query": 10.656570558917426,
+            "ndcg_at_10": 0.3101642328488026,
+            "random_matched_cost_probability": 0.22207159599681675,
+            "recall_at_10": 0.4026960784313725,
+            "routed_fraction": 0.22794117647058823,
+            "vs_fast": {
+              "adjusted_level": 0.95,
+              "candidate": 0.3101642328488026,
+              "control": 0.30937870558320213,
+              "delta": 0.0007855272656004567,
+              "gains_regressions_unchanged": [
+                11,
+                9,
+                388
+              ],
+              "interval_95": [
+                -0.0018019192406777253,
+                0.003514149108434689
+              ],
+              "interval_adjusted": [
+                -0.0018019192406777253,
+                0.003514149108434689
+              ]
+            },
+            "vs_random_matched_expected_cost": {
+              "adjusted_level": 0.95,
+              "candidate": 0.3101642328488026,
+              "control": 0.3103000810089404,
+              "delta": -0.00013584816013780462,
+              "gains_regressions_unchanged": [
+                24,
+                34,
+                350
+              ],
+              "interval_95": [
+                -0.0023520968142450686,
+                0.0021140479150380384
+              ],
+              "interval_adjusted": [
+                -0.0023520968142450686,
+                0.0021140479150380384
+              ]
+            },
+            "vs_random_same_calls": {
+              "adjusted_level": 0.95,
+              "candidate": 0.3101642328488026,
+              "control": 0.3103244339082099,
+              "delta": -0.00016020105940729867,
+              "gains_regressions_unchanged": [
+                24,
+                34,
+                350
+              ],
+              "interval_95": [
+                -0.002373899437052327,
+                0.002091106120538927
+              ],
+              "interval_adjusted": [
+                -0.002373899437052327,
+                0.002091106120538927
+              ]
+            }
+          },
+          "logistic": {
+            "mean_scored_pairs_per_query": 4.198529411764706,
+            "modeled_added_ms_per_query": 11.76049496823943,
+            "ndcg_at_10": 0.31272246467602605,
+            "random_matched_cost_probability": 0.24507620654038778,
+            "recall_at_10": 0.40310457516339865,
+            "routed_fraction": 0.25,
+            "vs_fast": {
+              "adjusted_level": 0.95,
+              "candidate": 0.31272246467602605,
+              "control": 0.30937870558320213,
+              "delta": 0.0033437590928238653,
+              "gains_regressions_unchanged": [
+                21,
+                11,
+                376
+              ],
+              "interval_95": [
+                4.639020168621476e-05,
+                0.006759401304537467
+              ],
+              "interval_adjusted": [
+                4.639020168621476e-05,
+                0.006759401304537467
+              ]
+            },
+            "vs_random_matched_expected_cost": {
+              "adjusted_level": 0.95,
+              "candidate": 0.31272246467602605,
+              "control": 0.3103955271768233,
+              "delta": 0.002326937499202749,
+              "gains_regressions_unchanged": [
+                32,
+                26,
+                350
+              ],
+              "interval_95": [
+                -0.0002549359198420942,
+                0.0050800429982556655
+              ],
+              "interval_adjusted": [
+                -0.0002549359198420942,
+                0.0050800429982556655
+              ]
+            },
+            "vs_random_same_calls": {
+              "adjusted_level": 0.95,
+              "candidate": 0.31272246467602605,
+              "control": 0.31041595600417843,
+              "delta": 0.0023065086718476176,
+              "gains_regressions_unchanged": [
+                32,
+                26,
+                350
+              ],
+              "interval_95": [
+                -0.0002628309515590868,
+                0.005052967765662802
+              ],
+              "interval_adjusted": [
+                -0.0002628309515590868,
+                0.005052967765662802
+              ]
+            }
+          },
+          "logistic_matched_calls": {
+            "mean_scored_pairs_per_query": 3.6887254901960786,
+            "modeled_added_ms_per_query": 10.57892287018844,
+            "ndcg_at_10": 0.31250637114768154,
+            "random_matched_cost_probability": 0.22045350075067957,
+            "recall_at_10": 0.40310457516339865,
+            "routed_fraction": 0.22794117647058823,
+            "vs_fast": {
+              "adjusted_level": 0.95,
+              "candidate": 0.31250637114768154,
+              "control": 0.30937870558320213,
+              "delta": 0.003127665564479343,
+              "gains_regressions_unchanged": [
+                20,
+                11,
+                377
+              ],
+              "interval_95": [
+                -0.00013893898874975535,
+                0.006525904547520504
+              ],
+              "interval_adjusted": [
+                -0.00013893898874975535,
+                0.006525904547520504
+              ]
+            },
+            "vs_random_matched_expected_cost": {
+              "adjusted_level": 0.95,
+              "candidate": 0.31250637114768154,
+              "control": 0.31029336752903947,
+              "delta": 0.0022130036186420224,
+              "gains_regressions_unchanged": [
+                31,
+                27,
+                350
+              ],
+              "interval_95": [
+                -0.00042604632081734526,
+                0.004995107978727228
+              ],
+              "interval_adjusted": [
+                -0.00042604632081734526,
+                0.004995107978727228
+              ]
+            },
+            "vs_random_same_calls": {
+              "adjusted_level": 0.95,
+              "candidate": 0.31250637114768154,
+              "control": 0.3103244339082099,
+              "delta": 0.0021819372394715868,
+              "gains_regressions_unchanged": [
+                31,
+                27,
+                350
+              ],
+              "interval_95": [
+                -0.00043807045381565203,
+                0.0049474519889560215
+              ],
+              "interval_adjusted": [
+                -0.00043807045381565203,
+                0.0049474519889560215
+              ]
+            }
+          },
+          "no_temporal": {
+            "mean_scored_pairs_per_query": 3.551470588235294,
+            "modeled_added_ms_per_query": 9.77535748787726,
+            "ndcg_at_10": 0.31062724881236276,
+            "random_matched_cost_probability": 0.20370805286469806,
+            "recall_at_10": 0.4018790849673202,
+            "routed_fraction": 0.2107843137254902,
+            "vs_fast": {
+              "adjusted_level": 0.95,
+              "candidate": 0.31062724881236276,
+              "control": 0.30937870558320213,
+              "delta": 0.0012485432291606256,
+              "gains_regressions_unchanged": [
+                13,
+                9,
+                386
+              ],
+              "interval_95": [
+                -0.0017099014143385541,
+                0.004340051093206719
+              ],
+              "interval_adjusted": [
+                -0.0017099014143385541,
+                0.004340051093206719
+              ]
+            },
+            "vs_random_matched_expected_cost": {
+              "adjusted_level": 0.95,
+              "candidate": 0.31062724881236276,
+              "control": 0.3102238906375628,
+              "delta": 0.000403358174799987,
+              "gains_regressions_unchanged": [
+                26,
+                32,
+                350
+              ],
+              "interval_95": [
+                -0.002096224067711512,
+                0.0029853762833571347
+              ],
+              "interval_adjusted": [
+                -0.002096224067711512,
+                0.0029853762833571347
+              ]
+            },
+            "vs_random_same_calls": {
+              "adjusted_level": 0.95,
+              "candidate": 0.31062724881236276,
+              "control": 0.31025325005579,
+              "delta": 0.000373998756572809,
+              "gains_regressions_unchanged": [
+                26,
+                32,
+                350
+              ],
+              "interval_95": [
+                -0.0021028379115871055,
+                0.0029438124401921025
+              ],
+              "interval_adjusted": [
+                -0.0021028379115871055,
+                0.0029438124401921025
+              ]
+            }
+          },
+          "no_temporal_matched_calls": {
+            "mean_scored_pairs_per_query": 3.825980392156863,
+            "modeled_added_ms_per_query": 10.56454486042283,
+            "ndcg_at_10": 0.31107220418622883,
+            "random_matched_cost_probability": 0.22015387831978075,
+            "recall_at_10": 0.4026960784313725,
+            "routed_fraction": 0.22794117647058823,
+            "vs_fast": {
+              "adjusted_level": 0.95,
+              "candidate": 0.31107220418622883,
+              "control": 0.30937870558320213,
+              "delta": 0.001693498603026686,
+              "gains_regressions_unchanged": [
+                14,
+                9,
+                385
+              ],
+              "interval_95": [
+                -0.0013576222928792724,
+                0.00499923172337066
+              ],
+              "interval_adjusted": [
+                -0.0013576222928792724,
+                0.00499923172337066
+              ]
+            },
+            "vs_random_matched_expected_cost": {
+              "adjusted_level": 0.95,
+              "candidate": 0.31107220418622883,
+              "control": 0.31029212439506915,
+              "delta": 0.0007800797911597022,
+              "gains_regressions_unchanged": [
+                27,
+                31,
+                350
+              ],
+              "interval_95": [
+                -0.0017713802454128438,
+                0.003451849137871586
+              ],
+              "interval_adjusted": [
+                -0.0017713802454128438,
+                0.003451849137871586
+              ]
+            },
+            "vs_random_same_calls": {
+              "adjusted_level": 0.95,
+              "candidate": 0.31107220418622883,
+              "control": 0.3103244339082099,
+              "delta": 0.0007477702780189305,
+              "gains_regressions_unchanged": [
+                27,
+                31,
+                350
+              ],
+              "interval_95": [
+                -0.0017827282373200134,
+                0.0034105780075791054
+              ],
+              "interval_adjusted": [
+                -0.0017827282373200134,
+                0.0034105780075791054
+              ]
+            }
+          },
+          "utility": {
+            "mean_scored_pairs_per_query": 3.799019607843137,
+            "modeled_added_ms_per_query": 10.504944853053923,
+            "ndcg_at_10": 0.31031458122308564,
+            "random_matched_cost_probability": 0.21891187755746616,
+            "recall_at_10": 0.4026960784313725,
+            "routed_fraction": 0.22794117647058823,
+            "vs_fast": {
+              "adjusted_level": 0.95,
+              "candidate": 0.31031458122308564,
+              "control": 0.30937870558320213,
+              "delta": 0.0009358756398834557,
+              "gains_regressions_unchanged": [
+                11,
+                9,
+                388
+              ],
+              "interval_95": [
+                -0.0016821265704066325,
+                0.0037089025982069077
+              ],
+              "interval_adjusted": [
+                -0.0016821265704066325,
+                0.0037089025982069077
+              ]
+            },
+            "vs_random_matched_expected_cost": {
+              "adjusted_level": 0.95,
+              "candidate": 0.31031458122308564,
+              "control": 0.31028697133181493,
+              "delta": 2.760989127072579e-05,
+              "gains_regressions_unchanged": [
+                24,
+                34,
+                350
+              ],
+              "interval_95": [
+                -0.0022179039745359734,
+                0.002378144315145965
+              ],
+              "interval_adjusted": [
+                -0.0022179039745359734,
+                0.002378144315145965
+              ]
+            },
+            "vs_random_same_calls": {
+              "adjusted_level": 0.95,
+              "candidate": 0.31031458122308564,
+              "control": 0.3103244339082099,
+              "delta": -9.85268512429969e-06,
+              "gains_regressions_unchanged": [
+                24,
+                34,
+                350
+              ],
+              "interval_95": [
+                -0.0022406570522897013,
+                0.0023224625004430216
+              ],
+              "interval_adjusted": [
+                -0.0022406570522897013,
+                0.0023224625004430216
+              ]
+            }
+          },
+          "utility_vs_density_matched_calls": {
+            "adjusted_level": 0.95,
+            "candidate": 0.31031458122308564,
+            "control": 0.31134365470801545,
+            "delta": -0.001029073484929814,
+            "gains_regressions_unchanged": [
+              7,
+              13,
+              388
+            ],
+            "interval_95": [
+              -0.0040169966251105615,
+              0.0018111384639783188
+            ],
+            "interval_adjusted": [
+              -0.0040169966251105615,
+              0.0018111384639783188
+            ]
+          },
+          "utility_vs_logistic_matched_calls": {
+            "adjusted_level": 0.95,
+            "candidate": 0.31031458122308564,
+            "control": 0.31250637114768154,
+            "delta": -0.002191789924595887,
+            "gains_regressions_unchanged": [
+              6,
+              13,
+              389
+            ],
+            "interval_95": [
+              -0.005283971956322552,
+              0.000470765349977585
+            ],
+            "interval_adjusted": [
+              -0.005283971956322552,
+              0.000470765349977585
+            ]
+          },
+          "utility_vs_no_temporal_matched_calls": {
+            "adjusted_level": 0.95,
+            "candidate": 0.31031458122308564,
+            "control": 0.31107220418622883,
+            "delta": -0.0007576229631432303,
+            "gains_regressions_unchanged": [
+              1,
+              4,
+              403
+            ],
+            "interval_95": [
+              -0.002719567046257998,
+              0.0006135572967665468
+            ],
+            "interval_adjusted": [
+              -0.002719567046257998,
+              0.0006135572967665468
+            ]
+          }
+        },
+        "0.5": {
+          "density_frozen": {
+            "mean_scored_pairs_per_query": 8.102941176470589,
+            "modeled_added_ms_per_query": 21.75168287744871,
+            "ndcg_at_10": 0.3131763608968193,
+            "random_matched_cost_probability": 0.4532819358259265,
+            "recall_at_10": 0.4018790849673202,
+            "routed_fraction": 0.4681372549019608,
+            "vs_fast": {
+              "adjusted_level": 0.95,
+              "candidate": 0.3131763608968193,
+              "control": 0.30937870558320213,
+              "delta": 0.003797655313617147,
+              "gains_regressions_unchanged": [
+                28,
+                14,
+                366
+              ],
+              "interval_95": [
+                -0.00014510248598899566,
+                0.007765662292076273
+              ],
+              "interval_adjusted": [
+                -0.00014510248598899566,
+                0.007765662292076273
+              ]
+            },
+            "vs_random_matched_expected_cost": {
+              "adjusted_level": 0.95,
+              "candidate": 0.3131763608968193,
+              "control": 0.31125937309822765,
+              "delta": 0.0019169877985916641,
+              "gains_regressions_unchanged": [
+                36,
+                22,
+                350
+              ],
+              "interval_95": [
+                -0.0005393226542365801,
+                0.0044784197078300446
+              ],
+              "interval_adjusted": [
+                -0.0005393226542365801,
+                0.0044784197078300446
+              ]
+            },
+            "vs_random_same_calls": {
+              "adjusted_level": 0.95,
+              "candidate": 0.3131763608968193,
+              "control": 0.3113210078420891,
+              "delta": 0.0018553530547302521,
+              "gains_regressions_unchanged": [
+                36,
+                22,
+                350
+              ],
+              "interval_95": [
+                -0.0005742006059382699,
+                0.004365736558481527
+              ],
+              "interval_adjusted": [
+                -0.0005742006059382699,
+                0.004365736558481527
+              ]
+            }
+          },
+          "density_matched_calls": {
+            "mean_scored_pairs_per_query": 8.049019607843137,
+            "modeled_added_ms_per_query": 21.624269926463715,
+            "ndcg_at_10": 0.3131763608968193,
+            "random_matched_cost_probability": 0.4506267854452794,
+            "recall_at_10": 0.4018790849673202,
+            "routed_fraction": 0.46568627450980393,
+            "vs_fast": {
+              "adjusted_level": 0.95,
+              "candidate": 0.3131763608968193,
+              "control": 0.30937870558320213,
+              "delta": 0.003797655313617147,
+              "gains_regressions_unchanged": [
+                28,
+                14,
+                366
+              ],
+              "interval_95": [
+                -0.00014510248598899566,
+                0.007765662292076273
+              ],
+              "interval_adjusted": [
+                -0.00014510248598899566,
+                0.007765662292076273
+              ]
+            },
+            "vs_random_matched_expected_cost": {
+              "adjusted_level": 0.95,
+              "candidate": 0.3131763608968193,
+              "control": 0.31124835687482727,
+              "delta": 0.0019280040219919897,
+              "gains_regressions_unchanged": [
+                36,
+                22,
+                350
+              ],
+              "interval_95": [
+                -0.0005329948666887073,
+                0.004498974478647247
+              ],
+              "interval_adjusted": [
+                -0.0005329948666887073,
+                0.004498974478647247
+              ]
+            },
+            "vs_random_same_calls": {
+              "adjusted_level": 0.95,
+              "candidate": 0.3131763608968193,
+              "control": 0.3113108387203148,
+              "delta": 0.0018655221765045298,
+              "gains_regressions_unchanged": [
+                36,
+                22,
+                350
+              ],
+              "interval_95": [
+                -0.0005676018520121009,
+                0.004376864324933837
+              ],
+              "interval_adjusted": [
+                -0.0005676018520121009,
+                0.004376864324933837
+              ]
+            }
+          },
+          "gain": {
+            "mean_scored_pairs_per_query": 7.997549019607843,
+            "modeled_added_ms_per_query": 21.979853794297977,
+            "ndcg_at_10": 0.31259074428465616,
+            "random_matched_cost_probability": 0.45803677504785356,
+            "recall_at_10": 0.4018790849673202,
+            "routed_fraction": 0.46568627450980393,
+            "vs_fast": {
+              "adjusted_level": 0.95,
+              "candidate": 0.31259074428465616,
+              "control": 0.30937870558320213,
+              "delta": 0.0032120387014540007,
+              "gains_regressions_unchanged": [
+                20,
+                11,
+                377
+              ],
+              "interval_95": [
+                -0.0002740801950664456,
+                0.006874688779804092
+              ],
+              "interval_adjusted": [
+                -0.0002740801950664456,
+                0.006874688779804092
+              ]
+            },
+            "vs_random_matched_expected_cost": {
+              "adjusted_level": 0.95,
+              "candidate": 0.31259074428465616,
+              "control": 0.31127910093416616,
+              "delta": 0.0013116433504900462,
+              "gains_regressions_unchanged": [
+                31,
+                27,
+                350
+              ],
+              "interval_95": [
+                -0.0011620007711120245,
+                0.0037801133078569898
+              ],
+              "interval_adjusted": [
+                -0.0011620007711120245,
+                0.0037801133078569898
+              ]
+            },
+            "vs_random_same_calls": {
+              "adjusted_level": 0.95,
+              "candidate": 0.31259074428465616,
+              "control": 0.3113108387203148,
+              "delta": 0.0012799055643413835,
+              "gains_regressions_unchanged": [
+                31,
+                27,
+                350
+              ],
+              "interval_95": [
+                -0.0011821649925099409,
+                0.003756155759642602
+              ],
+              "interval_adjusted": [
+                -0.0011821649925099409,
+                0.003756155759642602
+              ]
+            }
+          },
+          "logistic": {
+            "mean_scored_pairs_per_query": 8.08578431372549,
+            "modeled_added_ms_per_query": 22.52420161524545,
+            "ndcg_at_10": 0.3121113404717912,
+            "random_matched_cost_probability": 0.4693804046617952,
+            "recall_at_10": 0.40065359477124174,
+            "routed_fraction": 0.48284313725490197,
+            "vs_fast": {
+              "adjusted_level": 0.95,
+              "candidate": 0.3121113404717912,
+              "control": 0.30937870558320213,
+              "delta": 0.0027326348885889705,
+              "gains_regressions_unchanged": [
+                29,
+                18,
+                361
+              ],
+              "interval_95": [
+                -0.0017431203410195179,
+                0.0070965864356735495
+              ],
+              "interval_adjusted": [
+                -0.0017431203410195179,
+                0.0070965864356735495
+              ]
+            },
+            "vs_random_matched_expected_cost": {
+              "adjusted_level": 0.95,
+              "candidate": 0.3121113404717912,
+              "control": 0.31132616567253596,
+              "delta": 0.0007851747992551777,
+              "gains_regressions_unchanged": [
+                33,
+                25,
+                350
+              ],
+              "interval_95": [
+                -0.0017091340078083934,
+                0.003277427678498148
+              ],
+              "interval_adjusted": [
+                -0.0017091340078083934,
+                0.003277427678498148
+              ]
+            },
+            "vs_random_same_calls": {
+              "adjusted_level": 0.95,
+              "candidate": 0.3121113404717912,
+              "control": 0.3113820225727347,
+              "delta": 0.0007293178990564165,
+              "gains_regressions_unchanged": [
+                33,
+                25,
+                350
+              ],
+              "interval_95": [
+                -0.0017253210302329463,
+                0.0031814801692613987
+              ],
+              "interval_adjusted": [
+                -0.0017253210302329463,
+                0.0031814801692613987
+              ]
+            }
+          },
+          "logistic_matched_calls": {
+            "mean_scored_pairs_per_query": 7.801470588235294,
+            "modeled_added_ms_per_query": 21.540867174075636,
+            "ndcg_at_10": 0.3121113404717912,
+            "random_matched_cost_probability": 0.44888876079363865,
+            "recall_at_10": 0.40065359477124174,
+            "routed_fraction": 0.46568627450980393,
+            "vs_fast": {
+              "adjusted_level": 0.95,
+              "candidate": 0.3121113404717912,
+              "control": 0.30937870558320213,
+              "delta": 0.0027326348885889705,
+              "gains_regressions_unchanged": [
+                29,
+                18,
+                361
+              ],
+              "interval_95": [
+                -0.0017431203410195179,
+                0.0070965864356735495
+              ],
+              "interval_adjusted": [
+                -0.0017431203410195179,
+                0.0070965864356735495
+              ]
+            },
+            "vs_random_matched_expected_cost": {
+              "adjusted_level": 0.95,
+              "candidate": 0.3121113404717912,
+              "control": 0.311241145807621,
+              "delta": 0.0008701946641701412,
+              "gains_regressions_unchanged": [
+                33,
+                25,
+                350
+              ],
+              "interval_95": [
+                -0.0016988298546918416,
+                0.003429619905098035
+              ],
+              "interval_adjusted": [
+                -0.0016988298546918416,
+                0.003429619905098035
+              ]
+            },
+            "vs_random_same_calls": {
+              "adjusted_level": 0.95,
+              "candidate": 0.3121113404717912,
+              "control": 0.3113108387203148,
+              "delta": 0.0008005017514763535,
+              "gains_regressions_unchanged": [
+                33,
+                25,
+                350
+              ],
+              "interval_95": [
+                -0.0017028721175266141,
+                0.0033057943066516827
+              ],
+              "interval_adjusted": [
+                -0.0017028721175266141,
+                0.0033057943066516827
+              ]
+            }
+          },
+          "no_temporal": {
+            "mean_scored_pairs_per_query": 8.093137254901961,
+            "modeled_added_ms_per_query": 22.201804404479237,
+            "ndcg_at_10": 0.31120148806064196,
+            "random_matched_cost_probability": 0.46266198969480904,
+            "recall_at_10": 0.4018790849673202,
+            "routed_fraction": 0.4681372549019608,
+            "vs_fast": {
+              "adjusted_level": 0.95,
+              "candidate": 0.31120148806064196,
+              "control": 0.30937870558320213,
+              "delta": 0.0018227824774398186,
+              "gains_regressions_unchanged": [
+                20,
+                15,
+                373
+              ],
+              "interval_95": [
+                -0.0021818378726064618,
+                0.005891428209267621
+              ],
+              "interval_adjusted": [
+                -0.0021818378726064618,
+                0.005891428209267621
+              ]
+            },
+            "vs_random_matched_expected_cost": {
+              "adjusted_level": 0.95,
+              "candidate": 0.31120148806064196,
+              "control": 0.31129829095752476,
+              "delta": -9.680289688277679e-05,
+              "gains_regressions_unchanged": [
+                27,
+                31,
+                350
+              ],
+              "interval_95": [
+                -0.0026187737301053967,
+                0.002508810742830506
+              ],
+              "interval_adjusted": [
+                -0.0026187737301053967,
+                0.002508810742830506
+              ]
+            },
+            "vs_random_same_calls": {
+              "adjusted_level": 0.95,
+              "candidate": 0.31120148806064196,
+              "control": 0.3113210078420891,
+              "delta": -0.00011951978144707628,
+              "gains_regressions_unchanged": [
+                27,
+                31,
+                350
+              ],
+              "interval_95": [
+                -0.0026314753872739285,
+                0.002476872938525273
+              ],
+              "interval_adjusted": [
+                -0.0026314753872739285,
+                0.002476872938525273
+              ]
+            }
+          },
+          "no_temporal_matched_calls": {
+            "mean_scored_pairs_per_query": 8.058823529411764,
+            "modeled_added_ms_per_query": 22.058937946145736,
+            "ndcg_at_10": 0.31120148806064196,
+            "random_matched_cost_probability": 0.45968480465754724,
+            "recall_at_10": 0.4018790849673202,
+            "routed_fraction": 0.46568627450980393,
+            "vs_fast": {
+              "adjusted_level": 0.95,
+              "candidate": 0.31120148806064196,
+              "control": 0.30937870558320213,
+              "delta": 0.0018227824774398186,
+              "gains_regressions_unchanged": [
+                20,
+                15,
+                373
+              ],
+              "interval_95": [
+                -0.0021818378726064618,
+                0.005891428209267621
+              ],
+              "interval_adjusted": [
+                -0.0021818378726064618,
+                0.005891428209267621
+              ]
+            },
+            "vs_random_matched_expected_cost": {
+              "adjusted_level": 0.95,
+              "candidate": 0.31120148806064196,
+              "control": 0.3112859386117918,
+              "delta": -8.445055114988099e-05,
+              "gains_regressions_unchanged": [
+                27,
+                31,
+                350
+              ],
+              "interval_95": [
+                -0.0026151515523837763,
+                0.002523180743313828
+              ],
+              "interval_adjusted": [
+                -0.0026151515523837763,
+                0.002523180743313828
+              ]
+            },
+            "vs_random_same_calls": {
+              "adjusted_level": 0.95,
+              "candidate": 0.31120148806064196,
+              "control": 0.3113108387203148,
+              "delta": -0.00010935065967279871,
+              "gains_regressions_unchanged": [
+                27,
+                31,
+                350
+              ],
+              "interval_95": [
+                -0.002627985660048923,
+                0.0024934942600952793
+              ],
+              "interval_adjusted": [
+                -0.002627985660048923,
+                0.0024934942600952793
+              ]
+            }
+          },
+          "utility": {
+            "mean_scored_pairs_per_query": 7.997549019607843,
+            "modeled_added_ms_per_query": 21.979853794297977,
+            "ndcg_at_10": 0.31259074428465616,
+            "random_matched_cost_probability": 0.45803677504785356,
+            "recall_at_10": 0.4018790849673202,
+            "routed_fraction": 0.46568627450980393,
+            "vs_fast": {
+              "adjusted_level": 0.95,
+              "candidate": 0.31259074428465616,
+              "control": 0.30937870558320213,
+              "delta": 0.0032120387014540007,
+              "gains_regressions_unchanged": [
+                20,
+                11,
+                377
+              ],
+              "interval_95": [
+                -0.0002740801950664456,
+                0.006874688779804092
+              ],
+              "interval_adjusted": [
+                -0.0002740801950664456,
+                0.006874688779804092
+              ]
+            },
+            "vs_random_matched_expected_cost": {
+              "adjusted_level": 0.95,
+              "candidate": 0.31259074428465616,
+              "control": 0.31127910093416616,
+              "delta": 0.0013116433504900462,
+              "gains_regressions_unchanged": [
+                31,
+                27,
+                350
+              ],
+              "interval_95": [
+                -0.0011620007711120245,
+                0.0037801133078569898
+              ],
+              "interval_adjusted": [
+                -0.0011620007711120245,
+                0.0037801133078569898
+              ]
+            },
+            "vs_random_same_calls": {
+              "adjusted_level": 0.95,
+              "candidate": 0.31259074428465616,
+              "control": 0.3113108387203148,
+              "delta": 0.0012799055643413835,
+              "gains_regressions_unchanged": [
+                31,
+                27,
+                350
+              ],
+              "interval_95": [
+                -0.0011821649925099409,
+                0.003756155759642602
+              ],
+              "interval_adjusted": [
+                -0.0011821649925099409,
+                0.003756155759642602
+              ]
+            }
+          },
+          "utility_vs_density_matched_calls": {
+            "adjusted_level": 0.95,
+            "candidate": 0.31259074428465616,
+            "control": 0.3131763608968193,
+            "delta": -0.0005856166121631462,
+            "gains_regressions_unchanged": [
+              7,
+              12,
+              389
+            ],
+            "interval_95": [
+              -0.003615162857810704,
+              0.002316228379727333
+            ],
+            "interval_adjusted": [
+              -0.003615162857810704,
+              0.002316228379727333
+            ]
+          },
+          "utility_vs_logistic_matched_calls": {
+            "adjusted_level": 0.95,
+            "candidate": 0.31259074428465616,
+            "control": 0.3121113404717912,
+            "delta": 0.0004794038128650296,
+            "gains_regressions_unchanged": [
+              8,
+              10,
+              390
+            ],
+            "interval_95": [
+              -0.0020851640769250232,
+              0.0031882223709426213
+            ],
+            "interval_adjusted": [
+              -0.0020851640769250232,
+              0.0031882223709426213
+            ]
+          },
+          "utility_vs_no_temporal_matched_calls": {
+            "adjusted_level": 0.95,
+            "candidate": 0.31259074428465616,
+            "control": 0.31120148806064196,
+            "delta": 0.0013892562240141824,
+            "gains_regressions_unchanged": [
+              9,
+              5,
+              394
+            ],
+            "interval_95": [
+              -0.001066296404040136,
+              0.0040239595288559665
+            ],
+            "interval_adjusted": [
+              -0.001066296404040136,
+              0.0040239595288559665
+            ]
+          }
+        }
+      },
+      "global_fused": {
+        "0.1": {
+          "density_frozen": {
+            "mean_scored_pairs_per_query": 9.313725490196079,
+            "modeled_added_ms_per_query": 20.633641499925407,
+            "ndcg_at_10": 0.3102145386190729,
+            "random_matched_cost_probability": 0.09542070510620235,
+            "recall_at_10": 0.40024509803921565,
+            "routed_fraction": 0.09313725490196079,
+            "vs_fast": {
+              "adjusted_level": 0.95,
+              "candidate": 0.3102145386190729,
+              "control": 0.30937870558320213,
+              "delta": 0.000835833035870723,
+              "gains_regressions_unchanged": [
+                12,
+                7,
+                389
+              ],
+              "interval_95": [
+                -0.001096298618355087,
+                0.003197436829425152
+              ],
+              "interval_adjusted": [
+                -0.001096298618355087,
+                0.003197436829425152
+              ]
+            },
+            "vs_random_matched_expected_cost": {
+              "adjusted_level": 0.95,
+              "candidate": 0.3102145386190729,
+              "control": 0.3117752320969922,
+              "delta": -0.0015606934779192937,
+              "gains_regressions_unchanged": [
+                80,
+                114,
+                214
+              ],
+              "interval_95": [
+                -0.003667847513292815,
+                0.000806040273460467
+              ],
+              "interval_adjusted": [
+                -0.003667847513292815,
+                0.000806040273460467
+              ]
+            },
+            "vs_random_same_calls": {
+              "adjusted_level": 0.95,
+              "candidate": 0.3102145386190729,
+              "control": 0.31171788239546466,
+              "delta": -0.0015033437763917958,
+              "gains_regressions_unchanged": [
+                80,
+                114,
+                214
+              ],
+              "interval_95": [
+                -0.003594803660556238,
+                0.0008582534642925843
+              ],
+              "interval_adjusted": [
+                -0.003594803660556238,
+                0.0008582534642925843
+              ]
+            }
+          },
+          "density_matched_calls": {
+            "mean_scored_pairs_per_query": 9.068627450980392,
+            "modeled_added_ms_per_query": 20.119189367577228,
+            "ndcg_at_10": 0.3105680826743892,
+            "random_matched_cost_probability": 0.09304161049935701,
+            "recall_at_10": 0.40024509803921565,
+            "routed_fraction": 0.09068627450980392,
+            "vs_fast": {
+              "adjusted_level": 0.95,
+              "candidate": 0.3105680826743892,
+              "control": 0.30937870558320213,
+              "delta": 0.0011893770911870058,
+              "gains_regressions_unchanged": [
+                12,
+                6,
+                390
+              ],
+              "interval_95": [
+                -0.0005784272789852034,
+                0.003443871123810045
+              ],
+              "interval_adjusted": [
+                -0.0005784272789852034,
+                0.003443871123810045
+              ]
+            },
+            "vs_random_matched_expected_cost": {
+              "adjusted_level": 0.95,
+              "candidate": 0.3105680826743892,
+              "control": 0.311715480250705,
+              "delta": -0.001147397576315835,
+              "gains_regressions_unchanged": [
+                81,
+                113,
+                214
+              ],
+              "interval_95": [
+                -0.003141980317811626,
+                0.00113061033710817
+              ],
+              "interval_adjusted": [
+                -0.003141980317811626,
+                0.00113061033710817
+              ]
+            },
+            "vs_random_same_calls": {
+              "adjusted_level": 0.95,
+              "candidate": 0.3105680826743892,
+              "control": 0.31165632511093144,
+              "delta": -0.0010882424365422888,
+              "gains_regressions_unchanged": [
+                81,
+                113,
+                214
+              ],
+              "interval_95": [
+                -0.003064296066627819,
+                0.0011839430937249564
+              ],
+              "interval_adjusted": [
+                -0.003064296066627819,
+                0.0011839430937249564
+              ]
+            }
+          },
+          "gain": {
+            "mean_scored_pairs_per_query": 7.8431372549019605,
+            "modeled_added_ms_per_query": 16.68747548287416,
+            "ndcg_at_10": 0.31134297341764267,
+            "random_matched_cost_probability": 0.07717157812517356,
+            "recall_at_10": 0.40800653594771236,
+            "routed_fraction": 0.0784313725490196,
+            "vs_fast": {
+              "adjusted_level": 0.95,
+              "candidate": 0.31134297341764267,
+              "control": 0.30937870558320213,
+              "delta": 0.001964267834440504,
+              "gains_regressions_unchanged": [
+                6,
+                3,
+                399
+              ],
+              "interval_95": [
+                -0.0013827586581189246,
+                0.005625848912708756
+              ],
+              "interval_adjusted": [
+                -0.0013827586581189246,
+                0.005625848912708756
+              ]
+            },
+            "vs_random_matched_expected_cost": {
+              "adjusted_level": 0.95,
+              "candidate": 0.31134297341764267,
+              "control": 0.31131689848255417,
+              "delta": 2.607493508857191e-05,
+              "gains_regressions_unchanged": [
+                78,
+                116,
+                214
+              ],
+              "interval_95": [
+                -0.0032184297973358346,
+                0.0035046931492699013
+              ],
+              "interval_adjusted": [
+                -0.0032184297973358346,
+                0.0035046931492699013
+              ]
+            },
+            "vs_random_same_calls": {
+              "adjusted_level": 0.95,
+              "candidate": 0.31134297341764267,
+              "control": 0.31134853868826534,
+              "delta": -5.565270622668333e-06,
+              "gains_regressions_unchanged": [
+                78,
+                116,
+                214
+              ],
+              "interval_95": [
+                -0.003251242046122815,
+                0.0034777572923445303
+              ],
+              "interval_adjusted": [
+                -0.003251242046122815,
+                0.0034777572923445303
+              ]
+            }
+          },
+          "logistic": {
+            "mean_scored_pairs_per_query": 10.53921568627451,
+            "modeled_added_ms_per_query": 25.256580223047457,
+            "ndcg_at_10": 0.31243973091696703,
+            "random_matched_cost_probability": 0.1167995815698972,
+            "recall_at_10": 0.40780228758169934,
+            "routed_fraction": 0.1053921568627451,
+            "vs_fast": {
+              "adjusted_level": 0.95,
+              "candidate": 0.31243973091696703,
+              "control": 0.30937870558320213,
+              "delta": 0.003061025333764829,
+              "gains_regressions_unchanged": [
+                17,
+                14,
+                377
+              ],
+              "interval_95": [
+                -0.002192075456769795,
+                0.008585941650795344
+              ],
+              "interval_adjusted": [
+                -0.002192075456769795,
+                0.008585941650795344
+              ]
+            },
+            "vs_random_matched_expected_cost": {
+              "adjusted_level": 0.95,
+              "candidate": 0.31243973091696703,
+              "control": 0.3123121705342345,
+              "delta": 0.00012756038273247807,
+              "gains_regressions_unchanged": [
+                78,
+                116,
+                214
+              ],
+              "interval_95": [
+                -0.004677936640125555,
+                0.0051081284722657916
+              ],
+              "interval_adjusted": [
+                -0.004677936640125555,
+                0.0051081284722657916
+              ]
+            },
+            "vs_random_same_calls": {
+              "adjusted_level": 0.95,
+              "candidate": 0.31243973091696703,
+              "control": 0.3120256688181308,
+              "delta": 0.00041406209883619106,
+              "gains_regressions_unchanged": [
+                78,
+                116,
+                214
+              ],
+              "interval_95": [
+                -0.0044321602677586,
+                0.00543872032047301
+              ],
+              "interval_adjusted": [
+                -0.0044321602677586,
+                0.00543872032047301
+              ]
+            }
+          },
+          "logistic_matched_calls": {
+            "mean_scored_pairs_per_query": 9.068627450980392,
+            "modeled_added_ms_per_query": 21.41200572058034,
+            "ndcg_at_10": 0.3113870181332469,
+            "random_matched_cost_probability": 0.0990202666651546,
+            "recall_at_10": 0.4065767973856209,
+            "routed_fraction": 0.09068627450980392,
+            "vs_fast": {
+              "adjusted_level": 0.95,
+              "candidate": 0.3113870181332469,
+              "control": 0.30937870558320213,
+              "delta": 0.002008312550044707,
+              "gains_regressions_unchanged": [
+                14,
+                13,
+                381
+              ],
+              "interval_95": [
+                -0.0029481344819046514,
+                0.007107643959070114
+              ],
+              "interval_adjusted": [
+                -0.0029481344819046514,
+                0.007107643959070114
+              ]
+            },
+            "vs_random_matched_expected_cost": {
+              "adjusted_level": 0.95,
+              "candidate": 0.3113870181332469,
+              "control": 0.31186563642490456,
+              "delta": -0.0004786182916576552,
+              "gains_regressions_unchanged": [
+                76,
+                118,
+                214
+              ],
+              "interval_95": [
+                -0.004981272694150198,
+                0.004214973503466959
+              ],
+              "interval_adjusted": [
+                -0.004981272694150198,
+                0.004214973503466959
+              ]
+            },
+            "vs_random_same_calls": {
+              "adjusted_level": 0.95,
+              "candidate": 0.3113870181332469,
+              "control": 0.31165632511093144,
+              "delta": -0.00026930697768458723,
+              "gains_regressions_unchanged": [
+                76,
+                118,
+                214
+              ],
+              "interval_95": [
+                -0.004805280580135512,
+                0.00442970536136972
+              ],
+              "interval_adjusted": [
+                -0.004805280580135512,
+                0.00442970536136972
+              ]
+            }
+          },
+          "no_temporal": {
+            "mean_scored_pairs_per_query": 8.57843137254902,
+            "modeled_added_ms_per_query": 15.514078963218815,
+            "ndcg_at_10": 0.31365513251072286,
+            "random_matched_cost_probability": 0.07174518146731354,
+            "recall_at_10": 0.40841503267973855,
+            "routed_fraction": 0.0857843137254902,
+            "vs_fast": {
+              "adjusted_level": 0.95,
+              "candidate": 0.31365513251072286,
+              "control": 0.30937870558320213,
+              "delta": 0.0042764269275207,
+              "gains_regressions_unchanged": [
+                11,
+                1,
+                396
+              ],
+              "interval_95": [
+                0.0014261211819195593,
+                0.007527894638710629
+              ],
+              "interval_adjusted": [
+                0.0014261211819195593,
+                0.007527894638710629
+              ]
+            },
+            "vs_random_matched_expected_cost": {
+              "adjusted_level": 0.95,
+              "candidate": 0.31365513251072286,
+              "control": 0.31118061251138646,
+              "delta": 0.0024745199993364405,
+              "gains_regressions_unchanged": [
+                85,
+                109,
+                214
+              ],
+              "interval_95": [
+                -0.0003556394505846,
+                0.00569474813523119
+              ],
+              "interval_adjusted": [
+                -0.0003556394505846,
+                0.00569474813523119
+              ]
+            },
+            "vs_random_same_calls": {
+              "adjusted_level": 0.95,
+              "candidate": 0.31365513251072286,
+              "control": 0.311533210541865,
+              "delta": 0.0021219219688578543,
+              "gains_regressions_unchanged": [
+                85,
+                109,
+                214
+              ],
+              "interval_95": [
+                -0.000777375588863677,
+                0.005325240903105005
+              ],
+              "interval_adjusted": [
+                -0.000777375588863677,
+                0.005325240903105005
+              ]
+            }
+          },
+          "no_temporal_matched_calls": {
+            "mean_scored_pairs_per_query": 9.068627450980392,
+            "modeled_added_ms_per_query": 16.624097632355937,
+            "ndcg_at_10": 0.3134583697390273,
+            "random_matched_cost_probability": 0.07687848593470459,
+            "recall_at_10": 0.40841503267973855,
+            "routed_fraction": 0.09068627450980392,
+            "vs_fast": {
+              "adjusted_level": 0.95,
+              "candidate": 0.3134583697390273,
+              "control": 0.30937870558320213,
+              "delta": 0.0040796641558250805,
+              "gains_regressions_unchanged": [
+                11,
+                2,
+                395
+              ],
+              "interval_95": [
+                0.0011890425061208299,
+                0.007349082693704322
+              ],
+              "interval_adjusted": [
+                0.0011890425061208299,
+                0.007349082693704322
+              ]
+            },
+            "vs_random_matched_expected_cost": {
+              "adjusted_level": 0.95,
+              "candidate": 0.3134583697390273,
+              "control": 0.31130953736313394,
+              "delta": 0.00214883237589332,
+              "gains_regressions_unchanged": [
+                84,
+                110,
+                214
+              ],
+              "interval_95": [
+                -0.0007443519717118036,
+                0.005361381266089162
+              ],
+              "interval_adjusted": [
+                -0.0007443519717118036,
+                0.005361381266089162
+              ]
+            },
+            "vs_random_same_calls": {
+              "adjusted_level": 0.95,
+              "candidate": 0.3134583697390273,
+              "control": 0.31165632511093144,
+              "delta": 0.0018020446280957861,
+              "gains_regressions_unchanged": [
+                84,
+                110,
+                214
+              ],
+              "interval_95": [
+                -0.0011009707852136603,
+                0.005033917160422838
+              ],
+              "interval_adjusted": [
+                -0.0011009707852136603,
+                0.005033917160422838
+              ]
+            }
+          },
+          "utility": {
+            "mean_scored_pairs_per_query": 9.068627450980392,
+            "modeled_added_ms_per_query": 17.274609750012473,
+            "ndcg_at_10": 0.3114168852394639,
+            "random_matched_cost_probability": 0.07988679277899768,
+            "recall_at_10": 0.4075980392156862,
+            "routed_fraction": 0.09068627450980392,
+            "vs_fast": {
+              "adjusted_level": 0.95,
+              "candidate": 0.3114168852394639,
+              "control": 0.30937870558320213,
+              "delta": 0.0020381796562617704,
+              "gains_regressions_unchanged": [
+                8,
+                3,
+                397
+              ],
+              "interval_95": [
+                -0.001179814041399645,
+                0.005495052467271304
+              ],
+              "interval_adjusted": [
+                -0.001179814041399645,
+                0.005495052467271304
+              ]
+            },
+            "vs_random_matched_expected_cost": {
+              "adjusted_level": 0.95,
+              "candidate": 0.3114168852394639,
+              "control": 0.3113850921088879,
+              "delta": 3.1793130576032834e-05,
+              "gains_regressions_unchanged": [
+                80,
+                114,
+                214
+              ],
+              "interval_95": [
+                -0.0030728375892300815,
+                0.003388897897226751
+              ],
+              "interval_adjusted": [
+                -0.0030728375892300815,
+                0.003388897897226751
+              ]
+            },
+            "vs_random_same_calls": {
+              "adjusted_level": 0.95,
+              "candidate": 0.3114168852394639,
+              "control": 0.31165632511093144,
+              "delta": -0.00023943987146752454,
+              "gains_regressions_unchanged": [
+                80,
+                114,
+                214
+              ],
+              "interval_95": [
+                -0.0033556974319882,
+                0.0031110628294110506
+              ],
+              "interval_adjusted": [
+                -0.0033556974319882,
+                0.0031110628294110506
+              ]
+            }
+          },
+          "utility_vs_density_matched_calls": {
+            "adjusted_level": 0.95,
+            "candidate": 0.3114168852394639,
+            "control": 0.3105680826743892,
+            "delta": 0.0008488025650747642,
+            "gains_regressions_unchanged": [
+              13,
+              14,
+              381
+            ],
+            "interval_95": [
+              -0.0030100347647550054,
+              0.00466785279393248
+            ],
+            "interval_adjusted": [
+              -0.0030100347647550054,
+              0.00466785279393248
+            ]
+          },
+          "utility_vs_logistic_matched_calls": {
+            "adjusted_level": 0.95,
+            "candidate": 0.3114168852394639,
+            "control": 0.3113870181332469,
+            "delta": 2.9867106217063066e-05,
+            "gains_regressions_unchanged": [
+              19,
+              15,
+              374
+            ],
+            "interval_95": [
+              -0.005439351674010213,
+              0.00552921557301967
+            ],
+            "interval_adjusted": [
+              -0.005439351674010213,
+              0.00552921557301967
+            ]
+          },
+          "utility_vs_no_temporal_matched_calls": {
+            "adjusted_level": 0.95,
+            "candidate": 0.3114168852394639,
+            "control": 0.3134583697390273,
+            "delta": -0.002041484499563311,
+            "gains_regressions_unchanged": [
+              3,
+              7,
+              398
+            ],
+            "interval_95": [
+              -0.0055161807888790175,
+              0.0014149380664696366
+            ],
+            "interval_adjusted": [
+              -0.0055161807888790175,
+              0.0014149380664696366
+            ]
+          }
+        },
+        "0.25": {
+          "density_frozen": {
+            "mean_scored_pairs_per_query": 25.49019607843137,
+            "modeled_added_ms_per_query": 53.385720173983096,
+            "ndcg_at_10": 0.3126008138542106,
+            "random_matched_cost_probability": 0.24688337546342917,
+            "recall_at_10": 0.40392156862745093,
+            "routed_fraction": 0.2549019607843137,
+            "vs_fast": {
+              "adjusted_level": 0.95,
+              "candidate": 0.3126008138542106,
+              "control": 0.30937870558320213,
+              "delta": 0.0032221082710084037,
+              "gains_regressions_unchanged": [
+                33,
+                25,
+                350
+              ],
+              "interval_95": [
+                -0.0018875883231286345,
+                0.008752851899325951
+              ],
+              "interval_adjusted": [
+                -0.0018875883231286345,
+                0.008752851899325951
+              ]
+            },
+            "vs_random_matched_expected_cost": {
+              "adjusted_level": 0.95,
+              "candidate": 0.3126008138542106,
+              "control": 0.31557927342069164,
+              "delta": -0.002978459566481044,
+              "gains_regressions_unchanged": [
+                83,
+                111,
+                214
+              ],
+              "interval_95": [
+                -0.007758889356767196,
+                0.0018519302636150784
+              ],
+              "interval_adjusted": [
+                -0.007758889356767196,
+                0.0018519302636150784
+              ]
+            },
+            "vs_random_same_calls": {
+              "adjusted_level": 0.95,
+              "candidate": 0.3126008138542106,
+              "control": 0.31578066317465747,
+              "delta": -0.003179849320446906,
+              "gains_regressions_unchanged": [
+                83,
+                111,
+                214
+              ],
+              "interval_95": [
+                -0.00798616778059389,
+                0.001670360604036507
+              ],
+              "interval_adjusted": [
+                -0.00798616778059389,
+                0.001670360604036507
+              ]
+            }
+          },
+          "density_matched_calls": {
+            "mean_scored_pairs_per_query": 23.284313725490197,
+            "modeled_added_ms_per_query": 49.10295929406786,
+            "ndcg_at_10": 0.3124163584293914,
+            "random_matched_cost_probability": 0.22707765852469836,
+            "recall_at_10": 0.4047385620915033,
+            "routed_fraction": 0.23284313725490197,
+            "vs_fast": {
+              "adjusted_level": 0.95,
+              "candidate": 0.3124163584293914,
+              "control": 0.30937870558320213,
+              "delta": 0.0030376528461893027,
+              "gains_regressions_unchanged": [
+                31,
+                22,
+                355
+              ],
+              "interval_95": [
+                -0.0018162552660784736,
+                0.008407354691607444
+              ],
+              "interval_adjusted": [
+                -0.0018162552660784736,
+                0.008407354691607444
+              ]
+            },
+            "vs_random_matched_expected_cost": {
+              "adjusted_level": 0.95,
+              "candidate": 0.3124163584293914,
+              "control": 0.31508184547027496,
+              "delta": -0.0026654870408835112,
+              "gains_regressions_unchanged": [
+                84,
+                110,
+                214
+              ],
+              "interval_95": [
+                -0.0073041041883792285,
+                0.002095068526393706
+              ],
+              "interval_adjusted": [
+                -0.0073041041883792285,
+                0.002095068526393706
+              ]
+            },
+            "vs_random_same_calls": {
+              "adjusted_level": 0.95,
+              "candidate": 0.3124163584293914,
+              "control": 0.3152266476138585,
+              "delta": -0.0028102891844669926,
+              "gains_regressions_unchanged": [
+                84,
+                110,
+                214
+              ],
+              "interval_95": [
+                -0.007450412070551481,
+                0.001983431214106994
+              ],
+              "interval_adjusted": [
+                -0.007450412070551481,
+                0.001983431214106994
+              ]
+            }
+          },
+          "gain": {
+            "mean_scored_pairs_per_query": 23.529411764705884,
+            "modeled_added_ms_per_query": 50.28511336520608,
+            "ndcg_at_10": 0.31669653988934937,
+            "random_matched_cost_probability": 0.23254455466189183,
+            "recall_at_10": 0.4137254901960784,
+            "routed_fraction": 0.23529411764705882,
+            "vs_fast": {
+              "adjusted_level": 0.95,
+              "candidate": 0.31669653988934937,
+              "control": 0.30937870558320213,
+              "delta": 0.007317834306147189,
+              "gains_regressions_unchanged": [
+                24,
+                7,
+                377
+              ],
+              "interval_95": [
+                0.0024922423138101224,
+                0.01265564044519067
+              ],
+              "interval_adjusted": [
+                0.0024922423138101224,
+                0.01265564044519067
+              ]
+            },
+            "vs_random_matched_expected_cost": {
+              "adjusted_level": 0.95,
+              "candidate": 0.31669653988934937,
+              "control": 0.31521914860093553,
+              "delta": 0.0014773912884138065,
+              "gains_regressions_unchanged": [
+                92,
+                102,
+                214
+              ],
+              "interval_95": [
+                -0.003144622319759655,
+                0.006317974250076566
+              ],
+              "interval_adjusted": [
+                -0.003144622319759655,
+                0.006317974250076566
+              ]
+            },
+            "vs_random_same_calls": {
+              "adjusted_level": 0.95,
+              "candidate": 0.31669653988934937,
+              "control": 0.31528820489839166,
+              "delta": 0.0014083349909576697,
+              "gains_regressions_unchanged": [
+                92,
+                102,
+                214
+              ],
+              "interval_95": [
+                -0.003218596891137244,
+                0.00625252445011232
+              ],
+              "interval_adjusted": [
+                -0.003218596891137244,
+                0.00625252445011232
+              ]
+            }
+          },
+          "logistic": {
+            "mean_scored_pairs_per_query": 24.264705882352942,
+            "modeled_added_ms_per_query": 54.5260242770204,
+            "ndcg_at_10": 0.31343046954571646,
+            "random_matched_cost_probability": 0.25215673555101764,
+            "recall_at_10": 0.41270424836601305,
+            "routed_fraction": 0.2426470588235294,
+            "vs_fast": {
+              "adjusted_level": 0.95,
+              "candidate": 0.31343046954571646,
+              "control": 0.30937870558320213,
+              "delta": 0.0040517639625143,
+              "gains_regressions_unchanged": [
+                34,
+                31,
+                343
+              ],
+              "interval_95": [
+                -0.0028237089414068902,
+                0.011126664187801805
+              ],
+              "interval_adjusted": [
+                -0.0028237089414068902,
+                0.011126664187801805
+              ]
+            },
+            "vs_random_matched_expected_cost": {
+              "adjusted_level": 0.95,
+              "candidate": 0.31343046954571646,
+              "control": 0.31571171582145363,
+              "delta": -0.0022812462757371447,
+              "gains_regressions_unchanged": [
+                78,
+                116,
+                214
+              ],
+              "interval_95": [
+                -0.00791944705988835,
+                0.003522008490403525
+              ],
+              "interval_adjusted": [
+                -0.00791944705988835,
+                0.003522008490403525
+              ]
+            },
+            "vs_random_same_calls": {
+              "adjusted_level": 0.95,
+              "candidate": 0.31343046954571646,
+              "control": 0.3154728767519913,
+              "delta": -0.0020424072062748913,
+              "gains_regressions_unchanged": [
+                78,
+                116,
+                214
+              ],
+              "interval_95": [
+                -0.007717273434523613,
+                0.0037646470217935985
+              ],
+              "interval_adjusted": [
+                -0.007717273434523613,
+                0.0037646470217935985
+              ]
+            }
+          },
+          "logistic_matched_calls": {
+            "mean_scored_pairs_per_query": 23.284313725490197,
+            "modeled_added_ms_per_query": 52.167461509859145,
+            "ndcg_at_10": 0.31301984964005247,
+            "random_matched_cost_probability": 0.24124951288358026,
+            "recall_at_10": 0.4114787581699346,
+            "routed_fraction": 0.23284313725490197,
+            "vs_fast": {
+              "adjusted_level": 0.95,
+              "candidate": 0.31301984964005247,
+              "control": 0.30937870558320213,
+              "delta": 0.003641144056850335,
+              "gains_regressions_unchanged": [
+                33,
+                30,
+                345
+              ],
+              "interval_95": [
+                -0.003121561760313046,
+                0.010772271508311618
+              ],
+              "interval_adjusted": [
+                -0.003121561760313046,
+                0.010772271508311618
+              ]
+            },
+            "vs_random_matched_expected_cost": {
+              "adjusted_level": 0.95,
+              "candidate": 0.31301984964005247,
+              "control": 0.3154377768656973,
+              "delta": -0.002417927225644786,
+              "gains_regressions_unchanged": [
+                78,
+                116,
+                214
+              ],
+              "interval_95": [
+                -0.007926299578294872,
+                0.0034561956567735626
+              ],
+              "interval_adjusted": [
+                -0.007926299578294872,
+                0.0034561956567735626
+              ]
+            },
+            "vs_random_same_calls": {
+              "adjusted_level": 0.95,
+              "candidate": 0.31301984964005247,
+              "control": 0.3152266476138585,
+              "delta": -0.00220679797380596,
+              "gains_regressions_unchanged": [
+                78,
+                116,
+                214
+              ],
+              "interval_95": [
+                -0.007711430888721882,
+                0.003679256091905053
+              ],
+              "interval_adjusted": [
+                -0.007711430888721882,
+                0.003679256091905053
+              ]
+            }
+          },
+          "no_temporal": {
+            "mean_scored_pairs_per_query": 22.058823529411764,
+            "modeled_added_ms_per_query": 41.95333748779662,
+            "ndcg_at_10": 0.3160751422581477,
+            "random_matched_cost_probability": 0.19401408348877713,
+            "recall_at_10": 0.4141339869281046,
+            "routed_fraction": 0.22058823529411764,
+            "vs_fast": {
+              "adjusted_level": 0.95,
+              "candidate": 0.3160751422581477,
+              "control": 0.30937870558320213,
+              "delta": 0.006696436674945576,
+              "gains_regressions_unchanged": [
+                25,
+                11,
+                372
+              ],
+              "interval_95": [
+                0.0009887228022897735,
+                0.013012392227466724
+              ],
+              "interval_adjusted": [
+                0.0009887228022897735,
+                0.013012392227466724
+              ]
+            },
+            "vs_random_matched_expected_cost": {
+              "adjusted_level": 0.95,
+              "candidate": 0.3160751422581477,
+              "control": 0.31425144148063694,
+              "delta": 0.001823700777510859,
+              "gains_regressions_unchanged": [
+                89,
+                105,
+                214
+              ],
+              "interval_95": [
+                -0.0033665369457184535,
+                0.00730498065523263
+              ],
+              "interval_adjusted": [
+                -0.0033665369457184535,
+                0.00730498065523263
+              ]
+            },
+            "vs_random_same_calls": {
+              "adjusted_level": 0.95,
+              "candidate": 0.3160751422581477,
+              "control": 0.31491886119119233,
+              "delta": 0.001156281066955401,
+              "gains_regressions_unchanged": [
+                89,
+                105,
+                214
+              ],
+              "interval_95": [
+                -0.004035095549375246,
+                0.006609005454407125
+              ],
+              "interval_adjusted": [
+                -0.004035095549375246,
+                0.006609005454407125
+              ]
+            }
+          },
+          "no_temporal_matched_calls": {
+            "mean_scored_pairs_per_query": 23.284313725490197,
+            "modeled_added_ms_per_query": 44.55184245348481,
+            "ndcg_at_10": 0.3164213848386866,
+            "random_matched_cost_probability": 0.20603092385351993,
+            "recall_at_10": 0.4149509803921569,
+            "routed_fraction": 0.23284313725490197,
+            "vs_fast": {
+              "adjusted_level": 0.95,
+              "candidate": 0.3164213848386866,
+              "control": 0.30937870558320213,
+              "delta": 0.007042679255484373,
+              "gains_regressions_unchanged": [
+                26,
+                11,
+                371
+              ],
+              "interval_95": [
+                0.0012962011782830707,
+                0.013319230297337616
+              ],
+              "interval_adjusted": [
+                0.0012962011782830707,
+                0.013319230297337616
+              ]
+            },
+            "vs_random_matched_expected_cost": {
+              "adjusted_level": 0.95,
+              "candidate": 0.3164213848386866,
+              "control": 0.3145532488977382,
+              "delta": 0.001868135940948351,
+              "gains_regressions_unchanged": [
+                90,
+                104,
+                214
+              ],
+              "interval_95": [
+                -0.0033412210521763077,
+                0.007291547467989995
+              ],
+              "interval_adjusted": [
+                -0.0033412210521763077,
+                0.007291547467989995
+              ]
+            },
+            "vs_random_same_calls": {
+              "adjusted_level": 0.95,
+              "candidate": 0.3164213848386866,
+              "control": 0.3152266476138585,
+              "delta": 0.0011947372248280765,
+              "gains_regressions_unchanged": [
+                90,
+                104,
+                214
+              ],
+              "interval_95": [
+                -0.004016408000780853,
+                0.006598707496388973
+              ],
+              "interval_adjusted": [
+                -0.004016408000780853,
+                0.006598707496388973
+              ]
+            }
+          },
+          "utility": {
+            "mean_scored_pairs_per_query": 23.284313725490197,
+            "modeled_added_ms_per_query": 47.25723430881629,
+            "ndcg_at_10": 0.31545526536501045,
+            "random_matched_cost_probability": 0.21854206486686165,
+            "recall_at_10": 0.4125,
+            "routed_fraction": 0.23284313725490197,
+            "vs_fast": {
+              "adjusted_level": 0.95,
+              "candidate": 0.31545526536501045,
+              "control": 0.30937870558320213,
+              "delta": 0.006076559781808259,
+              "gains_regressions_unchanged": [
+                23,
+                9,
+                376
+              ],
+              "interval_95": [
+                0.0011168319662864486,
+                0.011306458640560567
+              ],
+              "interval_adjusted": [
+                0.0011168319662864486,
+                0.011306458640560567
+              ]
+            },
+            "vs_random_matched_expected_cost": {
+              "adjusted_level": 0.95,
+              "candidate": 0.31545526536501045,
+              "control": 0.31486747085955313,
+              "delta": 0.0005877945054572625,
+              "gains_regressions_unchanged": [
+                89,
+                105,
+                214
+              ],
+              "interval_95": [
+                -0.004022716242590731,
+                0.005554792796219478
+              ],
+              "interval_adjusted": [
+                -0.004022716242590731,
+                0.005554792796219478
+              ]
+            },
+            "vs_random_same_calls": {
+              "adjusted_level": 0.95,
+              "candidate": 0.31545526536501045,
+              "control": 0.3152266476138585,
+              "delta": 0.00022861775115196444,
+              "gains_regressions_unchanged": [
+                89,
+                105,
+                214
+              ],
+              "interval_95": [
+                -0.004408527321548985,
+                0.0051928684187064755
+              ],
+              "interval_adjusted": [
+                -0.004408527321548985,
+                0.0051928684187064755
+              ]
+            }
+          },
+          "utility_vs_density_matched_calls": {
+            "adjusted_level": 0.95,
+            "candidate": 0.31545526536501045,
+            "control": 0.3124163584293914,
+            "delta": 0.003038906935618957,
+            "gains_regressions_unchanged": [
+              39,
+              34,
+              335
+            ],
+            "interval_95": [
+              -0.0038547172132986558,
+              0.009935651483186939
+            ],
+            "interval_adjusted": [
+              -0.0038547172132986558,
+              0.009935651483186939
+            ]
+          },
+          "utility_vs_logistic_matched_calls": {
+            "adjusted_level": 0.95,
+            "candidate": 0.31545526536501045,
+            "control": 0.31301984964005247,
+            "delta": 0.002435415724957924,
+            "gains_regressions_unchanged": [
+              39,
+              28,
+              341
+            ],
+            "interval_95": [
+              -0.004407030303962367,
+              0.009289625233752343
+            ],
+            "interval_adjusted": [
+              -0.004407030303962367,
+              0.009289625233752343
+            ]
+          },
+          "utility_vs_no_temporal_matched_calls": {
+            "adjusted_level": 0.95,
+            "candidate": 0.31545526536501045,
+            "control": 0.3164213848386866,
+            "delta": -0.0009661194736761125,
+            "gains_regressions_unchanged": [
+              7,
+              8,
+              393
+            ],
+            "interval_95": [
+              -0.005152997293698295,
+              0.002954510654206761
+            ],
+            "interval_adjusted": [
+              -0.005152997293698295,
+              0.002954510654206761
+            ]
+          }
+        },
+        "0.5": {
+          "density_frozen": {
+            "mean_scored_pairs_per_query": 46.81372549019608,
+            "modeled_added_ms_per_query": 97.96584785528788,
+            "ndcg_at_10": 0.3212720146890964,
+            "random_matched_cost_probability": 0.45304510494244576,
+            "recall_at_10": 0.41290849673202606,
+            "routed_fraction": 0.4681372549019608,
+            "vs_fast": {
+              "adjusted_level": 0.95,
+              "candidate": 0.3212720146890964,
+              "control": 0.30937870558320213,
+              "delta": 0.011893309105894194,
+              "gains_regressions_unchanged": [
+                60,
+                40,
+                308
+              ],
+              "interval_95": [
+                0.004366560077623864,
+                0.020186507019855804
+              ],
+              "interval_adjusted": [
+                0.004366560077623864,
+                0.020186507019855804
+              ]
+            },
+            "vs_random_matched_expected_cost": {
+              "adjusted_level": 0.95,
+              "candidate": 0.3212720146890964,
+              "control": 0.32075710196718343,
+              "delta": 0.0005149127219129654,
+              "gains_regressions_unchanged": [
+                95,
+                99,
+                214
+              ],
+              "interval_95": [
+                -0.005456161642962257,
+                0.006733415981321802
+              ],
+              "interval_adjusted": [
+                -0.005456161642962257,
+                0.006733415981321802
+              ]
+            },
+            "vs_random_same_calls": {
+              "adjusted_level": 0.95,
+              "candidate": 0.3212720146890964,
+              "control": 0.3211361469290479,
+              "delta": 0.00013586776004837747,
+              "gains_regressions_unchanged": [
+                95,
+                99,
+                214
+              ],
+              "interval_95": [
+                -0.005860191876773069,
+                0.0063625105701334405
+              ],
+              "interval_adjusted": [
+                -0.005860191876773069,
+                0.0063625105701334405
+              ]
+            }
+          },
+          "density_matched_calls": {
+            "mean_scored_pairs_per_query": 46.568627450980394,
+            "modeled_added_ms_per_query": 97.56357190920373,
+            "ndcg_at_10": 0.3212720146890964,
+            "random_matched_cost_probability": 0.45118477144664704,
+            "recall_at_10": 0.41290849673202606,
+            "routed_fraction": 0.46568627450980393,
+            "vs_fast": {
+              "adjusted_level": 0.95,
+              "candidate": 0.3212720146890964,
+              "control": 0.30937870558320213,
+              "delta": 0.011893309105894194,
+              "gains_regressions_unchanged": [
+                60,
+                40,
+                308
+              ],
+              "interval_95": [
+                0.004366560077623864,
+                0.020186507019855804
+              ],
+              "interval_adjusted": [
+                0.004366560077623864,
+                0.020186507019855804
+              ]
+            },
+            "vs_random_matched_expected_cost": {
+              "adjusted_level": 0.95,
+              "candidate": 0.3212720146890964,
+              "control": 0.32071037899922566,
+              "delta": 0.0005616356898706142,
+              "gains_regressions_unchanged": [
+                95,
+                99,
+                214
+              ],
+              "interval_95": [
+                -0.005409390994731171,
+                0.006788089903241093
+              ],
+              "interval_adjusted": [
+                -0.005409390994731171,
+                0.006788089903241093
+              ]
+            },
+            "vs_random_same_calls": {
+              "adjusted_level": 0.95,
+              "candidate": 0.3212720146890964,
+              "control": 0.32107458964451474,
+              "delta": 0.00019742504458160147,
+              "gains_regressions_unchanged": [
+                95,
+                99,
+                214
+              ],
+              "interval_95": [
+                -0.005796982893235504,
+                0.006402353639606143
+              ],
+              "interval_adjusted": [
+                -0.005796982893235504,
+                0.006402353639606143
+              ]
+            }
+          },
+          "gain": {
+            "mean_scored_pairs_per_query": 46.3235294117647,
+            "modeled_added_ms_per_query": 98.6737415882553,
+            "ndcg_at_10": 0.3221970172158023,
+            "random_matched_cost_probability": 0.45631877426253437,
+            "recall_at_10": 0.4188316993464052,
+            "routed_fraction": 0.4632352941176471,
+            "vs_fast": {
+              "adjusted_level": 0.95,
+              "candidate": 0.3221970172158023,
+              "control": 0.30937870558320213,
+              "delta": 0.01281831163260009,
+              "gains_regressions_unchanged": [
+                52,
+                27,
+                329
+              ],
+              "interval_95": [
+                0.004650433723536975,
+                0.021492368163986614
+              ],
+              "interval_adjusted": [
+                0.004650433723536975,
+                0.021492368163986614
+              ]
+            },
+            "vs_random_matched_expected_cost": {
+              "adjusted_level": 0.95,
+              "candidate": 0.3221970172158023,
+              "control": 0.32083932139025556,
+              "delta": 0.0013576958255466774,
+              "gains_regressions_unchanged": [
+                100,
+                94,
+                214
+              ],
+              "interval_95": [
+                -0.004705535452457661,
+                0.00758028910630664
+              ],
+              "interval_adjusted": [
+                -0.004705535452457661,
+                0.00758028910630664
+              ]
+            },
+            "vs_random_same_calls": {
+              "adjusted_level": 0.95,
+              "candidate": 0.3221970172158023,
+              "control": 0.3210130323599815,
+              "delta": 0.0011839848558207234,
+              "gains_regressions_unchanged": [
+                100,
+                94,
+                214
+              ],
+              "interval_95": [
+                -0.004903307120685296,
+                0.007395843263483642
+              ],
+              "interval_adjusted": [
+                -0.004903307120685296,
+                0.007395843263483642
+              ]
+            }
+          },
+          "logistic": {
+            "mean_scored_pairs_per_query": 49.26470588235294,
+            "modeled_added_ms_per_query": 109.1924198799996,
+            "ndcg_at_10": 0.3166744764816579,
+            "random_matched_cost_probability": 0.5049626212241661,
+            "recall_at_10": 0.4167892156862744,
+            "routed_fraction": 0.49264705882352944,
+            "vs_fast": {
+              "adjusted_level": 0.95,
+              "candidate": 0.3166744764816579,
+              "control": 0.30937870558320213,
+              "delta": 0.007295770898455721,
+              "gains_regressions_unchanged": [
+                59,
+                47,
+                302
+              ],
+              "interval_95": [
+                -0.0015474297198614026,
+                0.016328251389932793
+              ],
+              "interval_adjusted": [
+                -0.0015474297198614026,
+                0.016328251389932793
+              ]
+            },
+            "vs_random_matched_expected_cost": {
+              "adjusted_level": 0.95,
+              "candidate": 0.3166744764816579,
+              "control": 0.32206102970656436,
+              "delta": -0.0053865532249064655,
+              "gains_regressions_unchanged": [
+                87,
+                107,
+                214
+              ],
+              "interval_95": [
+                -0.01159673495917349,
+                0.0005733797634690129
+              ],
+              "interval_adjusted": [
+                -0.01159673495917349,
+                0.0005733797634690129
+              ]
+            },
+            "vs_random_same_calls": {
+              "adjusted_level": 0.95,
+              "candidate": 0.3166744764816579,
+              "control": 0.32175171977438016,
+              "delta": -0.005077243292722335,
+              "gains_regressions_unchanged": [
+                87,
+                107,
+                214
+              ],
+              "interval_95": [
+                -0.011298870233919987,
+                0.0009334072682880019
+              ],
+              "interval_adjusted": [
+                -0.011298870233919987,
+                0.0009334072682880019
+              ]
+            }
+          },
+          "logistic_matched_calls": {
+            "mean_scored_pairs_per_query": 46.568627450980394,
+            "modeled_added_ms_per_query": 103.09952674273804,
+            "ndcg_at_10": 0.315463470247561,
+            "random_matched_cost_probability": 0.47678590993952247,
+            "recall_at_10": 0.4147467320261437,
+            "routed_fraction": 0.46568627450980393,
+            "vs_fast": {
+              "adjusted_level": 0.95,
+              "candidate": 0.315463470247561,
+              "control": 0.30937870558320213,
+              "delta": 0.006084764664358835,
+              "gains_regressions_unchanged": [
+                56,
+                46,
+                306
+              ],
+              "interval_95": [
+                -0.002615205364098718,
+                0.0149566936640587
+              ],
+              "interval_adjusted": [
+                -0.002615205364098718,
+                0.0149566936640587
+              ]
+            },
+            "vs_random_matched_expected_cost": {
+              "adjusted_level": 0.95,
+              "candidate": 0.315463470247561,
+              "control": 0.3213533611183905,
+              "delta": -0.005889890870829551,
+              "gains_regressions_unchanged": [
+                85,
+                109,
+                214
+              ],
+              "interval_95": [
+                -0.011944062828958045,
+                7.172146680059449e-05
+              ],
+              "interval_adjusted": [
+                -0.011944062828958045,
+                7.172146680059449e-05
+              ]
+            },
+            "vs_random_same_calls": {
+              "adjusted_level": 0.95,
+              "candidate": 0.315463470247561,
+              "control": 0.32107458964451474,
+              "delta": -0.005611119396953757,
+              "gains_regressions_unchanged": [
+                85,
+                109,
+                214
+              ],
+              "interval_95": [
+                -0.011663164015713273,
+                0.00038258817858831764
+              ],
+              "interval_adjusted": [
+                -0.011663164015713273,
+                0.00038258817858831764
+              ]
+            }
+          },
+          "no_temporal": {
+            "mean_scored_pairs_per_query": 48.529411764705884,
+            "modeled_added_ms_per_query": 99.74558674511012,
+            "ndcg_at_10": 0.32078969911366834,
+            "random_matched_cost_probability": 0.46127554452686825,
+            "recall_at_10": 0.42026143790849674,
+            "routed_fraction": 0.4852941176470588,
+            "vs_fast": {
+              "adjusted_level": 0.95,
+              "candidate": 0.32078969911366834,
+              "control": 0.30937870558320213,
+              "delta": 0.011410993530466188,
+              "gains_regressions_unchanged": [
+                51,
+                33,
+                324
+              ],
+              "interval_95": [
+                0.0033745141915902427,
+                0.019853758211384548
+              ],
+              "interval_adjusted": [
+                0.0033745141915902427,
+                0.019853758211384548
+              ]
+            },
+            "vs_random_matched_expected_cost": {
+              "adjusted_level": 0.95,
+              "candidate": 0.32078969911366834,
+              "control": 0.3209638125198067,
+              "delta": -0.00017411340613841862,
+              "gains_regressions_unchanged": [
+                93,
+                101,
+                214
+              ],
+              "interval_95": [
+                -0.006382197614444608,
+                0.005986255899395873
+              ],
+              "interval_adjusted": [
+                -0.006382197614444608,
+                0.005986255899395873
+              ]
+            },
+            "vs_random_same_calls": {
+              "adjusted_level": 0.95,
+              "candidate": 0.32078969911366834,
+              "control": 0.3215670479207806,
+              "delta": -0.0007773488071121978,
+              "gains_regressions_unchanged": [
+                93,
+                101,
+                214
+              ],
+              "interval_95": [
+                -0.006950959040201889,
+                0.005401806803887248
+              ],
+              "interval_adjusted": [
+                -0.006950959040201889,
+                0.005401806803887248
+              ]
+            }
+          },
+          "no_temporal_matched_calls": {
+            "mean_scored_pairs_per_query": 46.568627450980394,
+            "modeled_added_ms_per_query": 95.94080309069992,
+            "ndcg_at_10": 0.32025797819075114,
+            "random_matched_cost_probability": 0.44368024322817656,
+            "recall_at_10": 0.42026143790849674,
+            "routed_fraction": 0.46568627450980393,
+            "vs_fast": {
+              "adjusted_level": 0.95,
+              "candidate": 0.32025797819075114,
+              "control": 0.30937870558320213,
+              "delta": 0.01087927260754897,
+              "gains_regressions_unchanged": [
+                49,
+                32,
+                327
+              ],
+              "interval_95": [
+                0.002973779806362428,
+                0.019242726425188858
+              ],
+              "interval_adjusted": [
+                0.002973779806362428,
+                0.019242726425188858
+              ]
+            },
+            "vs_random_matched_expected_cost": {
+              "adjusted_level": 0.95,
+              "candidate": 0.32025797819075114,
+              "control": 0.3205218999806623,
+              "delta": -0.00026392178991115365,
+              "gains_regressions_unchanged": [
+                92,
+                102,
+                214
+              ],
+              "interval_95": [
+                -0.006415638771224576,
+                0.005865135163485919
+              ],
+              "interval_adjusted": [
+                -0.006415638771224576,
+                0.005865135163485919
+              ]
+            },
+            "vs_random_same_calls": {
+              "adjusted_level": 0.95,
+              "candidate": 0.32025797819075114,
+              "control": 0.32107458964451474,
+              "delta": -0.0008166114537636223,
+              "gains_regressions_unchanged": [
+                92,
+                102,
+                214
+              ],
+              "interval_95": [
+                -0.006986683972019033,
+                0.005358435830177544
+              ],
+              "interval_adjusted": [
+                -0.006986683972019033,
+                0.005358435830177544
+              ]
+            }
+          },
+          "utility": {
+            "mean_scored_pairs_per_query": 46.568627450980394,
+            "modeled_added_ms_per_query": 98.11123007597523,
+            "ndcg_at_10": 0.3217025499991461,
+            "random_matched_cost_probability": 0.45371742805167214,
+            "recall_at_10": 0.4188316993464052,
+            "routed_fraction": 0.46568627450980393,
+            "vs_fast": {
+              "adjusted_level": 0.95,
+              "candidate": 0.3217025499991461,
+              "control": 0.30937870558320213,
+              "delta": 0.012323844415943917,
+              "gains_regressions_unchanged": [
+                51,
+                28,
+                329
+              ],
+              "interval_95": [
+                0.004280897609273132,
+                0.020931075446670597
+              ],
+              "interval_adjusted": [
+                0.004280897609273132,
+                0.020931075446670597
+              ]
+            },
+            "vs_random_matched_expected_cost": {
+              "adjusted_level": 0.95,
+              "candidate": 0.3217025499991461,
+              "control": 0.320773987612236,
+              "delta": 0.0009285623869100635,
+              "gains_regressions_unchanged": [
+                98,
+                96,
+                214
+              ],
+              "interval_95": [
+                -0.005194011340265717,
+                0.007174603417019903
+              ],
+              "interval_adjusted": [
+                -0.005194011340265717,
+                0.007174603417019903
+              ]
+            },
+            "vs_random_same_calls": {
+              "adjusted_level": 0.95,
+              "candidate": 0.3217025499991461,
+              "control": 0.32107458964451474,
+              "delta": 0.0006279603546313264,
+              "gains_regressions_unchanged": [
+                98,
+                96,
+                214
+              ],
+              "interval_95": [
+                -0.005502473468668429,
+                0.0068503283973136994
+              ],
+              "interval_adjusted": [
+                -0.005502473468668429,
+                0.0068503283973136994
+              ]
+            }
+          },
+          "utility_vs_density_matched_calls": {
+            "adjusted_level": 0.95,
+            "candidate": 0.3217025499991461,
+            "control": 0.3212720146890964,
+            "delta": 0.00043053531004972457,
+            "gains_regressions_unchanged": [
+              54,
+              51,
+              303
+            ],
+            "interval_95": [
+              -0.009120143158934385,
+              0.0100046867809597
+            ],
+            "interval_adjusted": [
+              -0.009120143158934385,
+              0.0100046867809597
+            ]
+          },
+          "utility_vs_logistic_matched_calls": {
+            "adjusted_level": 0.95,
+            "candidate": 0.3217025499991461,
+            "control": 0.315463470247561,
+            "delta": 0.006239079751585083,
+            "gains_regressions_unchanged": [
+              54,
+              41,
+              313
+            ],
+            "interval_95": [
+              -0.0022488243422174718,
+              0.01497167604933152
+            ],
+            "interval_adjusted": [
+              -0.0022488243422174718,
+              0.01497167604933152
+            ]
+          },
+          "utility_vs_no_temporal_matched_calls": {
+            "adjusted_level": 0.95,
+            "candidate": 0.3217025499991461,
+            "control": 0.32025797819075114,
+            "delta": 0.0014445718083949482,
+            "gains_regressions_unchanged": [
+              18,
+              12,
+              378
+            ],
+            "interval_95": [
+              -0.0035011585675800636,
+              0.006588054799794128
+            ],
+            "interval_adjusted": [
+              -0.0035011585675800636,
+              0.006588054799794128
+            ]
+          }
+        }
+      }
+    },
+    "fast_ndcg_at_10": 0.30937870558320213,
+    "groups": 399,
+    "history": "historically observed train; procedural holdout, not pristine test",
+    "new_validation_transfer_test_inference": false,
+    "outer_summary_sha256": "430b4659bd48da03c41278afbedfed731b09c5d800572b24d5dc8df49e9b7951",
+    "primary": {
+      "family_fused": {
+        "vs_density_matched_calls": {
+          "adjusted_level": 0.9875,
+          "candidate": 0.31031458122308564,
+          "control": 0.31134365470801545,
+          "delta": -0.001029073484929814,
+          "gains_regressions_unchanged": [
+            7,
+            13,
+            388
+          ],
+          "interval_95": [
+            -0.0040169966251105615,
+            0.0018111384639783188
+          ],
+          "interval_adjusted": [
+            -0.00482857518721375,
+            0.0026778979550531735
+          ]
+        },
+        "vs_random_same_calls": {
+          "adjusted_level": 0.9875,
+          "candidate": 0.31031458122308564,
+          "control": 0.3103244339082099,
+          "delta": -9.85268512429969e-06,
+          "gains_regressions_unchanged": [
+            24,
+            34,
+            350
+          ],
+          "interval_95": [
+            -0.0022406570522897013,
+            0.0023224625004430216
+          ],
+          "interval_adjusted": [
+            -0.0029206303319646207,
+            0.003135193641731426
+          ]
+        }
+      },
+      "global_fused": {
+        "vs_density_matched_calls": {
+          "adjusted_level": 0.9875,
+          "candidate": 0.31545526536501045,
+          "control": 0.3124163584293914,
+          "delta": 0.003038906935618957,
+          "gains_regressions_unchanged": [
+            39,
+            34,
+            335
+          ],
+          "interval_95": [
+            -0.0038547172132986558,
+            0.009935651483186939
+          ],
+          "interval_adjusted": [
+            -0.005612993236542777,
+            0.01184251754956389
+          ]
+        },
+        "vs_random_same_calls": {
+          "adjusted_level": 0.9875,
+          "candidate": 0.31545526536501045,
+          "control": 0.3152266476138585,
+          "delta": 0.00022861775115196444,
+          "gains_regressions_unchanged": [
+            89,
+            105,
+            214
+          ],
+          "interval_95": [
+            -0.004408527321548985,
+            0.0051928684187064755
+          ],
+          "interval_adjusted": [
+            -0.005728754593086071,
+            0.006389092704724655
+          ]
+        }
+      }
+    },
+    "queries": 408,
+    "router_sha256": "d72eb8d924a06d1a3e4cedf4eea381b214301bbe3f6678639b2ad96cfd9b7dcf",
+    "selection": "all deep arms/budgets retained; no post-hoc winner selection",
+    "source_snapshot_sha256": "070813bb1abd0dbc7ed960c6426e96a4c9caeae093ca58a71eac61f6698ca877",
+    "stage": "NESTED_ROUTER_EVALUATION",
+    "timing_scope": "modeled selective CE cost, not complete request latency"
+  }
+}
