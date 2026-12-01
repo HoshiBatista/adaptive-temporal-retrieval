@@ -1,5 +1,25 @@
 # TemporalProof
 
+[![CI](https://github.com/HoshiBatista/adaptive-temporal-retrieval/actions/workflows/ci.yml/badge.svg)](https://github.com/HoshiBatista/adaptive-temporal-retrieval/actions/workflows/ci.yml)
+![Python](https://img.shields.io/badge/python-3.11%2B-2a6fd0?style=flat-square&logo=python&logoColor=white)
+![PyTorch](https://img.shields.io/badge/PyTorch-2.10-d9561f?style=flat-square&logo=pytorch&logoColor=white)
+![Rust](https://img.shields.io/badge/Rust_BM25-%C3%97145-4a5568?style=flat-square&logo=rust&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-0.165-12865c?style=flat-square&logo=fastapi&logoColor=white)
+![React](https://img.shields.io/badge/React_19-TypeScript-2a6fd0?style=flat-square&logo=react&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-Compose-2a6fd0?style=flat-square&logo=docker&logoColor=white)
+![uv](https://img.shields.io/badge/deps-uv.lock-4a5568?style=flat-square&logo=uv&logoColor=white)
+![Ruff](https://img.shields.io/badge/lint-ruff-4a5568?style=flat-square&logo=ruff&logoColor=white)
+[![License: MIT](https://img.shields.io/badge/license-MIT-4a5568?style=flat-square)](LICENSE)
+
+[![nDCG@10](https://img.shields.io/badge/nDCG%4010-0.193_%E2%86%92_0.341-12865c?style=flat-square)](docs/r2b_e5_finetune_report.md)
+[![Transfer](https://img.shields.io/badge/transfer-3%2F3_domains_%E2%9C%93-12865c?style=flat-square)](docs/cuda_followup_transfer_report.md)
+[![VAR-CE](https://img.shields.io/badge/VAR--CE_pooled-%2B0.0022_%5B%2B0.0012%3B_%2B0.0031%5D-2a6fd0?style=flat-square)](docs/var_meta_report.md)
+[![Router](https://img.shields.io/badge/learned_router-%E2%89%88_random-d9561f?style=flat-square)](docs/router_nested_report.md)
+[![Final test](https://img.shields.io/badge/final_test_(FC)-pending-lightgrey?style=flat-square)](docs/final_cuda_protocol.md)
+[![Tests](https://img.shields.io/badge/tests-612_passing-12865c?style=flat-square&logo=pytest&logoColor=white)](tests)
+[![Thesis numbers](https://img.shields.io/badge/thesis_numbers-23%2F23_match_data-12865c?style=flat-square)](src/temporalproof/evaluation/thesis_numbers.py)
+[![Service parity](https://img.shields.io/badge/service_parity-495%2F495_queries-12865c?style=flat-square)](docs/service.md)
+
 **Adaptive Temporal Retrieval for Evolving Knowledge Bases**: an undergraduate thesis on
 evidence retrieval when a knowledge base holds several revisions of the same document.
 
