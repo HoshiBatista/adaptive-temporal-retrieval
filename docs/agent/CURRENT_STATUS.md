@@ -1,5 +1,21 @@
 # TemporalProof — verified project status and agent handoff
 
+### 2026-12-01 — Demo service, stage 2: versioned knowledge base and ChangeImpact
+
+- `temporal/validity.py` (pure interval semantics, 5 tests incl. both boundaries) and
+  `service/kb/` (models, Alembic migration 0001, chunking, repository, as-of search, router).
+  `service` extra now also pins sqlalchemy==2.1.9 and alembic==1.20.1 (offline relock).
+- `tests/test_kb.py` (10 tests): ROADMAP M5 acceptance scenario, unknown applicability,
+  validation/409/404, hybrid retrieval, migration == models and clean downgrade. Found and
+  fixed a lexical-filter bug (BM25 scores <= 0 in tiny corpora).
+- HTTP replay against the real `temporalproof-serve` process (BM25 only, temp DB): ready
+  in 21 s; as-of search returns revision 1 for 2021-06-01 and revision 2 for 2023-01-01; the
+  present-day answer becomes `review_required`; OpenAPI lists 13 paths.
+- Web: "База знаний" page (documents, revision timeline with diff, as-of search, saving
+  answers with citations, review flow). Still not built (no `npm install`).
+- ROADMAP M5 tasks 1–4 and M6 ChangeImpact checked with the evidence above; ADR-026.
+- `uv run --frozen pytest -q`: 612 passed, 5 skipped; ruff clean.
+
 ### 2026-12-01 — Demo service, stage 1 (FastAPI + React + Docker)
 
 - `src/temporalproof/service/` (engine, loader, settings, schemas, research, api) and the

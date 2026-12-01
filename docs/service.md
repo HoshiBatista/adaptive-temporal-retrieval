@@ -60,6 +60,64 @@ browser ──► web (nginx, static React build) ──/api──► api (FastA
 
 The interactive OpenAPI documentation is served at `http://localhost:8000/docs`.
 
+## Knowledge base: your documents, revisions and ChangeImpact (stage 2)
+
+The `/api/kb` routes handle user documents with append-only revisions. They are stored in
+SQLite through SQLAlchemy 2, and the Alembic migration is applied on start. The code does
+not depend on SQLite, so moving to Postgres is a URL change plus one test run.
+
+| Method | Path | Purpose |
+|---|---|---|
+| GET / POST | `/api/kb/documents` | list documents / create a document with its first revision |
+| GET | `/api/kb/documents/{id}` | timeline: revisions, effective intervals, status today, passages |
+| POST | `/api/kb/documents/{id}/versions` | add a revision; the response lists the ChangeImpact events it created |
+| POST | `/api/kb/search` | `{query, as_of?, k, include_unknown}`: search among revisions in force on `as_of` |
+| GET / POST | `/api/kb/answers` | list answers / save an answer with cited passage IDs |
+| GET | `/api/kb/answers/{id}` | answer, citations (with a `changed_since` flag) and events |
+| POST | `/api/kb/answers/{id}/review` | mark the answer's events as reviewed |
+
+**Temporal semantics.** These rules live in `temporal/validity.py`, which has no I/O.
+- A revision is in force on `[valid_from, valid_until)`.
+- If `valid_until` is not given, the revision ends where the next dated revision starts.
+- A revision without `valid_from` has **unknown** applicability. Search returns it with
+  status `unknown`, or excludes it if the request sets `include_unknown=false`. It is never
+  treated as current.
+- `published_at` (publication time) is stored separately and is not used as validity.
+- Two revisions of one document cannot take effect on the same day (409).
+
+**Passages.** Text is split into paragraphs. Short paragraphs are merged and long ones are
+split at sentence ends. The split is deterministic, so an unchanged paragraph keeps its
+SHA-256 across revisions.
+
+**ChangeImpact (conservative).** Every citation stores the hash of the passage text at the
+time it was saved. A new revision creates a `review_required` event for a saved answer when
+both conditions hold:
+- **(a)** the revision can apply to the answer's date. Answers without `as_of` are always
+  affected. A historical answer dated before the revision takes effect stays historical
+  and is not flagged.
+- **(b)** at least one cited text is no longer present verbatim in the new revision.
+
+The event means "re-check this answer". It never marks the answer false.
+
+**Retrieval.**
+- BM25 over a Unicode word tokenizer, applied only to passages that pass the temporal
+  filter.
+- When the research engine has loaded E5, BM25 and E5 are fused with RRF (the response
+  reports `retrieval: hybrid`).
+- The in-memory index is rebuilt after each write.
+
+**Verified.**
+- `tests/test_kb.py`:
+  - the ROADMAP M5 acceptance scenario: two revisions, distinct evidence as of each date,
+    both boundary days checked; only the present-day answer citing the changed paragraph
+    is flagged, while the historical answer and the answer citing an unchanged paragraph
+    are not;
+  - unknown applicability;
+  - validation, conflict and not-found cases;
+  - hybrid retrieval;
+  - the migration matches the models (`compare_metadata` is empty) and downgrades cleanly.
+- The same scenario was replayed over real HTTP against the `temporalproof-serve` process.
+
 ## Running
 
 ### Docker (recommended)
@@ -93,6 +151,7 @@ cd web && npm install && npm run dev                            # client on :517
 Environment variables:
 - `TP_ARCHIVE`, `TP_SPLIT`, `TP_DOMAINS`, `TP_DEVICE`, `TP_CACHE_DIR`, `TP_RESULTS_DIR`,
   `TP_CORS_ORIGINS`;
+- `TP_DB_URL` (default `sqlite:///artifacts/kb/kb.sqlite3`; `none` disables `/api/kb`);
 - `TP_R2B_RUN` and `TP_R3_RUN`; the value `none` disables that stage.
 
 ## Verified so far (2026-12-01, Mac M3, MPS, local checkpoints)

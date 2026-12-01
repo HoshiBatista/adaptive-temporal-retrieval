@@ -502,3 +502,19 @@ VAR-CE, transfer) are measured. Decision:
 Consequences / reversal: the second stage (user documents, revisions, as-of search,
 `review_required`) adds persistence with migrations behind the same engine interface. The
 service can be removed without touching research code. See `../service.md`.
+
+### ADR-026: Knowledge-base persistence (SQLite + Alembic) and the ChangeImpact rule
+Date: 2026-12-01
+Status: ACCEPTED for the local demo
+
+Decision: user documents live in SQLite via SQLAlchemy 2 with Alembic migrations applied on
+start (versions pinned in the `service` extra, already present in the lock). Postgres
+(ADR "PostgreSQL when persistence is necessary") is deferred: it needs a server image and
+gives no benefit for a single-user local demo; the code uses no SQLite-specific SQL beyond
+connection pragmas. Revisions are append-only; validity is `[valid_from, valid_until)` with
+implicit ends from the next dated revision; unknown starts stay `unknown`. ChangeImpact
+stores a SHA-256 snapshot per citation and raises `review_required` only when a new
+revision can apply to the answer's date (present-day answers always; historical answers
+only if dated on/after the revision start) and a cited text is no longer present verbatim.
+It never marks an answer false (AGENTS.md). Evidence: `tests/test_kb.py`, migration
+`compare_metadata` test. Reversal: switch `TP_DB_URL` to Postgres and run the same tests.

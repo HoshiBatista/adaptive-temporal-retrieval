@@ -178,19 +178,23 @@ and apply the exact extractor. See [report](../m4_english_time_audit_report.md).
 ## M5 — Minimal production-style service
 
 Tasks:
-- [ ] Add version-aware ingestion with stable document/version/passage IDs.
-- [ ] Provide FastAPI endpoints for search, versions and evidence provenance.
-- [ ] Persist required state with tests and migration(s) where appropriate.
-- [ ] Add request validation, structured error handling and basic logging.
+- [x] Add version-aware ingestion with stable document/version/passage IDs.
+- [x] Provide FastAPI endpoints for search, versions and evidence provenance.
+- [x] Persist required state with tests and migration(s) where appropriate.
+- [x] Add request validation, structured error handling and basic logging.
 - [ ] Package local components in Docker Compose if it simplifies reproducibility.
 
 **Acceptance:** end-to-end integration: ingest two revisions → search as of each date → see distinct cited evidence.
+
+Status 2026-12-01: acceptance met by `tests/test_kb.py::test_two_revisions_as_of_search_and_conservative_change_impact`
+(TestClient) and replayed over HTTP against `temporalproof-serve`. Docker Compose is written but
+not yet built (see [service](../service.md)).
 
 ## M6 — Product features and validation
 
 Tasks:
 - [ ] Add minimal React interface with search, timeline and citation view.
-- [ ] Implement conservative ChangeImpact: changed cited passage → `review_required`.
+- [x] Implement conservative ChangeImpact: changed cited passage → `review_required`.
 - [ ] Add unit, integration, contract and one E2E test for revisions and history.
 - [ ] Perform load tests: fast-only, mixed routing, reads during ingestion; separately profile optional generation.
 - [ ] Add CI, Prometheus metrics/structured logs, documentation and demo fixtures.
