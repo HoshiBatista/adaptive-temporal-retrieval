@@ -96,8 +96,9 @@ Last verified: **2026-12-01**. Only executed work is recorded below. Earlier mil
   0.772859→0.784107 but VAR-alpha0.25 falls0.329777→0.319270; no VCE adoption.
   A1/A3 primary dense ablations are harmful at98.75%; A2/A4 are inconclusive.
   All epoch/checkpoint/dependency hashes verified; A0 matches full CUDA epoch1.
-  469 tests pass/1 optional Rust skip; Ruff passes. No T1/F1/E1 executed.
-  See [execution/results](../cuda_pending_runs_20261201.md). Training is idle.
+  469 tests pass/1 optional Rust skip; Ruff passes. At this initial-queue checkpoint
+  T1/F1/E1 had not run; the later T1/seed/GPU follow-up above is now completed.
+  See [execution/results](../cuda_pending_runs_20261201.md).
 
 - **M0:** reproducible Company Policies data audit, strict typed JSONL adapter, synthetic
   CPU fixture and metric/schema/audit tests implemented and run.

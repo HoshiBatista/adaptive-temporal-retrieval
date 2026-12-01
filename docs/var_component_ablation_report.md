@@ -78,3 +78,10 @@ Evidence: `experiments/results/var_components_cuda_v1/ablation.json`.
 Next: independently cross-fitted training targets before larger router learning, with
 explicit full/global-fusion versus family-fusion cost controls. This later training is
 not launched by the current diagnostic increment.
+
+
+Final checks:500 tests passed with `TEMPORALPROOF_REFERENCE_TESTS=1` and
+`uv run --frozen --extra dense --extra routing --extra tracking --extra korean pytest -q`;
+one optional Rust skip and the existing SQLAlchemy warning. Ruff lint/format and Git
+whitespace checks passed. GPU inference, original cached parity and CPU aggregate/CI
+replay completed; larger cross-fitted router training and new held-out evaluation unrun.
