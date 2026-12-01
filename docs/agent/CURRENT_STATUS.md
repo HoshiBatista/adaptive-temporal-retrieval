@@ -1,5 +1,22 @@
 # TemporalProof — verified project status and agent handoff
 
+### 2026-12-01 — FC text generator, thesis number/citation checks, Appendix B (Mac, no inference)
+
+- `evaluation/fc_fill.py` (+5 tests): renders §6.6 table, abstract/conclusion/appendix/slide
+  text from `experiments/results/final_cuda_v1/*.json`; refuses smoke runs, non-frozen
+  config, a test run without 447/435 or a changed protocol hash. Verdict sentences are
+  fixed in code before any FC metric (confirmed / not established / harm established).
+  Documented in `docs/final_cuda_runbook_ru.md`.
+- `evaluation/thesis_numbers.py` (+3 tests): 20 headline claims in chapters checked against
+  committed aggregates; all 20 match. Runs inside pytest.
+- `evaluation/thesis_refs.py` (+4 tests): bibliography renumbered in order of first
+  citation (old→new mapping printed by `--renumber`; all 57 entry texts verified unchanged
+  word for word); check runs inside pytest.
+- `docs/thesis/appendix_b_reproduction.md`: module / config / summary / report per stage;
+  every referenced file checked to exist (FC outputs TBD). Module-to-config mapping was
+  checked against reports and config hashes, not by rerunning stages.
+- `uv run --frozen pytest -q`: 575 passed, 5 skipped; `ruff check`: clean.
+
 ### 2026-12-01 — Thesis consistency pass, defense speech, literature review (Mac, no inference)
 
 - Chapters 1–5 aligned with final findings: §4 intro and §4.6 algorithm now describe the
