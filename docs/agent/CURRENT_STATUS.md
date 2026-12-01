@@ -1,5 +1,18 @@
 # TemporalProof — verified project status and agent handoff
 
+### 2026-12-01 — Thesis consistency pass, defense speech, literature review (Mac, no inference)
+
+- Chapters 1–5 aligned with final findings: §4 intro and §4.6 algorithm now describe the
+  fast path + VAR-CE (router kept as the tested-and-rejected variant); §5 statistics updated
+  (563 tests, 68 test files, 55 reports, 84 result files) and the CUDA reproduction noted;
+  introduction tasks mention VAR-CE.
+- Added `docs/thesis/defense_speech_ru.md` (≈ 8-minute talk keyed to the 16 slides; FC
+  slot left as a placeholder).
+- Rewrote chapter 1 (review: 9 sections, related-work comparison table, chapter
+  conclusions) and added 26 sources (32–57), each checked against ACL Anthology / ACM /
+  dblp / arXiv / publisher pages. All 57 sources are cited in the text. New citations
+  added for Bonferroni (§2.5), DerSimonian–Laird and I² (§6.12), shingling (§4.7).
+
 ### 2026-12-01 — Thesis polish, README, defense Q&A and deck (Mac, no inference)
 
 - Rewrote the CUDA-written thesis blocks (§6.2.1 results, §6.5 results, §6.9–6.11,
