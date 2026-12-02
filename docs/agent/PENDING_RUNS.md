@@ -1,3 +1,10 @@
+# Latest execution update — 2026-12-02
+
+FC completed once: University/ToS/Law → validation → test447, all five jobs successful.
+CPU prediction/metric replay and aggregate exports verified. See
+[FC report](../final_cuda_report.md). No FC job is pending; do not rerun test447.
+The older pending-run notes below describe their historical checkpoints.
+
 # Pending runs — what still has to be executed
 
 ## Current (2026-12-01, evening)

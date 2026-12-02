@@ -15,7 +15,7 @@
 [![Transfer](https://img.shields.io/badge/transfer-3%2F3_domains_%E2%9C%93-12865c?style=flat-square)](docs/cuda_followup_transfer_report.md)
 [![VAR-CE](https://img.shields.io/badge/VAR--CE_pooled-%2B0.0022_%5B%2B0.0012%3B_%2B0.0031%5D-2a6fd0?style=flat-square)](docs/var_meta_report.md)
 [![Router](https://img.shields.io/badge/learned_router-%E2%89%88_random-d9561f?style=flat-square)](docs/router_nested_report.md)
-[![Final test](https://img.shields.io/badge/final_test_(FC)-pending-lightgrey?style=flat-square)](docs/final_cuda_protocol.md)
+[![Final test](https://img.shields.io/badge/final_test_(FC)-completed-12865c?style=flat-square)](docs/final_cuda_protocol.md)
 [![Tests](https://img.shields.io/badge/tests-616_passing-12865c?style=flat-square&logo=pytest&logoColor=white)](tests)
 [![Thesis numbers](https://img.shields.io/badge/thesis_numbers-23%2F23_match_data-12865c?style=flat-square)](src/temporalproof/evaluation/thesis_numbers.py)
 [![Service parity](https://img.shields.io/badge/service_parity-495%2F495_queries-12865c?style=flat-square)](docs/service.md)
@@ -23,9 +23,10 @@
 **Adaptive Temporal Retrieval for Evolving Knowledge Bases**: an undergraduate thesis on
 evidence retrieval when a knowledge base holds several revisions of the same document.
 
-**Status (2026-12-01):** research pipeline complete and reproducible. The main results
-below are measured. The single frozen final comparison on the held-out test split (FC)
-is prepared and pending on the GPU host (see [protocol](docs/final_cuda_protocol.md)).
+**Status (2026-12-02):** the frozen final CUDA comparison is complete.
+On test447, fine-tuned hybrid reaches0.32899 and global fusion0.34780 nDCG@10;
+both primary gains are confirmed, while family VAR's gain is inconclusive.
+Test447 has historical M4.26 exposure. See the [FC report](docs/final_cuda_report.md).
 **Hardware:** one NVIDIA RTX 5060 Ti (16 GB) and an Apple M3 laptop.
 **Data:** [TimelyQABench / TimelyRAG](https://github.com/kaist-dmlab/TimelyRAG), synthetic
 Korean policy corpora. Benchmark text is never committed.

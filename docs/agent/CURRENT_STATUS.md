@@ -1,5 +1,27 @@
 # TemporalProof — verified project status and agent handoff
 
+### 2026-12-02 — FC completed, verified and exported
+
+- Frozen source `e1f05de`; five jobs completed once, transfer3 → validation → test447.
+  Inference finished16:15:21 UTC; CPU verification/export16:15:53 (19:15 Moscow).
+  Total supervised wall time1h1m22s. No full-job/test retry. A preliminary validation
+  smoke was interrupted by server restart and repeated in a separate directory.
+- Primary test447/435groups: zero-shot hybrid0.178135, fast0.328986, family VAR0.331632,
+  global fusion0.347795 nDCG@10. F1 delta+0.150851,98.33% CI[+0.123856,+0.179565];
+  F2+0.002646 CI[-0.002310,+0.008529], inconclusive; F3+0.018810
+  CI[+0.001894,+0.034611], confirmed. No claim of global-versus-VAR significance.
+- Global fusion transfers on3/3 domains at the declared correction: deltas
+  University+0.032741, ToS+0.010458, Law+0.034002. Known T1 fast/VAR outcomes
+  repeated for parity. Validation remains descriptive; learned routing unestablished.
+- All five means/paired intervals/category slices replayed on CPU from saved predictions.
+  Frozen input/model/source/protocol hashes and public-export parity verified.
+  Aggregate-only results: `experiments/results/final_cuda_v1/`; report
+  `docs/final_cuda_report.md`. No benchmark texts/ranks/weights committed.
+- Test447 has historical M4.26 exposure; not a pristine test. No inference job running.
+- Validation before FC:589 CPU tests passed/6 optional skips;13 FC-targeted tests passed.
+  No implementation changes in this result handoff. Thesis-fill draft remains ignored.
+
+
 ### 2026-12-01 — Thesis cross-reference check, table captions, error analysis (§6.14)
 
 - `evaluation/thesis_xrefs.py` (+4 tests, in pytest/CI): GOST-style table captions numbered
@@ -1909,9 +1931,9 @@ Last verified: **2026-12-01**. Only executed work is recorded below. Earlier mil
 
 ## Recommended next task
 
-N1 is complete; do not rerun its training queue. Use `docs/router_nested_report.md` and
-all four primary contrasts as the current evidence: routing superiority remains
-unestablished, while always-global fusion has a positive secondary train-holdout result.
-Any follow-up must retain historical exposure, explicit cost scope and a frozen train-only
-or prospective evaluation protocol. No new full-request latency, F1/test447 or transfer
-rerun is authorized by this completion note; Rust E1 timing remains separately pending.
+FC is complete; never rerun its test447. Integrate verified FC numbers/verdicts into
+thesis/defense materials using the generated draft, preserving historical exposure,
+correction scope and the inconclusive family-VAR result. Do not infer direct global-
+versus-VAR significance or learned-router advantage from FC. Web build/testing is the
+next separately scoped product increment; no new model training is required by this
+completion note.

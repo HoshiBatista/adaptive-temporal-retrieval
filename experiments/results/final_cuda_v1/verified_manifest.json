@@ -1,0 +1,29 @@
+{
+  "config_sha256": "409068c6925e192caa89f9b3a168387bc449b7737dc36b3500b48c9fa9e6d43c",
+  "cpu_metric_replay": true,
+  "current_job": "test",
+  "git_commit": "e1f05de30fe8bf01e74bcba63a9de5c737523a3e",
+  "interrupted_smoke": "fc_smoke_gpu interrupted by server restart; no full FC or test started",
+  "jobs": {
+    "test": "finished",
+    "transfer:law": "finished",
+    "transfer:terms_of_service": "finished",
+    "transfer:university": "finished",
+    "validation": "finished"
+  },
+  "launcher_pid": 2270,
+  "protocol_sha256": "29ead4e35082af810ca73c23ab61790f9825df4d7528bf9ed2c11092e6808a9f",
+  "source_sha256": "ab6d5a42f7a37d2f7d65bf0d8f1e00bad9b8a0b63171ff1e4a44d1248118e3a9",
+  "started_utc": "2026-12-02T15:14:31.023794+00:00",
+  "state": "verified",
+  "summary_sha256": {
+    "test": "1902bf45a913aefaa797253ec37fcd1be7797944b28b05a82079c8ffa27c1b1f",
+    "transfer_law": "c77f80032d2fde461c4fdb37f439e515a6eafbc74f6e1c5596ae2a59653a9e5b",
+    "transfer_terms_of_service": "acd7f59561daea0e65d692867d812f52784f03103456642a1618691e4d63738b",
+    "transfer_university": "61d28629041b0f483db998714c5d855ba2a2609559e5745fb37a3cb67f1aa0b7",
+    "validation": "a4fb9c9831757368e7851151e16dbf2e4cb679f89f23b547dfa0c7951f1d2c76"
+  },
+  "test_single_execution": true,
+  "updated_utc": "2026-12-02T16:15:25.653356+00:00",
+  "watcher_pid": 2265
+}
