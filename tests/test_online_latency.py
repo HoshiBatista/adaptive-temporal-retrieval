@@ -10,7 +10,10 @@ from temporalproof.data.timelyqa import Document, QueryRecord
 from temporalproof.routing.adaptive import FEATURE_NAMES, export_router, fit_logistic
 
 
-def test_online_bypasses_ce_and_pairs_quality_with_saved_ranks(tmp_path, monkeypatch):
+@pytest.mark.parametrize("include_global", [False, True])
+def test_online_bypasses_ce_and_pairs_quality_with_saved_ranks(
+    tmp_path, monkeypatch, include_global
+):
     torch = pytest.importorskip("torch")
     import temporalproof.evaluation.online_latency as module
     import temporalproof.retrieval.portable_encoder as enc
@@ -78,7 +81,7 @@ def test_online_bypasses_ce_and_pairs_quality_with_saved_ranks(tmp_path, monkeyp
     monkeypatch.setattr(module, "KiwiTokenizer", lambda: None)
     for name in ("synchronize", "reset_peak_memory_stats"):
         monkeypatch.setattr(torch.cuda, name, lambda: None)
-    monkeypatch.setattr(torch.cuda, "get_device_name", lambda _: "synthetic")
+    monkeypatch.setattr(torch.cuda, "get_device_name", lambda *_: "synthetic")
     monkeypatch.setattr(torch.cuda, "max_memory_allocated", lambda: 0)
     monkeypatch.setattr(torch.cuda, "max_memory_reserved", lambda: 0)
     rng = np.random.default_rng(1)
@@ -128,14 +131,36 @@ def test_online_bypasses_ce_and_pairs_quality_with_saved_ranks(tmp_path, monkeyp
         )
     )
     out = tmp_path / "result"
-    monkeypatch.setattr(sys, "argv", ["latency", "--config", str(config), "--output-dir", str(out)])
+    argv = ["latency", "--config", str(config), "--output-dir", str(out)]
+    if include_global:
+        argv.append("--include-global-fused")
+    monkeypatch.setattr(sys, "argv", argv)
     module.main()
     summary = json.loads((out / "summary.json").read_text())
     rows = [json.loads(line) for line in (out / "predictions.jsonl").read_text().splitlines()]
-    assert len(rows) == 10
+    assert len(rows) == (12 if include_global else 10)
     for name in ("fast", "family_router", "density_rule"):
         assert summary["methods"][name]["mean_pairs"] == 0
         assert summary["methods"][name]["routed_fraction"] == 0
-    assert len(calls) == 8  # two deep paths x two queries x (warmup + measured)
+    assert len(calls) == (12 if include_global else 8)  # two queries, warmup + measured
     assert summary["methods"]["full_ce"]["mean_pairs"] == 6
     assert all(r["seconds"] > 0 for r in rows)
+
+    assert summary["include_global_fused"] is include_global
+    if include_global:
+        from temporalproof.evaluation.var_components import component_rankings
+
+        assert summary["methods"]["global_fused"]["mean_pairs"] == 6
+        for row in rows:
+            if row["method"] != "global_fused":
+                continue
+            head = row["fast_ranking"]
+            expected = component_rankings(
+                head,
+                [0] * len(head),
+                dict(zip(head, range(len(head)), strict=True)),
+                alpha=0.25,
+                touch_top=10,
+                min_size=2,
+            )["global_fused"]
+            assert row["ranking"] == expected

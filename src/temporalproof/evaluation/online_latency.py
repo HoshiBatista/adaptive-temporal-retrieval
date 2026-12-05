@@ -4,6 +4,7 @@ import argparse
 import json
 import platform
 import time
+from datetime import UTC, datetime
 from pathlib import Path
 
 import numpy as np
@@ -19,6 +20,7 @@ from temporalproof.evaluation.var_ce import families_to_score, family_rerank, fu
 from temporalproof.retrieval.bm25 import Hit
 from temporalproof.retrieval.fusion import reciprocal_rank_fusion
 from temporalproof.retrieval.korean_bm25 import KiwiTokenizer, TokenizedBM25
+from temporalproof.retrieval.portable_device import device_profile
 from temporalproof.retrieval.version_families import families_from_pairs, pair_similarities
 from temporalproof.routing.adaptive import feature_row, matrix, score_router, version_features
 from temporalproof.routing.features import extract_features
@@ -34,6 +36,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", type=Path, required=True)
     parser.add_argument("--output-dir", type=Path, required=True)
+    parser.add_argument(
+        "--include-global-fused",
+        action="store_true",
+        help="add frozen alpha global fusion; validation only, independent CE head100 request",
+    )
     args = parser.parse_args()
     if args.output_dir.exists():
         parser.error("output exists")
@@ -41,6 +48,13 @@ def main():
     if config.device != "cuda" or not config.family_router_run:
         parser.error("needs frozen CUDA family-router config")
     inputs = frozen_inputs(config, allow_smoke=False)
+    source = source_snapshot(Path.cwd())
+    started_at = datetime.now(UTC).isoformat()
+    protocol_sha256 = (
+        sha256_file(Path("docs/global_fusion_latency_protocol.md"))
+        if args.include_global_fused
+        else None
+    )
     records = load_archive_records(DEFAULT_ARCHIVE)
     split = SplitManifest.model_validate_json(DEFAULT_SPLIT.read_text())
     by_id = {r.index: r for r in records}
@@ -79,6 +93,8 @@ def main():
         str(config.router_budget)
     ]
     modes = ("fast", "full_ce", "var_ce", "family_router", "density_rule")
+    if args.include_global_fused:
+        modes += ("global_fused",)
 
     def ranked(scores):
         return [
@@ -97,7 +113,7 @@ def main():
         dense = ranked((vector @ corpus.T)[0])
         fused = reciprocal_rank_fusion([lexical, dense], r2["candidate_depth"], r2["rrf_offset"])
         fast = [h.doc_id for h in fused]
-        deep = mode in ("full_ce", "var_ce")
+        deep = mode in ("full_ce", "var_ce", "global_fused")
         if mode in ("family_router", "density_rule"):
             base = extract_features(
                 record.query_ko,
@@ -113,7 +129,7 @@ def main():
             else:
                 deep = extra["top10_mean_pairwise_jaccard"] > density_threshold
         ranking, pairs = fast, 0
-        if deep and mode == "full_ce":
+        if deep and mode in ("full_ce", "global_fused"):
             head = fast[: config.rerank_depth]
             values, _ = ce.score(
                 record.query_ko,
@@ -121,7 +137,18 @@ def main():
                 max_length=r3["pair_max_length"],
                 batch_size=r3["inference_batch_size"],
             )
-            ranking, pairs = rerank(fast, values.tolist(), config.rerank_depth), len(head)
+            if mode == "global_fused":
+                scores = fused_scores(
+                    head,
+                    [0] * len(head),
+                    dict(zip(head, values.tolist(), strict=True)),
+                    config.var_alpha,
+                )
+                # Same global normalization and stable fast-position ties as FC.
+                ranking = sorted(head, key=lambda d: -scores[d]) + fast[len(head) :]
+            else:
+                ranking = rerank(fast, values.tolist(), config.rerank_depth)
+            pairs = len(head)
         elif deep:
             head = fast[: config.family_depth]
             labels = families_from_pairs(
@@ -199,6 +226,13 @@ def main():
         }
     summary = {
         "stage": "GPU_REQUEST_LATENCY",
+        "include_global_fused": args.include_global_fused,
+        "protocol_sha256": protocol_sha256,
+        "started_at_utc": started_at,
+        "finished_at_utc": datetime.now(UTC).isoformat(),
+        "source": source,
+        "device_profile": device_profile(torch, "cuda"),
+        "checkpoint_sha256": {name: inputs[f"{name}_checkpoint_sha256"] for name in ("r2b", "r3")},
         "config": config.model_dump(),
         "config_sha256": sha256_file(args.config),
         "setup_seconds": setup_seconds,
@@ -218,7 +252,7 @@ def main():
         "peak_cuda_reserved_bytes": torch.cuda.max_memory_reserved(),
         "scope": "local complete warm request, resident E5+CE; no HTTP, no concurrent load",
         "inputs": inputs["hashes"],
-        "source_snapshot_sha256": source_snapshot(Path.cwd())["source_snapshot_sha256"],
+        "source_snapshot_sha256": source["source_snapshot_sha256"],
     }
     (args.output_dir / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")
 
