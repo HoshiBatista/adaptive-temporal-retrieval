@@ -393,6 +393,128 @@ CLAIMS += tuple(
 CLAIMS += (Claim("defense_speech_ru.md", "его p50/p95 в GFL1 — {}/{} мс", GFL_TIMES),)
 
 
+FC_ERRORS = "fc_error_analysis_v1.json"
+ERROR_STATS = ("gains_regressions_unchanged",)
+CLAIMS += tuple(
+    Claim(
+        "07_results.md",
+        "| " + label + " | {} | {} | {} | {} | {} / {} / {} |",
+        (
+            Value(FC_ERRORS, ("jobs", job, "overall", "queries"), 0),
+            Value(FC_ERRORS, ("jobs", job, "overall", "fast")),
+            Value(FC_ERRORS, ("jobs", job, "overall", "global_fused")),
+            Value(FC_ERRORS, ("jobs", job, "overall", "delta"), signed=True),
+            *(Value(FC_ERRORS, ("jobs", job, "overall", *ERROR_STATS, i), 0) for i in range(3)),
+        ),
+    )
+    for job, label in (
+        ("test", "Company test"),
+        ("validation", "Company validation"),
+        ("transfer_university", "University"),
+        ("transfer_terms_of_service", "Terms of Service"),
+        ("transfer_law", "Law"),
+    )
+)
+CLAIMS += tuple(
+    Claim(
+        "07_results.md",
+        "| " + label + " | {} | {} | {} | {} | {} | {} / {} / {} |",
+        (
+            Value(FC_ERRORS, ("jobs", "test", "opportunity_slices", bucket, "queries"), 0),
+            *(
+                Value(FC_ERRORS, ("jobs", "test", "opportunity_slices", bucket, key))
+                for key in ("fast", "global_fused")
+            ),
+            *(
+                Value(FC_ERRORS, ("jobs", "test", "opportunity_slices", bucket, key), signed=True)
+                for key in ("delta", "contribution_to_overall_mean")
+            ),
+            *(
+                Value(FC_ERRORS, ("jobs", "test", "opportunity_slices", bucket, *ERROR_STATS, i), 0)
+                for i in range(3)
+            ),
+        ),
+    )
+    for bucket, label in (
+        ("no_judged_positive_in_head", "Нет положительного в top100"),
+        ("judged_positive_only_below_10", "Положительный только на 11–100"),
+        ("judged_positive_in_top10", "Положительный уже в top10"),
+    )
+)
+CLAIMS += tuple(
+    Claim(
+        "07_results.md",
+        "| " + role + " | {} | " + category + " | {} → {} | {} → {} | {} |",
+        (
+            *(
+                Value(FC_ERRORS, ("jobs", "test", "examples", key, i, field), 0)
+                for field in ("query_id", "fast_first_positive", "global_first_positive")
+            ),
+            *(
+                Value(FC_ERRORS, ("jobs", "test", "examples", key, i, field))
+                for field in ("fast", "global_fused")
+            ),
+            Value(FC_ERRORS, ("jobs", "test", "examples", key, i, "delta"), signed=True),
+        ),
+    )
+    for key, i, role, category in (
+        ("largest_gains", 0, "Улучшение", "Исключения"),
+        ("largest_gains", 1, "Улучшение", "Неявное время"),
+        ("largest_regressions", 0, "Ухудшение", "Неявное время"),
+        ("largest_regressions", 1, "Ухудшение", "Неявное время"),
+    )
+)
+CLAIMS += (
+    Claim(
+        "07_results.md",
+        "| Нет в пуле | {} | Изменения содержания | нет → нет | {} → {} | {} |",
+        (
+            Value(FC_ERRORS, ("jobs", "test", "examples", "first_pool_miss", 0, "query_id"), 0),
+            *(
+                Value(FC_ERRORS, ("jobs", "test", "examples", "first_pool_miss", 0, key))
+                for key in ("fast", "global_fused")
+            ),
+            Value(
+                FC_ERRORS, ("jobs", "test", "examples", "first_pool_miss", 0, "delta"), signed=True
+            ),
+        ),
+    ),
+    Claim(
+        "07_results.md",
+        "средняя Δ исторических вопросов {}, неявного времени {}",
+        tuple(
+            Value(FC_ERRORS, ("jobs", "test", "category_slices", category, "delta"), signed=True)
+            for category in ("historical", "implicit_time")
+        ),
+    ),
+    Claim(
+        "07_results.md",
+        "head100 равен {}",
+        (Value(FC_ERRORS, ("jobs", "test", "overall", "pool_ceiling")),),
+    ),
+    Claim(
+        "07_results.md",
+        "Вклад улучшений {}, ухудшений {}, суммарная Δ {}",
+        tuple(
+            Value(FC_ERRORS, ("jobs", "test", "overall", key), signed=True)
+            for key in (
+                "gain_contribution_to_overall_mean",
+                "loss_contribution_to_overall_mean",
+                "delta",
+            )
+        ),
+    ),
+    Claim(
+        "07_results.md",
+        "Исправлены {} запросов с нулевой исходной nDCG; у {} исчезает",
+        tuple(
+            Value(FC_ERRORS, ("jobs", "test", "overall", key), 0)
+            for key in ("recovered_zero_ndcg", "lost_all_top10_judged_positives")
+        ),
+    ),
+)
+
+
 def lookup(data, path: Sequence):
     for key in path:
         data = data[key]

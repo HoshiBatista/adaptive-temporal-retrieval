@@ -1,5 +1,40 @@
 # TemporalProof — verified project status and agent handoff
 
+### 2026-12-05 — thesis/research plan step4: FC global-fusion error analysis completed
+
+- Previous step3 already committed/pushed as `47c1df3`; clean tree and push up-to-date
+  verified at task start. FC-E1 plan/CPU analyzer/unit tests committed as `1451efd`
+  before this detailed analysis. Plan explicitly post-hoc after known FC/GFL1 outcomes.
+- Added `evaluation.fc_error_analysis`: verifies raw/public summary and prediction hashes
+  against frozen FC, query/group counts, all four arm means and original F3 counts/category
+  means. Replayed9942 existing queries across5 jobs on CPU; no model/weights/GPU invocation,
+  training, test/transfer inference, parameter selection or fresh confirmatory tests.
+- Export `experiments/results/fc_error_analysis_v1.json`; plan/report
+  `docs/fc_error_analysis_protocol.md`, `docs/fc_error_analysis_report.md`.
+  Only aggregate slices and deterministic small ID/rank/metric examples; no benchmark text.
+- Test447:128 gains/81 regressions/238 unchanged; positive contribution+.0476743,
+  negative−.0288647, net+.0188096. Of97 queries with positives only below10,19 recover;
+  among265 already containing top10 positives,109 gain/81 regress and3 lose all top10
+  positives.85 have no judged-positive in head100 and cannot be fixed by its permutation.
+  Top10 changes on444 queries, nDCG on209. Gold pool ceiling.6800 is diagnostic only.
+- Historical/implicit-time mean deltas−.0213/−.0024 are descriptive, not new significant
+  subgroup results or a test-selected routing rule. Gold-dependent slices/ceilings are
+  prohibited as online features or test/transfer router training targets.
+- Added thesis section6.15,3 tables (38 total), five test examples selected symmetrically
+  by largest gains/regressions and smallest-ID head miss. Updated conclusion/defense/
+  appendices and bounded causal claims in old examples. No new temporal gold labels.
+- Numeric checks52→69 without removing existing assertions. CPU tests cover all-gold
+  ceiling, slice contributions, recovery/harm cases, stable example selection, corrupt
+  candidate coverage/pools, altered aggregates and public FC consistency.
+- Validation: `.venv/bin/python -m pytest -q` —607 passed,6 optional skips,2 existing
+  dependency warnings in17.21s; focused error/thesis tests21 passed. Number checker69/69;
+  structure56 sections/38 tables/6 figures,0 problems; Ruff/whitespace checks pass.
+  No PDF/DOCX build. Original FC results, configs, protocols and datasets unchanged.
+- Next stage5: verify reproducible web/service build and CI coverage (inspect missing
+  web lockfile and currently skipped web job); preserve research metrics. Independent
+  external evaluation remains separate and requires dataset/license/protocol audit.
+
+
 ### 2026-12-05 — thesis/research plan step3: global-fusion GPU latency completed
 
 - Step2 committed/pushed as `ad6f829`. Declared GFL1 protocol plus opt-in global-fusion

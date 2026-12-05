@@ -107,3 +107,32 @@ def test_replay_rejects_altered_original_metric_or_counts():
     changed["contrasts"]["F3_global_fused_vs_fast"]["gains_regressions_unchanged"] = [2, 0, 2]
     with pytest.raises(ValueError, match="counts differ"):
         verify_replay(result, changed)
+
+
+def test_committed_diagnostics_match_frozen_fc_and_partition_all_queries():
+    import json
+    from pathlib import Path
+
+    from temporalproof.evaluation.fc_error_analysis import JOBS
+
+    evidence = json.loads(Path("experiments/results/fc_error_analysis_v1.json").read_text())
+    assert evidence["post_hoc"] is True
+    assert evidence["new_model_inference"] is False
+    assert set(evidence["jobs"]) == set(JOBS)
+    for job, analysis in evidence["jobs"].items():
+        fc = json.loads(Path(f"experiments/results/final_cuda_v1/{job}.json").read_text())
+        verify_replay(analysis, fc["result"])
+        assert analysis["predictions_sha256"] == fc["predictions_sha256"]
+        overall = analysis["overall"]
+        for slices in (analysis["opportunity_slices"], analysis["category_slices"]):
+            assert sum(v["queries"] for v in slices.values()) == overall["queries"]
+            assert sum(
+                v.get("contribution_to_overall_mean", 0) for v in slices.values()
+            ) == pytest.approx(overall["delta"])
+            assert [
+                sum(v.get("gains_regressions_unchanged", [0, 0, 0])[i] for v in slices.values())
+                for i in range(3)
+            ] == overall["gains_regressions_unchanged"]
+        assert overall["gain_contribution_to_overall_mean"] + overall[
+            "loss_contribution_to_overall_mean"
+        ] == pytest.approx(overall["delta"])

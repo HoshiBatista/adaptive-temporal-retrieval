@@ -16,8 +16,8 @@
 [![VAR-CE](https://img.shields.io/badge/VAR--CE_pooled-%2B0.0022_%5B%2B0.0012%3B_%2B0.0031%5D-2a6fd0?style=flat-square)](docs/var_meta_report.md)
 [![Router](https://img.shields.io/badge/learned_router-advantage_unestablished-d9561f?style=flat-square)](docs/router_nested_report.md)
 [![Final test](https://img.shields.io/badge/final_test_(FC)-completed-12865c?style=flat-square)](docs/final_cuda_protocol.md)
-[![Tests](https://img.shields.io/badge/tests-598_passing-12865c?style=flat-square&logo=pytest&logoColor=white)](tests)
-[![Thesis numbers](https://img.shields.io/badge/thesis_numbers-52%2F52_match_data-12865c?style=flat-square)](src/temporalproof/evaluation/thesis_numbers.py)
+[![Tests](https://img.shields.io/badge/tests-607_passing-12865c?style=flat-square&logo=pytest&logoColor=white)](tests)
+[![Thesis numbers](https://img.shields.io/badge/thesis_numbers-69%2F69_match_data-12865c?style=flat-square)](src/temporalproof/evaluation/thesis_numbers.py)
 [![Service parity](https://img.shields.io/badge/service_parity-495%2F495_queries-12865c?style=flat-square)](docs/service.md)
 
 **Adaptive Temporal Retrieval for Evolving Knowledge Bases**: an undergraduate thesis on
@@ -44,6 +44,7 @@ Korean policy corpora. Benchmark text is never committed.
 | Does learned fast/deep routing help? | Superiority to simple controls was not established in R4, transfer and nested N1; equivalence was not tested | [R4](docs/r4_router_report.md), [N1](docs/router_nested_report.md) |
 | Cost | Full request p50: fast 92 ms, VAR-CE 144 ms, full CE 295 ms. Rust BM25 is **145×** faster than Python, bit-identical | [latency](docs/cuda_followup_latency_report.md), [E1](docs/e1_rust_bm25_report.md) |
 | Global fusion cost (new matched GFL1 sweep) | Validation nDCG@10 **0.3726**, p50/p95 **313/474 ms**; same sweep fast **105/147 ms**, VAR **156/213 ms**, concurrency1 | [GFL1](docs/global_fusion_latency_report.md) |
+| Where does global fusion fail? | Test447: **128 gains / 81 regressions**, **85** queries have no judged-positive in head100; historical slice has a negative descriptive mean | [FC-E1](docs/fc_error_analysis_report.md) |
 
 <p align="center">
   <img src="docs/thesis/figures/fig1_candidate_outcomes.png" width="49%" alt="Candidate outcomes before and after fine-tuning">

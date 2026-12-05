@@ -56,6 +56,7 @@ uv run --frozen pytest -q                                      # быстрые 
 | ERR разбор ошибок на примерах | `experiments/error_examples.py` (`--output`) | — | `error_examples_v1.json` | раздел 6.14 |
 | SVC сервис: совпадение и задержка | `experiments/service_benchmark.py` (`--output`) | — | `service_benchmark_v1.json` | `service.md` |
 | FC итоговое сравнение | `experiments/run_final_cuda.sh` → `final_cuda` | `cuda_20261201/final_cuda_fc.json` | `final_cuda_v1/{test,validation,transfer_*}.json`, `verified_manifest.json`, `source_commit.txt` | `final_cuda_report.md`, `final_cuda_protocol.md`, `final_cuda_runbook_ru.md` |
+| FC-E1 разбор исходов | `fc_error_analysis --output <новый JSON>` | `docs/fc_error_analysis_protocol.md` | `fc_error_analysis_v1.json` | `fc_error_analysis_report.md` |
 
 Проверка CUDA-результатов, перенесённых в репозиторий, по контрольным суммам:
 `uv run --frozen python experiments/verify_cuda_followup.py --output <новый файл>`.
@@ -66,7 +67,7 @@ uv run --frozen pytest -q                                      # быстрые 
 
 | Проверка | Команда | Что проверяет |
 |---|---|---|
-| Числа в тексте | `uv run --frozen python -m temporalproof.evaluation.thesis_numbers` | 52 проверки числовых утверждений совпадают с агрегатами в `experiments/results/` |
+| Числа в тексте | `uv run --frozen python -m temporalproof.evaluation.thesis_numbers` | 69 проверок числовых утверждений совпадают с агрегатами в `experiments/results/` |
 | Список литературы | `uv run --frozen python -m temporalproof.evaluation.thesis_refs` | каждый источник процитирован, нумерация — в порядке первого упоминания |
 | Подписи и ссылки | `uv run --frozen python -m temporalproof.evaluation.thesis_xrefs` | подписи таблиц и рисунков пронумерованы по главам; ссылки на разделы, таблицы, рисунки и приложения существуют |
 | Рисунки | `uv run --frozen python experiments/make_thesis_figures.py` | рисунки 6.1–6.6 строятся только из закоммиченных агрегатов |
