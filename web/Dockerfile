@@ -3,10 +3,8 @@
 
 FROM node:22-alpine AS build
 WORKDIR /web
-COPY package.json package-lock.json* ./
-# `npm ci` once package-lock.json is committed; plain install only for the first build.
-RUN --mount=type=cache,target=/root/.npm \
-    if [ -f package-lock.json ]; then npm ci; else npm install --no-audit --no-fund; fi
+COPY package.json package-lock.json ./
+RUN --mount=type=cache,target=/root/.npm npm ci --no-audit --no-fund
 COPY . .
 RUN npm run build
 

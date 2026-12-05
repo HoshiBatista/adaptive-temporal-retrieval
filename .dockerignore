@@ -3,6 +3,9 @@
 !pyproject.toml
 !uv.lock
 !src/
+!experiments/
+experiments/*
 !experiments/results/
+!experiments/results/**
 **/__pycache__
 **/*.pyc

@@ -37,6 +37,10 @@ jobs:
           uv run --frozen ruff format --check .
       - name: Tests
         run: uv run --frozen pytest -q
+      - name: Build and smoke-test installed package
+        run: |
+          uv build --wheel --out-dir dist
+          uv run --frozen python -I experiments/smoke_service_wheel.py --wheel dist/temporalproof-*.whl
       - name: Rust crate
         working-directory: rust/bm25
         run: |
@@ -45,7 +49,7 @@ jobs:
           cargo test
 
   web:
-    # Check files on the runner after checkout; gate npm/cache steps on the result.
+    # Lockfile and client source are mandatory; missing inputs must fail the build.
     runs-on: ubuntu-latest
     timeout-minutes: 15
     defaults:
@@ -53,35 +57,37 @@ jobs:
         working-directory: web
     steps:
       - uses: actions/checkout@v4
-      - name: Check web dependency lockfile
-        id: lockfile
-        working-directory: ${{ github.workspace }}
-        run: |
-          if [[ -f web/package-lock.json ]]; then
-            echo "present=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "present=false" >> "$GITHUB_OUTPUT"
-            echo "::notice::Web checks skipped: web/package-lock.json is not committed yet."
-          fi
       - uses: actions/setup-node@v4
-        if: steps.lockfile.outputs.present == 'true'
         with:
           node-version: 22
           cache: npm
           cache-dependency-path: web/package-lock.json
       - run: npm ci
-        if: steps.lockfile.outputs.present == 'true'
       - run: npm run typecheck
-        if: steps.lockfile.outputs.present == 'true'
       - run: npm test
-        if: steps.lockfile.outputs.present == 'true'
       - run: npm run build
-        if: steps.lockfile.outputs.present == 'true'
+      - name: Build web container
+        working-directory: ${{ github.workspace }}
+        run: docker build --tag temporalproof-web:ci web
 
   compose:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - name: Validate compose file
         run: docker compose config --quiet
+      - name: Build API container
+        run: docker build --tag temporalproof-api:ci --file docker/api.Dockerfile .
+      - name: Smoke-test API image offline
+        run: |
+          docker run --rm -i --network none --read-only --tmpfs /tmp \
+            --entrypoint python temporalproof-api:ci - <<'PY'
+          from pathlib import Path
+          from temporalproof.service.api import create_app
+          from temporalproof.service.kb.db import Database
+          from temporalproof.service.research import load_summary
+          Database("sqlite:////tmp/wheel-smoke.sqlite3")
+          assert any(m.value is not None for m in load_summary(Path("experiments/results")).metrics)
+          print("API image imports, migrations and committed aggregates verified without network/models")
+          PY

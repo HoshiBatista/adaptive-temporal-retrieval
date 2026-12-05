@@ -231,3 +231,9 @@ __marimo__/
 /mlartifacts/
 /mlflow.db
 /mlflow.db-*
+
+# Frontend source shares the name of Python's ignored lib/ directory.
+!/web/src/lib/
+!/web/src/lib/**
+/web/node_modules/
+/web/dist/
