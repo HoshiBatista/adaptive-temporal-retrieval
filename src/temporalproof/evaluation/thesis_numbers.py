@@ -358,6 +358,41 @@ CLAIMS += (
 )
 
 
+GFL = "global_latency_v1.json"
+CLAIMS += tuple(
+    Claim(
+        "07_results.md",
+        "| " + label + " | {} | {} | {} | {} | {} | {} |",
+        (
+            Value(GFL, ("summary", "methods", mode, "quality", "ndcg_at_10")),
+            *(
+                Value(GFL, ("summary", "methods", mode, "latency", stat), 2)
+                for stat in ("mean_ms", "p50_ms", "p95_ms")
+            ),
+            Value(GFL, ("summary", "methods", mode, "sequential_requests_per_second"), 2),
+            Value(GFL, ("summary", "methods", mode, "mean_pairs"), 2),
+        ),
+    )
+    for mode, label in (
+        ("fast", "Быстрый путь"),
+        ("full_ce", "Чистое полное CE"),
+        ("var_ce", "VAR-CE"),
+        ("family_router", "Роутер по семьям"),
+        ("density_rule", "Правило плотности"),
+        ("global_fused", "Глобальное слияние"),
+    )
+)
+GFL_TIMES = tuple(
+    Value(GFL, ("summary", "methods", "global_fused", "latency", stat), 0)
+    for stat in ("p50_ms", "p95_ms")
+)
+CLAIMS += tuple(
+    Claim(chapter, "p50/p95 глобального пути составили {}/{} мс", GFL_TIMES)
+    for chapter in ("00_abstract.md", "08_conclusion.md", "defense_qa_ru.md")
+)
+CLAIMS += (Claim("defense_speech_ru.md", "его p50/p95 в GFL1 — {}/{} мс", GFL_TIMES),)
+
+
 def lookup(data, path: Sequence):
     for key in path:
         data = data[key]

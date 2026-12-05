@@ -1,0 +1,338 @@
+{
+  "stage": "GFL1",
+  "summary": {
+    "stage": "GPU_REQUEST_LATENCY",
+    "include_global_fused": true,
+    "protocol_sha256": "eb9ae934d63d3bf0bf59b7110cb0677e3b16fcb41c0956decd6192cd5f14a48f",
+    "started_at_utc": "2026-12-05T18:28:06.319248+00:00",
+    "finished_at_utc": "2026-12-05T18:38:42.993081+00:00",
+    "source": {
+      "git_commit": "c9476b615dbe797285d1ceeec19dd54d95fb4a9f",
+      "git_dirty": false,
+      "source_files_sha256": {
+        "src/temporalproof/__init__.py": "e01a1e1c405aefc0ea5c4100689e814857a37664721262861d417952a560b76a",
+        "src/temporalproof/data/__init__.py": "69e98f021a20d514e2a9187ff2d70b6d20e70600f7a84f0bc7b79bffb60f6eb5",
+        "src/temporalproof/data/audit.py": "267c9e27354d347a1c6f85955b41fbd602fb1893e99c7f795e11639af4b592c5",
+        "src/temporalproof/data/domains.py": "976df51107cec7befba07e260e6a4d07879ca825c087870e62821917e3eaa745",
+        "src/temporalproof/data/source.py": "a185ed920bf6a0441748ecf786f56863166ff35e70fb8acb5f37e72558a50289",
+        "src/temporalproof/data/splits.py": "1de4a79a5cc6852fc0b57da444d4492685e47e372c5fbd95a82b3d3663f3e289",
+        "src/temporalproof/data/tempo.py": "9a7f2c5ad13f3c2b48597de2499452e2a4eae58440da9bef40e775b36beac1ec",
+        "src/temporalproof/data/timelyqa.py": "f195b3abd11f66f2d2056bc72ec281d66219392454e88bf63a966f999ef51bf3",
+        "src/temporalproof/evaluation/__init__.py": "4a196aeafca34322847096bd24cddbbf23ee314c589bd72f931dbc5a03d08223",
+        "src/temporalproof/evaluation/baseline.py": "d093af4563d3bfc83693ca8c714890ee9d7a0aa7907ffd5a34d00b353fa1a416",
+        "src/temporalproof/evaluation/candidate_depth.py": "330a250bbd0a984e82d38ee6954ac8ea8ab0f385a87b8edaf766c4ad58082188",
+        "src/temporalproof/evaluation/candidate_union.py": "989e36cae6386fae217690cb485c6356870a70dc1efff3a1c48ed57391d52b2a",
+        "src/temporalproof/evaluation/category_slices.py": "7d0a0066cb6137bb3dfb1034a164a4727308015fe72fa8fa894e5c1bf8893222",
+        "src/temporalproof/evaluation/comparison.py": "24bac349eb04060d8a8ad91be654c145c77c948175b1e11dde0bc11c2c259af5",
+        "src/temporalproof/evaluation/confirmation.py": "d881250298762a19a221ce8965c2ccc4122321e9d69da4047c8558dad1709d55",
+        "src/temporalproof/evaluation/date_gate.py": "9bb224031e98f083a160c6204e533ca7619c4bf83b68b83854808d81bbab8cc1",
+        "src/temporalproof/evaluation/dense_finetune.py": "c3b5caa8e002dc950b227fa41c254d5a2c9983c9052af73c05c5722a71355813",
+        "src/temporalproof/evaluation/document_time_audit.py": "6862d8e8e18af57a8bb4401880f2e3d233d667402c9a85b71071b0a0f40fc583",
+        "src/temporalproof/evaluation/english_time_audit.py": "0d48ebb7d6bbb786726a9491403c532fdfdc02a59f19dd25902f322727667db7",
+        "src/temporalproof/evaluation/error_decomposition.py": "c9e2e30edbfaa555ca58aad6b9fb8e72e80aad5e42f6e6590aacf43c06d59ea5",
+        "src/temporalproof/evaluation/exact_start.py": "ff777c18f000a0b40b10c33af9aac21b3a6f7aa71247a63aa71dc480cbe3b31f",
+        "src/temporalproof/evaluation/family_router.py": "b5a2e74923084d67b1fbc0c5635b03a0a86141647418919c602415907d644060",
+        "src/temporalproof/evaluation/fc_fill.py": "fcaa65404479bcff99ef6557befb8315b7cc3dd31f76be67d71c8a667d4dd909",
+        "src/temporalproof/evaluation/fc_power.py": "a5544beb0ccc10a70db6e79f1fe1161a53d454063e297baa0525630a71ee87ed",
+        "src/temporalproof/evaluation/final_cuda.py": "be7ae75d365673d48657d974cb3e177c219db701bf2c989330ad038901c45a86",
+        "src/temporalproof/evaluation/final_test.py": "4c33cdd337b8febe2ffbffd92c02179834a626ac22ae9fe83872ed9f59ef198d",
+        "src/temporalproof/evaluation/frozen_validation.py": "50e31fbe514987592399ba6d865e7dbdd1be035441248ea1952a72b6cfb2c3f9",
+        "src/temporalproof/evaluation/gate_robustness.py": "f9c7518df367d6df6f0620f414b70338f2daa13ec5b4e34f6522772940f9298a",
+        "src/temporalproof/evaluation/gated_validation.py": "833fd294bb22882b477722a21659a3bfdf03937196bf1d69e610f3d0b4031f8b",
+        "src/temporalproof/evaluation/lexical_comparison.py": "eff4a9982c3959dad2108d3ae531c1177191a1f736f98f44faf40103c42d6710",
+        "src/temporalproof/evaluation/live_gate.py": "27cc194a78de9253deb52c3d39cc7b543e164c9e7adcc11f02302f19e7c203e2",
+        "src/temporalproof/evaluation/metrics.py": "e56791a8c68357c6d5743fa80b5babe5720d77f9665c709b924d69b1ec3e43c4",
+        "src/temporalproof/evaluation/nested_fold.py": "6a492ec10adf14774fe130518fca152f2fa5fad01fa5ea5e231642471206f793",
+        "src/temporalproof/evaluation/nested_router.py": "9a65434e7fc07a6638660ffbde2f4d46699b9a63a547a3556515a905c2b78922",
+        "src/temporalproof/evaluation/online_latency.py": "34cbdd8e5380c36f60916ddc5bd2af016a0ad9dbb78bb82b2d9ecde6c0137451",
+        "src/temporalproof/evaluation/pair_audit.py": "8700809873fbc455427e97fafc6f2746427f6cc05693e180fee61f94d2933f16",
+        "src/temporalproof/evaluation/pair_logistic.py": "63a556e5bbe6911212c57401689bf85f631fdc5e19632bdffce9d2d10ea51c51",
+        "src/temporalproof/evaluation/pilot.py": "1dac10252677e999159d5b49471829ad471fd0060524bdbc189d3baaef5e2ff3",
+        "src/temporalproof/evaluation/qet_ablation.py": "e29defdde4e4165e6e1cab0f5bb297c586dd3d908ff616b7f27cbbcf83ad75b8",
+        "src/temporalproof/evaluation/query_time_audit.py": "801ca87d114d32a90ae172a25903cb3eb034337c34882078e13cd8627ceb4735",
+        "src/temporalproof/evaluation/r2b_ablation.py": "c891a5c7f85f36e883c7a6ccfec86400cab43dffe63207b6f0eca24736b410e7",
+        "src/temporalproof/evaluation/rank_blend.py": "5938372a4b4261b8a89e46bcc4d889ca34743d88287334090940cb1d1b2d00da",
+        "src/temporalproof/evaluation/rerank_finetune.py": "8f31db5938505fce80eaf3ee19455c7cbbe556584b3f02cd9a80d366b595f039",
+        "src/temporalproof/evaluation/reranking.py": "469db2811cacdc009a3d5aa3494e25e1d431b8e03085ce3c26763a71212069ef",
+        "src/temporalproof/evaluation/router_cv.py": "02b8db516ff68e1e73b9572055e749f22d29cf27fb71ec0c357ae7f5be3ba5a2",
+        "src/temporalproof/evaluation/router_r4.py": "84c23fc676473bb061803d1972cdb84a56cf75667c256dd06e79a28aa34a0e32",
+        "src/temporalproof/evaluation/router_validation.py": "3adf9f9993371f66b5239e7d7c4227232f4b5f38ebf7d8e630a7c66afb0e9b73",
+        "src/temporalproof/evaluation/rust_bm25_benchmark.py": "44aaf1a7c8a9ad4b3825314210bda0b0d4ebbf8dc2b58e13bc9947e06276b463",
+        "src/temporalproof/evaluation/tempo_transfer.py": "d6e004f18c4ba51c5cf32071c0322838933834be4ba9dd7f0f56a1cb73c0020d",
+        "src/temporalproof/evaluation/thesis_numbers.py": "3685b0cfbd3686d979090220ce5bf94bd14130410e781a7e47b0ff4307be8ab5",
+        "src/temporalproof/evaluation/thesis_refs.py": "257f946812c9b9bae974eb8ddcc0d52a9af38599322a427c5f5bd0deeaaaa82c",
+        "src/temporalproof/evaluation/thesis_xrefs.py": "94f31c1b32b2e3860e5f19d00425d5296dd66550a76a5f62497c556235efd4b1",
+        "src/temporalproof/evaluation/timelyrag.py": "0346358750c2797c97c275a9a27e175bdaaf9b88e0ee8503a22751cab85d847e",
+        "src/temporalproof/evaluation/transfer_audit.py": "3cbe95beeb9d1c4f3da0c21d7ecfe41c6b43e44d74a5bc399d706ed617b7bee4",
+        "src/temporalproof/evaluation/transfer_t1.py": "a1a615fb5ae810f522e280f452226de9dceb5965884becc03bf73dbb8c555289",
+        "src/temporalproof/evaluation/v3_family_diagnostics.py": "7bf60ff81b7d4c1d1a1f24956a0c66ab50e7c75e19ccd9353f01d386eee7f890",
+        "src/temporalproof/evaluation/v3_selector_cv.py": "cff20a38f7daf7174e578674ccbf0f200790ed247031ea0bde8069327d7abbf1",
+        "src/temporalproof/evaluation/var_ce.py": "f68fe4fcf48d323c528004b2429d653ceca44915eea4842c1489ccc139ac1da2",
+        "src/temporalproof/evaluation/var_components.py": "e778490f3f611a96552ad592d655c6c61c65a0c30e727a62c9990b1d034bc689",
+        "src/temporalproof/evaluation/var_meta.py": "5b51a997c5cb4a0fb3ad205802c66ba3916031f6f2152ad31e4111a5b9eb52ff",
+        "src/temporalproof/evaluation/vce_diagnostic.py": "d0367224dc3a899cc171715c56b4db31d27f756099012db774a0bff21eed72e7",
+        "src/temporalproof/evaluation/vce_negative_ablation.py": "e58827827aa4d76e9451c10d60695495ca645b2d9656b2c8b525e2f42a934438",
+        "src/temporalproof/evaluation/version_ce.py": "f2f836e955f1d3e1990d02aac5cf5d0608b4d4a299e7fbe876fc11b3c1b968ac",
+        "src/temporalproof/retrieval/__init__.py": "1b45091f8e8240f9effa70057c45e1ccd3c9b1308bf79393a82a2a5302ff29dc",
+        "src/temporalproof/retrieval/bm25.py": "a80a9df389598d4d651631bf980d5ef256b3bd67bee33840e301016fafc58d5c",
+        "src/temporalproof/retrieval/character.py": "f17b80e330455b1acfc275707641b98f28a0e8531a2dc6e139eb5f6c212a4abc",
+        "src/temporalproof/retrieval/dense.py": "a77b1aa25d0c8d30333bb4ee6700bdf6c000aac539b2ba1063c74d2e6905d1bf",
+        "src/temporalproof/retrieval/document_time.py": "ca244b5f9033dbd48d528cf14b6ccf6df0f9055f6318bdd7a31c5d43545625a7",
+        "src/temporalproof/retrieval/encoder.py": "c0d13db987b110152eda6b4f70babb33fbb0770df24926ba61d8925dd07c27ba",
+        "src/temporalproof/retrieval/english_time_cues.py": "f235b6018fd2afd286cde67e39626c04803eeb8b913ea1035683c8fb9d4c7f64",
+        "src/temporalproof/retrieval/frozen_pair.py": "c504d060203cb288a501660b505dc547bc7cf370e47c500d2d564eb46ba24646",
+        "src/temporalproof/retrieval/fusion.py": "b987421b879aaac787dd92f504bc43a320c09e3be8b4e7373cb824343acbaadf",
+        "src/temporalproof/retrieval/korean_bm25.py": "f28a8aaa3a11319b1a6331c15de8544e7dd0b284e5ce7ee05c4b0bc8ebbd9cd0",
+        "src/temporalproof/retrieval/portable_device.py": "25f57d520f37ccdd0a5c10724717cc70d907d4f53d6b7045282244299221996c",
+        "src/temporalproof/retrieval/portable_encoder.py": "4680d87b90fd171cd2e797cfcf4e2959c4042ac42188977df3f9c90947609c34",
+        "src/temporalproof/retrieval/portable_reranker.py": "551702324fba32e993506932abf0c6df181a1337c7f59c8be58dc0b93c2553ce",
+        "src/temporalproof/retrieval/qet_policy.py": "d5e7afe009e28cea7e6146f29c02c19bfea3d618537adf5e0cca4e6d7c6dc2d2",
+        "src/temporalproof/retrieval/query_time.py": "6fccdecf951acdb64cff94c6854cd05d4e2fb5472e51428e407ffc99f6837c4e",
+        "src/temporalproof/retrieval/rank_blend.py": "d9b6bdaac9e1836e5c0a600acef2ded9f000cc068c12f5c28a05a1f9166cc7e7",
+        "src/temporalproof/retrieval/reranker.py": "8c1a5e17c9e8bb176a305d1f317e0279316f9e45e1c541da1a66f61fc70e1aa7",
+        "src/temporalproof/retrieval/rust_bm25.py": "c96a20be4f18b5cc1adb8256677f2969a18e8e7dc01cd4b64887661732897b50",
+        "src/temporalproof/retrieval/timelyrag.py": "ab867f6d44e63c208659cb4b05a5730f093d11d2caab1ca97bc70936852c5d0b",
+        "src/temporalproof/retrieval/version_families.py": "301085e10d5950a9ff7c62a837e956557b232f6603fd0f7b2584abc9bb03817c",
+        "src/temporalproof/retrieval/version_selector.py": "ec8bf69400be6fc90bf7cbcc7ab22580a6b1d7d295503eca8fddaae0523ebe8b",
+        "src/temporalproof/routing/__init__.py": "a95e1155bc0f7b29b0b93e25d50753d5970d181d3bef838bb4a1d27d7278514c",
+        "src/temporalproof/routing/adaptive.py": "74750088f4aaacf085f074d99624908586c8e7e142f3f8825083db52a85feddf",
+        "src/temporalproof/routing/cross_validation.py": "401006871dcdcf46aa1853710c8d5bb0db797d73448110969fa1535437215c82",
+        "src/temporalproof/routing/features.py": "a0b7b6a99db0e295582f57de97f207a2256724f60dc843d20685cd2ca149d6a1",
+        "src/temporalproof/routing/learned.py": "78fb49cc5b36010146fc7a6efdb5973286cbfe1d248f1c7c6d34195cb11cf5a6",
+        "src/temporalproof/routing/targets.py": "aecbecd7926a773be4fc837f0369b0d879068a58c290c26ca66dc344225b7e86",
+        "src/temporalproof/routing/utility.py": "bab27d9a7590eec946ac85ffc54fbefdda68a8cbda8dfac0611187736ddef063",
+        "src/temporalproof/service/__init__.py": "62ce06dcb471118e3757b11253cdb82dfd6103da73d3b94b5f0ffe3a4fdc2465",
+        "src/temporalproof/service/api.py": "26583c14e1ea424b6725150ccef467ac8f08fba3268fc369cd41c3a7f9f35885",
+        "src/temporalproof/service/engine.py": "5299496dcd96373a9946f6398175ac9d38f802663afdb0a11f71d882a836ec2d",
+        "src/temporalproof/service/kb/__init__.py": "dab32abb0a276e6a8cbbbf2c2bae68919d8104b58e7105f497fef7992044a6b1",
+        "src/temporalproof/service/kb/api.py": "f8039391ab059cc8fca9c1eb13ed4d0dd7ae3eb9457e4519b98bada6a2052d10",
+        "src/temporalproof/service/kb/chunking.py": "4c9c9446f55c22139323df34f90ff547816b380c70d20fa1ce7700da1b08c496",
+        "src/temporalproof/service/kb/db.py": "563e84ff15c39eeca469ab93862a4a9b8bc0b46ab91a6735f73e125552f142eb",
+        "src/temporalproof/service/kb/migrations/__init__.py": "b5abc4c9c64ff28e2b37f8582162c68d85ca3882c248c6924c904010ab201910",
+        "src/temporalproof/service/kb/migrations/env.py": "7fd6b8becd28fd76c20590bdd737c8c5940f3b404d7b5e64221f56a7c076134f",
+        "src/temporalproof/service/kb/migrations/versions/0001_initial.py": "eceb68e93bab4545503ac0183bf6518a7f1bb756637ba40d0a51d9027ec6f462",
+        "src/temporalproof/service/kb/migrations/versions/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "src/temporalproof/service/kb/models.py": "3b0185c28ce078e22279ea642c2c0b70c5017d7bfe4b02180229efc0233245ab",
+        "src/temporalproof/service/kb/repository.py": "29461d8cb4b36bd1e913851343f05fd2ec3843633766482267e5e6e6c0d852ee",
+        "src/temporalproof/service/kb/schemas.py": "13fca9c6f1abc46e20479ac9ccb15e993cb8be186add7d66d74ee7adf89113d9",
+        "src/temporalproof/service/kb/search.py": "2a2f84ef76f717f37eb459a76964ec27092a878809a1cdf4edcecdab85f90986",
+        "src/temporalproof/service/loader.py": "021e29ac8bc4d798a2db31e416e31dca7d8efb4191a7ad1ecbe6a17d415f4ff0",
+        "src/temporalproof/service/research.py": "5c52d902dfb56acddea64f76f85e2f15ba0761cdba2a30c1578150e93dc86998",
+        "src/temporalproof/service/schemas.py": "08ab841c1276da764ea89fbfc82aa4b6603eb715b7deaaeb6b6d02024208f22c",
+        "src/temporalproof/service/settings.py": "267fec825216570fadcc587091f3e6e014a7b7bbbac252a7db5235c0d1873874",
+        "src/temporalproof/temporal/__init__.py": "246383fe74f1c2cb73a5cc92ea36d80b47ff006f84f5d5c80a956bf8a2be7062",
+        "src/temporalproof/temporal/validity.py": "72004bdac4357b744c1f49ddc766a2ce6d9a48206e273ba6aecb697fd385a4e6",
+        "src/temporalproof/tracking/__init__.py": "4a03a496881cfd0263faa827fec38c56b6de6b7b95858bbd74fb16e98c0de82f",
+        "src/temporalproof/tracking/local.py": "7bd979aa62614c73cc596c415737f33aee1382383e57fe81f2b290abdfb4763b",
+        "src/temporalproof/training/__init__.py": "d7faec0ca3d9808efbe1c471ce50d1a6ca0fda36e02bb48dfd4effd852c97456",
+        "src/temporalproof/training/contrastive.py": "871bbb55678e70cdbd2d53dcef9453c17ec055d33d8a225d7f234c688cbf7f7b",
+        "src/temporalproof/training/counterfactual.py": "d5691d735631f51458bb6a82293327b7d88e4d2c66ab7932d18f6673ce49f1af",
+        "src/temporalproof/training/listwise.py": "a9861afb235a530fc95a5624a194760a0efd9b528090409053cefdfb671d43e8",
+        "src/temporalproof/training/nested_plan.py": "75c99fc7902a88cdb8b2ac818c576462deabcf7162c21265d3306cd1ae0f2040",
+        "src/temporalproof/training/vce_ablation.py": "551354699edf234627329c2408b89a48845a05c3aef2a1e2fa9372b9994cfe26",
+        "src/temporalproof/training/version_groups.py": "b6e1a346f7645f8754c761a6b0192f57677af6c4d16fb82677fd7bca870501ac",
+        "pyproject.toml": "55316c694f7bfd6e92fc1312c18a58c322aa01f42f777773c3ff8ff3aa778d08",
+        "uv.lock": "e2f7c75b8a082a1cacdc83b104317de6a59b5a0543b3db0a6cd454e50d171150"
+      },
+      "source_snapshot_sha256": "619b70c3028e439168ce2830da29556be7ba9185778a261f343dfabfeaebcc47"
+    },
+    "device_profile": {
+      "device": "cuda",
+      "torch": "2.10.0+cu128",
+      "dtype": "float32",
+      "gpu": "NVIDIA GeForce RTX 5060 Ti",
+      "cuda_runtime": "12.8",
+      "tf32_matmul": false,
+      "tf32_cudnn": false,
+      "peak_allocated_bytes": 2083620864,
+      "peak_reserved_bytes": 2162163712,
+      "memory_scope": "PyTorch process peaks; includes training/inference in this run"
+    },
+    "checkpoint_sha256": {
+      "r2b": "c1e1a597e16fe0bd2299d00c8cfdf1e732d56a61d6d5bab4c3a914c7f0cb023b",
+      "r3": "c8f22b72b41bdbe902f4a8606a7af636f44c9aea3db49c6fbc8d20c17e598afd"
+    },
+    "config": {
+      "seed": 1729,
+      "device": "cuda",
+      "domains": [
+        "university",
+        "terms_of_service",
+        "law"
+      ],
+      "r2b_run": "artifacts/cuda_20261201/r2b_full_v1",
+      "r3_run": "artifacts/cuda_20261201/r3_full_v1",
+      "r4_run": "artifacts/cuda_20261201/r4_full_v1",
+      "rerank_depth": 100,
+      "ce_zero_shot_sample_per_domain": 500,
+      "router_budget": 0.25,
+      "bootstrap_samples": 2000,
+      "family_alpha": 0.05,
+      "family_size": 3,
+      "grouping": "splits.build_groups (Company split policy) applied within each domain",
+      "var_alpha": 0.25,
+      "var_tau": 0.5,
+      "family_depth": 100,
+      "touch_top": 10,
+      "min_family_size": 2,
+      "family_router_run": "artifacts/cuda_20261201/family_router_v1"
+    },
+    "config_sha256": "36527f46a2e06fb8af940112545fd2be916265953ed91c126b7a7fa4420ccac3",
+    "setup_seconds": 53.14743840400001,
+    "lexical_index_seconds": 24.818122842999855,
+    "model_load_seconds": 7.617558809999991,
+    "corpus_encoding_seconds": 20.71175214599998,
+    "torch": "2.10.0+cu128",
+    "torch_cpu_threads": 1,
+    "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+    "concurrency": 1,
+    "warmup_requests_per_method": 3,
+    "query_count": 495,
+    "method_order": "rotated by sorted query ordinal",
+    "methods": {
+      "fast": {
+        "latency": {
+          "mean_ms": 105.73534296363964,
+          "p50_ms": 104.85027400000035,
+          "p95_ms": 146.92219120001934,
+          "queries": 495
+        },
+        "sequential_requests_per_second": 9.4575756031158,
+        "routed_fraction": 0.0,
+        "mean_pairs": 0.0,
+        "quality": {
+          "ndcg_at_10": 0.34510688826220487,
+          "recall_at_10": 0.4212121212121212,
+          "recall_at_100": 0.6518518518518518,
+          "recall_at_300": 0.7498653198653199
+        },
+        "cached_batch64_candidate_mismatches": 11
+      },
+      "full_ce": {
+        "latency": {
+          "mean_ms": 322.5561216727269,
+          "p50_ms": 311.7548599998372,
+          "p95_ms": 473.9755902999831,
+          "queries": 495
+        },
+        "sequential_requests_per_second": 3.1002356886428086,
+        "routed_fraction": 1.0,
+        "mean_pairs": 100.0,
+        "quality": {
+          "ndcg_at_10": 0.21487217867723105,
+          "recall_at_10": 0.30067340067340065,
+          "recall_at_100": 0.6518518518518518,
+          "recall_at_300": 0.7498653198653199
+        },
+        "cached_batch64_candidate_mismatches": 11
+      },
+      "var_ce": {
+        "latency": {
+          "mean_ms": 157.07145623029575,
+          "p50_ms": 155.7059899998876,
+          "p95_ms": 213.20722099999313,
+          "queries": 495
+        },
+        "sequential_requests_per_second": 6.3665291199300755,
+        "routed_fraction": 1.0,
+        "mean_pairs": 17.157575757575756,
+        "quality": {
+          "ndcg_at_10": 0.34567128868013247,
+          "recall_at_10": 0.4193602693602693,
+          "recall_at_100": 0.6518518518518518,
+          "recall_at_300": 0.7498653198653199
+        },
+        "cached_batch64_candidate_mismatches": 11
+      },
+      "family_router": {
+        "latency": {
+          "mean_ms": 122.20531419999234,
+          "p50_ms": 116.30366099984712,
+          "p95_ms": 184.78977570016468,
+          "queries": 495
+        },
+        "sequential_requests_per_second": 8.18295019775877,
+        "routed_fraction": 0.31313131313131315,
+        "mean_pairs": 5.02020202020202,
+        "quality": {
+          "ndcg_at_10": 0.3461811513663268,
+          "recall_at_10": 0.4215488215488215,
+          "recall_at_100": 0.6518518518518518,
+          "recall_at_300": 0.7498653198653199
+        },
+        "cached_batch64_candidate_mismatches": 11
+      },
+      "density_rule": {
+        "latency": {
+          "mean_ms": 121.00869096969319,
+          "p50_ms": 116.63747600005081,
+          "p95_ms": 183.84700650001378,
+          "queries": 495
+        },
+        "sequential_requests_per_second": 8.263869247626616,
+        "routed_fraction": 0.3090909090909091,
+        "mean_pairs": 5.228282828282828,
+        "quality": {
+          "ndcg_at_10": 0.34697018211168595,
+          "recall_at_10": 0.422053872053872,
+          "recall_at_100": 0.6518518518518518,
+          "recall_at_300": 0.7498653198653199
+        },
+        "cached_batch64_candidate_mismatches": 11
+      },
+      "global_fused": {
+        "latency": {
+          "mean_ms": 321.91399864847943,
+          "p50_ms": 312.9988499999854,
+          "p95_ms": 473.8804027999548,
+          "queries": 495
+        },
+        "sequential_requests_per_second": 3.1064197400497964,
+        "routed_fraction": 1.0,
+        "mean_pairs": 100.0,
+        "quality": {
+          "ndcg_at_10": 0.3725980320769308,
+          "recall_at_10": 0.4516835016835017,
+          "recall_at_100": 0.6518518518518518,
+          "recall_at_300": 0.7498653198653199
+        },
+        "cached_batch64_candidate_mismatches": 11
+      }
+    },
+    "gpu": "NVIDIA GeForce RTX 5060 Ti",
+    "peak_cuda_allocated_bytes": 2083620864,
+    "peak_cuda_reserved_bytes": 2162163712,
+    "scope": "local complete warm request, resident E5+CE; no HTTP, no concurrent load",
+    "inputs": {
+      "r2b_summary": "0b2a6e22fb8a6c65231e07c8eacc1da092c5a7be72d69909581a1d2776db596e",
+      "r3_summary": "9537803b27b6588172cbff119ac74d97b34595564a873cda5a169469d187a423",
+      "r4_summary": "965982b43d898bfbef6cbc3c34fdc5665d63b962a883f36ed0aa6d9e613caf8d",
+      "router_model": "c06e67a27624caa470473700b701a2ee4b5c53eacef7df9e679da5c6e75884dc"
+    },
+    "source_snapshot_sha256": "619b70c3028e439168ce2830da29556be7ba9185778a261f343dfabfeaebcc47"
+  },
+  "verification": {
+    "all_request_aggregates_replayed": true,
+    "requests": 2970,
+    "fc_parity": {
+      "fast": {
+        "fc_validation_top100_rank_mismatches": 0,
+        "fc_validation_top10_rank_mismatches": 0
+      },
+      "var_ce": {
+        "fc_validation_top100_rank_mismatches": 0,
+        "fc_validation_top10_rank_mismatches": 0
+      },
+      "global_fused": {
+        "fc_validation_top100_rank_mismatches": 0,
+        "fc_validation_top10_rank_mismatches": 0
+      }
+    }
+  },
+  "raw_sha256": {
+    "summary.json": "de38cf45a04061f188fe68d0f982a5e06e2e607d2f9a27f80ce52dada2bed8ab",
+    "predictions.jsonl": "720c89e3f93ed1b6680985c9f48b58e6cfd3737a612e8410c868757b9601e23a"
+  },
+  "fc_validation_predictions_sha256": "5fc2778e1f7c9da9b59044e46b73b6055a3effd59fb043dbd63da9ab2ceac162",
+  "scope": "aggregate export only; no text, raw rankings or test447 reevaluation"
+}

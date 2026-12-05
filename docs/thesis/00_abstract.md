@@ -48,11 +48,11 @@ RTX 5060 Ti медиана полного запроса составляет 92
 F3: +0,0188 [+0,0019; +0,0346] (98,33 % интервалы с поправкой на три контраста).
 Подтверждены дообучение против исходного гибрида и глобальное слияние против fast;
 выигрыш VAR-CE не установлен. Прямое превосходство global над VAR не проверялось.
-Тест ранее наблюдался в M4.26. Задержка глобального пути отдельно не измерена. Лексический поиск дополнительно
+Тест ранее наблюдался в M4.26. В отдельном сопоставимом замере GFL1 p50/p95 глобального пути составили 313/474 мс (RTX 5060 Ti, concurrency1). Лексический поиск дополнительно
 реализован на Rust с побитово идентичными оценками и ускорен в 145 раз (0,40 мс против 58 мс на запрос).
 
 Работа содержит 6 глав и два приложения: около 50 страниц основного текста (уточняется после
-вёрстки по ГОСТ), 34 таблицы, 6 рисунков, 57 источников.
+вёрстки по ГОСТ), 35 таблиц, 6 рисунков, 57 источников.
 
 **Ключевые слова:** информационный поиск, поиск с учётом времени, версионированные
 документы, плотный поиск, трудные негативы, кросс-энкодер, адаптивная маршрутизация,
@@ -99,7 +99,7 @@ F1: +0.1509 [+0.1239, +0.1796]; F2: +0.0026 [−0.0023, +0.0085];
 F3: +0.0188 [+0.0019, +0.0346] (98.33% intervals, corrected for three contrasts).
 Fine-tuning versus zero-shot hybrid and global fusion versus fast are confirmed; the VAR-CE gain is not established.
 A direct global-versus-VAR superiority contrast was not tested. Test447 had earlier M4.26
-exposure. Global-fusion full-request latency remains unmeasured.
+exposure. A separate matched GFL1 sweep measures global-fusion p50/p95 at 313/474 ms (RTX 5060 Ti, concurrency1).
 
 **Keywords:** information retrieval, temporal retrieval, versioned documents, dense
 retrieval, hard negatives, cross-encoder, adaptive routing, retrieval-augmented generation.

@@ -55,3 +55,7 @@ def test_english_fc_abstract_matches_the_same_frozen_contrasts():
         f"{means['global_fused']['ndcg_at_10']:.4f} for global fusion"
     )
     assert expected_means in text
+
+    gfl = json.loads(Path("experiments/results/global_latency_v1.json").read_text())
+    latency = gfl["summary"]["methods"]["global_fused"]["latency"]
+    assert (f"global-fusion p50/p95 at {latency['p50_ms']:.0f}/{latency['p95_ms']:.0f} ms") in text

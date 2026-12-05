@@ -48,6 +48,7 @@ uv run --frozen pytest -q                                      # быстрые 
 | Процедурные зёрна | `dense_finetune`, `rerank_finetune`, `var_ce` | `cuda_20261201/seed1730_*.json`, `cuda_20261201/seed1731_*.json` | `cuda_followup_20261201/seed*.json` | `cuda_followup_seed_report.md` |
 | N1 вложенная проверка роутера | `nested_router` (`--phase`) | `router_nested_cuda_v1.json` | `router_nested_cuda_v1/evaluation.json` | `router_nested_report.md` |
 | Задержка полного запроса | `online_latency` | `cuda_20261201/t1_combined.json` | `cuda_followup_20261201/request_latency.json` | `cuda_followup_latency_report.md` |
+| GFL1 глобальное слияние, задержка | `online_latency --include-global-fused`, `experiments/verify_global_latency.py` | `cuda_20261201/t1_combined.json` | `global_latency_v1.json` | `global_fusion_latency_protocol.md`, `global_fusion_latency_report.md` |
 | E1 Rust BM25 | `rust_bm25_benchmark` (`--output`) | — | `e1_rust_bm25_v1.json` | `e1_rust_bm25_report.md` |
 | VAR-M метаанализ | `var_meta` (`--output`) | — | `var_meta_v1.json` | `var_meta_report.md` |
 | CAT срезы по типам | `category_slices` | — | `category_slices_mac_v1/*.json` | `category_slices_report.md` |
@@ -65,7 +66,7 @@ uv run --frozen pytest -q                                      # быстрые 
 
 | Проверка | Команда | Что проверяет |
 |---|---|---|
-| Числа в тексте | `uv run --frozen python -m temporalproof.evaluation.thesis_numbers` | 42 проверки числовых утверждений совпадают с агрегатами в `experiments/results/` |
+| Числа в тексте | `uv run --frozen python -m temporalproof.evaluation.thesis_numbers` | 52 проверки числовых утверждений совпадают с агрегатами в `experiments/results/` |
 | Список литературы | `uv run --frozen python -m temporalproof.evaluation.thesis_refs` | каждый источник процитирован, нумерация — в порядке первого упоминания |
 | Подписи и ссылки | `uv run --frozen python -m temporalproof.evaluation.thesis_xrefs` | подписи таблиц и рисунков пронумерованы по главам; ссылки на разделы, таблицы, рисунки и приложения существуют |
 | Рисунки | `uv run --frozen python experiments/make_thesis_figures.py` | рисунки 6.1–6.6 строятся только из закоммиченных агрегатов |

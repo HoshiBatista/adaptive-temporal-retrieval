@@ -16,14 +16,14 @@
 [![VAR-CE](https://img.shields.io/badge/VAR--CE_pooled-%2B0.0022_%5B%2B0.0012%3B_%2B0.0031%5D-2a6fd0?style=flat-square)](docs/var_meta_report.md)
 [![Router](https://img.shields.io/badge/learned_router-advantage_unestablished-d9561f?style=flat-square)](docs/router_nested_report.md)
 [![Final test](https://img.shields.io/badge/final_test_(FC)-completed-12865c?style=flat-square)](docs/final_cuda_protocol.md)
-[![Tests](https://img.shields.io/badge/tests-591_passing-12865c?style=flat-square&logo=pytest&logoColor=white)](tests)
-[![Thesis numbers](https://img.shields.io/badge/thesis_numbers-42%2F42_match_data-12865c?style=flat-square)](src/temporalproof/evaluation/thesis_numbers.py)
+[![Tests](https://img.shields.io/badge/tests-598_passing-12865c?style=flat-square&logo=pytest&logoColor=white)](tests)
+[![Thesis numbers](https://img.shields.io/badge/thesis_numbers-52%2F52_match_data-12865c?style=flat-square)](src/temporalproof/evaluation/thesis_numbers.py)
 [![Service parity](https://img.shields.io/badge/service_parity-495%2F495_queries-12865c?style=flat-square)](docs/service.md)
 
 **Adaptive Temporal Retrieval for Evolving Knowledge Bases**: an undergraduate thesis on
 evidence retrieval when a knowledge base holds several revisions of the same document.
 
-**Status (2026-12-02):** the frozen final CUDA comparison is complete.
+**Status (2026-12-05):** the frozen final CUDA comparison is complete.
 On test447, fine-tuned hybrid reaches0.32899 and global fusion0.34780 nDCG@10;
 both primary gains are confirmed, while family VAR's gain is inconclusive.
 Test447 has historical M4.26 exposure. See the [FC report](docs/final_cuda_report.md).
@@ -43,6 +43,7 @@ Korean policy corpora. Benchmark text is never committed.
 | VAR-CE: CE only inside near-duplicate version families | Small but systematic gain: pooled over 3 domains **+0.0022 [+0.0012, +0.0031]**, with 17 CE pairs instead of 100 | [VAR-M](docs/var_meta_report.md) |
 | Does learned fast/deep routing help? | Superiority to simple controls was not established in R4, transfer and nested N1; equivalence was not tested | [R4](docs/r4_router_report.md), [N1](docs/router_nested_report.md) |
 | Cost | Full request p50: fast 92 ms, VAR-CE 144 ms, full CE 295 ms. Rust BM25 is **145×** faster than Python, bit-identical | [latency](docs/cuda_followup_latency_report.md), [E1](docs/e1_rust_bm25_report.md) |
+| Global fusion cost (new matched GFL1 sweep) | Validation nDCG@10 **0.3726**, p50/p95 **313/474 ms**; same sweep fast **105/147 ms**, VAR **156/213 ms**, concurrency1 | [GFL1](docs/global_fusion_latency_report.md) |
 
 <p align="center">
   <img src="docs/thesis/figures/fig1_candidate_outcomes.png" width="49%" alt="Candidate outcomes before and after fine-tuning">

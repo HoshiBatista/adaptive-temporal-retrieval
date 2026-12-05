@@ -1,5 +1,38 @@
 # TemporalProof — verified project status and agent handoff
 
+### 2026-12-05 — thesis/research plan step3: global-fusion GPU latency completed
+
+- Step2 committed/pushed as `ad6f829`. Declared GFL1 protocol plus opt-in global-fusion
+  request path committed/pushed as `c9476b6` before inference. Historical default five
+  paths unchanged; global branch uses the FC z-fusion formula and head100 CE calls.
+- Executed once on RTX5060Ti16GB / Ryzen7500F, Torch2.10.0+cu128, FP32/TF32off,
+  thread env1, concurrency1, resident E5+CE, three warmups per method, rotating six-method
+  order. Company validation495 only; no training/test447/transfer inference.
+  18:28:06→18:38:43 UTC, about10m37s including setup. No failed/retried GPU attempt.
+- Matched sweep p50/p95 ms: fast104.85/146.92; fullCE311.75/473.98;
+  VAR155.71/213.21; family router116.30/184.79; density116.64/183.85;
+  global313.00/473.88. Global nDCG10=.372598 (rounded),100 CE pairs; fast=.345107.
+  These are empirical local warm-request quantiles, not HTTP/concurrent-load p95.
+- Added `experiments/verify_global_latency.py`: CPU replay of all2970 saved requests,
+  quality/timing/pair aggregates, coverage/candidate membership/parity, historical Git
+  snapshot, frozen FC weights and raw FC prediction hash. All aggregates replay exactly.
+  Live fast/VAR/global top100 match saved FC validation for all495 queries; cached
+  batch64 full-candidate mismatch count remains11. No new quality hypothesis/selection.
+- Aggregate-only export `experiments/results/global_latency_v1.json`; report
+  `docs/global_fusion_latency_report.md`. Raw ranks/logs remain ignored under
+  `artifacts/cuda_20261205/global_latency_v1/`. Setup53.15s (excludes earlier archive
+  loading/config parsing); peak allocated1.941GiB, reserved2.014GiB after setup reset.
+- Added separate matched thesis table (35 total), updated RU/EN abstracts, conclusion,
+  appendices and defense notes. Preserve old timing observations; no mixed-sweep curve.
+  Number checks42→52 without removing existing assertions; English GFL text checked too.
+- Validation: `.venv/bin/python -m pytest -q` —598 passed,6 optional skips,2 existing
+  dependency warnings in12.37s. Focused verifier/latency/thesis tests20 passed.
+  Number checker52/52; structure55 sections/35 tables/6 figures,0 problems; Ruff and
+  whitespace checks pass. No PDF/DOCX layout build. Frozen FC protocol/config/data unchanged.
+- Next stage4: post-hoc gain/regression/error analysis of global fusion using existing
+  FC predictions only; no test rerun, model/alpha retuning or new held-out claims.
+
+
 ### 2026-12-05 — thesis/research plan step2: completed FC integrated
 
 - Step1 committed and pushed to origin/main as `aecfa5e` before this increment.
