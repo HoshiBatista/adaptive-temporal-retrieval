@@ -14,7 +14,7 @@
 [![nDCG@10](https://img.shields.io/badge/nDCG%4010-0.193_%E2%86%92_0.341-12865c?style=flat-square)](docs/r2b_e5_finetune_report.md)
 [![Transfer](https://img.shields.io/badge/transfer-3%2F3_domains_%E2%9C%93-12865c?style=flat-square)](docs/cuda_followup_transfer_report.md)
 [![VAR-CE](https://img.shields.io/badge/VAR--CE_pooled-%2B0.0022_%5B%2B0.0012%3B_%2B0.0031%5D-2a6fd0?style=flat-square)](docs/var_meta_report.md)
-[![Router](https://img.shields.io/badge/learned_router-%E2%89%88_random-d9561f?style=flat-square)](docs/router_nested_report.md)
+[![Router](https://img.shields.io/badge/learned_router-advantage_unestablished-d9561f?style=flat-square)](docs/router_nested_report.md)
 [![Final test](https://img.shields.io/badge/final_test_(FC)-completed-12865c?style=flat-square)](docs/final_cuda_protocol.md)
 [![Tests](https://img.shields.io/badge/tests-616_passing-12865c?style=flat-square&logo=pytest&logoColor=white)](tests)
 [![Thesis numbers](https://img.shields.io/badge/thesis_numbers-23%2F23_match_data-12865c?style=flat-square)](src/temporalproof/evaluation/thesis_numbers.py)
@@ -38,10 +38,10 @@ Korean policy corpora. Benchmark text is never committed.
 | Where is quality lost? | Candidate generation: 47.5% of queries have no relevant passage in the BM25 top-100. Version selection is a second gap. | [R1](docs/r1_error_decomposition_report.md) |
 | Does in-domain fine-tuning help? | E5-small with **sibling-revision hard negatives**: validation nDCG@10 0.193 → **0.341** (Δ +0.148 [+0.127, +0.170]) | [R2b](docs/r2b_e5_finetune_report.md) |
 | Does it transfer? | Yes, to three unused domains without retraining: +0.054 / +0.030 / +0.064 (Bonferroni intervals above 0) | [T1](docs/cuda_followup_transfer_report.md) |
-| What makes it work? | Sibling revisions as negatives (−0.054 without them); hard negatives overall (−0.031) | [ablations](docs/r2b_ablation_cuda_report.md) |
+| What makes it work? | One-epoch dense ablations: −0.054 without siblings and −0.031 without hard negatives; the sibling-removal hybrid contrast is inconclusive | [ablations](docs/r2b_ablation_cuda_report.md) |
 | Does a cross-encoder help? | Full reranking **hurts** (0.341 → 0.205), although it selects versions best (pool 0.788 vs BM25 0.707) | [R3](docs/r3_cross_encoder_report.md) |
 | VAR-CE: CE only inside near-duplicate version families | Small but systematic gain: pooled over 3 domains **+0.0022 [+0.0012, +0.0031]**, with 17 CE pairs instead of 100 | [VAR-M](docs/var_meta_report.md) |
-| Does learned fast/deep routing help? | No. Not better than random in three settings (R4, transfer, nested N1) | [R4](docs/r4_router_report.md), [N1](docs/router_nested_report.md) |
+| Does learned fast/deep routing help? | Superiority to simple controls was not established in R4, transfer and nested N1; equivalence was not tested | [R4](docs/r4_router_report.md), [N1](docs/router_nested_report.md) |
 | Cost | Full request p50: fast 92 ms, VAR-CE 144 ms, full CE 295 ms. Rust BM25 is **145×** faster than Python, bit-identical | [latency](docs/cuda_followup_latency_report.md), [E1](docs/e1_rust_bm25_report.md) |
 
 <p align="center">
@@ -57,9 +57,8 @@ design. The complete log of every stage is in
 ## Methodology in one paragraph
 
 The split is grouped by query templates, near-duplicate queries and shared passages
-(2,058 / 495 / 447), with no leakage. Metrics are implemented independently and tested,
-and intervals are paired query-group bootstraps. Each main experiment's protocol was
-committed and pushed **before** its results existed. Checkpoints, configs and inputs are
+(2,058 / 495 / 447), with audited grouping and fit/score separation; residual semantic overlap is not ruled out. Metrics are implemented independently and tested,
+and intervals are paired query-group bootstraps. Frozen confirmatory protocols were published before their runs; retrospective diagnostics and post-hoc pooling are labelled separately. Checkpoints, configs and inputs are
 verified by SHA-256 at every stage boundary. Results were replicated on a second device
 and procedure seed, and transferred to unseen domains. Details:
 [research protocol](docs/agent/RESEARCH_PROTOCOL.md) and

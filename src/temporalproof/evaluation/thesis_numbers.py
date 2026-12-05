@@ -193,7 +193,7 @@ CLAIMS = (
     Claim(
         "07_results.md", "| A3 — только внутри батча | 0,2821 | {} |", (abl("a3_in_batch_only"),)
     ),
-    Claim("01_introduction.md", "(без них {})", (abl("a1_no_siblings", 3),)),
+    Claim("01_introduction.md", "без соседних негативов: {}", (abl("a1_no_siblings", 3),)),
     Claim(
         "07_results.md",
         "| F1 | {} | ≈ {} при +0,148 |",

@@ -1,11 +1,12 @@
-# VAR-M — Pooled evidence for VAR-CE across independent transfer domains
+# VAR-M — Post-hoc pooled evidence for VAR-CE across three transfer domains
 
-**VAR-CE gives a small but systematic gain.** In the three independent transfer domains
+**The pooled estimate is small and positive under the stated assumptions.** In three transfer domains
 (the frozen seed-1729 model, T1), pooling the pre-registered P4 contrasts gives a
 fixed-effect gain of **+0.0022 nDCG@10, 95% CI [+0.0012, +0.0031]** (two-sided p ≈ 7·10⁻⁶).
 Random effects give the same value, and heterogeneity is negligible (Q = 2.02, I² ≈ 1%).
 Across changed queries, 284 improve and 148 regress. Relative to the fast path the gain is
-about 1%. Every single run was too small to show it reliably, but the runs agree.
+about 1%. University and Law have positive corrected intervals individually; ToS is inconclusive.
+The three domains share a generation mechanism; pooling assumes independent domain estimates.
 
 | Domain (T1, frozen seed 1729) | VAR − fast | 95% group interval | Gains / regressions |
 |---|---:|---|---:|
@@ -36,7 +37,7 @@ likewise not pooled.
 - This is a **post hoc summary** of contrasts that were each pre-registered. The pooling
   itself was not pre-registered. The changed-query sign test ignores within-domain grouping
   and is descriptive only.
-- The size of the effect is the point: VAR-CE is a reliable but marginal refinement of
+- The size of the effect is the point: VAR-CE has a positive but marginal pooled estimate relative to
   the fast path, not the source of the project's main gain (R2b fine-tuning, +0.03…+0.15).
 
 Reproduce: `uv run --frozen python -m temporalproof.evaluation.var_meta --output <new.json>`.

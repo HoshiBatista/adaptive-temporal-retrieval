@@ -1,5 +1,21 @@
 # TemporalProof — verified project status and agent handoff
 
+### 2026-12-05 — thesis/research plan step1: claim audit completed locally
+
+- Added `docs/research_claims_audit.md`: evidence/claim/limit matrix and bounded contribution.
+  Kept adaptive routing as the original tested question; its superiority is unestablished.
+- Corrected unconditional leakage/equivalence/novelty and temporal-mechanism assertions in
+  README, thesis overview/method/results/conclusion and defense notes. Dense sibling loss
+  now explicitly means one epoch, not the whole final hybrid; domain-pooling assumptions
+  and historical data exposure remain visible. No numeric results/protocols changed.
+- Preserved numerical coverage by updating the intro text-check template to assert the
+  same original dense contrast in its more precise wording; no assertion removed.
+- Validation:589 tests pass/6 optional skips;15 focused thesis/meta tests pass. Ruff and
+  whitespace checks pass. No model training, GPU inference or test447 rerun.
+- Next stage2: integrate completed FC into thesis/defense, including careful fc_fill
+  interpretation. Do not copy its unsupported best-method/power-inversion wording.
+
+
 ### 2026-12-05 — local CI checkout-history fix
 
 - Python CI checkout now sets `fetch-depth: 0`: provenance tests need the historical
