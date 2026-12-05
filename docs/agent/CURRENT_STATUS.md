@@ -1,5 +1,15 @@
 # TemporalProof — verified project status and agent handoff
 
+### 2026-12-05 — local CI workflow validation fix
+
+- Removed unsupported job-level `hashFiles()` from `jobs.web.if`. After checkout,
+  a shell step checks the web lockfile and guards setup-node/cache and all npm commands
+  through a step output. Missing lockfile emits an explicit skip notice.
+- Parsed workflow YAML and executed the exact detection script with/without a temporary
+  lockfile; both outputs and downstream guards verified. Git whitespace check passes.
+  GitHub-hosted execution has not been run for this local change; actionlint unavailable.
+
+
 ### 2026-12-02 — FC completed, verified and exported
 
 - Frozen source `e1f05de`; five jobs completed once, transfer3 → validation → test447.

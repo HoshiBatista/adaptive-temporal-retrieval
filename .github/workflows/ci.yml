@@ -42,8 +42,7 @@ jobs:
           cargo test
 
   web:
-    # Enabled once web/package-lock.json is committed (reproducible `npm ci`).
-    if: ${{ hashFiles('web/package-lock.json') != '' }}
+    # Check files on the runner after checkout; gate npm/cache steps on the result.
     runs-on: ubuntu-latest
     timeout-minutes: 15
     defaults:
@@ -51,15 +50,30 @@ jobs:
         working-directory: web
     steps:
       - uses: actions/checkout@v4
+      - name: Check web dependency lockfile
+        id: lockfile
+        working-directory: ${{ github.workspace }}
+        run: |
+          if [[ -f web/package-lock.json ]]; then
+            echo "present=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "present=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::Web checks skipped: web/package-lock.json is not committed yet."
+          fi
       - uses: actions/setup-node@v4
+        if: steps.lockfile.outputs.present == 'true'
         with:
           node-version: 22
           cache: npm
           cache-dependency-path: web/package-lock.json
       - run: npm ci
+        if: steps.lockfile.outputs.present == 'true'
       - run: npm run typecheck
+        if: steps.lockfile.outputs.present == 'true'
       - run: npm test
+        if: steps.lockfile.outputs.present == 'true'
       - run: npm run build
+        if: steps.lockfile.outputs.present == 'true'
 
   compose:
     runs-on: ubuntu-latest
