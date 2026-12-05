@@ -1,5 +1,42 @@
 # TemporalProof — verified project status and agent handoff
 
+### 2026-12-05 — thesis/research plan step5: reproducible web/service builds verified
+
+- Step4 was already pushed as `2967753`; clean/up-to-date verified at task start.
+  Implementation committed/pushed as `e14fbe5`. All3 GitHub Actions jobs completed
+  successfully: https://github.com/HoshiBatista/adaptive-temporal-retrieval/actions/runs/47562080917
+- Found unbuilt frontend importing missing `web/src/lib`: Python's global `lib/` ignore
+  had excluded these sources. Added narrow source exception and explicit web node_modules/
+  dist ignores. Restored typed API/KB client, JSON wire types, formatting and bounded
+  library-backed word diff with a lossless timeout fallback. No new server endpoints.
+- Added npm lockfile and exact diff9 dependency. Node22.23.5/npm10.9.11 fresh `npm ci`,
+  typecheck,21 Vitest tests, Vite6.4.6 build pass. Two successive same-environment builds
+  yielded identical SHA-256 for all4 dist files including map; no cross-platform promise.
+  Tests cover error/request IDs, cancellation, queryID0, unknown/historical dates,
+  citation IDs, review POST, Korean/whitespace/number diff and abort fallback.
+- CI no longer silently skips web without lockfile; Docker web build requires npm ci.
+  Both web/nginx and API Docker images actually built successfully on GitHub runners.
+  API image smoke passed under `--network none --read-only --tmpfs /tmp`: imports,
+  packaged SQLite migration and committed research aggregates. Fixed API context allowlist
+  to admit the experiments/results ancestor while excluding other experiment files/data.
+- Built Python wheel locally; `experiments/smoke_service_wheel.py` exercises its API away
+  from checkout with synthetic SQLite data: health/OpenAPI/research, migration, revisions,
+  historical search, review_required and validation errors. The same smoke passed CI.
+- Local Docker Desktop daemon/WSL integration unavailable; Windows CLI Compose config
+  validation passed. Image build/smoke evidence is GitHub-hosted, not a local Docker run.
+  Real-model CPU-container startup/latency and browser E2E remain unmeasured. Existing
+  model/parity evidence stays separate. Vite warns about the552.59kB JS chunk.
+- Validation: local Python607 passed/6 optional skips/2 existing dependency warnings,
+  17.76s; web21 passed; Ruff/format/diff checks pass; thesis69/69 numeric assertions,
+  56 sections/38 tables/6 figures,0 structural problems. Research results/protocols,
+  model weights and benchmark labels unchanged; no GPU/model inference or test447 rerun.
+- Updated service instructions, research-page stale FC status, README/thesis and claim
+  audit with verified build scope. No production-readiness or new quality claim.
+- Next stage6: build final thesis deliverables and check formatting/cross-references,
+  keeping pagination provisional until a real document build. Independent transfer still
+  needs its own dataset/license/protocol audit and is not supplied by build checks.
+
+
 ### 2026-12-05 — thesis/research plan step4: FC global-fusion error analysis completed
 
 - Previous step3 already committed/pushed as `47c1df3`; clean tree and push up-to-date

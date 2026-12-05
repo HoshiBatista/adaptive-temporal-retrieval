@@ -31,6 +31,11 @@ Test447 has historical M4.26 exposure. See the [FC report](docs/final_cuda_repor
 **Data:** [TimelyQABench / TimelyRAG](https://github.com/kaist-dmlab/TimelyRAG), synthetic
 Korean policy corpora. Benchmark text is never committed.
 
+**Build verification:** Node22 locked install, typecheck,21 web tests and production build;
+607 local Python tests plus an isolated built-wheel API/KB smoke. Both container images
+and the offline API-image smoke passed [CI](https://github.com/HoshiBatista/adaptive-temporal-retrieval/actions/runs/47562080917)
+for `e14fbe5`. See [build and contract checks](docs/service.md#build-and-contract-verification-2026-12-05).
+
 ## Results at a glance
 
 | Question | Answer (measured) | Evidence |

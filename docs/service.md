@@ -142,10 +142,12 @@ the API image is large. On Apple Silicon (linux/arm64) it is CPU-only.
 
 ### Without Docker
 
+Use Node 22 for the frontend (the same major as CI and the web image).
+
 ```bash
 uv sync --frozen --extra service --extra dense --extra korean   # + --extra rust for Rust BM25
 TP_DEVICE=mps uv run --frozen temporalproof-serve               # API on :8000
-cd web && npm install && npm run dev                            # client on :5173, proxies /api
+cd web && npm ci && npm run dev                            # client on :5173, proxies /api
 ```
 
 Environment variables:
@@ -186,5 +188,55 @@ single-laptop numbers, not an SLO. Ready time with cached corpus vectors: 25 s.
     excluded;
   - fast + VAR-CE stages: BM25 (Rust) 3 ms, query encoding 7 ms, dense + RRF 3 ms,
     families 22 ms, CE 159 ms for 17 pairs. Full CE took 1.4 s for 100 pairs on MPS.
-- **Not yet run:** `npm install` / `npm run build` / `vitest`, `docker compose build`, and the
-  container on CPU (the numbers above are MPS outside Docker). The web client has no `package-lock.json` until the first install.
+- This is historical model/parity evidence from MPS, not a CPU-container latency measurement.
+
+## Build and contract verification (2026-12-05)
+
+The first frontend build exposed missing `web/src/lib`: the Python `.gitignore` rule
+`lib/` had also excluded frontend source. A narrow `/web/src/lib/` exception now tracks
+the API client, wire types, formatting and bounded word diff; node_modules/dist stay ignored.
+Wire types follow `service/schemas.py` and `service/kb/schemas.py`. Changed text/number
+highlighting is a presentation aid, not a temporal validity judgment.
+
+The committed `web/package-lock.json` locks dependency versions/integrities. Both local
+installs and the image use `npm ci`; a missing lockfile fails CI instead of silently skipping
+web checks. Reproduce with Node 22:
+
+```bash
+cd web
+npm ci
+npm run typecheck
+npm test
+npm run build
+```
+
+Verified locally with Node 22.23.5 / npm 10.9.11: typecheck, 21 Vitest tests and production
+build. Tests cover request paths/bodies, query ID zero, cancellation, structured and proxy
+errors, historical dates/unknown applicability, citation IDs, review POST, lossless revision
+diffs (including Korean/whitespace and the timeout fallback) and score formatting.
+Two successive builds produced identical SHA-256 for all four dist files, including the
+source map, under this environment; this is not a cross-platform bit-reproducibility claim.
+Vite reports a 552.59 kB minified JS chunk (177.13 kB gzip); no browser-load benchmark was run.
+
+The Python wheel was built and its API exercised outside the checkout with synthetic data:
+health/OpenAPI, SQLite migration, document/revision creation, historical search,
+`review_required` and validation-error request IDs. Models, benchmark data and GPU are not
+required for this smoke. The project still needs its locked service dependencies installed.
+
+```bash
+uv build --wheel --out-dir dist
+uv run --frozen python -I experiments/smoke_service_wheel.py --wheel dist/temporalproof-*.whl
+```
+
+CI now requires the Python/Rust suite, wheel smoke, web typecheck/tests/build, web image
+build, Compose validation, API image build and an offline read-only API-image smoke
+(imports, SQLite migration and committed research aggregates). It does not download model
+weights or benchmark datasets. Root Docker context allows `src` and committed result
+aggregates; raw datasets, checkpoints, caches and user documents are excluded.
+
+Docker Desktop's Linux daemon/WSL integration is unavailable in this local session.
+`docker.exe compose ... config --quiet` passed via the Windows CLI. Both images built successfully in [GitHub Actions run 47562080917](https://github.com/HoshiBatista/adaptive-temporal-retrieval/actions/runs/47562080917)
+for source `e14fbe5`; all three jobs (python/web/compose) completed successfully.
+The API image also passed imports, SQLite migration and aggregate loading with network
+disabled and a read-only root filesystem. This checks packaging, not real-model readiness.
+No browser E2E run or real-model CPU-container startup/latency is claimed here.

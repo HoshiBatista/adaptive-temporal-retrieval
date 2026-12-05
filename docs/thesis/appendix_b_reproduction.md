@@ -72,6 +72,7 @@ uv run --frozen pytest -q                                      # быстрые 
 | Подписи и ссылки | `uv run --frozen python -m temporalproof.evaluation.thesis_xrefs` | подписи таблиц и рисунков пронумерованы по главам; ссылки на разделы, таблицы, рисунки и приложения существуют |
 | Рисунки | `uv run --frozen python experiments/make_thesis_figures.py` | рисунки 6.1–6.6 строятся только из закоммиченных агрегатов |
 | Текст FC | `uv run --frozen python -m temporalproof.evaluation.fc_fill --output <новый файл>` | таблица и формулировки раздела 6.6 из сводок FC, решения по замороженному правилу; редакционные оговорки уточнены после FC |
+| Web/пакет/образы | `cd web && npm ci && npm run typecheck && npm test && npm run build`; `uv build --wheel`; `experiments/smoke_service_wheel.py --wheel <wheel>` | Node22, lockfile, HTTP/SQLite smoke собранного пакета вне checkout; контейнеры проверяет CI (см. `docs/service.md`) |
 
 Первые три проверки входят в обычный набор тестов (`pytest`), поэтому расхождение текста
 и данных обнаруживается при каждом прогоне тестов.
