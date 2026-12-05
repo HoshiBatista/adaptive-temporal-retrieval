@@ -1,5 +1,15 @@
 # TemporalProof — verified project status and agent handoff
 
+### 2026-12-05 — local CI checkout-history fix
+
+- Python CI checkout now sets `fetch-depth: 0`: provenance tests need the historical
+  preregistration commit, absent in actions/checkout's default single-commit clone.
+- Reproduced the missing tree in a temporary depth1 file:// clone, fetched full local
+  history and ran the exact verification module there:3 tests passed. Workflow YAML
+  parsed successfully. Tests and experiment manifests remain unchanged.
+- GitHub-hosted run has not yet been verified for this local workflow change.
+
+
 ### 2026-12-05 — local CI workflow validation fix
 
 - Removed unsupported job-level `hashFiles()` from `jobs.web.if`. After checkout,
