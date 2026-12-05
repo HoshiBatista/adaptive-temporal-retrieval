@@ -36,6 +36,10 @@ Korean policy corpora. Benchmark text is never committed.
 and the offline API-image smoke passed [CI](https://github.com/HoshiBatista/adaptive-temporal-retrieval/actions/runs/47562080917)
 for `e14fbe5`. See [build and contract checks](docs/service.md#build-and-contract-verification-2026-12-05).
 
+**Next research cycle:** [3–4 month plan](docs/research_next_cycle_plan_ru.md)
+for adaptive reranking budgets, fresh evaluation and thesis completion. Planned; no new
+experiments started. Historical FC/GFL1 results remain unchanged.
+
 ## Results at a glance
 
 | Question | Answer (measured) | Evidence |

@@ -1,5 +1,25 @@
 # TemporalProof — verified project status and agent handoff
 
+### 2026-12-05 — next research cycle planned at the user's request
+
+- Added `docs/research_next_cycle_plan_ru.md`:3–4 month horizon, about8–10 research
+  weeks and3–4 weeks reserved for thesis/defense. Core question remains adaptive choice
+  of expensive evidence reranking; candidate-pool work is a separately evaluated branch.
+- NC0→NC3 cover literature/data/access-history audit, fixed-budget curves, train-only
+  nested OOF adaptive-budget learning and frozen fresh evaluation. NC4 is thesis delivery.
+  Candidate K grid0/10/25/50/100 is provisional; alpha0.25 initially fixed to isolate budget.
+- Included matched fixed/random/shuffled-budget controls, prospective power/decision
+  rules, honest noninferiority criteria, GPU timing and negative-result stop/fallback gates.
+  No novelty, quality/latency gain, dataset independence or temporal-validity claim made.
+- All known Company/test447/validation/transfer and TEMPO Iota exposures remain explicit;
+  reserved Law needs access-history/overlap/size/license audit before reliance. No test
+  labels or actual CE outcomes allowed as inference-time routing features.
+- This plan supersedes immediate thesis-only stage6 as the next-work priority. Historical
+  build/results status below is retained. The next requested work is NC0, not automatic
+  model training or reopening test447. The user asked to save/push the plan and continue later.
+- Documentation-only change; no experiment, download, model/GPU job or parameter change.
+
+
 ### 2026-12-05 — thesis/research plan step5: reproducible web/service builds verified
 
 - Step4 was already pushed as `2967753`; clean/up-to-date verified at task start.
