@@ -1,5 +1,29 @@
 # TemporalProof — verified project status and agent handoff
 
+### 2026-12-05 — thesis/research plan step2: completed FC integrated
+
+- Step1 committed and pushed to origin/main as `aecfa5e` before this increment.
+- Integrated all four FC test means, Recall@10/100, three corrected primary contrasts
+  and secondary global-fusion transfer into thesis section6.6. Updated RU/EN abstracts,
+  introduction, conclusion, experiment/reproduction appendices and defense speech/Q&A.
+  Three new tables bring the thesis total to34; subsequent captions were renumbered.
+- Kept test447's historical M4.26 exposure visible. F1/F3 confirmed against their
+  respective controls; F2 inconclusive. No direct global-versus-VAR significance claim.
+  FC scored full head100 for both fused arms; no selective-pair or latency gain inferred.
+- Corrected `fc_fill` editorial readings after FC; frozen hypotheses, verdict rule,
+  protocols/configuration and result JSONs unchanged. Prospective power cannot be
+  inverted into an upper effect bound; transfer pooling does not replace the test.
+- Numeric checks expanded23→42 without removing any prior assertion; added English FC
+  abstract checks and a regression check for bounded positive/inconclusive readings.
+- Validation: `.venv/bin/python -m pytest -q` —591 passed,6 skipped,2 existing dependency
+  warnings in17.53s. Focused FC/thesis tests —18 passed. Number checker42/42; structure
+  checker55 sections/34 tables/6 figures,0 problems. Ruff check/format and diff check pass.
+  `fc_fill` CLI rendered a fresh review fragment from all five saved summaries.
+- No training, GPU inference or test447 rerun. Document layout/PDF/DOCX build not run.
+- Next stage3: measure complete-request global-fusion latency on GPU under declared
+  warmup/concurrency conditions, keeping frozen FC quality results and labels untouched.
+
+
 ### 2026-12-05 — thesis/research plan step1: claim audit completed locally
 
 - Added `docs/research_claims_audit.md`: evidence/claim/limit matrix and bounded contribution.

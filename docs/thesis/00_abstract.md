@@ -1,6 +1,6 @@
 # Аннотация
 
-*Черновик: FC завершён; его числа ещё предстоит интегрировать в текст. Источник итогов — `docs/final_cuda_report.md`.*
+*Числа FC включены по сохранённым сводкам; объём страниц уточняется после вёрстки.*
 
 Выпускная квалификационная работа посвящена поиску фрагментов-свидетельств в базах
 знаний, где одновременно хранятся несколько редакций одного документа. Цель работы —
@@ -42,11 +42,17 @@ TimelyQABench / TimelyRAG. Протокол оценки включает гру
 трём доменам +0,0022 [+0,0012; +0,0031], около 1 % относительно. Преимущество обучаемой маршрутизации
 над случайной и простыми контролями в изученных постановках не установлено. На одной
 RTX 5060 Ti медиана полного запроса составляет 92 мс для быстрого пути и 144 мс для VAR-CE.
-Итоговое сравнение на отложенной тестовой выборке: TBD. Лексический поиск дополнительно
+В замороженном сравнении FC на 447 тестовых запросах nDCG@10 составил 0,1781 для
+гибрида без дообучения, 0,3290 для быстрого пути, 0,3316 для VAR-CE и 0,3478 для
+глобального слияния. F1: +0,1509 [+0,1239; +0,1796]; F2: +0,0026 [−0,0023; +0,0085];
+F3: +0,0188 [+0,0019; +0,0346] (98,33 % интервалы с поправкой на три контраста).
+Подтверждены дообучение против исходного гибрида и глобальное слияние против fast;
+выигрыш VAR-CE не установлен. Прямое превосходство global над VAR не проверялось.
+Тест ранее наблюдался в M4.26. Задержка глобального пути отдельно не измерена. Лексический поиск дополнительно
 реализован на Rust с побитово идентичными оценками и ускорен в 145 раз (0,40 мс против 58 мс на запрос).
 
 Работа содержит 6 глав и два приложения: около 50 страниц основного текста (уточняется после
-вёрстки по ГОСТ), 31 таблица, 6 рисунков, 57 источников.
+вёрстки по ГОСТ), 34 таблицы, 6 рисунков, 57 источников.
 
 **Ключевые слова:** информационный поиск, поиск с учётом времени, версионированные
 документы, плотный поиск, трудные негативы, кросс-энкодер, адаптивная маршрутизация,
@@ -54,7 +60,7 @@ RTX 5060 Ti медиана полного запроса составляет 92
 
 # Abstract
 
-*Draft: FC is complete; its numbers remain to be integrated. See `docs/final_cuda_report.md`.*
+*FC numbers are integrated from committed summaries; pagination remains provisional.*
 
 This thesis studies evidence retrieval in knowledge bases that hold several revisions of
 the same document. The goal is to choose the applicable revision more reliably and to
@@ -87,7 +93,13 @@ the cross-encoder selects revisions best. Restricting it to near-duplicate famil
 (VAR-CE) yields a small but systematic gain, pooled over the three domains +0.0022
 [+0.0012, +0.0031]. Learned fast/deep routing superiority was not established in the studied
 settings; equivalence to random was not tested. A bit-exact Rust BM25 is 145x faster than the Python reference (0.40 vs 58 ms).
-The final frozen test comparison remains TBD.
+The frozen FC comparison on 447 test queries yields nDCG@10 of 0.1781 for the
+zero-shot hybrid, 0.3290 for fast, 0.3316 for VAR-CE and 0.3478 for global fusion.
+F1: +0.1509 [+0.1239, +0.1796]; F2: +0.0026 [−0.0023, +0.0085];
+F3: +0.0188 [+0.0019, +0.0346] (98.33% intervals, corrected for three contrasts).
+Fine-tuning versus zero-shot hybrid and global fusion versus fast are confirmed; the VAR-CE gain is not established.
+A direct global-versus-VAR superiority contrast was not tested. Test447 had earlier M4.26
+exposure. Global-fusion full-request latency remains unmeasured.
 
 **Keywords:** information retrieval, temporal retrieval, versioned documents, dense
 retrieval, hard negatives, cross-encoder, adaptive routing, retrieval-augmented generation.

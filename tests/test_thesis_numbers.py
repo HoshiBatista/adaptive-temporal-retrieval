@@ -32,3 +32,26 @@ def test_check_reports_drift_between_text_and_data(tmp_path):
 
 def test_committed_thesis_matches_committed_aggregates():
     assert check() == []
+
+
+def test_english_fc_abstract_matches_the_same_frozen_contrasts():
+    from pathlib import Path
+
+    from temporalproof.evaluation.thesis_numbers import FC_CONTRASTS, normalise
+
+    summary = json.loads(Path("experiments/results/final_cuda_v1/test.json").read_text())
+    text = normalise(Path("docs/thesis/00_abstract.md").read_text())
+    for code, name in zip(("F1", "F2", "F3"), FC_CONTRASTS, strict=True):
+        c = summary["result"]["contrasts"][name]
+        low, high = c["interval_0.9833"]
+        expected = f"{code}: {c['delta']:+.4f} [{low:+.4f}, {high:+.4f}]"
+        assert expected.replace("-", "−") in text
+
+    means = summary["result"]["means"]
+    expected_means = (
+        f"nDCG@10 of {means['e5_zero_shot_hybrid']['ndcg_at_10']:.4f} for the "
+        f"zero-shot hybrid, {means['fast']['ndcg_at_10']:.4f} for fast, "
+        f"{means['var_ce']['ndcg_at_10']:.4f} for VAR-CE and "
+        f"{means['global_fused']['ndcg_at_10']:.4f} for global fusion"
+    )
+    assert expected_means in text

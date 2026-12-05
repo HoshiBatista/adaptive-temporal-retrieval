@@ -81,13 +81,13 @@ def test_frozen_summaries_pass_and_deviations_are_refused():
     assert any("queries" in p for p in check(summary("test", OUTCOME, 20, 20), "test"))
 
 
-def test_render_selects_the_preregistered_branch():
+def test_render_preserves_frozen_decisions_with_bounded_interpretation():
     text = fc_fill.render(all_summaries(), POWER)
     assert (
         "| **F1** Дообученный гибрид − гибрид без дообучения | 0,4500 | 0,3000 | +0,1500 |" in text
     )
-    assert "Выигрыш VAR-CE на тесте не установлен. Это ожидаемо при мощности около 0,07" in text
-    assert "На тесте глобальное слияние хуже быстрого пути" in text
+    assert "Выигрыш VAR-CE на тесте не установлен: интервал включает ноль" in text
+    assert "На этой тестовой выборке глобальное слияние хуже быстрого пути" in text
     assert "Глобальное слияние переносится на 0 из 3 доменов" in text
     assert (
         "F1 +0.1500, confirmed; F2 +0.0010, not established; F3 -0.0300, harm established" in text
@@ -110,3 +110,18 @@ def test_main_requires_the_current_protocol(tmp_path):
         else:
             assert fc_fill.main(["--results-dir", str(results), "--output", str(out)]) == 0
             assert "## 6.6" in out.read_text()
+
+
+def test_fusion_readings_do_not_infer_var_superiority_or_effect_bound_from_power():
+    summaries = all_summaries()
+    name = "F3_global_fused_vs_fast"
+    summaries["test"]["result"]["contrasts"][name] = contrast(0.02, 0.001, 0.04)
+    positive = fc_fill.render(summaries, POWER)
+    assert "против быстрого пути подтверждён" in positive
+    assert "Прямое статистическое превосходство над VAR-CE" in positive
+    assert "является лучшим дорогим путём" not in positive
+    summaries["test"]["result"]["contrasts"][name] = contrast(0.01, -0.01, 0.03)
+    inconclusive = fc_fill.render(summaries, POWER)
+    assert "не задаёт верхнюю границу истинного эффекта" in inconclusive
+    assert "вероятно, меньше 0,02" not in inconclusive
+    assert "не доказывает отсутствие эффекта или эквивалентность" in inconclusive

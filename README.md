@@ -16,8 +16,8 @@
 [![VAR-CE](https://img.shields.io/badge/VAR--CE_pooled-%2B0.0022_%5B%2B0.0012%3B_%2B0.0031%5D-2a6fd0?style=flat-square)](docs/var_meta_report.md)
 [![Router](https://img.shields.io/badge/learned_router-advantage_unestablished-d9561f?style=flat-square)](docs/router_nested_report.md)
 [![Final test](https://img.shields.io/badge/final_test_(FC)-completed-12865c?style=flat-square)](docs/final_cuda_protocol.md)
-[![Tests](https://img.shields.io/badge/tests-616_passing-12865c?style=flat-square&logo=pytest&logoColor=white)](tests)
-[![Thesis numbers](https://img.shields.io/badge/thesis_numbers-23%2F23_match_data-12865c?style=flat-square)](src/temporalproof/evaluation/thesis_numbers.py)
+[![Tests](https://img.shields.io/badge/tests-591_passing-12865c?style=flat-square&logo=pytest&logoColor=white)](tests)
+[![Thesis numbers](https://img.shields.io/badge/thesis_numbers-42%2F42_match_data-12865c?style=flat-square)](src/temporalproof/evaluation/thesis_numbers.py)
 [![Service parity](https://img.shields.io/badge/service_parity-495%2F495_queries-12865c?style=flat-square)](docs/service.md)
 
 **Adaptive Temporal Retrieval for Evolving Knowledge Bases**: an undergraduate thesis on

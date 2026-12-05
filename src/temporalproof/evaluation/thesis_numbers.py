@@ -236,6 +236,128 @@ CLAIMS = (
 )
 
 
+# FC values are read only from frozen committed summaries; never rerun test inference.
+FC_CONTRASTS = (
+    "F1_fast_vs_zero_shot_hybrid",
+    "F2_var_ce_vs_fast",
+    "F3_global_fused_vs_fast",
+)
+
+
+def fc_contrast(name: str, job: str = "test") -> tuple[Value, ...]:
+    root = ("result", "contrasts", name)
+    source = f"final_cuda_v1/{job}.json"
+    return (
+        Value(source, (*root, "delta"), signed=True),
+        Value(source, (*root, "interval_0.9833", 0), signed=True),
+        Value(source, (*root, "interval_0.9833", 1), signed=True),
+    )
+
+
+FC_SHORT = "F1: {} [{}; {}]; F2: {} [{}; {}]; F3: {} [{}; {}]"
+FC_VALUES = tuple(value for name in FC_CONTRASTS for value in fc_contrast(name))
+CLAIMS += tuple(
+    Claim(
+        "07_results.md",
+        "| " + label + " | {} | {} | {} |",
+        tuple(
+            Value("final_cuda_v1/test.json", ("result", "means", arm, metric))
+            for metric in ("ndcg_at_10", "recall_at_10", "recall_at_100")
+        ),
+    )
+    for arm, label in (
+        ("e5_zero_shot_hybrid", "Гибрид без дообучения"),
+        ("fast", "Быстрый путь"),
+        ("var_ce", "VAR-CE"),
+        ("global_fused", "Глобальное слияние"),
+    )
+)
+CLAIMS += tuple(
+    Claim(
+        "07_results.md",
+        "| **" + code + "** " + label + " | {} | {} | {} | [{}; {}] | {} / {} |",
+        (
+            Value("final_cuda_v1/test.json", ("result", "contrasts", name, "candidate")),
+            Value("final_cuda_v1/test.json", ("result", "contrasts", name, "control")),
+            *fc_contrast(name),
+            *(
+                Value(
+                    "final_cuda_v1/test.json",
+                    ("result", "contrasts", name, "gains_regressions_unchanged", i),
+                    0,
+                )
+                for i in (0, 1)
+            ),
+        ),
+    )
+    for name, code, label in (
+        (FC_CONTRASTS[0], "F1", "Дообученный гибрид − гибрид без дообучения"),
+        (FC_CONTRASTS[1], "F2", "VAR-CE − быстрый путь"),
+        (FC_CONTRASTS[2], "F3", "Глобальное слияние − быстрый путь"),
+    )
+)
+CLAIMS += tuple(
+    Claim(
+        "07_results.md",
+        "| " + label + " | {} | {} | {} | [{}; {}] |",
+        (
+            Value(f"final_cuda_v1/{job}.json", ("result", "contrasts", FC_CONTRASTS[2], "control")),
+            Value(
+                f"final_cuda_v1/{job}.json", ("result", "contrasts", FC_CONTRASTS[2], "candidate")
+            ),
+            *fc_contrast(FC_CONTRASTS[2], job),
+        ),
+    )
+    for job, label in (
+        ("transfer_university", "University"),
+        ("transfer_terms_of_service", "Terms of Service"),
+        ("transfer_law", "Law"),
+    )
+)
+CLAIMS += tuple(
+    Claim(chapter, FC_SHORT, FC_VALUES)
+    for chapter in ("00_abstract.md", "08_conclusion.md", "defense_qa_ru.md")
+)
+CLAIMS += (
+    Claim(
+        "appendix_a_experiment_log.md",
+        "F1 {} [{}; {}]; F2 {} [{}; {}]; F3 {} [{}; {}] (98,33 %)",
+        FC_VALUES,
+    ),
+    Claim(
+        "defense_speech_ru.md",
+        "Выигрыш глобального слияния против fast {}, 98,33-процентный интервал [{}; {}]",
+        fc_contrast(FC_CONTRASTS[2]),
+    ),
+)
+
+
+CLAIMS += tuple(
+    Claim(
+        chapter,
+        "nDCG@10 составил {} для гибрида без дообучения, {} для быстрого пути, "
+        "{} для VAR-CE и {} для глобального слияния",
+        tuple(
+            Value("final_cuda_v1/test.json", ("result", "means", arm, "ndcg_at_10"))
+            for arm in ("e5_zero_shot_hybrid", "fast", "var_ce", "global_fused")
+        ),
+    )
+    for chapter in ("00_abstract.md", "08_conclusion.md", "defense_qa_ru.md")
+)
+CLAIMS += (
+    Claim(
+        "07_results.md",
+        "Описательно на валидации: F1 {}; F2 {}; F3 {}",
+        tuple(
+            Value(
+                "final_cuda_v1/validation.json", ("result", "contrasts", name, "delta"), signed=True
+            )
+            for name in FC_CONTRASTS
+        ),
+    ),
+)
+
+
 def lookup(data, path: Sequence):
     for key in path:
         data = data[key]

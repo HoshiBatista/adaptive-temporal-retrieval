@@ -3,9 +3,10 @@
 Reads `experiments/results/final_cuda_v1/{test,validation,transfer_*}.json` (copied by step 4
 of `docs/final_cuda_runbook_ru.md`), checks that they are the frozen non-smoke runs, and
 writes Markdown fragments for section 6.6, the abstract, the conclusion, Appendix A and the
-defense slide. Every verdict sentence is fixed here, before any FC metric is observed, from
-the decision rule in `docs/final_cuda_protocol.md` and the power analysis in
-`docs/fc_power_note.md`; the script only selects the branch the numbers fall into.
+defense slide. Statistical verdicts follow the frozen decision rule in
+`docs/final_cuda_protocol.md`. Editorial interpretations were bounded after FC completion
+(2026-12-05): significance versus fast does not establish superiority versus VAR, and
+prospective power is not an upper confidence bound on the observed effect.
 """
 
 import argparse
@@ -31,29 +32,30 @@ FROZEN = {"alpha": 0.25, "tau": 0.5, "head_depth": 100, "seed": 1729, "family_si
 PROTOCOL = Path("docs/final_cuda_protocol.md")
 POWER = Path("experiments/results/fc_power_v1.json")
 
-# Pre-registered readings: (confirmed, not established, harm established).
+# Editorial readings, revised after FC; frozen verdict rule unchanged.
+# Order: confirmed, not established, harm established.
 READINGS = {
     "F1": (
-        "Выигрыш дообучения быстрого этапа подтверждён на отложенной тестовой выборке.",
-        "Выигрыш дообучения на тесте не установлен, хотя мощность была около {power}. Это "
-        "расходится с валидацией и переносом и разобрано как ограничение (раздел 6.8).",
-        "На тесте дообученный гибрид хуже гибрида без дообучения. Это противоречит "
-        "валидации и переносу и разобрано как ограничение (раздел 6.8).",
+        "Выигрыш дообучения быстрого этапа подтверждён в замороженном тестовом сравнении.",
+        "Выигрыш дообучения на тесте не установлен; вывод ограничен наблюдаемым интервалом. "
+        "Предварительная мощность при выбранной альтернативе составляла около {power}.",
+        "На этой тестовой выборке дообученный гибрид хуже гибрида без дообучения.",
     ),
     "F2": (
-        "VAR-CE подтверждён и на тесте, несмотря на низкую мощность (около {power}).",
-        "Выигрыш VAR-CE на тесте не установлен. Это ожидаемо при мощности около {power} и не "
-        "означает отсутствия эффекта: основным свидетельством остаётся сводная оценка по "
-        "доменам переноса (раздел 6.12).",
-        "На тесте VAR-CE хуже быстрого пути. Вместе со сводной оценкой по переносу это "
-        "означает, что эффект VAR-CE зависит от домена и в Company Policies отрицателен.",
+        "Выигрыш VAR-CE против быстрого пути подтверждён на этой тестовой выборке.",
+        "Выигрыш VAR-CE на тесте не установлен: интервал включает ноль. Это не доказывает "
+        "отсутствие эффекта или эквивалентность. Post-hoc объединение доменов переноса "
+        "отвечает на отдельный вопрос и не заменяет тестовый вывод (раздел 6.12).",
+        "На этой тестовой выборке VAR-CE хуже быстрого пути; вывод не переносится "
+        "автоматически на другие домены.",
     ),
     "F3": (
-        "Глобальное слияние подтверждено на тесте и является лучшим дорогим путём, найденным в "
-        "работе.",
-        "Выигрыш глобального слияния на тесте не установлен. При мощности около {power} для "
-        "+0,025 истинный выигрыш на тесте, вероятно, меньше 0,02.",
-        "На тесте глобальное слияние хуже быстрого пути: наблюдения на train не перенеслись.",
+        "Выигрыш глобального слияния против быстрого пути подтверждён на тесте. "
+        "Прямое статистическое превосходство над VAR-CE этим контрастом не проверялось.",
+        "Выигрыш глобального слияния на тесте не установлен. Границы эффекта описывает "
+        "наблюдаемый доверительный интервал; предварительная мощность при +0,025 "
+        "не задаёт верхнюю границу истинного эффекта.",
+        "На этой тестовой выборке глобальное слияние хуже быстрого пути.",
     ),
 }
 
@@ -112,7 +114,7 @@ def power_of(power: dict, name: str) -> str:
 
 def render(summaries: dict, power: dict) -> str:
     test = summaries["test"]["result"]
-    lines = ["## 6.6 — результаты (вставить вместо «**Результаты:** TBD.»)", ""]
+    lines = ["## 6.6 — результаты FC", ""]
     lines += [
         f"**Результаты** ({TEST_QUERIES} запросов, {TEST_GROUPS} групп, nDCG@10):",
         "",
@@ -130,7 +132,13 @@ def render(summaries: dict, power: dict) -> str:
             f"| {VERDICT_WORDS[v]} |"
         )
         readings.append(f"- **{code}:** " + READINGS[code][v].format(power=power_of(power, name)))
-    lines += ["", "**Чтение результатов (сформулировано до запуска):**", "", *readings, ""]
+    lines += [
+        "",
+        "**Чтение результатов (редакционное уточнение после FC; правило решений сохранено):**",
+        "",
+        *readings,
+        "",
+    ]
 
     lines += [
         "**Вторично: глобальное слияние на доменах переноса** (семейство G, 98,33 %):",
@@ -153,7 +161,7 @@ def render(summaries: dict, power: dict) -> str:
         "",
         f"Глобальное слияние переносится на {transfers} из 3 доменов. Описательно на валидации: "
         + "; ".join(f"{CONTRASTS[n][0]} {num(val[n]['delta'], signed=True)}" for n in CONTRASTS)
-        + " (валидация наблюдалась многократно и выводов не даёт).",
+        + " (повторно использованная валидация, не независимое подтверждение).",
         "",
     ]
 
@@ -170,11 +178,11 @@ def render(summaries: dict, power: dict) -> str:
         for n in CONTRASTS
     )
     lines += [
-        "## Аннотация (RU), вместо «Итоговое сравнение на отложенной тестовой выборке: TBD.»",
+        "## Аннотация (RU), краткая сводка",
         "",
         f"Итоговое однократное сравнение на отложенной тестовой выборке (447 запросов): {short}.",
         "",
-        "## Abstract (EN), instead of «The final frozen test comparison remains TBD.»",
+        "## Abstract (EN), short summary",
         "",
         f"The single-use frozen test comparison (447 queries): {short_en}.",
         "",
