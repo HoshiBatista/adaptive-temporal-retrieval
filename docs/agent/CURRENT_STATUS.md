@@ -1,5 +1,26 @@
 # TemporalProof — verified project status and agent handoff
 
+### 2026-12-08 — NC6 cost pilot finished and verified
+
+- Finished18:50UTC/21:50Moscow, about14minutes,8232GPU operations. Worker9735 exited,
+  status finished. GPU idle; source freeze2525759 complete, launch history below retained.
+- `experiments/results/nc6_latency_cost_v1.json`, `docs/nc6_latency_cost_report.md`:
+  length-cost outerMAE1.032/4.365/10.428/17.573ms vs static2.723/12.192/27.684/50.216
+  forK10/25/50/100. Lower observed error, not an unbiased cost predictor/budget guarantee.
+- Length25/50 replay nDCG.323352/.327762,mean CE+fusion37.218/94.666ms;
+  static.320794/.327631,38.737/91.809ms. Targets train-only40.662/96.301ms.
+  Quality deltas+.002557,97.5%CI[-.000484,+.006656],+.000131[-.002293,+.002738];
+  advantage unestablished. Actual costs differ; no matched-latency superiority claim.
+- Protocol/manifest/policy and5trace hashes verified,8232trace rows. Complete CPU replay
+  of policy arms/cost errors/paired intervals exactly matches aggregate. Outer ranks
+  match cached prefix replay1632/1632, max logit drift5.722e-6.
+- Trace replay excludes features/router/fast/API, NOT live adaptive latency or fresh
+  independent confirmation. No validation/test447/transfer query inference or new
+  encoder/CE fitting. Frozen NC2 gain model, train-only cost fit/calibration.
+- Before launch657tests/6optional skips, Ruff/format passed; after finish hash/coverage
+  and CPU replay checks. Next remains valid-time/overlap-power/fresh evaluation; any
+  live latency-aware-policy run needs a separate frozen overhead/control protocol.
+
 ### 2026-12-08 — NC6 GPU cost collection launched
 
 - Protocol/code/tests pushed as2525759 before launch. Detached worker PID9735,
