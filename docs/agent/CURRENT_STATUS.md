@@ -1,5 +1,21 @@
 # TemporalProof — verified project status and agent handoff
 
+### 2026-12-08 — NC2 learned prefix budgets measured,6/6 development arms
+
+- Protocol/code committed and pushed as351578d before fitting. Separate fit/evaluate
+  commands returned0; inner1650 targets only, outer408/399groups reused development.
+  Portable models and outer decisions persisted before outer outcome access; source,
+  protocol, inputs, plan, frozen decisions and K100 rank/quality parity verified.
+- `experiments/results/nc2_budget_v1.json`, `docs/nc2_budget_report.md`: full at cap25
+  nDCG.321624/24.044pairs; cap50 .327484/48.578pairs. Matched-histogram random deltas
+  +.001041,97.5%CI[-.003435,+.005519] and+.001216[-.003952,+.006803]; advantage unestablished.
+- No-temporal25 secondary delta+.004687,descriptive95%CI[+.000852,+.008899]; not a new
+  confirmatory winner. Generic and no-temporal ablations, all fixedK, random/permuted
+  controls retained. No outer-driven refitting/selection, no test447/transfer access.
+- No new neural/GPU inference or selective-K latency; next is a separately frozen
+  GPU parity/timing study. Remaining full-exclusion/valid-time/fresh evaluation tasks
+  remain open. Validation:637passed/6skipped, Ruff passed before the experiment.
+
 ### 2026-12-08 — NC2 learned prefix-budget development protocol ready
 
 - Previous completed quota results committed/pushed as5751477.
