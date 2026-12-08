@@ -1,5 +1,30 @@
 # TemporalProof — verified project status and agent handoff
 
+### 2026-12-08 — NC4 live budget/feature overhead measured and verified
+
+- Frozen source/protocol e6828dc pushed before launch. CUDA command returned0,
+  status finished/6528requests,16:27:02UTC/19:27:02Moscow. Two408-query sweeps,
+  eight arms; no validation/test447/transfer query inference or training.
+- Original E5/sparse/RRF preparation28.07s reconstructed exact full fast pools,
+  feature max drift0 and exact NC2 decisions. E5 released before R3 measurements.
+  Learned requests recompute all original pre-deep features and choose K before CE.
+- `experiments/results/nc4_adaptive_latency_v1.json`, `docs/nc4_adaptive_latency_report.md`:
+  full25/50 nDCG.321624/.327484, mean pairs24.044/48.578,
+  post-fast mean47.53/96.88ms,p95 149.05/237.84ms. Fixed25/50/100 means
+  41.68/98.83/207.15ms; nDCG.322139/.330689/.334494. No established Pareto advantage.
+- Feature means2.766/2.748ms; router means.070/.069ms. Full-minus-seeded-shuffle
+  quality+.002717,97.5%CI[-.003647,+.008866] and+.002904[-.004380,+.010716],
+  advantage unestablished. Pair matching is not latency matching; timing deltas'95%
+  intervals also include0. Reused development, fixed models; no new confirmatory claims.
+- All6528 ranks match cached replay; each arm's408 repeated ranks match. Original
+  inputs/model/source/protocol and4raw hashes verified; independent trace coverage,
+  mean component replay and additive timing consistency checked. Peak allocated1.50GiB,
+  reserved3.53GiB after warmup. Fast retrieval/API excluded from timing.
+- Remaining research: true sibling-exclusion/common-support, valid-time labels and
+  overlap/power/fresh evaluation; any latency-aware retraining needs train-only cost
+  targets and a separate protocol, not tuning against outer408.
+- Validation:644passed/6optional skips/2existing warnings; Ruff/format passed.
+
 ### 2026-12-08 — NC4 live frozen-budget timing protocol ready
 
 - `docs/nc4_adaptive_latency_protocol.md` and `evaluation.adaptive_latency` freeze
