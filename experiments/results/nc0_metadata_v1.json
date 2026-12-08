@@ -1,0 +1,193 @@
+{
+  "dataset_revision": "1dba7027d0afa628993c6dd794e9b68c657a6fac",
+  "dataset_card_license": "cc-by-4.0",
+  "domains": {
+    "bitcoin": {
+      "documents": 153291,
+      "queries": 100,
+      "step_parent_rows": 100,
+      "compressed_document_bytes": 214978318,
+      "compressed_example_bytes": 448769,
+      "local_access_status": "no_local_download_found; audit_not_global_proof"
+    },
+    "cardano": {
+      "documents": 87201,
+      "queries": 51,
+      "step_parent_rows": 51,
+      "compressed_document_bytes": 142158709,
+      "compressed_example_bytes": 213762,
+      "local_access_status": "no_local_download_found; audit_not_global_proof"
+    },
+    "economics": {
+      "documents": 93756,
+      "queries": 83,
+      "step_parent_rows": 83,
+      "compressed_document_bytes": 113693145,
+      "compressed_example_bytes": 385388,
+      "local_access_status": "no_local_download_found; audit_not_global_proof"
+    },
+    "genealogy": {
+      "documents": 156228,
+      "queries": 115,
+      "step_parent_rows": 115,
+      "compressed_document_bytes": 236315086,
+      "compressed_example_bytes": 410343,
+      "local_access_status": "no_local_download_found; audit_not_global_proof"
+    },
+    "history": {
+      "documents": 356493,
+      "queries": 801,
+      "step_parent_rows": 801,
+      "compressed_document_bytes": 641160431,
+      "compressed_example_bytes": 4155461,
+      "local_access_status": "no_local_download_found; audit_not_global_proof"
+    },
+    "hsm": {
+      "documents": 213818,
+      "queries": 150,
+      "step_parent_rows": 150,
+      "compressed_document_bytes": 300549798,
+      "compressed_example_bytes": 661456,
+      "local_access_status": "no_local_download_found; audit_not_global_proof"
+    },
+    "iota": {
+      "documents": 10372,
+      "queries": 10,
+      "step_parent_rows": 10,
+      "compressed_document_bytes": 26436025,
+      "compressed_example_bytes": 40700,
+      "local_access_status": "observed_development"
+    },
+    "law": {
+      "documents": 43288,
+      "queries": 35,
+      "step_parent_rows": 35,
+      "compressed_document_bytes": 53362078,
+      "compressed_example_bytes": 202599,
+      "local_access_status": "no_local_download_found; audit_not_global_proof"
+    },
+    "monero": {
+      "documents": 85093,
+      "queries": 65,
+      "step_parent_rows": 65,
+      "compressed_document_bytes": 151388620,
+      "compressed_example_bytes": 275563,
+      "local_access_status": "no_local_download_found; audit_not_global_proof"
+    },
+    "politics": {
+      "documents": 183394,
+      "queries": 150,
+      "step_parent_rows": 150,
+      "compressed_document_bytes": 238570967,
+      "compressed_example_bytes": 859717,
+      "local_access_status": "no_local_download_found; audit_not_global_proof"
+    },
+    "quant": {
+      "documents": 28785,
+      "queries": 34,
+      "step_parent_rows": 34,
+      "compressed_document_bytes": 31663808,
+      "compressed_example_bytes": 137465,
+      "local_access_status": "no_local_download_found; audit_not_global_proof"
+    },
+    "travel": {
+      "documents": 177677,
+      "queries": 100,
+      "step_parent_rows": 100,
+      "compressed_document_bytes": 178610826,
+      "compressed_example_bytes": 530206,
+      "local_access_status": "no_local_download_found; audit_not_global_proof"
+    },
+    "workplace": {
+      "documents": 64659,
+      "queries": 36,
+      "step_parent_rows": 36,
+      "compressed_document_bytes": 62662349,
+      "compressed_example_bytes": 254476,
+      "local_access_status": "no_local_download_found; audit_not_global_proof"
+    }
+  },
+  "features": {
+    "examples": {
+      "id": {
+        "dtype": "string",
+        "_type": "Value"
+      },
+      "query": {
+        "dtype": "string",
+        "_type": "Value"
+      },
+      "gold_ids": [
+        {
+          "dtype": "string",
+          "_type": "Value"
+        }
+      ],
+      "gold_answers": [
+        {
+          "dtype": "string",
+          "_type": "Value"
+        }
+      ],
+      "negative_ids": [
+        {
+          "dtype": "string",
+          "_type": "Value"
+        }
+      ]
+    },
+    "documents": {
+      "id": {
+        "dtype": "string",
+        "_type": "Value"
+      },
+      "content": {
+        "dtype": "string",
+        "_type": "Value"
+      }
+    },
+    "steps": {
+      "id": {
+        "dtype": "string",
+        "_type": "Value"
+      },
+      "query": {
+        "dtype": "string",
+        "_type": "Value"
+      },
+      "gold_ids": [
+        {
+          "dtype": "string",
+          "_type": "Value"
+        }
+      ]
+    }
+  },
+  "scope": "public metadata counts only; main head equals pinned revision; counts are not audited independent groups",
+  "new_query_rows_read": false,
+  "new_labels_read": false,
+  "new_model_inference": false,
+  "stage": "NC0_METADATA",
+  "captured_utc": "2026-12-08T13:52:41.989098+00:00",
+  "code_revision": "8731487254e0988eaf2ca4ae3e93ff587fec64d0",
+  "timelyrag_code_revision": "5213a0c1743f23fd52a258005c3887aaf7e8cd0f",
+  "snapshot_sha256": {
+    "tempo_dataset_metadata": "1d7ca7db0397ea02458bb0038c1f6d7333fe1ae7fead216661c96bab9614c26c",
+    "tempo_code_head": "6a823a61d204711e3100c9ace0e50315a4a2d2f5b9f4da7bf0dfb0fdea8c1025",
+    "timelyrag_code_head": "f9352a5ed27e06aa809d3e0606354b36a33bc3cecad03bd3912ef08f76ebb898",
+    "tempo_examples_info": "b1bdf37d4be9a358f802ec1677fadf80ec68ded3e31ab8604952d789bfe9d8f9",
+    "tempo_documents_info": "d11fa2742bd3656e087ede00220682d399e0dcf3ff56487c52bd5e19a7189e43",
+    "tempo_steps_info": "0347a065bb014987e8361aa1ce4c67090ac5b8076890cd4282ab344e6de66231"
+  },
+  "local_tempo_files": [
+    "data/raw/tempo/1dba7027d0afa628993c6dd794e9b68c657a6fac/documents/iota.parquet",
+    "data/raw/tempo/1dba7027d0afa628993c6dd794e9b68c657a6fac/examples/iota.parquet",
+    "data/raw/tempo/1dba7027d0afa628993c6dd794e9b68c657a6fac/steps/iota.parquet"
+  ],
+  "metadata_endpoints": {
+    "dataset": "https://huggingface.co/api/datasets/tempo26/Tempo?blobs=true",
+    "config_info": "https://datasets-server.huggingface.co/info?dataset=tempo26/Tempo&config={examples,documents,steps}",
+    "tempo_code": "https://api.github.com/repos/tempo-bench/Tempo/commits/main",
+    "timelyrag_code": "https://api.github.com/repos/kaist-dmlab/TimelyRAG/commits/main"
+  }
+}
