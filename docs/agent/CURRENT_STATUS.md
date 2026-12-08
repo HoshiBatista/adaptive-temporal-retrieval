@@ -1,5 +1,17 @@
 # TemporalProof — verified project status and agent handoff
 
+### 2026-12-08 — NC2 learned prefix-budget development protocol ready
+
+- Previous completed quota results committed/pushed as5751477.
+- `docs/nc2_budget_protocol.md` freezes Ridge gain prediction forK0/10/25/50/100,
+  inner1650 fitting/calibration, outer408 reused development evaluation, three feature
+  sets and two primary histogram-matched random-expectation contrasts at caps25/50.
+- Separate fit/evaluate CLI `python -m temporalproof.evaluation.budget_policy` persists
+  outer decisions before reading outer outcomes. No validation/test/transfer access;
+  no new neural inference, no selective-K wall-clock measurements yet.
+- Validation before launch:637 passed/6 optional skips/2 existing dependency warnings;
+  Ruff passed. Result not yet measured at this entry; subsequent entry records outcome.
+
 ### 2026-12-08 — full-schedule quota ablation completed and verified
 
 - All3 CUDA jobs finished with returncode0; final export15:06:19UTC/18:06Moscow,
