@@ -1,5 +1,15 @@
 # TemporalProof — verified project status and agent handoff
 
+### 2026-12-08 — NC3 selective-K GPU protocol prepared
+
+- `docs/nc3_selective_k_protocol.md` and CPU-tested
+  `temporalproof.evaluation.selective_latency` define4prefixes/2sweeps/408N1 outer
+  queries, CUDA FP32/eager/TF32off, batch64/max384. No validation/test/transfer inference.
+- Measures independent live CE+fusion increments with resident R3 only, not complete
+  requests or adaptive-policy latency. Cached ranks/logits and repeated sweeps checked
+  after trace capture; no tuning on discrepancies. Source/protocol frozen before launch.
+- Targeted validation21passed; Ruff/diff passed. Result not yet measured at this entry.
+
 ### 2026-12-08 — NC2 learned prefix budgets measured,6/6 development arms
 
 - Protocol/code committed and pushed as351578d before fitting. Separate fit/evaluate
