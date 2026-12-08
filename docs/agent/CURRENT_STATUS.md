@@ -1,5 +1,21 @@
 # TemporalProof — verified project status and agent handoff
 
+### 2026-12-08 — NC6 GPU cost collection launched
+
+- Protocol/code/tests pushed as2525759 before launch. Detached worker PID9735,
+  log `artifacts/research_nc6_20261208/worker.log`; status
+  `artifacts/nc6_latency_cost_v1/status.json`. Started18:36UTC/21:36Moscow.
+  Observed collecting inner0,80/409queries, CUDA95%/~5.8GB process+display memory.
+- Four inner OOF folds collected sequentially; then cost fit/frozen outer decisions,
+  fresh outer408 costs and automatic aggregate export. No new NC6 outcome yet.
+  Estimated15–20minutes for8232timed operations from previous sweep speed, not deadline.
+- Do NOT edit src/protocol or the frozen NC2 fit while running; worker guards hashes.
+  Do not launch competing research GPU jobs. Documentation-only updates are safe.
+  Auto export `experiments/results/nc6_latency_cost_v1.json`; failed attempts retained.
+- NC5 committed results5e8a628; current NC6 evidence is pending, not proof of better
+  routing. Cost trace replay excludes feature/router/fast/API time; do not describe
+  it as measured live adaptive-policy latency or fresh independent confirmation.
+
 ### 2026-12-08 — NC6 latency-cost pilot prepared
 
 - NC5 results/report committed and pushed as5e8a628. No active NC5 job.
@@ -12,7 +28,8 @@
   by fresh per-query trace replay. Total8232new timed operations; one sweep/fold.
 - This is post-fast CE+fusion cost replay, NOT live adaptive latency or fresh efficacy
   confirmation. Feature/router time excluded; actual cost drift explicitly reported.
-  No training/validation/test447/transfer encoder or CE fitting/inference beyond N1train.
+  No encoder/CE fitting; query inference restricted to N1train, excluding validation,
+  test447 and transfer queries.
 - Validation657passed/6optional skips/2existing warnings; Ruff/format/diff passed.
   Tests cover cost-based choices, predicted-budget monotonic calibration, portable
   regression, feature whitelist, trace coverage and freezing without outer cost access.
