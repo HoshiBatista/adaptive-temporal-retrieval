@@ -1,5 +1,25 @@
 # TemporalProof — verified project status and agent handoff
 
+### 2026-12-08 — NC3 selective-K GPU measurement complete
+
+- Frozen source/protocol e86a5c2 pushed before launch. CUDA command returned0;
+  status finished/3264requests. N1 outer408queries×4prefixes×2sweeps, resident R3 only.
+  Completed15:55:33UTC/18:55:33Moscow; no validation/test447/transfer inference or training.
+- `experiments/results/nc3_selective_k_v1.json`, `docs/nc3_selective_k_report.md`:
+  K10/25/50/100 mean CE+fusion ms14.79/41.23/97.88/205.41;
+  p50 13.48/37.23/90.25/193.64; p95 22.98/76.82/186.97/344.31.
+  nDCG10 .315884/.322139/.330689/.334494. K50 about2.10× faster incremental mean,
+  observed quality−.003805 vsK100; no matched-quality claim.
+- All3264 full/top10 ranks match cached prefix replay; all408 repeated ranks match
+  perK. Max absolute logit drift5.722e-6(K10),1.907e-6(K25),0(K50/100).
+  Source/protocol, original inputs/checkpoint, trace/manifest hashes and timing means
+  verified. Peak allocated1.50GiB/reserved3.54GiB, after warmup, process scope.
+- This is fixed-candidate incremental latency, not complete request/API or adaptive
+  policy latency. Historically observed development; do not combine with GFL1/FC
+  as matched performance points. Next: frozen live adaptive-K controls/overheads;
+  true exclusion/valid-time/fresh evaluation remain open in nc_work_queue.md.
+- Validation after run:640passed/6optional skips/2existing warnings; Ruff/format passed.
+
 ### 2026-12-08 — NC3 selective-K GPU protocol prepared
 
 - `docs/nc3_selective_k_protocol.md` and CPU-tested

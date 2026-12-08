@@ -1,0 +1,190 @@
+{
+  "stage": "NC3_SELECTIVE_K_GPU_INCREMENTAL_LATENCY",
+  "scope": "historically observed N1 outer408 development; fixed cached fast candidates",
+  "timing_scope": "incremental CE+fusion only; excludes fast retrieval/router/model load/I-O",
+  "concurrency": 1,
+  "passes": 2,
+  "warmup_calls_per_k": 3,
+  "finished_at": "2026-12-08T15:55:33.363920+00:00",
+  "source_commit": "e86a5c2723b38ceba20685ce330df152f30edfd0",
+  "source_snapshot_sha256": "d0c768ed697d9d21819e1d40287fc8503bd2eb5a81225274bab5f444e294fbb0",
+  "protocol_sha256": "3a67474b826a1f4a43df30bc8cbc52fdeeff6d99a495a5223b59016045ab5184",
+  "manifest_sha256": "d4186c9c9602b7d678cca02f8e34aa0078d11616be989ca97a138f3f41fdd578",
+  "trace_sha256": "d2869d2530ffee230f6bebb9eeee4c25a9ed374055ebb6daa8afee0541ad788e",
+  "outer_summary_sha256": "430b4659bd48da03c41278afbedfed731b09c5d800572b24d5dc8df49e9b7951",
+  "r3_checkpoint_sha256": "776501197bb4d2b5f8eca023ffaa6cd078b0fcb58bd0602d3d9319bb2a9fc755",
+  "tokenizer_model_id": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+  "tokenizer_revision": "1427fd652930e4ba29e8149678df786c240d8825",
+  "tokenizer_sha256": "62c24cdc13d4c9952d63718d6c9fa4c287974249e16b7ade6d5a85e7bbb75626",
+  "hardware": {
+    "device": "cuda",
+    "torch": "2.10.0+cu128",
+    "dtype": "float32",
+    "gpu": "NVIDIA GeForce RTX 5060 Ti",
+    "cuda_runtime": "12.8",
+    "tf32_matmul": false,
+    "tf32_cudnn": false,
+    "peak_allocated_bytes": 1612997632,
+    "peak_reserved_bytes": 3802136576,
+    "memory_scope": "PyTorch process peaks; includes training/inference in this run"
+  },
+  "resident_models": "R3 cross-encoder only",
+  "max_length": 384,
+  "batch_size": 64,
+  "truncation": "only_second",
+  "padding": "dynamic_per_batch",
+  "attention": "eager",
+  "alpha": 0.25,
+  "model_load_seconds": 4.771510689000024,
+  "warmup_seconds": 1.9972279249996063,
+  "setup_seconds_including_load_and_warmup": 8.705279911999241,
+  "cached_fast_ndcg_at_10": 0.30937870558320213,
+  "validation_test_transfer_inference": false,
+  "adaptive_policy_latency_measured": false,
+  "prefixes": {
+    "10": {
+      "requests": 816,
+      "unique_queries": 408,
+      "mean_ce_pairs": 10,
+      "ndcg_at_10": 0.3158844526213598,
+      "recall_at_10": 0.40187908496732005,
+      "recall_at_100": 0.6296568627450981,
+      "incremental_latency": {
+        "mean_ms": 14.785873980373458,
+        "p50_ms": 13.475847999870894,
+        "p95_ms": 22.97995650019402,
+        "queries": 816
+      },
+      "sequential_operations_per_second": 67.63211977373706,
+      "ce_pairs_per_second": 676.3211977373705,
+      "per_sweep": {
+        "0": {
+          "mean_ms": 14.748584693602782,
+          "p50_ms": 13.467030499668908,
+          "p95_ms": 22.957215499991435,
+          "queries": 408
+        },
+        "1": {
+          "mean_ms": 14.823163267144135,
+          "p50_ms": 13.48880499972438,
+          "p95_ms": 23.03143310014093,
+          "queries": 408
+        }
+      },
+      "exact_full_rank_matches_vs_cached": 816,
+      "exact_top10_matches_vs_cached": 816,
+      "max_abs_prefix_logit_difference_vs_cached": 5.7220458984375e-06,
+      "mean_ndcg_delta_vs_cached": 0.0,
+      "max_abs_ndcg_delta_vs_cached": 0.0,
+      "sweep2_exact_full_rank_matches_vs_sweep1": 408
+    },
+    "25": {
+      "requests": 816,
+      "unique_queries": 408,
+      "mean_ce_pairs": 25,
+      "ndcg_at_10": 0.3221387889205878,
+      "recall_at_10": 0.4145424836601304,
+      "recall_at_100": 0.6296568627450981,
+      "incremental_latency": {
+        "mean_ms": 41.23363856494315,
+        "p50_ms": 37.23062250037401,
+        "p95_ms": 76.821654250125,
+        "queries": 816
+      },
+      "sequential_operations_per_second": 24.252043593606125,
+      "ce_pairs_per_second": 606.3010898401532,
+      "per_sweep": {
+        "0": {
+          "mean_ms": 40.8629703455602,
+          "p50_ms": 37.10933149977791,
+          "p95_ms": 77.0511127498139,
+          "queries": 408
+        },
+        "1": {
+          "mean_ms": 41.6043067843261,
+          "p50_ms": 37.59490799984633,
+          "p95_ms": 76.22168370016877,
+          "queries": 408
+        }
+      },
+      "exact_full_rank_matches_vs_cached": 816,
+      "exact_top10_matches_vs_cached": 816,
+      "max_abs_prefix_logit_difference_vs_cached": 1.9073486328125e-06,
+      "mean_ndcg_delta_vs_cached": 0.0,
+      "max_abs_ndcg_delta_vs_cached": 0.0,
+      "sweep2_exact_full_rank_matches_vs_sweep1": 408
+    },
+    "50": {
+      "requests": 816,
+      "unique_queries": 408,
+      "mean_ce_pairs": 50,
+      "ndcg_at_10": 0.33068921531229656,
+      "recall_at_10": 0.4265931372549017,
+      "recall_at_100": 0.6296568627450981,
+      "incremental_latency": {
+        "mean_ms": 97.87689876592077,
+        "p50_ms": 90.2458255000056,
+        "p95_ms": 186.96985675023825,
+        "queries": 816
+      },
+      "sequential_operations_per_second": 10.216915458177395,
+      "ce_pairs_per_second": 510.8457729088698,
+      "per_sweep": {
+        "0": {
+          "mean_ms": 97.08014367155708,
+          "p50_ms": 88.64052100034314,
+          "p95_ms": 182.87420239971652,
+          "queries": 408
+        },
+        "1": {
+          "mean_ms": 98.67365386028446,
+          "p50_ms": 91.09193099993718,
+          "p95_ms": 188.5303105500042,
+          "queries": 408
+        }
+      },
+      "exact_full_rank_matches_vs_cached": 816,
+      "exact_top10_matches_vs_cached": 816,
+      "max_abs_prefix_logit_difference_vs_cached": 0.0,
+      "mean_ndcg_delta_vs_cached": 0.0,
+      "max_abs_ndcg_delta_vs_cached": 0.0,
+      "sweep2_exact_full_rank_matches_vs_sweep1": 408
+    },
+    "100": {
+      "requests": 816,
+      "unique_queries": 408,
+      "mean_ce_pairs": 100,
+      "ndcg_at_10": 0.3344940776727577,
+      "recall_at_10": 0.4345588235294114,
+      "recall_at_100": 0.6296568627450981,
+      "incremental_latency": {
+        "mean_ms": 205.41145168137703,
+        "p50_ms": 193.6404550001498,
+        "p95_ms": 344.31397224921056,
+        "queries": 816
+      },
+      "sequential_operations_per_second": 4.868277750897477,
+      "ce_pairs_per_second": 486.82777508974766,
+      "per_sweep": {
+        "0": {
+          "mean_ms": 203.99269141912734,
+          "p50_ms": 192.695677500069,
+          "p95_ms": 336.33497904975223,
+          "queries": 408
+        },
+        "1": {
+          "mean_ms": 206.83021194362678,
+          "p50_ms": 194.10218699977122,
+          "p95_ms": 349.8893124994538,
+          "queries": 408
+        }
+      },
+      "exact_full_rank_matches_vs_cached": 816,
+      "exact_top10_matches_vs_cached": 816,
+      "max_abs_prefix_logit_difference_vs_cached": 0.0,
+      "mean_ndcg_delta_vs_cached": 0.0,
+      "max_abs_ndcg_delta_vs_cached": 0.0,
+      "sweep2_exact_full_rank_matches_vs_sweep1": 408
+    }
+  }
+}
