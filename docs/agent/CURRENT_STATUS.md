@@ -1,5 +1,19 @@
 # TemporalProof — verified project status and agent handoff
 
+### 2026-12-08 — NC4 live frozen-budget timing protocol ready
+
+- `docs/nc4_adaptive_latency_protocol.md` and `evaluation.adaptive_latency` freeze
+  two primary NC2 full policies/caps25/50, seeded histogram-preserving shuffled controls,
+  fixed25/50/100 and fast0. Two408-query sweeps,6528measured operations after warmup.
+- Reconstruct original E5/sparse/RRF fast inputs in setup; require original full-pool,
+  feature tolerance and frozen-decision parity. Release E5 before R3 timing. Learned
+  requests recompute real text/time/version features, then choose K before scoring CE.
+- Measures post-fast feature/router/CE+fusion overhead, not complete search/API.
+  No training, final-test/validation/transfer inference, new independent evidence or
+  outer-driven model choice. GPU result not measured at this preparation entry.
+- Validation:644passed/6optional skips/2existing warnings; Ruff/diff passed. Targeted
+  fake-CE tests cover true K0 skipping, feature-before-CE ordering and selected pairs.
+
 ### 2026-12-08 — NC3 selective-K GPU measurement complete
 
 - Frozen source/protocol e86a5c2 pushed before launch. CUDA command returned0;
