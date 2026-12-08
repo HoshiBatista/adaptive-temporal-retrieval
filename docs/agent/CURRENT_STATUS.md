@@ -1,5 +1,37 @@
 # TemporalProof — verified project status and agent handoff
 
+### 2026-12-08 — full-quota GPU queue running; Law consumed as audit/development
+
+- Code/protocol/data-audit/pilot commit `00cc8fe` pushed; GPU supervisor PID2199,
+  source snapshot5845dd44..., raw root `artifacts/nc_full_quota_v1`, started14:05UTC.
+  Seed1729 running; seeds1730/1731 pending sequentially. Matched preflight passed;
+  first job completed CPU Kiwi preparation and zero-shot CUDA encoding, then entered
+  gradient-checkpointed CUDA training (GPU100%,~5.8GB observed). No completed result yet.
+  Approximate whole-queue duration50–70minutes based on prior runs, not a deadline.
+- Status `artifacts/nc_full_quota_v1/status.json`, per-seed logs, auto aggregate export
+  after3 successes. Stop on errors/drift; do not edit src/queue/protocol/configs while
+  running. Other documentation/standalone audits do not change the pinned src snapshot.
+- Role for TEMPO Law committed as `a279c13` BEFORE content access. Pinned files downloaded
+  (53,688,293bytes total), hash/size verified; raw Parquet ignored and immutable.
+  This consumes Law as audit/development; never call it fresh final test. Other candidate
+  domains history/hsm/politics unopened. Original M4.28 reservation/history retained.
+- `experiments/audit_nc0_law.py`, config/protocol/report and `nc0_law_content_v1.json`:
+  actual43288 documents/35 queries/35 step parents, unique IDs and published qrel/exclusion
+  references validated. Machine schema/length/hash audit35 queries/first40 lexical-ID docs.
+  Existing text-only cue rules unchanged; query lexical cues32/35, full-day4/35,
+  yearless3/35, policy/day0/35. Not target selection or applicability accuracy.
+- Exact NFKC/casefold/whitespace overlap with Iota:9 unique document texts,48 Law rows/
+  39 Iota rows. No exact query overlap; no exact Company text/query overlap found.
+  This neither proves absence of paraphrases nor label leakage. No retrieval scoring,
+  model fitting, LLM judge, test447 or new transfer inference in this audit.
+- Validation after Law audit:630 passed/6 optional skips/2 existing dependency warnings
+  in11.94s; Ruff/format/diff checks passed. GPU queue src fingerprint still matches
+  frozen00cc8fe; first seed has reached optimizer step60/146 of epoch1.
+- Independent/final evaluation, valid-time capability, true sibling exclusion, learned
+  budget and selective-K timing remain open. See `docs/nc_work_queue.md`; don't mark
+  the research cycle complete merely because the first pilot has positive deltas.
+
+
 ### 2026-12-08 — new cycle started: initial NC0 and train-only NC1 pilot
 
 - User authorized all research branches; `docs/nc_work_queue.md` keeps unfinished
