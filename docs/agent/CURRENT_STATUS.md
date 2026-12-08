@@ -1,5 +1,24 @@
 # TemporalProof — verified project status and agent handoff
 
+### 2026-12-08 — NC5 complete,3/3CUDA jobs verified
+
+- Finished17:45:54UTC/20:45:54Moscow, about61minutes; all3returncode0. Status
+  `artifacts/nc5_record_exclusion_v1/status.json` finished. GPU idle, queue inactive;
+  historical launch entry below retained. Source freeze167682a preserved.
+- Export `experiments/results/nc5_record_exclusion_v1.json`; final report
+  `docs/nc5_record_exclusion_report.md`. Strict selected epochs2/3/3.
+- Hybrid strict-minus-A0:1729−.012369,98.33%CI[-.024602,-.001395];
+  1730−.006995[-.020315,+.006750];1731+.018521[+.004389,+.032983].
+  Mixed effects: no universal strict or A0 benefit for final hybrid established.
+- Strict-minus-no-quota hybrid−.005167/−.004470/+.001026; all descriptive95% intervals
+  include0. Secondary dense strict-minus-A0−.050469/−.046879/−.022165,95% below0;
+  not a new corrected primary family or proof of temporal skill.
+- Protocol/summary/per-query/selected-checkpoint hashes verified; all12 paired nDCG
+  means/intervals exactly replayed from raw outputs on CPU,495queries/contrast.
+  No new test447/transfer inference, no selection/refit. Shared historical validation.
+- No active source freeze now. Remaining branches: valid-time labels, overlap/power
+  and fresh evaluation; new latency-aware policies need train-only cost targets.
+
 ### 2026-12-08 — NC5 sequential GPU queue launched, results pending
 
 - Code/protocol/configs/preflight pushed as167682a before launch. Detached supervisor
