@@ -1,5 +1,23 @@
 # TemporalProof — verified project status and agent handoff
 
+### 2026-12-08 — NC6 latency-cost pilot prepared
+
+- NC5 results/report committed and pushed as5e8a628. No active NC5 job.
+- `docs/nc6_latency_cost_protocol.md`, `evaluation.latency_cost` and
+  `routing.latency_cost`: collect inner1650 OOF actual GPU CE+fusion costs for4K,
+  fit length-only Ridge log-cost forecasts and calibrate predicted-time penalties
+  against inner measured fixed25/50 means. NC2 full gain model remains frozen.
+- Freeze outer choices before collecting new outer408 cost outcomes. Compare length
+  forecasts/static mean costs/old NC2 pair policies/fixedK/random histogram controls
+  by fresh per-query trace replay. Total8232new timed operations; one sweep/fold.
+- This is post-fast CE+fusion cost replay, NOT live adaptive latency or fresh efficacy
+  confirmation. Feature/router time excluded; actual cost drift explicitly reported.
+  No training/validation/test447/transfer encoder or CE fitting/inference beyond N1train.
+- Validation657passed/6optional skips/2existing warnings; Ruff/format/diff passed.
+  Tests cover cost-based choices, predicted-budget monotonic calibration, portable
+  regression, feature whitelist, trace coverage and freezing without outer cost access.
+  New GPU outcome not yet measured at this preparation entry.
+
 ### 2026-12-08 — NC5 complete,3/3CUDA jobs verified
 
 - Finished17:45:54UTC/20:45:54Moscow, about61minutes; all3returncode0. Status
