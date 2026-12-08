@@ -9,7 +9,7 @@
 | Метаданные/история доступа | Метаданные и Law audit готовы | `nc0_data_audit_ru.md`, `nc0_law_content_report.md`; Law — development, overlap/split-аудит финальной оценки ещё нужен |
 | Fixed-K и потенциал | Train-only cached pilot готов | `nc1_cached_budget_report.md`; cached пары не считать GPU-временем |
 | Полная абляция явной sibling-квоты | Завершено3/3 | `nc_full_quota_ablation_report.md`; hybrid:2 неустановленных снижения и1 скорректированное улучшение без квоты |
-| Полное исключение source-record siblings | CPU preflight готов | `nc5_record_exclusion_preflight_report.md`; общий support3seeds×3эпохи, zero mined/in-batch sibling+alias exposures; GPU-качество ещё не измерено |
+| Полное исключение source-record siblings | GPU-очередь запущена | `nc5_record_exclusion_preflight_report.md`; preflight3seeds×3эпохи пройден; seed1729 running,1730/1731 pending; GPU-качества ещё нет |
 | Отдельная valid-time способность | Не установлена | Найти пригодную опубликованную разметку; если не поддерживается, обосновать ограничение |
 | Новый выбор K | Development-пилот завершён6/6 | `nc2_budget_report.md`; full-политика не установила преимущество над matched random; свежая оценка и другие модели ещё впереди |
 | Реальная стоимость selective-K | Fixed и две live-политики измерены | `nc3_selective_k_report.md`, `nc4_adaptive_latency_report.md`;6528 новых операций с реальными признаками, преимущество full-политики не установлено; полный поиск/API и другие модели не измерены |
@@ -18,6 +18,16 @@
 | Итоговый диплом/защита | Текст есть, финальная сборка впереди | Сохранить последние3–4 недели, не выдать план за выполненное исследование |
 
 ## Архив GPU-очереди
+
+Текущая NC5-очередь стартовала2026-12-08 в19:45МСК, supervisor PID7510,
+первый child PID7519. Статус `artifacts/nc5_record_exclusion_v1/status.json`, логи
+`seed{seed}.log` в том же каталоге; worker log
+`artifacts/research_nc5_20261208/worker.log`. Source/protocol/configs зафиксированы
+коммитом167682a; не менять src/queue/protocol/configs и не запускать конкурирующие
+GPU-исследования до завершения. Документация с новыми фактами не меняет src digest.
+Оценка60–75минут на3прогона по предыдущей очереди, не срок завершения.
+Автоэкспорт после3успехов: `experiments/results/nc5_record_exclusion_v1.json`.
+Наличие preflight-агрегата не означает завершённое обучение или измеренное качество.
 
 Очередь завершена 2026-12-08 в18:06МСК, все3 returncode0. Статус — `artifacts/nc_full_quota_v1/status.json`, лог каждой seed —
 `artifacts/nc_full_quota_v1/seed{seed}.log`. Очередь прекращается на ошибке/дрейфе,

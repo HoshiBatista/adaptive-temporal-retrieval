@@ -1,5 +1,21 @@
 # TemporalProof — verified project status and agent handoff
 
+### 2026-12-08 — NC5 sequential GPU queue launched, results pending
+
+- Code/protocol/configs/preflight pushed as167682a before launch. Detached supervisor
+  PID7510, worker log `artifacts/research_nc5_20261208/worker.log`; status
+  `artifacts/nc5_record_exclusion_v1/status.json` running seed1729, child7519.
+  All3 repeated CPU audits match committed preflight exactly; first child entered
+  fit1868/internal-dev190/validation495 preparation. Seeds1730/1731 pending.
+- Started16:45UTC/19:45Moscow. Approximate queue duration60–75minutes based on previous
+  full3epoch3seed study; not a deadline or measured current completion time.
+  Raw per-seed logs/checkpoints ignored; auto aggregate export only after3successes.
+- Do NOT edit src/queue/protocol/configs while running; worker guards their hashes.
+  Do not launch competing research GPU jobs. Documentation-only handoffs are allowed
+  because they do not alter source snapshot. Preserve failed attempts, never overwrite.
+- No completed NC5 neural quality yet; training-only zero-exposure audit is complete.
+  After finish verify all summaries/checkpoints/per-query deltas and write final report.
+
 ### 2026-12-08 — NC5 complete record-exclusion preflight verified
 
 - `docs/nc5_record_exclusion_protocol.md`,3CUDA configs and opt-in
