@@ -1,0 +1,323 @@
+{
+  "stage": "NC5_TRAIN_ONLY_EXCLUSION_PREFLIGHT",
+  "scope": "negative-role audit, not quality or temporal applicability",
+  "protocol_sha256": "aa7337edd43fbfc1931dab6f798d0d97b66cc13c63eb4b03529bc26a392ba9a3",
+  "configs_sha256": {
+    "1729": "9a65d5c2b6e53bda6f3a517fa2df1ddff5fc98848d55b79cb8bd8a36a87d3b69",
+    "1730": "c612c0085bfc3cea25593c7d801aaa375e743738d3affbceb1e0cde10b60ab9a",
+    "1731": "18246a875c96554cc6628dba1cf0c1b32b6b762e37bf9f9d585241b8cdc14cec"
+  },
+  "preflight": {
+    "scope": "train-only support/negative role audit; no validation outcomes used",
+    "lexical_sha256": "65b5ed0cf4495e20d88aeb8632d54085caf33bc75247781d871efb42ed3b6ce2",
+    "seeds": {
+      "1729": {
+        "fit_queries": 1868,
+        "epochs": {
+          "1": {
+            "support_sha256": "d2144eae5ed933b039258fbeb778a340d396f1ba35180bc75ab0301f69c93c34",
+            "arms": {
+              "A0": {
+                "examples": 4667,
+                "batches": 146,
+                "mined_sibling_or_alias_exposures": 9602,
+                "unmasked_sibling_or_alias_columns": 9870,
+                "masked_sibling_or_alias_columns": 156,
+                "effective_unmasked_negative_columns": 1188849
+              },
+              "no_quota": {
+                "examples": 4667,
+                "batches": 146,
+                "mined_sibling_or_alias_exposures": 602,
+                "unmasked_sibling_or_alias_columns": 809,
+                "masked_sibling_or_alias_columns": 195,
+                "effective_unmasked_negative_columns": 1188810
+              },
+              "strict": {
+                "examples": 4667,
+                "batches": 146,
+                "mined_sibling_or_alias_exposures": 0,
+                "unmasked_sibling_or_alias_columns": 0,
+                "masked_sibling_or_alias_columns": 391,
+                "effective_unmasked_negative_columns": 1188614
+              }
+            }
+          },
+          "2": {
+            "support_sha256": "d2144eae5ed933b039258fbeb778a340d396f1ba35180bc75ab0301f69c93c34",
+            "arms": {
+              "A0": {
+                "examples": 4667,
+                "batches": 146,
+                "mined_sibling_or_alias_exposures": 9612,
+                "unmasked_sibling_or_alias_columns": 9843,
+                "masked_sibling_or_alias_columns": 130,
+                "effective_unmasked_negative_columns": 1188875
+              },
+              "no_quota": {
+                "examples": 4667,
+                "batches": 146,
+                "mined_sibling_or_alias_exposures": 585,
+                "unmasked_sibling_or_alias_columns": 792,
+                "masked_sibling_or_alias_columns": 165,
+                "effective_unmasked_negative_columns": 1188840
+              },
+              "strict": {
+                "examples": 4667,
+                "batches": 146,
+                "mined_sibling_or_alias_exposures": 0,
+                "unmasked_sibling_or_alias_columns": 0,
+                "masked_sibling_or_alias_columns": 377,
+                "effective_unmasked_negative_columns": 1188628
+              }
+            }
+          },
+          "3": {
+            "support_sha256": "d2144eae5ed933b039258fbeb778a340d396f1ba35180bc75ab0301f69c93c34",
+            "arms": {
+              "A0": {
+                "examples": 4667,
+                "batches": 146,
+                "mined_sibling_or_alias_exposures": 9638,
+                "unmasked_sibling_or_alias_columns": 9883,
+                "masked_sibling_or_alias_columns": 132,
+                "effective_unmasked_negative_columns": 1188873
+              },
+              "no_quota": {
+                "examples": 4667,
+                "batches": 146,
+                "mined_sibling_or_alias_exposures": 693,
+                "unmasked_sibling_or_alias_columns": 891,
+                "masked_sibling_or_alias_columns": 164,
+                "effective_unmasked_negative_columns": 1188841
+              },
+              "strict": {
+                "examples": 4667,
+                "batches": 146,
+                "mined_sibling_or_alias_exposures": 0,
+                "unmasked_sibling_or_alias_columns": 0,
+                "masked_sibling_or_alias_columns": 357,
+                "effective_unmasked_negative_columns": 1188648
+              }
+            }
+          }
+        },
+        "controls": {
+          "A0": {
+            "summary_sha256": "0b2a6e22fb8a6c65231e07c8eacc1da092c5a7be72d69909581a1d2776db596e",
+            "per_query_sha256": "477895fd639509ccd6658ccfa5e24da16b80de4d3663bcc591a7ec832a572b5f"
+          },
+          "no_quota": {
+            "summary_sha256": "d032ad223572585bdbdbf48157a13cc68cff86431ec4d6c29173af23a10b7545",
+            "per_query_sha256": "9a566e963de1296cdb6a9d348a392d8525aab8d32f026134a38ffc94550338b0"
+          }
+        }
+      },
+      "1730": {
+        "fit_queries": 1854,
+        "epochs": {
+          "1": {
+            "support_sha256": "4f4ec2702545ca44ff012c4540b440de5bf428ca808b4869b12d38e5935f7ff6",
+            "arms": {
+              "A0": {
+                "examples": 4638,
+                "batches": 145,
+                "mined_sibling_or_alias_exposures": 9577,
+                "unmasked_sibling_or_alias_columns": 9825,
+                "masked_sibling_or_alias_columns": 150,
+                "effective_unmasked_negative_columns": 1182060
+              },
+              "no_quota": {
+                "examples": 4638,
+                "batches": 145,
+                "mined_sibling_or_alias_exposures": 625,
+                "unmasked_sibling_or_alias_columns": 818,
+                "masked_sibling_or_alias_columns": 180,
+                "effective_unmasked_negative_columns": 1182030
+              },
+              "strict": {
+                "examples": 4638,
+                "batches": 145,
+                "mined_sibling_or_alias_exposures": 0,
+                "unmasked_sibling_or_alias_columns": 0,
+                "masked_sibling_or_alias_columns": 372,
+                "effective_unmasked_negative_columns": 1181838
+              }
+            }
+          },
+          "2": {
+            "support_sha256": "4f4ec2702545ca44ff012c4540b440de5bf428ca808b4869b12d38e5935f7ff6",
+            "arms": {
+              "A0": {
+                "examples": 4638,
+                "batches": 145,
+                "mined_sibling_or_alias_exposures": 9576,
+                "unmasked_sibling_or_alias_columns": 9793,
+                "masked_sibling_or_alias_columns": 138,
+                "effective_unmasked_negative_columns": 1182072
+              },
+              "no_quota": {
+                "examples": 4638,
+                "batches": 145,
+                "mined_sibling_or_alias_exposures": 686,
+                "unmasked_sibling_or_alias_columns": 872,
+                "masked_sibling_or_alias_columns": 177,
+                "effective_unmasked_negative_columns": 1182033
+              },
+              "strict": {
+                "examples": 4638,
+                "batches": 145,
+                "mined_sibling_or_alias_exposures": 0,
+                "unmasked_sibling_or_alias_columns": 0,
+                "masked_sibling_or_alias_columns": 364,
+                "effective_unmasked_negative_columns": 1181846
+              }
+            }
+          },
+          "3": {
+            "support_sha256": "4f4ec2702545ca44ff012c4540b440de5bf428ca808b4869b12d38e5935f7ff6",
+            "arms": {
+              "A0": {
+                "examples": 4638,
+                "batches": 145,
+                "mined_sibling_or_alias_exposures": 9546,
+                "unmasked_sibling_or_alias_columns": 9785,
+                "masked_sibling_or_alias_columns": 159,
+                "effective_unmasked_negative_columns": 1182051
+              },
+              "no_quota": {
+                "examples": 4638,
+                "batches": 145,
+                "mined_sibling_or_alias_exposures": 629,
+                "unmasked_sibling_or_alias_columns": 824,
+                "masked_sibling_or_alias_columns": 187,
+                "effective_unmasked_negative_columns": 1182023
+              },
+              "strict": {
+                "examples": 4638,
+                "batches": 145,
+                "mined_sibling_or_alias_exposures": 0,
+                "unmasked_sibling_or_alias_columns": 0,
+                "masked_sibling_or_alias_columns": 382,
+                "effective_unmasked_negative_columns": 1181828
+              }
+            }
+          }
+        },
+        "controls": {
+          "A0": {
+            "summary_sha256": "a31f495688d8b580027e8d5f16d79b5be681210555248e246f19722449a718d1",
+            "per_query_sha256": "39370be5c9f2f9fd16c951b1fc3c798e01dd808818a199b15d916284334c2d45"
+          },
+          "no_quota": {
+            "summary_sha256": "d532f062abea761d0625d1da5ddaeaab26e70dce77b1134ad3dfbd320cce2256",
+            "per_query_sha256": "9e7c7963dee723401367afa8498fe59ab6428faf56e2cd23425c535ad72fc9ac"
+          }
+        }
+      },
+      "1731": {
+        "fit_queries": 1841,
+        "epochs": {
+          "1": {
+            "support_sha256": "1e1639e85fc1fb6743014a368215f8ab3882a05af1104adba79aa5b7aad5bbf5",
+            "arms": {
+              "A0": {
+                "examples": 4603,
+                "batches": 144,
+                "mined_sibling_or_alias_exposures": 9540,
+                "unmasked_sibling_or_alias_columns": 9782,
+                "masked_sibling_or_alias_columns": 146,
+                "effective_unmasked_negative_columns": 1172539
+              },
+              "no_quota": {
+                "examples": 4603,
+                "batches": 144,
+                "mined_sibling_or_alias_exposures": 716,
+                "unmasked_sibling_or_alias_columns": 911,
+                "masked_sibling_or_alias_columns": 182,
+                "effective_unmasked_negative_columns": 1172503
+              },
+              "strict": {
+                "examples": 4603,
+                "batches": 144,
+                "mined_sibling_or_alias_exposures": 0,
+                "unmasked_sibling_or_alias_columns": 0,
+                "masked_sibling_or_alias_columns": 370,
+                "effective_unmasked_negative_columns": 1172315
+              }
+            }
+          },
+          "2": {
+            "support_sha256": "1e1639e85fc1fb6743014a368215f8ab3882a05af1104adba79aa5b7aad5bbf5",
+            "arms": {
+              "A0": {
+                "examples": 4603,
+                "batches": 144,
+                "mined_sibling_or_alias_exposures": 9472,
+                "unmasked_sibling_or_alias_columns": 9744,
+                "masked_sibling_or_alias_columns": 147,
+                "effective_unmasked_negative_columns": 1172538
+              },
+              "no_quota": {
+                "examples": 4603,
+                "batches": 144,
+                "mined_sibling_or_alias_exposures": 616,
+                "unmasked_sibling_or_alias_columns": 835,
+                "masked_sibling_or_alias_columns": 187,
+                "effective_unmasked_negative_columns": 1172498
+              },
+              "strict": {
+                "examples": 4603,
+                "batches": 144,
+                "mined_sibling_or_alias_exposures": 0,
+                "unmasked_sibling_or_alias_columns": 0,
+                "masked_sibling_or_alias_columns": 399,
+                "effective_unmasked_negative_columns": 1172286
+              }
+            }
+          },
+          "3": {
+            "support_sha256": "1e1639e85fc1fb6743014a368215f8ab3882a05af1104adba79aa5b7aad5bbf5",
+            "arms": {
+              "A0": {
+                "examples": 4603,
+                "batches": 144,
+                "mined_sibling_or_alias_exposures": 9511,
+                "unmasked_sibling_or_alias_columns": 9727,
+                "masked_sibling_or_alias_columns": 139,
+                "effective_unmasked_negative_columns": 1172546
+              },
+              "no_quota": {
+                "examples": 4603,
+                "batches": 144,
+                "mined_sibling_or_alias_exposures": 661,
+                "unmasked_sibling_or_alias_columns": 863,
+                "masked_sibling_or_alias_columns": 175,
+                "effective_unmasked_negative_columns": 1172510
+              },
+              "strict": {
+                "examples": 4603,
+                "batches": 144,
+                "mined_sibling_or_alias_exposures": 0,
+                "unmasked_sibling_or_alias_columns": 0,
+                "masked_sibling_or_alias_columns": 371,
+                "effective_unmasked_negative_columns": 1172314
+              }
+            }
+          }
+        },
+        "controls": {
+          "A0": {
+            "summary_sha256": "d6ce67857b2e47dffab08c305d5db7f6d3e90bb0815e580912b0a5bc31e35fa4",
+            "per_query_sha256": "d1d3b3f4a660658d36b67eac106b30c1c2ec795759df08cfa1b5fd9677277928"
+          },
+          "no_quota": {
+            "summary_sha256": "1c8854e521ff0d22d641b96520787ef371409165184ad6f256a7dba831eb3fce",
+            "per_query_sha256": "ee58284f8c54496a1f3522683f5e656dec161665319c536c01b4967126ffed40"
+          }
+        }
+      }
+    }
+  },
+  "new_training_completed": false
+}

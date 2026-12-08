@@ -271,7 +271,15 @@ def main(argv: Sequence[str] | None = None) -> int:
         encoder.model.train()
         started = time.perf_counter()
         losses = train_epoch(
-            batches, embed, passage_text, relevant, train_key, step, config.temperature, progress
+            batches,
+            embed,
+            passage_text,
+            relevant,
+            train_key,
+            step,
+            config.temperature,
+            progress,
+            excluded_by_query=siblings if config.exclude_record_siblings else None,
         )
         encoder.release_cache()
         timings[f"train_epoch_{epoch}_seconds"] = time.perf_counter() - started

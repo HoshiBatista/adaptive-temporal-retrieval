@@ -36,11 +36,14 @@ class FinetuneConfig(BaseModel):
     # Ablation controls; defaults reproduce R2b exactly.
     stop_after_epoch: int | None = Field(None, ge=1)
     alias_protection: bool = True
+    exclude_record_siblings: bool = False
 
     @model_validator(mode="after")
     def stop_within_schedule(self) -> Self:
         if self.stop_after_epoch is not None and self.stop_after_epoch > self.max_epochs:
             raise ValueError("stop_after_epoch must not exceed the scheduled max_epochs")
+        if self.exclude_record_siblings and (self.sibling_negatives or not self.alias_protection):
+            raise ValueError("record exclusion requires zero sibling quota and alias protection")
         return self
 
     def training_key(self, text_key: Mapping[int, str]) -> dict[int, str]:
@@ -83,6 +86,7 @@ def mine_negatives(
     rank_count: int,
     max_rank: int,
     seed: int,
+    exclude_siblings: bool = False,
 ) -> tuple[int, ...]:
     """Judged record siblings first, then lexical candidates; never a positive or its alias.
 
@@ -91,6 +95,10 @@ def mine_negatives(
     the pool allows it.
     """
     forbidden = {text_key[d] for d in relevant}
+    if exclude_siblings:
+        if sibling_count:
+            raise ValueError("sibling quota conflicts with complete record exclusion")
+        forbidden.update(text_key[d] for d in siblings)
 
     def eligible(doc_id: int) -> bool:
         return doc_id not in relevant and text_key[doc_id] not in forbidden
@@ -130,6 +138,7 @@ def build_examples(
             rank_count=config.rank_negatives,
             max_rank=config.negative_max_rank,
             seed=config.seed + epoch,
+            exclude_siblings=config.exclude_record_siblings,
         )
         for positive in sorted(relevant[query_id]):
             examples.append(Example(query_id, queries[query_id], positive, negatives))
@@ -145,12 +154,17 @@ def make_batches(examples: Sequence[Example], batch_size: int, seed: int, epoch:
 
 
 def batch_layout(
-    batch: Sequence[Example], relevant: Mapping[int, set[int]], text_key: Mapping[int, str]
+    batch: Sequence[Example],
+    relevant: Mapping[int, set[int]],
+    text_key: Mapping[int, str],
+    excluded_by_query: Mapping[int, Sequence[int]] | None = None,
 ) -> tuple[list[int], list[int], list[list[bool]]]:
     """Passage IDs (positives first), each example's positive column, exclusion mask.
 
     A column is excluded for an example when it is relevant to that query, or an alias
     of a relevant passage, unless it is the example's own positive column.
+    Optional record exclusions also cover other examples' positives and negatives,
+    including their exact-text aliases; the own-positive exception remains intact.
     """
     passages = [e.positive for e in batch] + [d for e in batch for d in e.negatives]
     positive_columns = list(range(len(batch)))
@@ -158,6 +172,8 @@ def batch_layout(
     for row, example in enumerate(batch):
         gold = relevant[example.query_id]
         forbidden = {text_key[d] for d in gold}
+        if excluded_by_query is not None:
+            forbidden.update(text_key[d] for d in excluded_by_query[example.query_id])
         mask.append(
             [
                 column != row and (doc_id in gold or text_key[doc_id] in forbidden)
@@ -186,11 +202,13 @@ def train_epoch(
     step: Callable[[object], None],
     temperature: float,
     on_step: Callable[[int, float], None] | None = None,
+    *,
+    excluded_by_query: Mapping[int, Sequence[int]] | None = None,
 ) -> list[float]:
     """Run one pass; `embed(texts, kind)` returns normalized tensors, `step(loss)` updates."""
     losses = []
     for batch in batches:
-        passages, positives, mask = batch_layout(batch, relevant, text_key)
+        passages, positives, mask = batch_layout(batch, relevant, text_key, excluded_by_query)
         query_vectors = embed([e.query for e in batch], "query")
         passage_vectors = embed([passage_text[d] for d in passages], "passage")
         loss = info_nce(query_vectors, passage_vectors, positives, mask, temperature)

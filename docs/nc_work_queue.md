@@ -9,7 +9,7 @@
 | Метаданные/история доступа | Метаданные и Law audit готовы | `nc0_data_audit_ru.md`, `nc0_law_content_report.md`; Law — development, overlap/split-аудит финальной оценки ещё нужен |
 | Fixed-K и потенциал | Train-only cached pilot готов | `nc1_cached_budget_report.md`; cached пары не считать GPU-временем |
 | Полная абляция явной sibling-квоты | Завершено3/3 | `nc_full_quota_ablation_report.md`; hybrid:2 неустановленных снижения и1 скорректированное улучшение без квоты |
-| Полное исключение source-record siblings | Не запущено | Отдельный common-support протокол; удаление квоты этому не эквивалентно |
+| Полное исключение source-record siblings | CPU preflight готов | `nc5_record_exclusion_preflight_report.md`; общий support3seeds×3эпохи, zero mined/in-batch sibling+alias exposures; GPU-качество ещё не измерено |
 | Отдельная valid-time способность | Не установлена | Найти пригодную опубликованную разметку; если не поддерживается, обосновать ограничение |
 | Новый выбор K | Development-пилот завершён6/6 | `nc2_budget_report.md`; full-политика не установила преимущество над matched random; свежая оценка и другие модели ещё впереди |
 | Реальная стоимость selective-K | Fixed и две live-политики измерены | `nc3_selective_k_report.md`, `nc4_adaptive_latency_report.md`;6528 новых операций с реальными признаками, преимущество full-политики не установлено; полный поиск/API и другие модели не измерены |

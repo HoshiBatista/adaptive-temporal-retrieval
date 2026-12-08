@@ -1,5 +1,25 @@
 # TemporalProof — verified project status and agent handoff
 
+### 2026-12-08 — NC5 complete record-exclusion preflight verified
+
+- `docs/nc5_record_exclusion_protocol.md`,3CUDA configs and opt-in
+  `FinetuneConfig.exclude_record_siblings` (defaultfalse): blocks source-record IDs
+  and normalized text aliases in mined negatives AND other examples' InfoNCE columns.
+  Own positives remain unmasked. Historical default mining/loss behavior unchanged.
+- Train-only preflight completed all3seeds×3epochs: same ordered query-positive
+  support,7negatives/example,4667/4638/4603examples,146/145/144batches per epoch.
+  No-quota retains792–911unmasked sibling/alias roles per epoch; strict0 throughout.
+  Export `experiments/results/nc5_record_exclusion_preflight_v1.json`; report
+  `docs/nc5_record_exclusion_preflight_report.md`. No NC5 quality result yet.
+- Sequential supervisor `experiments/run_nc5_record_exclusion.py`: repeats committed
+  audit before training, verifies old controls/checkpoints, freezes full3epochs and
+  internal-dev-only selection. Aggregate exports after3successes, stops on drift/failure.
+- RocketQA/GISTEmbed primary-source abstract/metadata reviewed, links/limits in report.
+  Negative filtering is existing work; siblings are not automatically false negatives,
+  source membership is not verified ancestry or applicability. No novelty/temporal claim.
+- Validation before launch:652passed/6optional skips/2existing warnings; targeted
+  suite27passed, Ruff/format/diff passed. Added loss-mask propagation test passed.
+
 ### 2026-12-08 — NC4 live budget/feature overhead measured and verified
 
 - Frozen source/protocol e6828dc pushed before launch. CUDA command returned0,
