@@ -1,0 +1,33 @@
+{
+  "stage": "NC0_LAW_CONTENT_AUDIT",
+  "dataset_revision": "1dba7027d0afa628993c6dd794e9b68c657a6fac",
+  "domain": "law",
+  "role": "audit_development_from_first_content_access; never claim fresh final evaluation",
+  "selection": "previously reserved legal/policy domain; 35 public metadata queries, not selected by retrieval outcomes",
+  "untouched_candidate_domains": [
+    "history",
+    "hsm",
+    "politics"
+  ],
+  "new_retrieval_or_model_inference": false,
+  "files": [
+    {
+      "path": "documents/law.parquet",
+      "size": 53362078,
+      "sha256": "c6a0b3dbf0d777f8ede11998c2947cca37cd86f436836f29ca05a8a723647d06",
+      "url": "https://huggingface.co/datasets/tempo26/Tempo/resolve/1dba7027d0afa628993c6dd794e9b68c657a6fac/documents/law.parquet"
+    },
+    {
+      "path": "examples/law.parquet",
+      "size": 202599,
+      "sha256": "d1d026a841c40feb8b9cb761b8af240264b9379f5f11e11385dfc03d174c1a70",
+      "url": "https://huggingface.co/datasets/tempo26/Tempo/resolve/1dba7027d0afa628993c6dd794e9b68c657a6fac/examples/law.parquet"
+    },
+    {
+      "path": "steps/law.parquet",
+      "size": 123616,
+      "sha256": "f831f758f591ce60372a8be4a431d2ded8372c11ef47610b3f6ddc5ba18e6189",
+      "url": "https://huggingface.co/datasets/tempo26/Tempo/resolve/1dba7027d0afa628993c6dd794e9b68c657a6fac/steps/law.parquet"
+    }
+  ]
+}
