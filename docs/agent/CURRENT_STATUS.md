@@ -1,5 +1,25 @@
 # TemporalProof — verified project status and agent handoff
 
+### 2026-12-08 — full-schedule quota ablation completed and verified
+
+- All3 CUDA jobs finished with returncode0; final export15:06:19UTC/18:06Moscow,
+  about61minutes total. Status `artifacts/nc_full_quota_v1/status.json` is finished.
+  GPU queue is no longer active; historical launch entry below is retained.
+- Aggregate `experiments/results/nc_full_quota_v1.json`; report
+  `docs/nc_full_quota_ablation_report.md`. No-quota-minus-A0 hybrid deltas:
+  seed1729−.007202,98.33%CI[-.018922,+.004136];1730−.002525[-.014419,+.009266];
+  1731+.017496[+.003449,+.031519]. Only third establishes improvement without quota.
+  Consistent A0 benefit for final hybrid not established; no equivalence claim.
+- Dense secondary deltas−.040659/−.051668/−.016389,95% intervals below0; retain as
+  descriptive secondary evidence, not new corrected primary tests or temporal ability.
+- New selected epochs2/3/2 versus A0 3/3/1 under the same internal-dev-only selection
+  after3 training epochs. Seeds alter split/mining too; shared validation is reused dev.
+- Protocol/summary/selected-checkpoint hashes verified; all6 paired means/intervals
+  replayed exactly from per-query outputs on CPU. No rerun/model selection/test447.
+- Next: learned K controls and separate true-exclusion/common-support study; independent
+  evaluation/valid-time capability/selective-K timing remain pending in nc_work_queue.md.
+
+
 ### 2026-12-08 — full-quota GPU queue running; Law consumed as audit/development
 
 - Code/protocol/data-audit/pilot commit `00cc8fe` pushed; GPU supervisor PID2199,

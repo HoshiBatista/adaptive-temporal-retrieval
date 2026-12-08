@@ -1,0 +1,180 @@
+{
+  "stage": "NC_FULL_QUOTA_ABLATION",
+  "scope": "reused validation development; explicit quota policy, not total sibling exclusion",
+  "seeds": {
+    "1729": {
+      "metrics": {
+        "e5_ft_hybrid": {
+          "baseline": 0.34510688826220487,
+          "no_explicit_quota": 0.3379051606387723,
+          "delta": -0.007201727623432584,
+          "interval_level": 0.9833333333333333,
+          "interval": [
+            -0.01892204189643052,
+            0.004136211936204674
+          ]
+        },
+        "e5_ft_dense": {
+          "baseline": 0.33332926550492875,
+          "no_explicit_quota": 0.29267032474221,
+          "delta": -0.040658940762718816,
+          "interval_level": 0.95,
+          "interval": [
+            -0.054495934942669376,
+            -0.027147899265300517
+          ]
+        }
+      },
+      "summary_sha256": "d032ad223572585bdbdbf48157a13cc68cff86431ec4d6c29173af23a10b7545"
+    },
+    "1730": {
+      "metrics": {
+        "e5_ft_hybrid": {
+          "baseline": 0.3460136866106412,
+          "no_explicit_quota": 0.3434887257089856,
+          "delta": -0.0025249609016556067,
+          "interval_level": 0.9833333333333333,
+          "interval": [
+            -0.014419373116007812,
+            0.009265910287028941
+          ]
+        },
+        "e5_ft_dense": {
+          "baseline": 0.34123916035015917,
+          "no_explicit_quota": 0.2895716392550628,
+          "delta": -0.05166752109509642,
+          "interval_level": 0.95,
+          "interval": [
+            -0.06669735800120685,
+            -0.037088815040718516
+          ]
+        }
+      },
+      "summary_sha256": "d532f062abea761d0625d1da5ddaeaab26e70dce77b1134ad3dfbd320cce2256"
+    },
+    "1731": {
+      "metrics": {
+        "e5_ft_hybrid": {
+          "baseline": 0.31987381692684685,
+          "no_explicit_quota": 0.3373696998219486,
+          "delta": 0.017495882895101702,
+          "interval_level": 0.9833333333333333,
+          "interval": [
+            0.0034489078706942326,
+            0.031519005018063116
+          ]
+        },
+        "e5_ft_dense": {
+          "baseline": 0.3042364298510743,
+          "no_explicit_quota": 0.28784714083100377,
+          "delta": -0.016389289020070558,
+          "interval_level": 0.95,
+          "interval": [
+            -0.03091326560939008,
+            -0.0012549560156987992
+          ]
+        }
+      },
+      "summary_sha256": "1c8854e521ff0d22d641b96520787ef371409165184ad6f256a7dba831eb3fce"
+    }
+  },
+  "preflight": {
+    "lexical_sha256": "65b5ed0cf4495e20d88aeb8632d54085caf33bc75247781d871efb42ed3b6ce2",
+    "seeds": {
+      "1729": {
+        "fit_queries": 1868,
+        "epochs": {
+          "1": {
+            "examples_per_arm": 4667,
+            "negatives_per_example": 7,
+            "source_record_sibling_negative_exposures": [
+              9602,
+              602
+            ]
+          },
+          "2": {
+            "examples_per_arm": 4667,
+            "negatives_per_example": 7,
+            "source_record_sibling_negative_exposures": [
+              9612,
+              585
+            ]
+          },
+          "3": {
+            "examples_per_arm": 4667,
+            "negatives_per_example": 7,
+            "source_record_sibling_negative_exposures": [
+              9638,
+              693
+            ]
+          }
+        },
+        "baseline_summary_sha256": "0b2a6e22fb8a6c65231e07c8eacc1da092c5a7be72d69909581a1d2776db596e",
+        "baseline_per_query_sha256": "477895fd639509ccd6658ccfa5e24da16b80de4d3663bcc591a7ec832a572b5f"
+      },
+      "1730": {
+        "fit_queries": 1854,
+        "epochs": {
+          "1": {
+            "examples_per_arm": 4638,
+            "negatives_per_example": 7,
+            "source_record_sibling_negative_exposures": [
+              9577,
+              625
+            ]
+          },
+          "2": {
+            "examples_per_arm": 4638,
+            "negatives_per_example": 7,
+            "source_record_sibling_negative_exposures": [
+              9576,
+              686
+            ]
+          },
+          "3": {
+            "examples_per_arm": 4638,
+            "negatives_per_example": 7,
+            "source_record_sibling_negative_exposures": [
+              9546,
+              629
+            ]
+          }
+        },
+        "baseline_summary_sha256": "a31f495688d8b580027e8d5f16d79b5be681210555248e246f19722449a718d1",
+        "baseline_per_query_sha256": "39370be5c9f2f9fd16c951b1fc3c798e01dd808818a199b15d916284334c2d45"
+      },
+      "1731": {
+        "fit_queries": 1841,
+        "epochs": {
+          "1": {
+            "examples_per_arm": 4603,
+            "negatives_per_example": 7,
+            "source_record_sibling_negative_exposures": [
+              9540,
+              716
+            ]
+          },
+          "2": {
+            "examples_per_arm": 4603,
+            "negatives_per_example": 7,
+            "source_record_sibling_negative_exposures": [
+              9472,
+              616
+            ]
+          },
+          "3": {
+            "examples_per_arm": 4603,
+            "negatives_per_example": 7,
+            "source_record_sibling_negative_exposures": [
+              9511,
+              661
+            ]
+          }
+        },
+        "baseline_summary_sha256": "d6ce67857b2e47dffab08c305d5db7f6d3e90bb0815e580912b0a5bc31e35fa4",
+        "baseline_per_query_sha256": "d1d3b3f4a660658d36b67eac106b30c1c2ec795759df08cfa1b5fd9677277928"
+      }
+    }
+  },
+  "protocol_sha256": "aa7c03f64c17f0de42dd52a2c4f968f9d166e4e685c6f31aae46ad9b47821e2d"
+}
