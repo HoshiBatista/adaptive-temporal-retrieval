@@ -16,7 +16,7 @@
 [![VAR-CE](https://img.shields.io/badge/VAR--CE_pooled-%2B0.0022_%5B%2B0.0012%3B_%2B0.0031%5D-2a6fd0?style=flat-square)](docs/var_meta_report.md)
 [![Router](https://img.shields.io/badge/learned_router-advantage_unestablished-d9561f?style=flat-square)](docs/router_nested_report.md)
 [![Final test](https://img.shields.io/badge/final_test_(FC)-completed-12865c?style=flat-square)](docs/final_cuda_protocol.md)
-[![Tests](https://img.shields.io/badge/tests-607_passing-12865c?style=flat-square&logo=pytest&logoColor=white)](tests)
+[![Tests](https://img.shields.io/badge/tests-628_passing-12865c?style=flat-square&logo=pytest&logoColor=white)](tests)
 [![Thesis numbers](https://img.shields.io/badge/thesis_numbers-69%2F69_match_data-12865c?style=flat-square)](src/temporalproof/evaluation/thesis_numbers.py)
 [![Service parity](https://img.shields.io/badge/service_parity-495%2F495_queries-12865c?style=flat-square)](docs/service.md)
 
@@ -37,8 +37,9 @@ and the offline API-image smoke passed [CI](https://github.com/HoshiBatista/adap
 for `e14fbe5`. See [build and contract checks](docs/service.md#build-and-contract-verification-2026-12-05).
 
 **Next research cycle:** [3–4 month plan](docs/research_next_cycle_plan_ru.md)
-for adaptive reranking budgets, fresh evaluation and thesis completion. Planned; no new
-experiments started. Historical FC/GFL1 results remain unchanged.
+for adaptive reranking budgets, fresh evaluation and thesis completion. Started2026-12-08:
+[initial NC0 audit](docs/nc0_data_audit_ru.md), [train-only budget pilot](docs/nc1_cached_budget_report.md),
+[remaining work](docs/nc_work_queue.md). Historical FC/GFL1 results remain unchanged.
 
 ## Results at a glance
 

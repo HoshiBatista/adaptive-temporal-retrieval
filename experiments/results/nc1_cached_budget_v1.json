@@ -1,0 +1,134 @@
+{
+  "stage": "NC1_CACHED_BUDGET_PILOT",
+  "scope": "historically observed inner OOF train development, not new independent evidence",
+  "queries": 1650,
+  "groups": 1595,
+  "budgets": [
+    0,
+    10,
+    25,
+    50,
+    100
+  ],
+  "alpha": 0.25,
+  "protocol_sha256": "fcf31c24af59cdafe493e1fdd8af8fba85f1df34ebd12e383703cd0233e56f54",
+  "plan_sha256": "0e13c42130604abb233fb542d5c5c8abcc0e4bb2a18706934ae1f8c2df7645a0",
+  "inputs": {
+    "inner0": {
+      "summary": "91ba0efe69295d5305cabdd337e240c2ea22d36374e14f59f700f48bf0001759",
+      "predictions": "12ace91f1357b3281b550681195220dbe370027ff6d2f12e25ebdc1f41499813"
+    },
+    "inner1": {
+      "summary": "81fa567dbd97f45dc8a77fdedaa03b78600f89aa9e1e20f658dc15c6e890c6f4",
+      "predictions": "22738bb3208338238e60e319fb82603645b8c6c0c49484d4177202b2fbb31cf5"
+    },
+    "inner2": {
+      "summary": "74bb091294d744eedebc5a2a2117768c45acd2539dfb0ea88f12a5995a4845aa",
+      "predictions": "4144aa9ed0a625e32eac009397b7ce7bfa6a649af892780383938e9f049ecb39"
+    },
+    "inner3": {
+      "summary": "f3de58a275139a2a564b971642ec4bbd11554b0105cbb05dc03cdc5c904e1788",
+      "predictions": "f57eae4779ad859c3a6f7386c68122a1a90dc45ef131572db257b2c26ba1b927"
+    }
+  },
+  "new_model_inference": false,
+  "outer_outcomes_read": false,
+  "validation_test_transfer_outcomes_read": false,
+  "selective_k_latency_measured": false,
+  "fixed_budgets": {
+    "0": {
+      "mean_ce_pairs": 0,
+      "ndcg_at_10": 0.32452279906252773,
+      "recall_at_10": 0.40274747474747474,
+      "recall_at_100": 0.6163838383838384,
+      "delta_vs_fast": 0.0,
+      "descriptive_group_interval_95": [
+        0.0,
+        0.0
+      ],
+      "gains_regressions_unchanged": [
+        0,
+        0,
+        1650
+      ]
+    },
+    "10": {
+      "mean_ce_pairs": 10,
+      "ndcg_at_10": 0.3302756134123186,
+      "recall_at_10": 0.40274747474747474,
+      "recall_at_100": 0.6163838383838384,
+      "delta_vs_fast": 0.005752814349790845,
+      "descriptive_group_interval_95": [
+        0.0037859935249517818,
+        0.008045892883508623
+      ],
+      "gains_regressions_unchanged": [
+        254,
+        84,
+        1312
+      ]
+    },
+    "25": {
+      "mean_ce_pairs": 25,
+      "ndcg_at_10": 0.3353368767236014,
+      "recall_at_10": 0.4121919191919192,
+      "recall_at_100": 0.6163838383838384,
+      "delta_vs_fast": 0.010814077661073689,
+      "descriptive_group_interval_95": [
+        0.0073725063647565505,
+        0.014205544714671656
+      ],
+      "gains_regressions_unchanged": [
+        324,
+        140,
+        1186
+      ]
+    },
+    "50": {
+      "mean_ce_pairs": 50,
+      "ndcg_at_10": 0.3383741095732239,
+      "recall_at_10": 0.41610101010101014,
+      "recall_at_100": 0.6163838383838384,
+      "delta_vs_fast": 0.013851310510696092,
+      "descriptive_group_interval_95": [
+        0.009474293535003288,
+        0.018432649826591974
+      ],
+      "gains_regressions_unchanged": [
+        392,
+        201,
+        1057
+      ]
+    },
+    "100": {
+      "mean_ce_pairs": 100,
+      "ndcg_at_10": 0.3380969187993234,
+      "recall_at_10": 0.4227171717171717,
+      "recall_at_100": 0.6163838383838384,
+      "delta_vs_fast": 0.013574119736795601,
+      "descriptive_group_interval_95": [
+        0.007442148755934269,
+        0.019825492921504127
+      ],
+      "gains_regressions_unchanged": [
+        428,
+        306,
+        916
+      ]
+    }
+  },
+  "offline_oracle": {
+    "25": {
+      "mean_pair_cap": 25,
+      "best_feasible_fixed": 0.3353368767236014,
+      "gold_only_upper_bound": 0.3688808961855474,
+      "headroom": 0.03354401946194602
+    },
+    "50": {
+      "mean_pair_cap": 50,
+      "best_feasible_fixed": 0.3383741095732239,
+      "gold_only_upper_bound": 0.3688808961855474,
+      "headroom": 0.030506786612323533
+    }
+  }
+}

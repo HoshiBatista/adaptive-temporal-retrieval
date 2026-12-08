@@ -1,5 +1,42 @@
 # TemporalProof — verified project status and agent handoff
 
+### 2026-12-08 — new cycle started: initial NC0 and train-only NC1 pilot
+
+- User authorized all research branches; `docs/nc_work_queue.md` keeps unfinished
+  temporal capability/true sibling exclusion/learned budget/fresh evaluation/timing explicit.
+  No claim that the whole3–4month cycle is complete.
+- Added primary-source related-work matrix (`nc0_related_work_ru.md`) including RLT2024,
+  Adaptive Re-Ranking, MGCR, score injection, Fusion Tax and TimelyRAG. Generic adaptive
+  K/utility/fusion are prior art; version-signal incremental benefit remains a hypothesis.
+- Bounded metadata fetches only: current TimelyRAG/TEMPO code and TEMPO data heads equal
+  prior pins. HF info partial=false gives1730 main queries; TEMPO Law35, History801,
+  HSM/Politics150 each. Only Iota local Parquet found. New query/label/corpus rows unopened;
+  counts are not independently audited groups. `nc0_metadata_v1.json`, `nc0_data_audit_ru.md`.
+  Metadata/head snapshots and SHA hashes kept; content overlap/rights/power gates pending.
+- NC1-P protocol/code committed as `07f276b` before detailed replay. Verified four N1
+  inner fold weights/OOF exclusions/hashes;1650 queries1595groups, no outer outcomes read.
+  FixedK0/10/25/50/100 nDCG10=.324523/.330276/.335337/.338374/.338097.
+  K100 ranks match old N1 exactly. Group95% intervals descriptive/unadjusted, not fresh
+  confirmation. Gold-only knapsack upper bound under caps25/50=.368881, not learnability.
+  `nc1_cached_budget_v1.json` and report. No new model/GPU inference or latency claim.
+- Found semantic limitation in old A1: sibling quota0 still allows source siblings via
+  BM25. New full-schedule quota protocol states this explicitly; no total-exclusion or
+  pure-valid-time causal claim. Configs keep3epochs/internal-dev selection and only change
+  2siblings+5lexical→0siblings+7lexical for seeds1729/1730/1731, reusing verified A0s.
+- Preflight on real cached train lexical ranks verified identical positive support and7
+  negatives/positive example across3epochs:4667/4638/4603 examples for the three seeds.
+  Source-record sibling exposures remain nonzero in no-quota arms, recorded transparently.
+  GPU supervisor prepared: `experiments/run_nc_full_quota.py`; source/config drift and
+  failures stop it, exports aggregates after all3 successes. Actual launch tracked next.
+- Pure budget tests include tail/candidate preservation, K100 formula parity, corrupt
+  caches and exact-knapsack versus exhaustive enumeration. Metadata tests prohibit
+  partial/revision/domain drift; config tests reject confounded ablations.
+- Validation before queue:628 passed/6 optional skips/2 existing dependency warnings
+  in16.22s; Ruff/format/diff checks passed; new relative report links verified.
+  Old FC/test447/configs/results untouched. New validation in quota study is reused
+  development only; no Company test447/transfer inference is scheduled.
+
+
 ### 2026-12-05 — next research cycle planned at the user's request
 
 - Added `docs/research_next_cycle_plan_ru.md`:3–4 month horizon, about8–10 research
