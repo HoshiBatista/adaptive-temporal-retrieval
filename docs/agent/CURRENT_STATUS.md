@@ -1,5 +1,22 @@
 # TemporalProof — verified project status and agent handoff
 
+### 2026-12-09 — NC7 long GPU queue launched, results pending
+
+- Protocol/source/configs/plans/resource audit committed and pushed as4d6f25b.
+  Supervisor PID2831, first child2838; detached worker log
+  `artifacts/research_nc7_20261209/worker.log`, status
+  `artifacts/nc7_nested_replication_v1/status.json`. Repeated resource audit matched.
+- Started08:25UTC/11:25Moscow. Current first pair outer1/inner0, R2b fit1242/score405,
+  training active on CUDA, observed98%/~5.5GB total GPU memory. No completed NC7 outcome.
+- Planned10pairs, estimated3h40 (around15:05Moscow); hard4hour worker limit around15:25.
+  If slower, timeout preserves partial attempts and marks budget_exhausted, not finished.
+  No outcome-driven early stopping, substitutions or HPO.
+- DO NOT edit src/driver/protocol/configs/plans while active; all hashes guarded before
+  and after each job. Avoid competing GPU experiments. Documentation-only handoffs safe.
+- Automatic after10successes: aggregate `experiments/results/nc7_nested_replication_v1.json`
+  and `docs/nc7_nested_replication_results.md`. Verify checkpoints/decisions/per-query
+  comparisons after finish before scientific claims. No new final/external test exposure.
+
 ### 2026-12-09 — NC7 nested nonlinear-gain replication prepared
 
 - User authorized3–4hours GPU research. `docs/nc7_nested_replication_protocol.md`:
