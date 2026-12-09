@@ -1,0 +1,102 @@
+{
+  "stage": "NC7_RESOURCE_AND_TRAIN_BOUNDARY_PREFLIGHT",
+  "protocol_sha256": "85745cb9766a8959b1b2d436f178f41437c57bb195bb9c867d43ef363d857099",
+  "resource_plan": {
+    "scope": "train-only support/resource plan; no new model outcomes",
+    "lexical_sha256": "65b5ed0cf4495e20d88aeb8632d54085caf33bc75247781d871efb42ed3b6ce2",
+    "jobs": [
+      {
+        "outer_fold": 1,
+        "job": "inner0",
+        "fit_queries": 1242,
+        "score_queries": 405,
+        "training_examples": 3106,
+        "estimated_seconds": 1253.279388749299
+      },
+      {
+        "outer_fold": 1,
+        "job": "inner1",
+        "fit_queries": 1239,
+        "score_queries": 408,
+        "training_examples": 3109,
+        "estimated_seconds": 1255.0621855269117
+      },
+      {
+        "outer_fold": 1,
+        "job": "inner2",
+        "fit_queries": 1235,
+        "score_queries": 412,
+        "training_examples": 3053,
+        "estimated_seconds": 1236.944575765891
+      },
+      {
+        "outer_fold": 1,
+        "job": "inner3",
+        "fit_queries": 1225,
+        "score_queries": 422,
+        "training_examples": 3041,
+        "estimated_seconds": 1235.372518576504
+      },
+      {
+        "outer_fold": 1,
+        "job": "outer",
+        "fit_queries": 1647,
+        "score_queries": 411,
+        "training_examples": 4103,
+        "estimated_seconds": 1595.3486503377057
+      },
+      {
+        "outer_fold": 2,
+        "job": "inner0",
+        "fit_queries": 1246,
+        "score_queries": 408,
+        "training_examples": 3115,
+        "estimated_seconds": 1257.1116527400288
+      },
+      {
+        "outer_fold": 2,
+        "job": "inner1",
+        "fit_queries": 1233,
+        "score_queries": 421,
+        "training_examples": 3086,
+        "estimated_seconds": 1250.4908349511982
+      },
+      {
+        "outer_fold": 2,
+        "job": "inner2",
+        "fit_queries": 1243,
+        "score_queries": 411,
+        "training_examples": 3097,
+        "estimated_seconds": 1251.721314271732
+      },
+      {
+        "outer_fold": 2,
+        "job": "inner3",
+        "fit_queries": 1240,
+        "score_queries": 414,
+        "training_examples": 3104,
+        "estimated_seconds": 1254.8704225247561
+      },
+      {
+        "outer_fold": 2,
+        "job": "outer",
+        "fit_queries": 1654,
+        "score_queries": 404,
+        "training_examples": 4134,
+        "estimated_seconds": 1604.168750206351
+      }
+    ],
+    "estimated_seconds": 13194.370293650378,
+    "outer_queries": 815,
+    "outer_groups": 798,
+    "reference_neural_seconds_per_example": 0.3415778688528567,
+    "reference_added_scoring_seconds_per_query": 0.25268772368475595,
+    "fixed_setup_buffer_per_job_seconds": 90,
+    "maximum_worker_seconds": 14400
+  },
+  "new_model_outcomes_available": false,
+  "config_sha256": {
+    "1": "1893a2fca4349b25e9cf9a6fe1b2b6cae5317aa44376afc0c98163f6e971dcb7",
+    "2": "9fb9864ff9e8de660cda87a548f468fc1e606f506ce697f2780295c87b181520"
+  }
+}

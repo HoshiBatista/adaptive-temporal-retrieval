@@ -518,3 +518,18 @@ revision can apply to the answer's date (present-day answers always; historical 
 only if dated on/after the revision start) and a cited text is no longer present verbatim.
 It never marks an answer false (AGENTS.md). Evidence: `tests/test_kb.py`, migration
 `compare_metadata` test. Reversal: switch `TP_DB_URL` to Postgres and run the same tests.
+
+### ADR-027: Portable budget policies in nested research runs
+Date:2026-12-09
+Status:ACCEPTED for NC7 research, not a deployment choice
+
+The nested experiment accepts an optional frozen JSON budget-policy artifact bound to
+its group plan. Pre-deep decisions are serialized before CE execution; expensive full
+outputs may then be cached for offline comparisons. Ridge and a fixed RandomForest
+share the feature whitelist and budget rule. Forest public tree arrays are exported
+and checked against sklearn prediction; no pickle/model-code deserialization.
+
+Outer-fold index defaults to0 and reproduces the original N1 plan exactly. New indices
+are used only with separately committed plans/configs. This extends research runners;
+service/API/database and historical scoring formulas stay unchanged. See
+`../nc7_nested_replication_protocol.md` and CPU contracts in test_nc7_nested_replication.

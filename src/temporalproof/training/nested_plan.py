@@ -17,6 +17,7 @@ class NestedConfig(BaseModel):
     device: str = "cuda"
     outer_splits: int = Field(5, ge=2)
     inner_splits: int = Field(4, ge=2)
+    outer_fold_index: int = Field(0, ge=0)
     r2b_config: str
     r3_config: str
     r2b_sha256: str
@@ -39,7 +40,8 @@ class NestedConfig(BaseModel):
     @model_validator(mode="after")
     def valid_budgets_and_depth(self):
         if (
-            not self.budgets
+            self.outer_fold_index >= self.outer_splits
+            or not self.budgets
             or list(self.budgets) != sorted(set(self.budgets))
             or not all(0 < b < 1 for b in self.budgets)
             or self.primary_budget not in self.budgets
@@ -50,7 +52,7 @@ class NestedConfig(BaseModel):
         return self
 
 
-def make_plan(groups, *, seed=1729, outer_splits=5, inner_splits=4):
+def make_plan(groups, *, seed=1729, outer_splits=5, inner_splits=4, outer_fold_index=0):
     from sklearn.model_selection import GroupKFold
 
     flat = [q for group in groups for q in group]
@@ -60,7 +62,9 @@ def make_plan(groups, *, seed=1729, outer_splits=5, inner_splits=4):
     group_of = {q: min(group) for group in groups for q in group}
     labels = np.array([group_of[q] for q in ids])
     outer = GroupKFold(n_splits=outer_splits, shuffle=True, random_state=seed)
-    fit, held = next(outer.split(np.zeros((len(ids), 1)), groups=labels))
+    if not 0 <= outer_fold_index < outer_splits:
+        raise ValueError("outer fold index out of range")
+    fit, held = list(outer.split(np.zeros((len(ids), 1)), groups=labels))[outer_fold_index]
     meta_ids = ids[fit]
     folds = []
     inner = GroupKFold(n_splits=inner_splits, shuffle=True, random_state=seed)
@@ -86,6 +90,8 @@ def make_plan(groups, *, seed=1729, outer_splits=5, inner_splits=4):
         "folds": folds,
         "history": "Historically observed train; procedural holdout for this experiment",
     }
+    if outer_fold_index:
+        plan["outer_fold_index"] = outer_fold_index
     validate_plan(plan)
     return plan
 
@@ -157,6 +163,7 @@ def load_plan(config):
         seed=config.seed,
         outer_splits=config.outer_splits,
         inner_splits=config.inner_splits,
+        outer_fold_index=config.outer_fold_index,
     )
     if plan != regenerated or set(plan["train_ids"]) != set(split.query_ids("train")):
         raise ValueError("plan is not the fixed train-only group partition")

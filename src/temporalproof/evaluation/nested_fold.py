@@ -190,7 +190,9 @@ def deep_paths(model, query, fast, texts, config, r3, *, family_first):
     return result
 
 
-def score_fold(model, ids, by_id, texts, fast, features, config, r3, output, router=None):
+def score_fold(
+    model, ids, by_id, texts, fast, features, config, r3, output, router=None, budget_models=None
+):
     """All route decisions and all rankings are persisted before held-fold metrics."""
     decisions = None
     if router is not None:
@@ -206,6 +208,17 @@ def score_fold(model, ids, by_id, texts, fast, features, config, r3, output, rou
             for i, q in enumerate(ids)
         ],
     )
+    if budget_models is not None:
+        from temporalproof.routing.forest_budget import budget_decisions
+
+        choices = budget_decisions(budget_models, [features[q] for q in ids])
+        write_rows(
+            output / "budget_decisions.jsonl",
+            [
+                {"query_id": q, "choices": {name: int(v[i]) for name, v in choices.items()}}
+                for i, q in enumerate(ids)
+            ],
+        )
     predictions = []
     for index, q in enumerate(ids):
         paths = deep_paths(
@@ -266,9 +279,18 @@ def main():
     parser.add_argument("--config", type=Path, required=True)
     parser.add_argument("--job", required=True)
     parser.add_argument("--output-dir", type=Path, required=True)
+    parser.add_argument("--budget-model", type=Path, help="frozen NC7 pre-deep budget model")
     args = parser.parse_args()
     config = NestedConfig.model_validate_json(args.config.read_text())
     plan = load_plan(config)
+    budget_models = json.loads(args.budget_model.read_text()) if args.budget_model else None
+    budget_model_sha = sha256_file(args.budget_model) if args.budget_model else None
+    if budget_models is not None and (
+        args.job != "outer"
+        or budget_models["plan_sha256"] != config.plan_sha256
+        or budget_models["outer_outcomes_read"]
+    ):
+        raise ValueError("budget policy is not frozen for this outer plan")
     if args.output_dir.exists():
         parser.error("output exists")
     records = load_archive_records(DEFAULT_ARCHIVE)
@@ -408,9 +430,25 @@ def main():
     )
     ce_sha = model.save(args.output_dir / "r3_checkpoint")
     router_path = Path(config.root) / "router_fit/router_model.json"
-    router = json.loads(router_path.read_text()) if args.job == "outer" else None
+    router = (
+        json.loads(router_path.read_text())
+        if args.job == "outer" and not args.budget_model
+        else None
+    )
+    if args.budget_model and sha256_file(args.budget_model) != budget_model_sha:
+        raise ValueError("budget model changed during outer base fit")
     outcomes = score_fold(
-        model, ids, by_id, texts, fast, features, config, r3, args.output_dir, router
+        model,
+        ids,
+        by_id,
+        texts,
+        fast,
+        features,
+        config,
+        r3,
+        args.output_dir,
+        router,
+        budget_models=budget_models,
     )
     summary = {
         **base,
@@ -429,6 +467,14 @@ def main():
         "outcomes_sha256": sha256_file(args.output_dir / "outcomes.jsonl"),
         "predictions_sha256": sha256_file(args.output_dir / "predictions.jsonl"),
         "router_sha256": sha256_file(router_path) if router else None,
+        **(
+            {
+                "budget_model_sha256": sha256_file(args.budget_model),
+                "budget_decisions_sha256": sha256_file(args.output_dir / "budget_decisions.jsonl"),
+            }
+            if args.budget_model
+            else {}
+        ),
         "device_profile": device_profile(torch, config.device),
         **outcomes,
     }

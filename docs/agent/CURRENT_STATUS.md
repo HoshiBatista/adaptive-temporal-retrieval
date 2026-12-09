@@ -1,5 +1,26 @@
 # TemporalProof — verified project status and agent handoff
 
+### 2026-12-09 — NC7 nested nonlinear-gain replication prepared
+
+- User authorized3–4hours GPU research. `docs/nc7_nested_replication_protocol.md`:
+  outer indices1/2 of original grouped5folds,4inner each,10fresh E5+CE pairs from pinned
+  bases, final epochs3/2. No official validation/test447/transfer/TEMPO inference.
+- Original index0 plan regenerates identically. New outer411+404=815queries/798groups,
+  disjoint between blocks. Training-only resource audit
+  `experiments/results/nc7_resource_plan_v1.json`: estimated13194s/3h40 from actual
+  N1 time/example and score-query times,90s setup buffer/job; hard worker cap4hours.
+- Optional frozen `--budget-model` binds to plan before outer training and serializes
+  decisions from pre-deep features BEFORE first expensive CE score. Six gain models:
+  Ridge/RandomForest ×full/no_temporal/generic, caps25/50. Forest128trees/depth6/
+  min_leaf20, fixed seed1729, no HPO; JSON portable/sklearn parity required.
+- Four pooled conditional98.75% development contrasts (forest-full vs Ridge and own
+  histogram random,2caps), per-fold/feature95% descriptive. Report actual pair drift,
+  no matched-latency claim; cached prefix quality only. All outcomes retained.
+- Timeout/failure/drift retains partial outputs; no completed pooled export if incomplete.
+  Historically exposed train data, procedural holdouts, not new independent confirmation.
+  No new GPU outcome yet at this preparation entry. Validation661passed/6optional skips/
+  2existing warnings; Ruff/format/diff passed; targeted27passed.
+
 ### 2026-12-08 — NC6 cost pilot finished and verified
 
 - Finished18:50UTC/21:50Moscow, about14minutes,8232GPU operations. Worker9735 exited,

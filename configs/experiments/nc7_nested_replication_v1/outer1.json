@@ -1,0 +1,29 @@
+{
+  "seed": 1729,
+  "device": "cuda",
+  "outer_splits": 5,
+  "inner_splits": 4,
+  "outer_fold_index": 1,
+  "r2b_config": "configs/experiments/cuda_20261201/r2b_e5_finetune.json",
+  "r3_config": "configs/experiments/cuda_20261201/r3_cross_encoder.json",
+  "r2b_sha256": "e6350d56e14329cf8dbf6fef15a7340a08300054010d4169de258099094e3804",
+  "r3_sha256": "a362b26cabed4ddd7c62d9dc4883a8c024ed621f8fb7e4fd97797f6fd4417e44",
+  "split_sha256": "4aab958538041f019363a8ffcc5c5d15d030ebe408d869c17063bf9c3c566fa7",
+  "plan": "configs/splits/nc7_outer1.json",
+  "plan_sha256": "4420690630f43acd68031e089f00cc9f692049cbd487ea0f2080afbf48faae77",
+  "alpha": 0.25,
+  "tau": 0.5,
+  "family_depth": 100,
+  "touch_top": 10,
+  "min_family_size": 2,
+  "budgets": [
+    0.1,
+    0.25,
+    0.5
+  ],
+  "primary_budget": 0.25,
+  "ridge_alpha": 1.0,
+  "logistic_c": 1.0,
+  "bootstrap_samples": 5000,
+  "root": "artifacts/nc7_nested_replication_v1/outer1"
+}
