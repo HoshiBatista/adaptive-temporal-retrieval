@@ -1,5 +1,27 @@
 # TemporalProof — verified project status and agent handoff
 
+### 2026-12-09 — all stages stopped by explicit user request
+
+- User requested stopping stages. NC7 supervisor2831 and active CUDA child5558 were
+  terminated as their verified process group. No research CUDA compute process remains;
+  GPU training memory released. Do not restart or launch further stages automatically.
+- Status `artifacts/nc7_nested_replication_v1/status.json` now stopped_by_user,
+  stopped11:23:55UTC/14:23:55Moscow. Original status preserved as
+  `status_before_user_stop.json` in the same ignored directory.
+- Seven complete pairs retained: all5outer1 jobs, outer2 inner0/inner1. Eighth pair
+  outer2/inner2 interrupted; partial checkpoints/logs retained. Last2jobs not started.
+  Pooled NC7 study incomplete; no complete aggregate or generalization claim.
+- Source freeze no longer active because queue stopped. Preserve all artifacts;
+  resumption requires a new explicit user instruction and inspection of partial state.
+- Saved descriptive first-block export `experiments/results/nc7_outer1_descriptive_v1.json`
+  and `docs/nc7_outer1_descriptive_report.md`:411queries/399groups,12policies.
+  Both full Forest-minus-Ridge95% intervals include0; these are per-fold descriptive,
+  not the unavailable pooled primary family. Actual pair costs differ, no latency claim.
+- Inventory `experiments/results/nc7_interrupted_manifest_v1.json` binds hashes of
+  all7complete pairs and the interrupted pair's saved E5 checkpoint. Raw weights/text/
+  per-query artifacts remain ignored. Model/decision/coverage/checkpoint checks and
+  CPU replay of12means/random intervals passed without new training/GPU inference.
+
 ### 2026-12-09 — NC7 long GPU queue launched, results pending
 
 - Protocol/source/configs/plans/resource audit committed and pushed as4d6f25b.
