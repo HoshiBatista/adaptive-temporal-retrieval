@@ -32,6 +32,12 @@ After authorized download:
    inspect bounded samples as untrusted data, export counts/hashes only.
 3. Audit exact/near query overlap against Company/Iota/Law and across domains. Audit
    shared positive evidence/version families; define conservative groups before metrics.
+   Reuse existing grouping policy: NFKC/casefold whitespace normalization, digit-masked
+   templates, character-trigram Jaccard>=.90 and shared normalized passage hashes.
+   Company associated passages and TEMPO positive evidence participate. Also include
+   the40TimeQA audit articles' questions as prior exposure. Exclude entire components
+   touching these prior-development sources; retain external-only components as groups.
+   This is a conservative structural audit, not a proof of semantic independence.
 4. Record temporal schema and ambiguity without manufacturing event/valid intervals.
 5. Freeze methods/weights and contrast family using Company development only. Include
    zero-shot vs tuned encoder, matched candidates, fixed reranking and simple controls;
