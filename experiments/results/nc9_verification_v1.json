@@ -1,0 +1,22 @@
+{
+  "nc9": {
+    "result_sha256": "505cc6cc27fb7c0b1d1a053de33c983c6524e14e57befd0e47ae8cc08196d2bf",
+    "checkpoints_verified": 12,
+    "query_traces_verified": 4908,
+    "primary_contrasts_replayed": 12,
+    "router_primary_contrasts_replayed": 7
+  },
+  "external": {
+    "state": "stopped_by_user",
+    "completed_domains_verified": {},
+    "result_sha256": null
+  },
+  "verified_utc": "2026-12-10T20:01:29.821231+00:00",
+  "scope": "CPU replay; external attempt stopped by user, no completed external domains",
+  "validation": {
+    "pytest_passed": 681,
+    "pytest_skipped": 6,
+    "existing_warnings": 2,
+    "ruff": "passed"
+  }
+}
