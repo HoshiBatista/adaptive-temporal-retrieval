@@ -1,5 +1,20 @@
 # TemporalProof — verified project status and agent handoff
 
+### 2026-12-10 — NC7 continuation running on GPU
+
+- Addendum/driver/tests committed and pushed asa76c7be before execution. Supervisor
+  PID1558, child1566; log `artifacts/research_nc7_resume_20261210/worker.log`, ACTIVE
+  status `artifacts/nc7_resume_20261210_v1/status.json`. Original stopped status is
+  historical and remains unchanged to preserve its committed hash.
+- Started06:28UTC/09:28Moscow. Reused7complete pairs and verified final E5; current
+  outer2/inner2 CE restarted from pinned base for2epochs. Observed epoch1 step40/194,
+  GPU100%/~5GB total. No new completed pair/outcome at this entry.
+- Expected around1hour (roughly10:25–10:35Moscow); continuation cap75minutes around
+  10:43Moscow. Remaining inner3/outer follow automatically, then same815query pooling.
+- Freeze src, continuation driver/addendum/configs while running; no competing GPU
+  jobs. Documentation-only updates safe. Do not start new experiments beyond completion
+  of these3remaining pairs. Original artifacts and first-block evaluation retained.
+
 ### 2026-12-10 — user explicitly authorized NC7 continuation
 
 - Latest direct instruction resumes NC7, revoking its earlier stop. Only the remaining
