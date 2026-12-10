@@ -2,6 +2,13 @@
 
 ## NC9 latest,2026-12-10
 
+**Active:** training supervisor10559 (2/6finished, third active atlatest check);
+external supervisor12472 verified waiting_for_nc9, starts only after successful training.
+Statuses `artifacts/nc9_matched_steps_v1/status.json` and
+`artifacts/nc9_external_v1/status.json`; logs under artifacts/research_nc9_20261210.
+Keep combined source freeze until both queues finish/stop. Stop BOTH on a user stop.
+External execution cap3hours after waiting, not an ETA.679tests pass/6optional skips.
+
 All five follow-ups authorized. [Frozen workflow](nc9_protocol.md).
 
 | Follow-up | Verified state |

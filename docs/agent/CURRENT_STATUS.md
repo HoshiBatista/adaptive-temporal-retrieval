@@ -1,5 +1,30 @@
 # TemporalProof — verified project status and agent handoff
 
+### 2026-12-10 — NC9 and external confirmation queues active
+
+- NC9 supervisor10559 remains active, first2/6trajectories finished, third400/seed1730
+  reachedstep200/388atlatest check. Started16:49:05UTC/19:49:05Moscow. Main status
+  `artifacts/nc9_matched_steps_v1/status.json`, general log
+  `artifacts/research_nc9_20261210/worker.log`. Automatic target-stability and feature
+  ablation analyses execute after all six successful trajectories. No pooled result yet.
+- External supervisor12472 launched afterdb69215push, started17:19:02UTC/20:19:02Moscow.
+  Status `artifacts/nc9_external_v1/status.json` verified waiting_for_nc9/jobs empty;
+  log `artifacts/research_nc9_20261210/external_worker.log`. GPU not shared: external
+  queue waits for successful NC9 completion, freezes Company-only router weights,
+  then sequentially runs history/hsm/politics. Stop on failure/drift. Wait cap2hours,
+  execution cap3hours AFTER dependency finishes; neither cap is a measured ETA.
+- Both supervisors are separate process groups; if user requests stopping research,
+  stop BOTH queues, including current child group, and preserve partials. Do not let
+  the waiting external queue resume after an intentional stop of the training queue.
+- Combined source freeze lasts until BOTH queues finish/stop. Keep src, NC9 and
+  external drivers/helpers/protocols/plans, original R3/NC8 configs, raw data and group
+  plan unchanged. Current source SHA34d387a623e54c303d2b630ef231651988937700edbef1f5fa28220972402362.
+  Documentation/status-only updates are safe. No further GPU jobs automatically follow.
+- All679tests pass/6optional skips; raw data stays ignored. Completed audits/year
+  probe are committed; primary external retrieval outcomes remain unmeasured. Native
+  valid-time benchmark capability is still open; auxiliary year sensitivity is separate.
+
+
 ### 2026-12-10 — external confirmation pre-launch validation complete
 
 - Full suite679passed/6optional skips/2existing warnings. Added CPU domain contract
