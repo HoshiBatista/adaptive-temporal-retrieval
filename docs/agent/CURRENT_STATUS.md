@@ -1,5 +1,27 @@
 # TemporalProof — verified project status and agent handoff
 
+### 2026-12-10 — NC7 completed after authorized continuation
+
+- Continuation finished07:28:17UTC/10:28:17Moscow. All3remaining jobs returned0;
+  seven original pairs reused, all10pairs now complete. GPU idle, worker exited.
+  Current status `artifacts/nc7_resume_20261210_v1/status.json` finished; old stopped
+  attempt and snapshots remain unchanged as historical evidence.
+- Aggregate `experiments/results/nc7_nested_replication_v1.json`, report
+  `docs/nc7_nested_replication_results.md`:815queries/798groups from two procedural
+  outer blocks. Source/addendum/driver/resume manifest hashes verified, final3pair
+  checkpoint/prediction/outcome hashes and3/2epoch schedules verified. Full pooled
+  CPU replay exactly reproduces aggregate, including all4primary corrected intervals.
+- Forest-full minus Ridge:cap25−.001185,98.75%CI[-.006347,+.003791];
+  cap50−.003597[-.008728,+.001134]. Versus own histogram-random expectation:
+  −.000083[-.004007,+.003830],−.000746[-.004969,+.003271]. All intervals include0;
+  superiority unestablished, not evidence of equivalence or absence of all routing signal.
+- Actual pair budgets differ. Cached prefix quality only; no new selective-K latency,
+  no fresh independent confirmation or valid-time/novelty claim. No new final447/
+  validation/transfer/TEMPO inference. Original7pairs and interrupted E5 preserved.
+- Source freeze ended. No further experiment is authorized automatically; keep remaining
+  valid-time/overlap-power/fresh-evaluation tasks open. Before continuation663tests/
+  6optional skips passed; final validation here was artifact hashes and CPU replay.
+
 ### 2026-12-10 — NC7 continuation running on GPU
 
 - Addendum/driver/tests committed and pushed asa76c7be before execution. Supervisor
