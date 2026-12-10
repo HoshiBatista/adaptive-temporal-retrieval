@@ -1,0 +1,11 @@
+{
+  "stage": "NC9_IMPLEMENTATION_CONTROL_PARITY",
+  "scope": "first fixed full seed1729 trajectory only; not completed six-trajectory analysis",
+  "queries": 409,
+  "checkpoint_sha256": "df6d0d0910d55c73b2f576a459c124f5986c46a79ffb99c754719f8501007942",
+  "reference_summary_sha256": "91ba0efe69295d5305cabdd337e240c2ea22d36374e14f59f700f48bf0001759",
+  "new_summary_sha256": "44e8b606336fb52d40841c23f005ab5e7b7df197d2e90b17763abd43d131b430",
+  "exact_global_rank_matches": 409,
+  "max_abs_logit_difference": 0.0,
+  "training_checkpoint_readout_preserved_trajectory": true
+}

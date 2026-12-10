@@ -132,7 +132,7 @@ def domain_job(domain):
     import pyarrow.parquet as pq
     import torch
 
-    from temporalproof.retrieval.portable_encoder import PortableEncoder
+    from temporalproof.retrieval.portable_encoder import PortableE5
     from temporalproof.retrieval.portable_reranker import PortableCrossEncoder
 
     plan = json.loads(PLAN.read_text())
@@ -185,7 +185,7 @@ def domain_job(domain):
     profiles = {}
     for tag, weights in (("zero", DEFAULT_MODEL), ("tuned", old.REFERENCE / "r2b_checkpoint")):
         tick = time.monotonic()
-        encoder = PortableEncoder(weights=weights, device="cuda", seed=1729)
+        encoder = PortableE5(weights=weights, device="cuda", seed=1729)
         expected = plan[f"e5_{tag}_sha256"]
         if encoder.weights_sha256 != expected:
             raise ValueError("encoder checkpoint drift")

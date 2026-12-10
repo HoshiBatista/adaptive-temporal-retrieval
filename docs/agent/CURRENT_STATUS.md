@@ -1,5 +1,21 @@
 # TemporalProof — verified project status and agent handoff
 
+### 2026-12-10 — external confirmation pre-launch validation complete
+
+- Full suite679passed/6optional skips/2existing warnings. Added CPU domain contract
+  with100synthetic documents and fake neural models: all12methods execute, pre-deep
+  decisions and rankings precede metric access, all artifact hashes validate. Corrected
+  external adapter's constructor symbol to existing PortableE5 before real inference.
+  Targeted Ruff and model/data/group plan replay with50independent metric cases pass.
+- First two NC9 trajectories completed; third400/seed1730 active. Fixed full1241/
+  seed1729 control reproduces original N1 checkpoint bytes, all409global rankings and
+  all CE logits exactly (max difference0). Export `nc9_control_parity_v1.json`.
+  This verifies trajectory preservation across intermediate evaluation, not the result
+  of the full size/seed study. No adaptation based on external retrieval outcomes.
+- External code/protocol/plan are ready for a detached wait queue; record actual PID
+  and status after launch. Execution remains sequential after NC9, max3hours after wait.
+
+
 ### 2026-12-10 — NC9 running, external audit and temporal probe verified
 
 - NC9 supervisor10559 launched16:49:05UTC/19:49:05Moscow aftere628ab0 push.
