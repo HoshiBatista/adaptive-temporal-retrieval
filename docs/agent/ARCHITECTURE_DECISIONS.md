@@ -1,5 +1,16 @@
 # Architecture constraints and decision log
 
+### 2026-12-10 — bounded external research BM25 index
+
+NC9 external experiments use SQLite FTS5's existing disk-backed BM25 with English
+Porter/unicode61 tokenization, not a new search implementation. The host has15GiB RAM;
+the new753705document corpus makes a Python token/dict index an unnecessary memory
+risk alongside training. Experimental index files stay ignored, no service schema or
+backend changes. FTS5 parameters differ from official TEMPO Lucene; disclose this and
+never call the run an official BM25 reproduction. Neural arms preserve raw text and
+existing pinned encoders. Contract tests check stemming, tie/tail policy and safe query
+binding. See docs/nc9_external_protocol.md and https://www.sqlite.org/fts5.html.
+
 This document records **planned architectural boundaries**, not implementations. Agents must inspect the repository before asserting any component exists.
 
 ## Core design principles
