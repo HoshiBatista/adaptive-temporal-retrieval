@@ -1,0 +1,215 @@
+{
+  "stage": "NC9_TEMPO_STRUCTURAL_OVERLAP_AUDIT",
+  "utc": "2026-12-10T16:58:03.774691+00:00",
+  "manifest_sha256": "8f9dd9967d41dba5e5c00bb49d84dcd07580db4b4a4fdb00434aff47dbf71c59",
+  "access_protocol_sha256": "12e59e3d3a0c4ed876f5a336bfd6fdac07dd925e8999714e96388a3a87fc0f9d",
+  "domains": {
+    "iota": {
+      "documents": 10372,
+      "queries": 10,
+      "step_parent_rows": 10,
+      "document_schema": [
+        "id",
+        "content"
+      ],
+      "native_valid_time_fields": false,
+      "qrel_cardinality_histogram": {
+        "4": 2,
+        "5": 2,
+        "3": 4,
+        "6": 1,
+        "2": 1
+      },
+      "sample40_document_lengths": {
+        "min": 195,
+        "max": 200003
+      },
+      "gold_and_negative_ids_resolve": true
+    },
+    "law": {
+      "documents": 43288,
+      "queries": 35,
+      "step_parent_rows": 35,
+      "document_schema": [
+        "id",
+        "content"
+      ],
+      "native_valid_time_fields": false,
+      "qrel_cardinality_histogram": {
+        "5": 6,
+        "3": 6,
+        "4": 9,
+        "1": 10,
+        "2": 3,
+        "6": 1
+      },
+      "sample40_document_lengths": {
+        "min": 172,
+        "max": 55462
+      },
+      "gold_and_negative_ids_resolve": true
+    },
+    "history": {
+      "documents": 356493,
+      "queries": 801,
+      "step_parent_rows": 801,
+      "document_schema": [
+        "id",
+        "content"
+      ],
+      "native_valid_time_fields": false,
+      "qrel_cardinality_histogram": {
+        "2": 155,
+        "17": 3,
+        "6": 34,
+        "3": 198,
+        "4": 161,
+        "8": 17,
+        "5": 60,
+        "10": 11,
+        "1": 72,
+        "28": 1,
+        "9": 16,
+        "23": 2,
+        "33": 1,
+        "15": 3,
+        "11": 11,
+        "19": 2,
+        "7": 23,
+        "16": 3,
+        "21": 3,
+        "14": 4,
+        "29": 1,
+        "20": 4,
+        "12": 8,
+        "37": 1,
+        "13": 4,
+        "18": 2,
+        "39": 1
+      },
+      "sample40_document_lengths": {
+        "min": 79,
+        "max": 21702
+      },
+      "gold_and_negative_ids_resolve": true
+    },
+    "hsm": {
+      "documents": 213818,
+      "queries": 150,
+      "step_parent_rows": 150,
+      "document_schema": [
+        "id",
+        "content"
+      ],
+      "native_valid_time_fields": false,
+      "qrel_cardinality_histogram": {
+        "2": 59,
+        "3": 51,
+        "4": 16,
+        "1": 22,
+        "6": 1,
+        "5": 1
+      },
+      "sample40_document_lengths": {
+        "min": 576,
+        "max": 9762
+      },
+      "gold_and_negative_ids_resolve": true
+    },
+    "politics": {
+      "documents": 183394,
+      "queries": 150,
+      "step_parent_rows": 150,
+      "document_schema": [
+        "id",
+        "content"
+      ],
+      "native_valid_time_fields": false,
+      "qrel_cardinality_histogram": {
+        "1": 11,
+        "3": 59,
+        "2": 52,
+        "4": 24,
+        "5": 4
+      },
+      "sample40_document_lengths": {
+        "min": 176,
+        "max": 25082
+      },
+      "gold_and_negative_ids_resolve": true
+    }
+  },
+  "grouping_audit": {
+    "cross_record_shared_passage_pairs": 40,
+    "exact_query_matches": 24,
+    "group_count": 4128,
+    "largest_group": 20,
+    "near_query_pairs": 181,
+    "record_count": 4306,
+    "template_only_matches": 54
+  },
+  "external_queries": 1101,
+  "eligible_queries": 1101,
+  "eligible_groups": 1097,
+  "external_queries_in_prior_components": 0,
+  "raw_group_plan_sha256": "063770a7d026d892b390151ac47432b9893ea9fce03050db944cfe181e126428",
+  "source_files": [
+    {
+      "path": "documents/history.parquet",
+      "size": 641160431,
+      "sha256": "a4b22ce7a0609ca3defc14a36ce7a741cbab5ef2f2325568e483f3ee2c198cbb",
+      "url": "https://huggingface.co/datasets/tempo26/Tempo/resolve/1dba7027d0afa628993c6dd794e9b68c657a6fac/documents/history.parquet"
+    },
+    {
+      "path": "examples/history.parquet",
+      "size": 4155461,
+      "sha256": "56495c2b56866d44ba19eea5a9756c8216e3bd52d65949fadc3e3d17c87ffeb5",
+      "url": "https://huggingface.co/datasets/tempo26/Tempo/resolve/1dba7027d0afa628993c6dd794e9b68c657a6fac/examples/history.parquet"
+    },
+    {
+      "path": "steps/history.parquet",
+      "size": 3651864,
+      "sha256": "f68db11095c9933a8162baafdb517c1d30f14edbe04db49f09ada73bfca6a0f4",
+      "url": "https://huggingface.co/datasets/tempo26/Tempo/resolve/1dba7027d0afa628993c6dd794e9b68c657a6fac/steps/history.parquet"
+    },
+    {
+      "path": "documents/hsm.parquet",
+      "size": 300549798,
+      "sha256": "880c5ad095273c86b5d24833185c08ccee3915c16f4f3749348d5771f6f4bd1d",
+      "url": "https://huggingface.co/datasets/tempo26/Tempo/resolve/1dba7027d0afa628993c6dd794e9b68c657a6fac/documents/hsm.parquet"
+    },
+    {
+      "path": "examples/hsm.parquet",
+      "size": 661456,
+      "sha256": "25f6c18188b88ac4f5dcb58c83b37ac62d1b73b7a2c5fb46d1235019c128f3f0",
+      "url": "https://huggingface.co/datasets/tempo26/Tempo/resolve/1dba7027d0afa628993c6dd794e9b68c657a6fac/examples/hsm.parquet"
+    },
+    {
+      "path": "steps/hsm.parquet",
+      "size": 514891,
+      "sha256": "2703dfade1ba431623405605b64736156209f1297538f8659d33e913246c3d3d",
+      "url": "https://huggingface.co/datasets/tempo26/Tempo/resolve/1dba7027d0afa628993c6dd794e9b68c657a6fac/steps/hsm.parquet"
+    },
+    {
+      "path": "documents/politics.parquet",
+      "size": 238570967,
+      "sha256": "5662c668a05d88f00f09e4aec104989464f0cea4818c4cfcfafb6ccb9408bcc2",
+      "url": "https://huggingface.co/datasets/tempo26/Tempo/resolve/1dba7027d0afa628993c6dd794e9b68c657a6fac/documents/politics.parquet"
+    },
+    {
+      "path": "examples/politics.parquet",
+      "size": 859717,
+      "sha256": "e7f503e393e6c87909fee27fa87a1737d2ee8d5c5f8eefbc8aacd749310f4b06",
+      "url": "https://huggingface.co/datasets/tempo26/Tempo/resolve/1dba7027d0afa628993c6dd794e9b68c657a6fac/examples/politics.parquet"
+    },
+    {
+      "path": "steps/politics.parquet",
+      "size": 593715,
+      "sha256": "68b4073d6f41a5b7b41ea42ef591221b62adfa3c9dbd30d8305664272407c825",
+      "url": "https://huggingface.co/datasets/tempo26/Tempo/resolve/1dba7027d0afa628993c6dd794e9b68c657a6fac/steps/politics.parquet"
+    }
+  ],
+  "new_retrieval_inference": false,
+  "independence_scope": "exact/template/char3>=.90/shared-positive identity only; not semantic proof",
+  "query_and_label_access": "structural/overlap audit; no model selection by outcomes"
+}
