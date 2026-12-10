@@ -1,5 +1,21 @@
 # Очередь нового исследовательского цикла — 2026-12-08
 
+## NC9 latest,2026-12-10
+
+All five follow-ups authorized. [Frozen workflow](nc9_protocol.md).
+
+| Follow-up | Verified state |
+|---|---|
+|Data size vs optimizer updates|Six CUDA trajectories running,12checkpoints planned; supervisor10559|
+|Stable training targets|Automatic three-teacher/ordinary-target CPU comparison after six successes|
+|Temporal/version feature contribution|Six fixed Ridge policies, seven contrasts scheduled after GPU|
+|Fresh external confirmation|1.19GB downloaded/verified;1101queries/1097groups audited; frozen pipeline prepared, waits for NC9|
+|Historical applicability/harm|Train-only TimeQA year probe complete; native valid-time capability still open|
+
+[Audit report](nc9_audit_report_ru.md), [year-probe result](nc9_timeqa_year_probe_results.md),
+[external confirmation protocol](nc9_external_protocol.md). All later historical queue
+states are superseded by this entry and CURRENT_STATUS; do not infer completion from plans.
+
 Пользователь подтвердил выполнение всего цикла. Эта очередь сохраняет все ветки,
 включая незакрытые; положительный результат заранее не обещается.
 

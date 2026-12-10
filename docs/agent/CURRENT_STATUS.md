@@ -1,5 +1,34 @@
 # TemporalProof — verified project status and agent handoff
 
+### 2026-12-10 — NC9 running, external audit and temporal probe verified
+
+- NC9 supervisor10559 launched16:49:05UTC/19:49:05Moscow aftere628ab0 push.
+  `artifacts/nc9_matched_steps_v1/status.json`, general log
+  `artifacts/research_nc9_20261210/worker.log`. First trajectory400/seed1729 completed
+  both126/388checkpoints; second full1241/seed1729 reached388and checkpoint scoring.
+  All six trajectories must finish before CPU router/ablation aggregation. No aggregate
+  result yet. Freeze its src/driver/helper/protocol/config/plan, no competing GPU jobs.
+- User explicitly approved1.19GB TEMPO download. All9files downloaded and pinned
+  sizes/SHA256 verified. Audit export `nc9_tempo_audit_v1.json`:1101queries/1097groups,
+  753705documents,0new queries linked to prior-exposure components under existing
+  exact/template/char3>=.90/shared-evidence grouping. Structural independence only;
+  no semantic/global-pristine claim. No retrieval inference yet. Raw group plan ignored
+  `artifacts/research_nc9_20261210/tempo_group_plan.json` hash bound in export.
+- TimeQA audit:320articles,40selected,160queries/178exact answer spans. from/end are
+  character offsets; native valid-time labels not observed. Train-only year probe
+  preregistered0a7132a: nDCG.473935 vs.304452 after year removal, delta+.169482
+  95%article-group interval[+.119593,+.220985];73wins/13losses/74ties. Full160query
+  metric/interval CPU replay matched. Within-article answer-anchor diagnostic only;
+  not official QA evaluation or native applicability proof. Single strict date pair
+  fails simultaneous top1 correctness; retained. See nc9_timeqa_year_probe_results.md.
+- External protocol/code/model pins prepared as784ffa3: frozen three-contrast family,
+  zero/tuned dense/hybrid, two CEs, fixed prefixes and train-only learned/simple routing.
+  Metric-level sklearn parity50cases passed. Disk FTS5 contract tests pass. External
+  queue must wait for successful NC9 completion;3hour execution cap after wait, not ETA.
+- Full suite678passed/6optional skips/2existing warnings; targeted Ruff passed. Raw
+  corpora/weights/logits stay outside Git. Separate native valid-time benchmark remains open.
+
+
 ### 2026-12-10 — NC9 five follow-ups authorized, preflight complete
 
 - Latest user explicitly authorized all five follow-ups. Protocol `docs/nc9_protocol.md`:
