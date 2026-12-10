@@ -76,6 +76,10 @@ on starting stages beyond NC7 are historical and superseded by this instruction.
   diagnostic. Evidence and limits: [NC8 report](nc8_evidence_report_ru.md).
 - Prepared: [controlled CE-size study](nc8_ce_size_protocol.md), six sequential CUDA
   fits on existing data, no new final exposure. Launch requires committed clean plan/code.
+- Launched after74055fb: supervisor8957, start18:50:37Moscow; first CE training
+  confirmed on CUDA. Status `artifacts/nc8_ce_size_v1/status.json`, general log
+  `artifacts/research_nc8_20261210/ce_worker2.log`. GPU queue autoexports after six
+  successful jobs;35–50min estimate,90min maximum. Freeze its code/config/protocol.
 - Open: approved TempRAGEval access, corpus resources/rights, native valid-time labels,
   reserved-domain overlap/group audit, evaluator parity, frozen external contrasts and
   justified power/NI margin. Do not equate these pending gates with completed research.

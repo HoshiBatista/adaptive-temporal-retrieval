@@ -97,3 +97,10 @@ uv run python experiments/nc8_saved_diagnostics.py --output /tmp/nc8_saved_repla
    либо честный вывод об ограниченности постановки. Синтетические unit tests не заменят benchmark.
 5. Литературный novelty claim требует отдельного актуального обзора; выполненный аудит
    не устанавливает, что найден новый для всей области метод.
+
+Дополнительно проверена [Re³, ACL2026](https://aclanthology.org/2026.acl-long.1180/)
+и её обсуждение исторических запросов в limitations. Обновлён
+[ближайший prior art](nc0_related_work_ru.md). Linked GitHub API вернул404; это
+ограничение доступа/доступности, не доказательство отсутствия репозитория.
+[`nc8_re3_access_v1.json`](../experiments/results/nc8_re3_access_v1.json) фиксирует
+проверку. Новый benchmark Re² не скачивался и не считается проверенным по schema/rights.

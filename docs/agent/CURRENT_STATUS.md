@@ -1,5 +1,26 @@
 # TemporalProof — verified project status and agent handoff
 
+### 2026-12-10 — NC8-C CUDA queue running
+
+- Protocol/audit/driver and label-free group plans pushed as74055fb; source unchanged
+  SHA34d387a623e54c303d2b630ef231651988937700edbef1f5fa28220972402362.
+  Supervisor8957 started15:50:37UTC/18:50:37Moscow. Log
+  `artifacts/research_nc8_20261210/ce_worker2.log`, status
+  `artifacts/nc8_ce_size_v1/status.json`. First subset1729_n400 training reached
+  epoch1 step40/63; GPU~90%/~6GB. No completed new result at this entry.
+- First launcher used resolved system Python and failed before plan/run creation,
+  no fit/inference occurred. Original failure log preserved asce_worker.log; restarted
+  using absolute venv interpreter. Same committed protocol, no outcome-based change.
+- Sequential six CE fits;35–50min estimated,90min hard session budget. Stop on
+  failure/drift. Autoexport after six successes; preserve all partials on failure.
+  Freeze src, NC8 driver/helper/protocol/plan and R3 config while active. No competing
+  GPU jobs, reserved TEMPO/FC queries or paid calls. Documentation updates are safe.
+- Literature supplement: Re3 ACL2026 is relevant prior art for temporal/conflict
+  filtering and explicitly discusses historical-query limitations. Public GitHub API
+  for its linked cjwyv/Re3 returned404; availability/schema not established, not proof
+  the repository does not exist. See nc0_related_work_ru and nc8_re3_access_v1 export.
+
+
 ### 2026-12-10 — NC8 authorized and first diagnostics executed
 
 - Latest user explicitly authorized all five strengthening workstreams, superseding

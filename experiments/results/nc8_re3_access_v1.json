@@ -1,0 +1,12 @@
+{
+  "url": "https://api.github.com/repos/cjwyv/Re3",
+  "http_status": 404,
+  "scope": "no repository metadata or benchmark rows obtained; no inference about existence vs private access",
+  "stage": "NC8_RE3_ACCESS_CHECK",
+  "date": "2026-12-10",
+  "paper": "https://aclanthology.org/2026.acl-long.1180/",
+  "limitations": "https://aclanthology.org/2026.acl-long.1180.pdf",
+  "snapshot_sha256": "c15fa9496ce315e74345945475ddd64098ec96657aa22284456a71ded066c599",
+  "dataset_schema_verified": false,
+  "benchmark_inference": false
+}
