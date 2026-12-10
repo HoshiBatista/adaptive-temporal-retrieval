@@ -1,0 +1,332 @@
+{
+  "stage": "NC8_CE_DATA_SIZE_DIAGNOSTIC",
+  "scope": "fixed E5/pools, dependent development contrasts; not global train-size generalization",
+  "source_commit": "74055fb210284ede8d40945e5774ca72b12cdd68",
+  "source_snapshot_sha256": "34d387a623e54c303d2b630ef231651988937700edbef1f5fa28220972402362",
+  "protocol_sha256": "73df9d3e8a51f23821bedddc1f9069fafc5ffebbe780aeee883166ff7686ebdd",
+  "plan_sha256": "425fc41586639b9a37cbd9a6f19908a3ae375089cbe76e4e461be6371738d0d1",
+  "score_queries": 409,
+  "groups": 399,
+  "comparisons": {
+    "subset1729_n400": {
+      "actual_fit_queries": 400,
+      "subset_metrics": {
+        "ndcg_at_10": 0.30167817560333604,
+        "recall_at_10": 0.40321923390383047,
+        "recall_at_100": 0.6098207008964955
+      },
+      "full_reference_ndcg_at_10": 0.3393065978146578,
+      "full_minus_subset_ndcg_delta": 0.03762842221132172,
+      "conditional_group_interval": [
+        0.019762123831162874,
+        0.05656922103663864
+      ],
+      "interval_level": 0.9916666666666667,
+      "summary_sha256": "17fc06cf025f4870b55d22c1abc72ee6e81ec824765ddd2bbd29dddaa5c2eed0",
+      "full_gains_regressions_ties_vs_subset": [
+        129,
+        64,
+        216
+      ],
+      "gain_target_stability_subset_vs_full": {
+        "queries": 409,
+        "sign_order": [
+          -1,
+          0,
+          1
+        ],
+        "sign_confusion": [
+          [
+            62,
+            32,
+            24
+          ],
+          [
+            7,
+            191,
+            13
+          ],
+          [
+            8,
+            9,
+            63
+          ]
+        ],
+        "same_sign_fraction": 0.7726161369193154,
+        "both_nonzero": 157,
+        "opposite_nonzero": 32,
+        "mean_gain_small_fit": -0.024781213014753712,
+        "mean_gain_large_fit": 0.012847209196568005,
+        "mean_absolute_target_change": 0.0741747534840923,
+        "pearson": 0.6545487042642576
+      }
+    },
+    "subset1729_n800": {
+      "actual_fit_queries": 800,
+      "subset_metrics": {
+        "ndcg_at_10": 0.32425831831052776,
+        "recall_at_10": 0.4292991035044825,
+        "recall_at_100": 0.6098207008964955
+      },
+      "full_reference_ndcg_at_10": 0.3393065978146578,
+      "full_minus_subset_ndcg_delta": 0.015048279504129953,
+      "conditional_group_interval": [
+        0.0034682809203972365,
+        0.026179705005779277
+      ],
+      "interval_level": 0.9916666666666667,
+      "summary_sha256": "3b1728c198e74edb548396366aeb9ce226352fc89dd2eed38627dd5723c2939b",
+      "full_gains_regressions_ties_vs_subset": [
+        92,
+        60,
+        257
+      ],
+      "gain_target_stability_subset_vs_full": {
+        "queries": 409,
+        "sign_order": [
+          -1,
+          0,
+          1
+        ],
+        "sign_confusion": [
+          [
+            69,
+            18,
+            9
+          ],
+          [
+            2,
+            204,
+            10
+          ],
+          [
+            6,
+            10,
+            81
+          ]
+        ],
+        "same_sign_fraction": 0.8655256723716381,
+        "both_nonzero": 165,
+        "opposite_nonzero": 15,
+        "mean_gain_small_fit": -0.0022010703075619506,
+        "mean_gain_large_fit": 0.012847209196568005,
+        "mean_absolute_target_change": 0.04185150748128938,
+        "pearson": 0.7999620776346734
+      }
+    },
+    "subset1730_n400": {
+      "actual_fit_queries": 400,
+      "subset_metrics": {
+        "ndcg_at_10": 0.3048034754635586,
+        "recall_at_10": 0.4072942135289323,
+        "recall_at_100": 0.6098207008964955
+      },
+      "full_reference_ndcg_at_10": 0.3393065978146578,
+      "full_minus_subset_ndcg_delta": 0.03450312235109909,
+      "conditional_group_interval": [
+        0.01800853948778099,
+        0.05003546738883346
+      ],
+      "interval_level": 0.9916666666666667,
+      "summary_sha256": "d0b181150c38594b33edf83b55e61c944560ebab72c628a731adc17b24229b40",
+      "full_gains_regressions_ties_vs_subset": [
+        124,
+        71,
+        214
+      ],
+      "gain_target_stability_subset_vs_full": {
+        "queries": 409,
+        "sign_order": [
+          -1,
+          0,
+          1
+        ],
+        "sign_confusion": [
+          [
+            60,
+            28,
+            22
+          ],
+          [
+            9,
+            190,
+            10
+          ],
+          [
+            8,
+            14,
+            68
+          ]
+        ],
+        "same_sign_fraction": 0.7775061124694377,
+        "both_nonzero": 158,
+        "opposite_nonzero": 30,
+        "mean_gain_small_fit": -0.02165591315453108,
+        "mean_gain_large_fit": 0.012847209196568005,
+        "mean_absolute_target_change": 0.06839602325824591,
+        "pearson": 0.6938152160495712
+      }
+    },
+    "subset1730_n800": {
+      "actual_fit_queries": 800,
+      "subset_metrics": {
+        "ndcg_at_10": 0.33115378223173586,
+        "recall_at_10": 0.42807660961695193,
+        "recall_at_100": 0.6098207008964955
+      },
+      "full_reference_ndcg_at_10": 0.3393065978146578,
+      "full_minus_subset_ndcg_delta": 0.008152815582921823,
+      "conditional_group_interval": [
+        -0.0011718419073813568,
+        0.018270713643709406
+      ],
+      "interval_level": 0.9916666666666667,
+      "summary_sha256": "bd11b60dc91ccf2efb5dd870693e69e1a3700497845d554bb498be008aeeee13",
+      "full_gains_regressions_ties_vs_subset": [
+        73,
+        62,
+        274
+      ],
+      "gain_target_stability_subset_vs_full": {
+        "queries": 409,
+        "sign_order": [
+          -1,
+          0,
+          1
+        ],
+        "sign_confusion": [
+          [
+            64,
+            13,
+            7
+          ],
+          [
+            9,
+            210,
+            6
+          ],
+          [
+            4,
+            9,
+            87
+          ]
+        ],
+        "same_sign_fraction": 0.882640586797066,
+        "both_nonzero": 162,
+        "opposite_nonzero": 11,
+        "mean_gain_small_fit": 0.0046943936136461814,
+        "mean_gain_large_fit": 0.012847209196568005,
+        "mean_absolute_target_change": 0.029982363726883603,
+        "pearson": 0.8605585671753616
+      }
+    },
+    "subset1731_n400": {
+      "actual_fit_queries": 400,
+      "subset_metrics": {
+        "ndcg_at_10": 0.3038583586147176,
+        "recall_at_10": 0.40484922575387117,
+        "recall_at_100": 0.6098207008964955
+      },
+      "full_reference_ndcg_at_10": 0.3393065978146578,
+      "full_minus_subset_ndcg_delta": 0.03544823919994013,
+      "conditional_group_interval": [
+        0.018452309430907206,
+        0.0528857298313763
+      ],
+      "interval_level": 0.9916666666666667,
+      "summary_sha256": "fc825431b5456f944ba4ebda5b3f3051b66102f5b52c69dec072a8b8bcb547a0",
+      "full_gains_regressions_ties_vs_subset": [
+        122,
+        65,
+        222
+      ],
+      "gain_target_stability_subset_vs_full": {
+        "queries": 409,
+        "sign_order": [
+          -1,
+          0,
+          1
+        ],
+        "sign_confusion": [
+          [
+            62,
+            30,
+            22
+          ],
+          [
+            7,
+            193,
+            8
+          ],
+          [
+            8,
+            9,
+            70
+          ]
+        ],
+        "same_sign_fraction": 0.7946210268948656,
+        "both_nonzero": 162,
+        "opposite_nonzero": 30,
+        "mean_gain_small_fit": -0.02260103000337213,
+        "mean_gain_large_fit": 0.012847209196568005,
+        "mean_absolute_target_change": 0.06878773333855165,
+        "pearson": 0.7015379236951551
+      }
+    },
+    "subset1731_n800": {
+      "actual_fit_queries": 800,
+      "subset_metrics": {
+        "ndcg_at_10": 0.33098621935632283,
+        "recall_at_10": 0.4268541157294213,
+        "recall_at_100": 0.6098207008964955
+      },
+      "full_reference_ndcg_at_10": 0.3393065978146578,
+      "full_minus_subset_ndcg_delta": 0.008320378458334917,
+      "conditional_group_interval": [
+        -0.0029172734896739673,
+        0.018929033985994832
+      ],
+      "interval_level": 0.9916666666666667,
+      "summary_sha256": "29201583c1bb76447532ed018a60012a0dfb1915785392da88dd1dd16242f08f",
+      "full_gains_regressions_ties_vs_subset": [
+        74,
+        64,
+        271
+      ],
+      "gain_target_stability_subset_vs_full": {
+        "queries": 409,
+        "sign_order": [
+          -1,
+          0,
+          1
+        ],
+        "sign_confusion": [
+          [
+            65,
+            15,
+            8
+          ],
+          [
+            4,
+            209,
+            5
+          ],
+          [
+            8,
+            8,
+            87
+          ]
+        ],
+        "same_sign_fraction": 0.882640586797066,
+        "both_nonzero": 168,
+        "opposite_nonzero": 16,
+        "mean_gain_small_fit": 0.004526830738233087,
+        "mean_gain_large_fit": 0.012847209196568005,
+        "mean_absolute_target_change": 0.03633648544067532,
+        "pearson": 0.8258348931539148
+      }
+    }
+  },
+  "full_reference_reused": true,
+  "new_final_or_transfer_inference": false
+}
