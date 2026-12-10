@@ -1,0 +1,84 @@
+{
+  "stage": "NC8_SAVED_TRAIN_DIAGNOSTICS",
+  "scope": "retrospective previously observed train outcomes only",
+  "target_shift": {
+    "queries": 815,
+    "sign_order": [
+      -1,
+      0,
+      1
+    ],
+    "sign_confusion": [
+      [
+        110,
+        21,
+        14
+      ],
+      [
+        27,
+        382,
+        41
+      ],
+      [
+        14,
+        36,
+        170
+      ]
+    ],
+    "same_sign_fraction": 0.8122699386503067,
+    "both_nonzero": 308,
+    "opposite_nonzero": 28,
+    "mean_gain_small_fit": 0.01425051863454673,
+    "mean_gain_large_fit": 0.016458172809921554,
+    "mean_absolute_target_change": 0.04929671463404703,
+    "pearson": 0.7398245081483869,
+    "small_fit_query_counts": [
+      1221,
+      1241,
+      1244
+    ],
+    "large_fit_query_counts": [
+      1647,
+      1654
+    ],
+    "causal_train_size_effect_identified": false,
+    "confounders": [
+      "fit composition",
+      "E5 candidate pools",
+      "CE parameters",
+      "sample size"
+    ]
+  },
+  "external_power_sensitivity_global_minus_fast": {
+    "source_queries": 1223,
+    "source_groups": 1197,
+    "cluster_robust_se": 0.0038967077451208766,
+    "family_size_scenario": 2,
+    "power_scenario": 0.8,
+    "required_groups_by_effect": {
+      "0.005": 6911,
+      "0.01": 1728,
+      "0.02": 432
+    },
+    "mde_by_group_count": {
+      "35": 0.07025670662640593,
+      "150": 0.033937213488991744,
+      "300": 0.023997233792641636,
+      "798": 0.014713648077086592,
+      "1100": 0.012532146624131747
+    },
+    "scope": "normal approximation using old development variance; external group independence/variance unverified; not observed power or chosen NI margin"
+  },
+  "input_summary_sha256": {
+    "artifacts/router_nested_cuda_v1/inner0": "91ba0efe69295d5305cabdd337e240c2ea22d36374e14f59f700f48bf0001759",
+    "artifacts/router_nested_cuda_v1/inner1": "81fa567dbd97f45dc8a77fdedaa03b78600f89aa9e1e20f658dc15c6e890c6f4",
+    "artifacts/router_nested_cuda_v1/inner2": "74bb091294d744eedebc5a2a2117768c45acd2539dfb0ea88f12a5995a4845aa",
+    "artifacts/router_nested_cuda_v1/inner3": "f3de58a275139a2a564b971642ec4bbd11554b0105cbb05dc03cdc5c904e1788",
+    "artifacts/router_nested_cuda_v1/outer": "430b4659bd48da03c41278afbedfed731b09c5d800572b24d5dc8df49e9b7951",
+    "artifacts/nc7_nested_replication_v1/outer1/outer": "7f4f83835eb930cf59b7ff6fc32b838d53b6398f2c945dcf6b2f985769bd00aa",
+    "artifacts/nc7_resume_20261210_v1/outer2/outer": "34a186f7ce545e867ba341506f14fe74624b7b2b38219b6bcc78d5e879b355d3"
+  },
+  "new_model_inference": false,
+  "new_dataset_queries_read": false,
+  "final_hypotheses_or_NI_margin_frozen": false
+}

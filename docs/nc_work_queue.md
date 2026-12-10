@@ -67,3 +67,15 @@ NC5-очередь завершилась2026-12-08 в20:45:54МСК, все3ret
 в `experiments/results/nc_full_quota_v1.json`. Наличие файла результатов не заменяет
 проверку статуса и воспроизведения сравнений. Новые held-out задания автоматически
 эта очередь не запускает.
+# NC8 execution update — 2026-12-10
+
+User authorized all five research-strengthening workstreams. Earlier restrictions
+on starting stages beyond NC7 are historical and superseded by this instruction.
+
+- Completed: public source/protocol audit and retrospective train-only target/power
+  diagnostic. Evidence and limits: [NC8 report](nc8_evidence_report_ru.md).
+- Prepared: [controlled CE-size study](nc8_ce_size_protocol.md), six sequential CUDA
+  fits on existing data, no new final exposure. Launch requires committed clean plan/code.
+- Open: approved TempRAGEval access, corpus resources/rights, native valid-time labels,
+  reserved-domain overlap/group audit, evaluator parity, frozen external contrasts and
+  justified power/NI margin. Do not equate these pending gates with completed research.

@@ -1,0 +1,125 @@
+{
+  "stage": "NC8_PUBLIC_SOURCE_AUDIT",
+  "date": "2026-12-10",
+  "scope": "Public metadata/cards/pinned source only; no protected CSV or reserved TEMPO query rows read; upstream code not executed",
+  "sources": {
+    "mrag": {
+      "url": "https://github.com/siyue-zhang/MRAG",
+      "revision": "19f3bcf9a365f9379e12edc13bec96c9ec557e1a",
+      "code_license": "MIT",
+      "retrieval_metric": "fraction of queries with at least one evidence/answer-token match in top K, not fraction of all relevant chunks",
+      "canonical_corpus_card_claim": "ATLAS enwiki-dec2021, 33.1M chunks; not downloaded",
+      "gold": "up to two evidence sentences; chunk matching protocol needs corpus and tokenizer parity"
+    },
+    "temprageval": {
+      "url": "https://huggingface.co/datasets/siyue/TempRAGEval",
+      "revision": "7990c282025ae18623b14b906971f1bdb6690096",
+      "card_license": "apache-2.0",
+      "gated": "auto",
+      "test_csv_bytes_metadata": 469627,
+      "test_csv_http_status": 401,
+      "row_schema_verified": false,
+      "rows_read": 0,
+      "native_valid_intervals_verified": false,
+      "role": "audit/development; not pristine final"
+    },
+    "tempo": {
+      "url": "https://github.com/tempo-bench/Tempo",
+      "code_revision": "8731487254e0988eaf2ca4ae3e93ff587fec64d0",
+      "dataset_revision": "1dba7027d0afa628993c6dd794e9b68c657a6fac",
+      "dataset_card_license": "cc-by-4.0",
+      "underlying_content_rights": "StackExchange terms require separate review",
+      "code_license_file_observed": false,
+      "reserved_domains": [
+        "history",
+        "hsm",
+        "politics"
+      ],
+      "reserved_query_rows_read": 0,
+      "offline_exclusion": "negative_ids removed before top1000 in get_scores and BM25; separate from deployable full corpus",
+      "temporal_metrics": "LLM provider judgments for temporal relevance/precision/coverage; ID-overlap recall alone does not establish valid-time applicability"
+    }
+  },
+  "snapshot_files": {
+    "mrag_LICENSE": {
+      "sha256": "57212088010f257f26dbe1ea8c382803348d9c4cf6e9db3dc94045ce75cdb8e1",
+      "bytes": 1068
+    },
+    "mrag_README.md": {
+      "sha256": "f6bddc9aa9ec7634b61207867588ffcfd44e2daf3a4ff564e278d19e0a8a8b68",
+      "bytes": 2109
+    },
+    "mrag_check_retrieved.py": {
+      "sha256": "2cf78a1dfb47280a63f09bed1734aee25425ced3759a8b860367d6fdcb3fea29",
+      "bytes": 3091
+    },
+    "mrag_commit.json": {
+      "sha256": "1b44a1718ac2cf682133748060ce3eb16522872963aa0b06d910d96180bbf946",
+      "bytes": 5964
+    },
+    "mrag_meta.json": {
+      "sha256": "2124e882a6dd052f017442368d966ff1522bbd65a7e16ff66290dfc72d520de6",
+      "bytes": 5201
+    },
+    "mrag_metriever.py": {
+      "sha256": "398860a7640464f5742427e0036039ae5dbf7aa8312e67e77ef1de39c8a16958",
+      "bytes": 41567
+    },
+    "mrag_pre_contriever.py": {
+      "sha256": "d0b942bc61686409e38484840b3e46af975f4bba130fde6c877488cbff98f057",
+      "bytes": 1797
+    },
+    "mrag_temp_eval.py": {
+      "sha256": "f09426b08f2cbee9755327a66031300fa9dee25960a436e71dfce8f8ed369085",
+      "bytes": 3625
+    },
+    "mrag_tree.json": {
+      "sha256": "f57f9c06025444b3c0e6b168a928dfcd1b4a02aec0d96fc68627b09c86c416f4",
+      "bytes": 14064
+    },
+    "mrag_utils.py": {
+      "sha256": "da237f5f2edd05f6472bd6f6ed5ecb29c8cc856ca21db4de8107ffac20f20082",
+      "bytes": 19750
+    },
+    "tempo_meta.json": {
+      "sha256": "a59fa2a57dbc5b4377ff4d351b6adac21b1f8e81a17f1cdc2543cf1bbb40d960",
+      "bytes": 29302
+    },
+    "tempo_retrievers.py": {
+      "sha256": "90169e77aec737c238df9d682833379404d2e4381b074d43495c22bebaae27e4",
+      "bytes": 73494
+    },
+    "tempo_run.py": {
+      "sha256": "19f1c696923ced1a55be7192514750647e128180f64f70dc3dc246c642f5cc6f",
+      "bytes": 9333
+    },
+    "tempo_run_step.py": {
+      "sha256": "0a76f38d46585ae3da5013464068af3385c58d99344dc3e5e8e20be7cb2d3689",
+      "bytes": 9589
+    },
+    "tempo_temporal_metrics.py": {
+      "sha256": "a177a31048f65b14b2651af3c54deaafb376b7f9e1a710b221a8811f9993f940",
+      "bytes": 37946
+    },
+    "tempo_tree.json": {
+      "sha256": "0b8ce18dd108bc2d64d14e89e792ab63b4a21012cd795e8ebe1464a2f90c8b2a",
+      "bytes": 2378
+    },
+    "temprag_README.md": {
+      "sha256": "6f3e2787367ce4595e5dc3488086fd1f3717759ae1eace73a516e235a6ec9ad2",
+      "bytes": 2226
+    },
+    "temprag_meta.json": {
+      "sha256": "2822cc4303569229898197a16a165e3136764a1d041be4df2ed6501e8a6380c2",
+      "bytes": 1695
+    }
+  },
+  "new_retrieval_or_judge_inference": false,
+  "unresolved": [
+    "TempRAGEval approved access and actual row audit",
+    "full MRAG corpus resource/rights plan",
+    "TEMPO code/content rights and evaluator parity",
+    "reserved-domain overlap/groups audit under fixed roles",
+    "frozen external hypotheses and sufficient independent sample size"
+  ]
+}

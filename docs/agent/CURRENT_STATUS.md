@@ -1,5 +1,29 @@
 # TemporalProof — verified project status and agent handoff
 
+### 2026-12-10 — NC8 authorized and first diagnostics executed
+
+- Latest user explicitly authorized all five strengthening workstreams, superseding
+  earlier NC7-only stop boundaries. Umbrella protocol committed before public source
+  audit as fa25b6e; NC7/FC evidence remains unchanged.
+- Public cards/metadata/pinned MRAG and TEMPO evaluator source audited read-only.
+  `experiments/results/nc8_source_audit_v1.json` records revisions, hashes and limits.
+  TempRAGEval CSV returned HTTP401: no rows read, approved access question pending.
+  Reserved TEMPO history/hsm/politics query rows remain unopened. No paid judge or
+  large corpus/model download; external evaluation/valid-time capability still open.
+- CPU retrospective target/power diagnostic completed:
+  `experiments/results/nc8_saved_diagnostics_v1.json`, report
+  `docs/nc8_evidence_report_ru.md`. 815 same train queries, target sign agreement
+  .81227, mean absolute change .04930; size/composition/E5/CE effects confounded.
+  Planning scenarios use 1223 old queries/1197 groups; external variance unverified.
+- NC8-C protocol, deterministic six group-subset plans and GPU driver prepared.
+  Same409score queries/pools, CE fits400/800 ×3selection orders, common1241reference.
+  CPU fusion parity409/409 verified. Must commit and pass checks before launch.
+  No new GPU result or external/valid-time success is claimed by this entry.
+- Validation: `uv run pytest -q` 666 passed/6 optional skips/2 existing warnings;
+  targeted Ruff checks passed. After artifact-verification export addition, targeted
+  three NC8 tests passed again. Full-reference fusion CPU parity409/409 verified.
+
+
 ### 2026-12-10 — NC7 completed after authorized continuation
 
 - Continuation finished07:28:17UTC/10:28:17Moscow. All3remaining jobs returned0;
