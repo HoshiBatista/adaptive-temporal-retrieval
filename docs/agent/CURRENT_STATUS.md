@@ -1,5 +1,23 @@
 # TemporalProof — verified project status and agent handoff
 
+### 2026-12-10 — NC9 five follow-ups authorized, preflight complete
+
+- Latest user explicitly authorized all five follow-ups. Protocol `docs/nc9_protocol.md`:
+  matched-update CE intervention, target stabilization, feature ablations, independent
+  external evaluation gates, historical applicability/harm audit. FC/test447 untouched.
+- Prepared six CUDA trajectories: fixed full1241 vs FIRST NC8 subset400, three
+  optimization/mining seeds, checkpoints126/388 with common388step schedule/warmup38.
+  Plan `configs/experiments/nc9_matched_steps_v1.json`; training-only preflight verified
+  each fit/score boundary and full-width pools (1006/3099examples), no new inference.
+- Automatic follow-up CPU analyses compare six frozen Ridge policies (single/mean
+  targets ×generic/no_temporal/full), training275/score134queries in disjoint groups
+  within existing409CE-heldout development queries. No HPO or score-label calibration.
+  Quality/cost proxies and all seven primary contrasts retained, no superiority promised.
+- Four focused CPU tests passed; Ruff passed. GPU launch requires clean committed
+  protocol/code/plan. Estimated70–95min,120min cap. No GPU result claimed at this entry.
+- Full pre-launch suite:670passed/6optional skips/2existing warnings (`uv run pytest -q`).
+
+
 ### 2026-12-10 — NC8-C completed and verified
 
 - All six CE jobs finished with returncode0 at16:26:05UTC/19:26:05Moscow,
