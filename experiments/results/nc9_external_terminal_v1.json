@@ -1,0 +1,28 @@
+{
+  "stage": "NC9_EXTERNAL_INTERRUPTED",
+  "state": "stopped_by_user",
+  "stopped_utc": "2026-12-10T20:00:08.950135+00:00",
+  "jobs": [
+    {
+      "domain": "history",
+      "state": "stopped_by_user"
+    }
+  ],
+  "completed_domains": [],
+  "reason": "User cancelled slow CPU BM25/history before neural stages",
+  "query_rank_export_present": false,
+  "partial_artifacts": [
+    {
+      "path": "history/bm25.sqlite",
+      "bytes": 1747791872
+    },
+    {
+      "path": "history/document_ids.json",
+      "bytes": 11654388
+    }
+  ],
+  "status_sha256": "a6a3df15d07c577a0e9f897b9443837cab3c88be7bac3932d26145c184cca93f",
+  "full_external_metrics_measured": false,
+  "automatic_finalizer": "cancelled_by_user",
+  "partials_preserved_outside_git": true
+}
