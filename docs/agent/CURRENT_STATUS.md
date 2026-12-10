@@ -1,5 +1,24 @@
 # TemporalProof — verified project status and agent handoff
 
+### 2026-12-10 — user explicitly authorized NC7 continuation
+
+- Latest direct instruction resumes NC7, revoking its earlier stop. Only the remaining
+  three pairs are in scope; no new model search or independent experiments.
+- `docs/nc7_resume_protocol_20261210.md`, `experiments/resume_nc7_20261210.py`:
+  verify7completed pairs and first-block evaluation against committed inventory.
+  Original package source snapshot still34d387a6..., identical to interrupted run.
+- Reuse hash-bound final3epoch E5 of outer2/inner2; recovered logs verify epochs1/2/3,
+  3097examples/97steps each. CE had no optimizer checkpoint, so restart ONLY that CE
+  from pinned base for full2epochs. Then original inner3 and outer pair from base.
+- Separate ignored `artifacts/nc7_resume_20261210_v1`, config changes artifact root only;
+  old attempts/stop snapshots retained unchanged. Read-only references reuse inner0/1
+  and lexical cache. After3successes pool original outer1 plus completed outer2.
+- Estimated about1hour; separate continuation cap75minutes. Original hypotheses,
+  seeds/splits/thresholds/correction unchanged; explicit interruption provenance in export.
+  No new validation/test447/transfer/TEMPO inference. GPU not launched at this entry.
+- Validation663passed/6optional skips/2existing warnings; Ruff/format/diff passed;
+  targeted6resume/nested tests and actual7pair hash/E5-history verification passed.
+
 ### 2026-12-09 — all stages stopped by explicit user request
 
 - User requested stopping stages. NC7 supervisor2831 and active CUDA child5558 were
