@@ -69,6 +69,10 @@ NC5-очередь завершилась2026-12-08 в20:45:54МСК, все3ret
 эта очередь не запускает.
 # NC8 execution update — 2026-12-10
 
+**Latest:** NC8-C finished19:26:05Moscow, six jobs successful,35min27s; all hashes
+and full CPU replay verified, targeted3tests passed. GPU idle, source freeze ended.
+[Results and limits](nc8_ce_size_results.md). Earlier launch notes below are historical.
+
 User authorized all five research-strengthening workstreams. Earlier restrictions
 on starting stages beyond NC7 are historical and superseded by this instruction.
 

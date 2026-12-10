@@ -1,5 +1,24 @@
 # TemporalProof — verified project status and agent handoff
 
+### 2026-12-10 — NC8-C completed and verified
+
+- All six CE jobs finished with returncode0 at16:26:05UTC/19:26:05Moscow,
+  elapsed2127.20s. Worker exited; GPU idle. Source freeze ended. Prior running entries
+  are historical. Status `artifacts/nc8_ce_size_v1/status.json` finished.
+- Export `experiments/results/nc8_ce_size_v1.json`, report
+  `docs/nc8_ce_size_results.md`. Same409queries/399groups and shared1241query full
+  reference. Full nDCG.339307 versus400query subsets.301678–.304803 and800query
+  subsets.324258–.331154. All three400query contrasts have positive99.1667%intervals;
+  one of three800query contrasts does, two include0. All retain per-query regressions.
+- Source/protocol/plan/config match74055fb; reference and all six new artifact hashes,
+  CUDA profiles and2epoch/no-drop schedules verified. Full CPU replay from saved logits
+  reproduced2454rankings, per-query metrics, six intervals and sign tables. Targeted
+  NC8 tests3passed; unchanged source last full suite666passed/6optional skips.
+- Conditional development CE-size evidence only: shared queries/reference, composition
+  and step-count effects; no new final/transfer/valid-time or learned-router advantage
+  claim. External dataset/protocol gates in NC8 report remain open.
+
+
 ### 2026-12-10 — NC8-C CUDA queue running
 
 - Protocol/audit/driver and label-free group plans pushed as74055fb; source unchanged

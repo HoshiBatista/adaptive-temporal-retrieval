@@ -89,6 +89,8 @@ uv run python experiments/nc8_saved_diagnostics.py --output /tmp/nc8_saved_repla
 ## Остаток работы
 
 1. Завершить NC8-C и проверить hashes/CPU replay, экспортировать все шесть направлений.
+   Выполнено: [результаты NC8-C](nc8_ce_size_results.md), шесть успешных CUDA-прогонов,
+   проверены hashes и полное CPU-воспроизведение. Ограничения сохраняются.
 2. Установить доступ/rights и действительную схему подходящего внешнего набора;
    выделить audit vs final роли до чтения строк, проверить overlap и группы.
 3. Определить frozen methods и budget/quality hypotheses по развитию, затем подтвердить
