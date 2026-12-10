@@ -1,0 +1,70 @@
+{
+  "dataset": "tempo26/Tempo",
+  "revision": "1dba7027d0afa628993c6dd794e9b68c657a6fac",
+  "domains": [
+    "history",
+    "hsm",
+    "politics"
+  ],
+  "role": "candidate confirmation; structural/overlap audit permitted, no model selection by outcomes",
+  "files": [
+    {
+      "path": "documents/history.parquet",
+      "size": 641160431,
+      "sha256": "a4b22ce7a0609ca3defc14a36ce7a741cbab5ef2f2325568e483f3ee2c198cbb",
+      "url": "https://huggingface.co/datasets/tempo26/Tempo/resolve/1dba7027d0afa628993c6dd794e9b68c657a6fac/documents/history.parquet"
+    },
+    {
+      "path": "examples/history.parquet",
+      "size": 4155461,
+      "sha256": "56495c2b56866d44ba19eea5a9756c8216e3bd52d65949fadc3e3d17c87ffeb5",
+      "url": "https://huggingface.co/datasets/tempo26/Tempo/resolve/1dba7027d0afa628993c6dd794e9b68c657a6fac/examples/history.parquet"
+    },
+    {
+      "path": "steps/history.parquet",
+      "size": 3651864,
+      "sha256": "f68db11095c9933a8162baafdb517c1d30f14edbe04db49f09ada73bfca6a0f4",
+      "url": "https://huggingface.co/datasets/tempo26/Tempo/resolve/1dba7027d0afa628993c6dd794e9b68c657a6fac/steps/history.parquet"
+    },
+    {
+      "path": "documents/hsm.parquet",
+      "size": 300549798,
+      "sha256": "880c5ad095273c86b5d24833185c08ccee3915c16f4f3749348d5771f6f4bd1d",
+      "url": "https://huggingface.co/datasets/tempo26/Tempo/resolve/1dba7027d0afa628993c6dd794e9b68c657a6fac/documents/hsm.parquet"
+    },
+    {
+      "path": "examples/hsm.parquet",
+      "size": 661456,
+      "sha256": "25f6c18188b88ac4f5dcb58c83b37ac62d1b73b7a2c5fb46d1235019c128f3f0",
+      "url": "https://huggingface.co/datasets/tempo26/Tempo/resolve/1dba7027d0afa628993c6dd794e9b68c657a6fac/examples/hsm.parquet"
+    },
+    {
+      "path": "steps/hsm.parquet",
+      "size": 514891,
+      "sha256": "2703dfade1ba431623405605b64736156209f1297538f8659d33e913246c3d3d",
+      "url": "https://huggingface.co/datasets/tempo26/Tempo/resolve/1dba7027d0afa628993c6dd794e9b68c657a6fac/steps/hsm.parquet"
+    },
+    {
+      "path": "documents/politics.parquet",
+      "size": 238570967,
+      "sha256": "5662c668a05d88f00f09e4aec104989464f0cea4818c4cfcfafb6ccb9408bcc2",
+      "url": "https://huggingface.co/datasets/tempo26/Tempo/resolve/1dba7027d0afa628993c6dd794e9b68c657a6fac/documents/politics.parquet"
+    },
+    {
+      "path": "examples/politics.parquet",
+      "size": 859717,
+      "sha256": "e7f503e393e6c87909fee27fa87a1737d2ee8d5c5f8eefbc8aacd749310f4b06",
+      "url": "https://huggingface.co/datasets/tempo26/Tempo/resolve/1dba7027d0afa628993c6dd794e9b68c657a6fac/examples/politics.parquet"
+    },
+    {
+      "path": "steps/politics.parquet",
+      "size": 593715,
+      "sha256": "68b4073d6f41a5b7b41ea42ef591221b62adfa3c9dbd30d8305664272407c825",
+      "url": "https://huggingface.co/datasets/tempo26/Tempo/resolve/1dba7027d0afa628993c6dd794e9b68c657a6fac/steps/politics.parquet"
+    }
+  ],
+  "total_bytes": 1190718300,
+  "card_license": "cc-by-4.0",
+  "underlying_content": "StackExchange CC-BY-SA; retain attribution, raw data not redistributed",
+  "automatic_retrieval_inference": false
+}
