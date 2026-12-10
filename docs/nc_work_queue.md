@@ -1,22 +1,30 @@
 # Очередь нового исследовательского цикла — 2026-12-08
 
+### NC9 terminal verification and authorized publication
+
+- NC9 finished6/6, external state `stopped_by_user`.
+  Both queues terminal; source freeze ended.
+- Frozen inputs/artifact hashes, per-query metrics and conditional aggregate contrasts
+  verified on CPU; see docs/nc9_completed_results.md and nc9_verification_v1.json.
+- Raw data/weights excluded; no new neural inference.
+  Native valid-time capability remains open.
+
 ## NC9 latest,2026-12-10
 
-**Active:** training supervisor10559 (2/6finished, third active atlatest check);
-external supervisor12472 verified waiting_for_nc9, starts only after successful training.
-Statuses `artifacts/nc9_matched_steps_v1/status.json` and
-`artifacts/nc9_external_v1/status.json`; logs under artifacts/research_nc9_20261210.
-Keep combined source freeze until both queues finish/stop. Stop BOTH on a user stop.
-External execution cap3hours after waiting, not an ETA.679tests pass/6optional skips.
+**Latest:** NC9 finished6/6and verified; external CPU history run stopped by user at
+23:00:08Moscow. External supervisor/child12472/13452 and deferred finalizer14638 are
+terminated; no automatic continuation/publication. Partial index kept outside Git,
+0completed external domains. Source freeze ended. See [final report](nc9_completed_results.md)
+and experiments/results/nc9_external_terminal_v1.json. Do not resume without new instruction.
 
 All five follow-ups authorized. [Frozen workflow](nc9_protocol.md).
 
 | Follow-up | Verified state |
 |---|---|
-|Data size vs optimizer updates|Six CUDA trajectories running,12checkpoints planned; supervisor10559|
-|Stable training targets|Automatic three-teacher/ordinary-target CPU comparison after six successes|
-|Temporal/version feature contribution|Six fixed Ridge policies, seven contrasts scheduled after GPU|
-|Fresh external confirmation|1.19GB downloaded/verified;1101queries/1097groups audited; frozen pipeline prepared, waits for NC9|
+|Data size vs optimizer updates|Complete6trajectories/12checkpoints; six size contrasts inconclusive, full-data step gains confirmed3/3|
+|Stable training targets|Three-teacher comparison complete; superiority of mean-target policies unestablished|
+|Temporal/version feature contribution|Six Ridge policies evaluated; all seven primary intervals include0|
+|Fresh external confirmation|Downloaded/audited; execution stopped by user during BM25/history, no complete scores|
 |Historical applicability/harm|Train-only TimeQA year probe complete; native valid-time capability still open|
 
 [Audit report](nc9_audit_report_ru.md), [year-probe result](nc9_timeqa_year_probe_results.md),

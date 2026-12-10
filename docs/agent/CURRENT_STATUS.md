@@ -1,5 +1,62 @@
 # TemporalProof — verified project status and agent handoff
 
+### 2026-12-10 — user stopped external CPU run; publish available work now
+
+- Latest direct instruction cancels the slow CPU run and requests immediate commit/push.
+  External supervisor12472/child13452 and deferred finalizer14638 process groups were
+  terminated and verified absent. Finalizer cancellation flag remains; no delayed
+  neural stage or automatic publication can start. Do not restart without new user direction.
+- External stopped20:00:08UTC/23:00:08Moscow during history BM25 query processing.
+  Corpus index/document IDs retained outside Git; no completed domain or exported sparse
+  query ranks, no external neural inference or full external quality metrics. Status
+  artifacts/nc9_external_v1/status.json stopped_by_user; finalizer status cancelled_by_user.
+  Small public inventory experiments/results/nc9_external_terminal_v1.json preserves limits.
+- NC9 is complete6/6trajectories/12checkpoints, elapsed4249.77s. Full CPU replay verifies
+  all4908query traces,12size/step and7router contrasts. Numeric result and verification
+  exports: nc9_matched_steps_v1.json / nc9_verification_v1.json under experiments/results.
+  Report docs/nc9_completed_results.md. All six matched-update size intervals include0;
+  all three full-data step-increase intervals positive, seven router intervals include0.
+- Combined source freeze ended. Source unchanged. No jobs resume automatically; native
+  valid-time capability and fresh external confirmation remain open. Deferred commit
+  instruction is superseded by immediate manual publication of available verified work.
+- Final validation: `uv run pytest -q`681passed/6optional skips/2existing warnings;
+  targeted Ruff passed. Stop/PID checks and source/artifact/metric replay passed.
+
+
+### NC9 terminal verification and authorized publication
+
+- NC9 finished6/6, external state `stopped_by_user`.
+  Both queues terminal; source freeze ended.
+- Frozen inputs/artifact hashes, per-query metrics and conditional aggregate contrasts
+  verified on CPU; see docs/nc9_completed_results.md and nc9_verification_v1.json.
+- Raw data/weights excluded; no new neural inference.
+  Native valid-time capability remains open.
+
+### 2026-12-10 — user authorized deferred commit/push after queues end
+
+- Latest direct instruction: commit and push when finished. Local one-shot finalizer
+  prepared at experiments/finalize_nc9_after_runs.py, tests/test_nc9_finalizer.py.
+  No new experiment/expensive inference. NC9 verifier already replayed12checkpoints,
+  4908query traces,12size/step and7router contrasts successfully.681tests pass/6optional skips.
+- Watch command: `.venv/bin/python -u experiments/finalize_nc9_after_runs.py --watch --publish`.
+  Actual runtime state will be artifacts/research_nc9_20261210/finalizer/status.json;
+  PID is saved in artifacts/research_nc9_20261210/finalizer_pid.json, general log
+  finalizer_worker.log in the same research directory. Check those files before
+  claiming it is active or published; preparation alone is not a successful push.
+- Wait for both terminal states; verify frozen inputs, per-query metrics, corrected
+  contrasts and completed external domains, run full pytest, generate explicit complete
+  or incomplete report, commit NC9/external/report separately, push origin/main.
+  External failure must be recorded as incomplete, never a successful confirmation.
+- Only exact task file allowlist may be staged. HEAD/branch, staging, other changes,
+  input hashes and push destination guarded; no force push, reset, auto merge or stash.
+  Do not modify HEAD or listed publication files while it waits without cancelling
+  and reconfiguring it. Intentional pending task files remain uncommitted until then.
+- On a new user stop: stop/cancel this finalizer ALSO, alongside both research queues.
+  Cancellation flag artifacts/research_nc9_20261210/finalizer/cancel prevents pending
+  publication; terminate its process group if already verifying/publishing. No automatic
+  publication on stopped_by_user. Existing source freeze for external evaluation holds.
+
+
 ### 2026-12-10 — NC9 and external confirmation queues active
 
 - NC9 supervisor10559 remains active, first2/6trajectories finished, third400/seed1730
