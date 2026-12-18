@@ -1,5 +1,22 @@
 # Очередь нового исследовательского цикла — 2026-12-08
 
+## Последнее дополнение,2026-12-18: NC10 → NC11
+
+Пользователь подтвердил все пункты завершения по порядку. NC10 full-corpus CUDA
+ещё выполняется; следующие шаги подготовлены в [NC11 protocol](nc11_completion_protocol.md).
+Controller ждёт внешний результат, делает CPU replay и затем один настоящий HTTP/GPU
+замер. Допускается одно явно включённое продолжение исключительно после timeout с
+проверкой cache hashes. Не менять frozen source до terminal status; прежний остановленный
+SQLite NC9 не возобновляется. Доступный HTTP не содержит learned adaptive method.
+
+Таблица требований/выводов и воспроизведение — [evidence matrix](thesis/evidence_matrix.md).
+Разрыв с нативными valid-time labels остаётся открытым, критерии —
+[acceptance gate](native_valid_time_acceptance.md). README/current status обновлены;
+окончание нельзя выводить из плана: читать artifacts/nc10_external_v1/status.json и
+artifacts/nc11_completion_v1/status.json. Автоматические commits/push разрешены только
+для проверенных результатов и документов этой очереди. Исторические записи ниже
+не отменяют новое прямое разрешение пользователя на NC10/NC11.
+
 ### NC9 terminal verification and authorized publication
 
 - NC9 finished6/6, external state `stopped_by_user`.

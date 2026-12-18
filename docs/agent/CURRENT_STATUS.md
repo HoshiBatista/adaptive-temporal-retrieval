@@ -1,5 +1,29 @@
 # TemporalProof — verified project status and agent handoff
 
+### 2026-12-18 — NC11 sequential completion prepared and CPU reproducibility checked
+
+- User authorizes all completion steps in order, preserving separate commits after
+  meaningful points. Active NC10 external GPU evaluation remains first; no concurrent
+  GPU workload has been started. NC11 protocol docs/nc11_completion_protocol.md.
+- New controller waits for successful external completion, verifies saved ranks/logits
+  and pooled contrasts on CPU, then measures shipped HTTP fast/global_fused/var_ce on
+  CUDA at concurrency1/2. Adaptive routing is not exposed HTTP and remains unmeasured.
+- Explicit --continue-timeout-once permits one logged cache-validating NC10 --resume
+  only after TimeoutExpired; no quality selection or source/model changes. Another
+  failure, user stop, cancellation, occupied GPU or input drift blocks later work.
+- Runtime controller root artifacts/nc11_completion_v1; launch only after committing
+  the clean checkout. Check its actual PID/status/log before claiming it is launched.
+  Successful verification/API/report/matrix/status receive separate guarded commits;
+  original remote/branch/ancestry/file allowlist checked before push, unrelated work
+  blocks remote publication. Stop controller AND the separate original NC10 group.
+- CPU-only NC9 replay executed again:12checkpoints/4908query traces,12size-step and
+  7router contrasts match saved results. Full CPU suite693passed/6optional skips,
+  2existing warnings; Ruff entire repository passes. No new FC/test447 inference.
+- Evidence matrix and reproduction/defense checklist docs/thesis/evidence_matrix.md;
+  native valid-time data acceptance docs/native_valid_time_acceptance.md. These
+  consolidate audited evidence and expose the gap; no new native-label dataset or
+  historical-applicability benchmark result is claimed. Final NC10/API still pending.
+
 ### 2026-12-18 — NC10 external variant launched
 
 - Supervisor4508 launched after c2d9d3d push; actual status
