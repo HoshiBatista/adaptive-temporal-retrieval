@@ -45,6 +45,9 @@ def main():
             bbox_inches="tight",
             metadata={"Description": f"source SHA256 {sha256_file(path)}"},
         )
+        if suffix == ".svg":
+            svg = image.with_suffix(suffix)
+            svg.write_text("\n".join(line.rstrip() for line in svg.read_text().splitlines()) + "\n")
     plt.close(fig)
     lines = [
         "# NC14 — где теряется качество внешнего переноса",
