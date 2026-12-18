@@ -1,0 +1,230 @@
+{
+  "scope": "terminal partial NC12 attempt; only history complete, no pooled contrast or full HTTP result",
+  "source_commit": "5a70f7ba3e63652bf2c4326333c295aaee723d76",
+  "external_state": {
+    "state": "failed",
+    "jobs": [
+      "history"
+    ],
+    "scope": "nc12 BM25S variant; not original NC9 confirmation",
+    "source_commit": "5a70f7ba3e63652bf2c4326333c295aaee723d76",
+    "current_domain": "hsm",
+    "error": "TimeoutExpired"
+  },
+  "completion_state": {
+    "state": "failed",
+    "stages": [],
+    "source_commit": "5a70f7ba3e63652bf2c4326333c295aaee723d76",
+    "error": "ValueError",
+    "detail": "external incomplete; later GPU stages blocked"
+  },
+  "completed_domains": {
+    "history": {
+      "queries": 801,
+      "export_sha256": "a743b06eb6be665859c4b0aaf12805387ff044e790247bb934d1e44120a8dd0c",
+      "per_query_cpu_replay_passed": true
+    }
+  },
+  "hsm_partial": {
+    "pretrained_passage_rows": 94208,
+    "corpus_documents": 213818,
+    "complete_chunks": [
+      {
+        "path": "artifacts/nc12_external_v1/embedding_chunks/hsm/passage_1a55775f5344_0.npy",
+        "rows": 4096,
+        "sha256": "29f889082c4b85cb4708f18d142131bca39443ff985cd6642f149cd85ff56266",
+        "weights_sha256": "1a55775f53449dac10a2bcbc312469fac40b96d53198c407081a831f81c98477",
+        "kind": "passage",
+        "offset": 0
+      },
+      {
+        "path": "artifacts/nc12_external_v1/embedding_chunks/hsm/passage_1a55775f5344_12288.npy",
+        "rows": 4096,
+        "sha256": "b29e96ee71069a93fc7c21aa0ba3faad76df79c105e3328e464f5fedeff170dd",
+        "weights_sha256": "1a55775f53449dac10a2bcbc312469fac40b96d53198c407081a831f81c98477",
+        "kind": "passage",
+        "offset": 12288
+      },
+      {
+        "path": "artifacts/nc12_external_v1/embedding_chunks/hsm/passage_1a55775f5344_16384.npy",
+        "rows": 4096,
+        "sha256": "81a4f82b337d473f4a9966ce4e858e1b9d5137b31636b6abc68393e0308d09f4",
+        "weights_sha256": "1a55775f53449dac10a2bcbc312469fac40b96d53198c407081a831f81c98477",
+        "kind": "passage",
+        "offset": 16384
+      },
+      {
+        "path": "artifacts/nc12_external_v1/embedding_chunks/hsm/passage_1a55775f5344_20480.npy",
+        "rows": 4096,
+        "sha256": "35974cc7847e1a5f320584327f3a8a6678bf160b0e8e5b1b6eb50952625f8be5",
+        "weights_sha256": "1a55775f53449dac10a2bcbc312469fac40b96d53198c407081a831f81c98477",
+        "kind": "passage",
+        "offset": 20480
+      },
+      {
+        "path": "artifacts/nc12_external_v1/embedding_chunks/hsm/passage_1a55775f5344_24576.npy",
+        "rows": 4096,
+        "sha256": "512100688c66427eedee25726cfdbf90a3fe21f9f8669229a6087ad60b97abee",
+        "weights_sha256": "1a55775f53449dac10a2bcbc312469fac40b96d53198c407081a831f81c98477",
+        "kind": "passage",
+        "offset": 24576
+      },
+      {
+        "path": "artifacts/nc12_external_v1/embedding_chunks/hsm/passage_1a55775f5344_28672.npy",
+        "rows": 4096,
+        "sha256": "bf785de3c4fc9505a25bd29703892955f4f4667b8b756b487836d9aa705018cc",
+        "weights_sha256": "1a55775f53449dac10a2bcbc312469fac40b96d53198c407081a831f81c98477",
+        "kind": "passage",
+        "offset": 28672
+      },
+      {
+        "path": "artifacts/nc12_external_v1/embedding_chunks/hsm/passage_1a55775f5344_32768.npy",
+        "rows": 4096,
+        "sha256": "11706e837b4640dc84c981d3c3f482b3e271443bcd2617b83ecbd5aee80bce8e",
+        "weights_sha256": "1a55775f53449dac10a2bcbc312469fac40b96d53198c407081a831f81c98477",
+        "kind": "passage",
+        "offset": 32768
+      },
+      {
+        "path": "artifacts/nc12_external_v1/embedding_chunks/hsm/passage_1a55775f5344_36864.npy",
+        "rows": 4096,
+        "sha256": "eeb39ccd95e718f6e0913be9fe931600fbaeef5b16a9818909877c31fabe689b",
+        "weights_sha256": "1a55775f53449dac10a2bcbc312469fac40b96d53198c407081a831f81c98477",
+        "kind": "passage",
+        "offset": 36864
+      },
+      {
+        "path": "artifacts/nc12_external_v1/embedding_chunks/hsm/passage_1a55775f5344_4096.npy",
+        "rows": 4096,
+        "sha256": "504083084515efaae975b07cb9bf80227f3094451d867a97f9301ba2cd2bb8d4",
+        "weights_sha256": "1a55775f53449dac10a2bcbc312469fac40b96d53198c407081a831f81c98477",
+        "kind": "passage",
+        "offset": 4096
+      },
+      {
+        "path": "artifacts/nc12_external_v1/embedding_chunks/hsm/passage_1a55775f5344_40960.npy",
+        "rows": 4096,
+        "sha256": "ba00bc63136f48d51b5205240976d7128f6389805887adab727cf3d48b9f3b99",
+        "weights_sha256": "1a55775f53449dac10a2bcbc312469fac40b96d53198c407081a831f81c98477",
+        "kind": "passage",
+        "offset": 40960
+      },
+      {
+        "path": "artifacts/nc12_external_v1/embedding_chunks/hsm/passage_1a55775f5344_45056.npy",
+        "rows": 4096,
+        "sha256": "7656e44b26147e64b3d8295cf1f3473ca9ca05ca2ca1e1357ff9336f63ef1563",
+        "weights_sha256": "1a55775f53449dac10a2bcbc312469fac40b96d53198c407081a831f81c98477",
+        "kind": "passage",
+        "offset": 45056
+      },
+      {
+        "path": "artifacts/nc12_external_v1/embedding_chunks/hsm/passage_1a55775f5344_49152.npy",
+        "rows": 4096,
+        "sha256": "9458badad6342ee638bfb3bffde4790244909394498a23e9ac493459039b017b",
+        "weights_sha256": "1a55775f53449dac10a2bcbc312469fac40b96d53198c407081a831f81c98477",
+        "kind": "passage",
+        "offset": 49152
+      },
+      {
+        "path": "artifacts/nc12_external_v1/embedding_chunks/hsm/passage_1a55775f5344_53248.npy",
+        "rows": 4096,
+        "sha256": "c0f60fa4e7e2434fc6a5dafcdca485aa3396f04cbf2a7fe5c80bbb2ad0f5533b",
+        "weights_sha256": "1a55775f53449dac10a2bcbc312469fac40b96d53198c407081a831f81c98477",
+        "kind": "passage",
+        "offset": 53248
+      },
+      {
+        "path": "artifacts/nc12_external_v1/embedding_chunks/hsm/passage_1a55775f5344_57344.npy",
+        "rows": 4096,
+        "sha256": "aba74569e2ddf5ee1880cb461e9f38cd00658c1a0e774e8d72400eac770448c3",
+        "weights_sha256": "1a55775f53449dac10a2bcbc312469fac40b96d53198c407081a831f81c98477",
+        "kind": "passage",
+        "offset": 57344
+      },
+      {
+        "path": "artifacts/nc12_external_v1/embedding_chunks/hsm/passage_1a55775f5344_61440.npy",
+        "rows": 4096,
+        "sha256": "89f0a77b83285b261a7b902696b33d95503f39feae9d468910cd32691822d142",
+        "weights_sha256": "1a55775f53449dac10a2bcbc312469fac40b96d53198c407081a831f81c98477",
+        "kind": "passage",
+        "offset": 61440
+      },
+      {
+        "path": "artifacts/nc12_external_v1/embedding_chunks/hsm/passage_1a55775f5344_65536.npy",
+        "rows": 4096,
+        "sha256": "154b414b6e8545aa2544c3cc5b793c0853cae20b4daa12421d653731d056ca06",
+        "weights_sha256": "1a55775f53449dac10a2bcbc312469fac40b96d53198c407081a831f81c98477",
+        "kind": "passage",
+        "offset": 65536
+      },
+      {
+        "path": "artifacts/nc12_external_v1/embedding_chunks/hsm/passage_1a55775f5344_69632.npy",
+        "rows": 4096,
+        "sha256": "41f0af7989132b8ddd3792e218aae87e18951cf35b1115b7a5a5a62f13db9bc3",
+        "weights_sha256": "1a55775f53449dac10a2bcbc312469fac40b96d53198c407081a831f81c98477",
+        "kind": "passage",
+        "offset": 69632
+      },
+      {
+        "path": "artifacts/nc12_external_v1/embedding_chunks/hsm/passage_1a55775f5344_73728.npy",
+        "rows": 4096,
+        "sha256": "8acae6afc23615e2f9a57cff66daa4a16f9100941f01164546dd97b7251647a8",
+        "weights_sha256": "1a55775f53449dac10a2bcbc312469fac40b96d53198c407081a831f81c98477",
+        "kind": "passage",
+        "offset": 73728
+      },
+      {
+        "path": "artifacts/nc12_external_v1/embedding_chunks/hsm/passage_1a55775f5344_77824.npy",
+        "rows": 4096,
+        "sha256": "d4b05ab5c4e2aae8540226e1aa287562a72297e338571518c89a79806f59e932",
+        "weights_sha256": "1a55775f53449dac10a2bcbc312469fac40b96d53198c407081a831f81c98477",
+        "kind": "passage",
+        "offset": 77824
+      },
+      {
+        "path": "artifacts/nc12_external_v1/embedding_chunks/hsm/passage_1a55775f5344_8192.npy",
+        "rows": 4096,
+        "sha256": "c26fb41cfa94148a57cedcee85466ab2c1a702800600a3ed0f085ee79a145972",
+        "weights_sha256": "1a55775f53449dac10a2bcbc312469fac40b96d53198c407081a831f81c98477",
+        "kind": "passage",
+        "offset": 8192
+      },
+      {
+        "path": "artifacts/nc12_external_v1/embedding_chunks/hsm/passage_1a55775f5344_81920.npy",
+        "rows": 4096,
+        "sha256": "42daa62634de096b095ca5715a0c7c8abba152ba9371f2d1a8c978a5e6ef3a36",
+        "weights_sha256": "1a55775f53449dac10a2bcbc312469fac40b96d53198c407081a831f81c98477",
+        "kind": "passage",
+        "offset": 81920
+      },
+      {
+        "path": "artifacts/nc12_external_v1/embedding_chunks/hsm/passage_1a55775f5344_86016.npy",
+        "rows": 4096,
+        "sha256": "ca519163f7a02400bcd5710bb559cece5bf5783f128b062195602da3d50dd9dc",
+        "weights_sha256": "1a55775f53449dac10a2bcbc312469fac40b96d53198c407081a831f81c98477",
+        "kind": "passage",
+        "offset": 86016
+      },
+      {
+        "path": "artifacts/nc12_external_v1/embedding_chunks/hsm/passage_1a55775f5344_90112.npy",
+        "rows": 4096,
+        "sha256": "a341f80f91db1190b7398d9d819e1830a8805dfac7daae708040138a38fe273e",
+        "weights_sha256": "1a55775f53449dac10a2bcbc312469fac40b96d53198c407081a831f81c98477",
+        "kind": "passage",
+        "offset": 90112
+      }
+    ],
+    "chunk_hashes_and_headers_verified": true,
+    "full_domain_quality_available": false
+  },
+  "politics_started": false,
+  "full_http_workload_started": false,
+  "hashes": {
+    "artifacts/nc12_external_v1/status.json": "dcb38ea845a179fb36fb3671324df16714744b3d4c1307c2336fff284e0ec747",
+    "artifacts/nc12_completion_v1/status.json": "c3c49560c1eaedbd92cc94bb8c96f44726e0d574ea65af2ec303494f30293234",
+    "artifacts/nc12_external_v1/hsm.log": "bf9cabf3c113f424906b6670aeff4b29bc7486b414f43aa2b93e17af8a2bbf47",
+    "artifacts/research_nc12_20261218/external.log": "68307eb434ccde410ff01c643c9f10c6a6e7d01ff502fed83c1d7069405b2ce0",
+    "artifacts/research_nc12_20261218/completion.log": "f553d19ea042b458fea17084dda84a8ca1c21005a25d0f7cd352be5a1facebc4"
+  },
+  "resume_note": "Retain original failed roots, weights and data; diagnose slowdown before explicitly resuming with validated caches. This publication starts no jobs."
+}
