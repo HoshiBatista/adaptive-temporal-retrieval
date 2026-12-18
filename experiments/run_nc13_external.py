@@ -4,6 +4,7 @@ import json
 import os
 import shutil
 import sys
+import time
 from pathlib import Path
 
 import run_nc10_external as runner
@@ -49,7 +50,64 @@ def seed():
 
 
 def main():
+    import temporalproof.retrieval.portable_encoder as pe
     import temporalproof.retrieval.portable_reranker as pr
+
+    class ObservedTokenizer:
+        def __init__(self, wrapped):
+            self.wrapped = wrapped
+
+        def __getattr__(self, name):
+            return getattr(self.wrapped, name)
+
+        def __call__(self, *args, **kwargs):
+            tick = time.monotonic()
+            value = self.wrapped(*args, **kwargs)
+            print(
+                json.dumps(
+                    {
+                        "phase": "tokenized",
+                        "seconds": time.monotonic() - tick,
+                        "shape": list(value["input_ids"].shape),
+                    }
+                ),
+                flush=True,
+            )
+            return value
+
+    class ObservedE5(pe.PortableE5):
+        def __init__(self, *args, **kwargs):
+            super().__init__(*args, **kwargs)
+            self.tokenizer = ObservedTokenizer(self.tokenizer)
+
+        def embed(self, texts, **kwargs):
+            tick = time.monotonic()
+            print(
+                json.dumps(
+                    {
+                        "phase": "batch_start",
+                        "documents": len(texts),
+                        "weights": self.weights_sha256[:12],
+                        "allocated": self.torch.cuda.memory_allocated(),
+                        "reserved": self.torch.cuda.memory_reserved(),
+                    }
+                ),
+                flush=True,
+            )
+            value = super().embed(texts, **kwargs)
+            self.torch.cuda.synchronize()
+            print(
+                json.dumps(
+                    {
+                        "phase": "batch_complete",
+                        "seconds": time.monotonic() - tick,
+                        "allocated": self.torch.cuda.memory_allocated(),
+                        "reserved": self.torch.cuda.memory_reserved(),
+                    }
+                ),
+                flush=True,
+            )
+            return value
 
     class PairBoundedCE(pr.PortableCrossEncoder):
         def __init__(self, *args, **kwargs):
@@ -57,8 +115,9 @@ def main():
             self.tokenizer = LongestFirstPairTokenizer(self.tokenizer)
 
     pr.PortableCrossEncoder = PairBoundedCE
+    pe.PortableE5 = ObservedE5
     runner.ROOT = ROOT
-    runner.PROTOCOL = Path("docs/nc13_protocol.md")
+    runner.PROTOCOL = Path("docs/nc13_external_continuation_protocol.md")
     runner.ENTRYPOINT = Path(__file__)
     runner.NAME = "nc13"
     runner.VARIANT = {
@@ -69,6 +128,7 @@ def main():
         "encoder_batch_size": 64,
         "ce_batch_size": 64,
         "history_reused_after_hash_validation": True,
+        "runtime_instrumentation": "per-batch memory/tokenization/synchronized completion logs",
     }
     if not any(flag in sys.argv for flag in ("--domain", "--build")):
         seed()
