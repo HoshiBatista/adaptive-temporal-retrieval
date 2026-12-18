@@ -1,5 +1,23 @@
 # TemporalProof — verified project status and agent handoff
 
+### 2026-12-18 — NC12 external/controller live; independent source replay complete
+
+- External supervisor11171 and completion supervisor11222 verified alive, source5a70f7b.
+  Status roots artifacts/nc12_external_v1 and artifacts/nc12_completion_v1; external
+  history running, controller waiting_external. Logs/PIDs artifacts/research_nc12_20261218.
+  Reused tensor chunks validate; no completed external domain/quality verdict yet.
+- Keep src and frozen experiment/config inputs unchanged. Controller will verify ranks,
+  then run1200adaptive/static/control HTTP requests sequentially on CUDA, generate report,
+  commit meaningful results separately and push with destination/ancestry/file guards.
+  Old NC10/NC11 stay failed. Stop BOTH current supervisors and any active child groups.
+- Historical NC9 replay from clean detached9f9bbf7 worktree with local input links passes
+  all12checkpoints/4908traces/12primary/7router contrasts. Existing locked environment
+  reused, no new model inference or fresh-machine dependency-install claim. Public
+  export experiments/results/nc12_reproduction_v1.json; local log historical_replay.log.
+- Primary literature rechecked; bounded contribution and data-candidate gaps recorded in
+  docs/nc12_contribution_review_ru.md. TempReason/ChronoQA are candidates, not adopted
+  benchmarks; published native document-validity capability remains unresolved.
+
 ### 2026-12-18 — actual NC12 CUDA API smoke passed
 
 - Committed source4fe5faf launched the real N1-bound service on RTX5060Ti, startup53.11s

@@ -1,0 +1,12 @@
+{
+  "scope": "clean historical source worktree; existing locked environment and local data/weights, not fresh-machine dependency install",
+  "checkout": "9f9bbf7",
+  "verification": {
+    "result_sha256": "505cc6cc27fb7c0b1d1a053de33c983c6524e14e57befd0e47ae8cc08196d2bf",
+    "checkpoints_verified": 12,
+    "query_traces_verified": 4908,
+    "primary_contrasts_replayed": 12,
+    "router_primary_contrasts_replayed": 7
+  },
+  "new_model_inference": false
+}
