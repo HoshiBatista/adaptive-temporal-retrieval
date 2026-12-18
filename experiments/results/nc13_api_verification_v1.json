@@ -1,0 +1,13 @@
+{
+  "result_sha256": "ba51ea3179cee573465c7b97c04a5c78f43fdf90a42d001f9823a98e826cc395",
+  "replay": {
+    "requests_verified": 1200,
+    "method_workloads_verified": 12
+  },
+  "published_gold_verified": true,
+  "validation_only_verified": true,
+  "committed_core_and_execution_helpers_verified": true,
+  "paired_analysis_replayed": true,
+  "recorded_working_tree_dirty": true,
+  "dirty_note": "dirty flag retained; relevant code/input hashes match recorded commit"
+}
