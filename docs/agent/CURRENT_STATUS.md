@@ -1,5 +1,23 @@
 # TemporalProof — verified project status and agent handoff
 
+### 2026-12-18 10:45 UTC — history committed/verified; HSM progress stalled
+
+- NC12 history complete801queries, elapsed3214.82s (53min35s), public domain export
+  initially committed57721cc. Independent CPU replay now verifies artifact hashes,
+  all per-query metrics/CE fusion and public domain means; verification attached to
+  experiments/results/nc12_external_history_v1.json. No pooled contrast verdict yet.
+- External11171 currently hsm, compute child12139; controller11222 waiting_external.
+  HSM first E5 pass73728/213818documents; politics and1200request API workload remain.
+  Last HSM block has not advanced for over12minutes despite process/GPU activity.
+  GPU memory near16GB. Exact finish estimate unreliable while progress is stalled.
+- The largest document in the current4096document block has782527characters; isolated
+  CPU tokenization with the exact original E5 tokenizer/512cap finishes0.32s, so the
+  observed stall is not established as a tokenizer bottleneck. No recipe change or
+  GPU restart performed. Probe/partial replay logs under research_nc12_20261218.
+- Existing1hour/domain cap and failure gate remain: a timeout preserves chunks and
+  blocks later API work. Watch status instead of assuming continued completion.
+  No core/frozen experiment source changed; original jobs remain active.
+
 ### 2026-12-18 — NC12 external/controller live; independent source replay complete
 
 - External supervisor11171 and completion supervisor11222 verified alive, source5a70f7b.
