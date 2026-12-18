@@ -29,3 +29,17 @@ No FC/test447 rerun. Earlier interrupted external attempt remains immutable.
 No new large downloads/paid APIs. Query encoding: one cached E5, CUDA FP32/eager,
 max128/batch64, same pinned tokenizer. Save embeddings outside Git, SHA256 in export.
 Commit this protocol/code before GPU. Encoding/diagnostic hard job cap5minutes.
+
+## External execution amendment, before any new quality outcomes
+
+BM25S0.3.17/PyStemmer3.2.1 variant: Lucene formula k1=1.2,b=.75, English stopwords,
+English Snowball stemming. This differs from SQLite Porter/unicode61 and is NOT an
+equivalent reproduction. Same audited1101queries/1097groups, frozen neural models and
+three contrast families; no final-score selection. Exact ties resolved by document index.
+Indexing isolated in a CPU subprocess,10GiB virtual-memory cap,600second deadline.
+Neural models sequential CUDA. New artifact root nc10_external_v1; original interrupted
+run immutable. Complete domain summaries reusable only after all stored hashes validate.
+Per-domain execution cap1hour. Full export only after three successful domains.
+First attempt query encoding failed a provenance check after saving embeddings; no
+quality output produced. Corrected teacher source binding to NC9 frozen manifest and
+restarted in a separate v2artifact root, preserving first attempt. No parameter selection.

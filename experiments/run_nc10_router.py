@@ -45,7 +45,7 @@ def main():
 
     plan = json.loads(nc9.PLAN.read_text())
     original = nc9.old.reference()
-    root = Path("artifacts/nc10_router_v1")
+    root = Path("artifacts/nc10_router_v2")
     root.mkdir(exist_ok=False)
     model_path = nc9.old.REFERENCE / "r2b_checkpoint"
     if sha256_file(model_path / "model.safetensors") != original["r2b_checkpoint_sha256"]:
@@ -66,7 +66,9 @@ def main():
     arms = []
     for seed in (1729, 1730, 1731):
         rows, _ = nc9.verify_checkpoint(
-            f"n1241_seed{seed}", 388, {"source_snapshot_sha256": original["source_snapshot_sha256"]}
+            f"n1241_seed{seed}",
+            388,
+            json.loads((nc9.ROOT / "frozen_inputs.json").read_text())["source"],
         )
         if [r["query_id"] for r in rows] != ids:
             raise ValueError("teacher coverage")

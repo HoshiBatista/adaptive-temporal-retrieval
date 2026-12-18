@@ -1,0 +1,102 @@
+{
+  "scope": "previously observed NC9 development split; not external confirmation",
+  "protocol_sha256": "920cb1e3802a0a2a82093bb32eb11bbbf02f3ea4d41270b0c76f1f520f9ed9ff",
+  "embeddings_sha256": "87e1f38aaa0b5bfd3218724896540f75460001685bf3a13b59e02fe4513c8f92",
+  "decisions_sha256": "50d59c2e12c3f3ba7a9929f098cb74f33a255f29682de78b0f2283947d12f791",
+  "train_queries": 275,
+  "score_queries": 134,
+  "primary_family": {
+    "semantic_gain_minus_manual_gain": {
+      "delta": 0.0035868427852852715,
+      "interval": [
+        -0.012130245187871064,
+        0.02244322438432451
+      ],
+      "interval_level": 0.9875,
+      "gains_regressions_ties": [
+        10,
+        10,
+        114
+      ]
+    },
+    "semantic_risk_minus_manual_risk": {
+      "delta": 0.0011533126321460433,
+      "interval": [
+        -0.010418988758573066,
+        0.013461924814629787
+      ],
+      "interval_level": 0.9875,
+      "gains_regressions_ties": [
+        11,
+        11,
+        112
+      ]
+    },
+    "manual_risk_minus_manual_gain": {
+      "delta": 0.0003020132273666823,
+      "interval": [
+        -0.014282734016565053,
+        0.016531881434827603
+      ],
+      "interval_level": 0.9875,
+      "gains_regressions_ties": [
+        6,
+        8,
+        120
+      ]
+    },
+    "semantic_risk_minus_semantic_gain": {
+      "delta": -0.0021315169257725467,
+      "interval": [
+        -0.016621617638481752,
+        0.009789720372158138
+      ],
+      "interval_level": 0.9875,
+      "gains_regressions_ties": [
+        4,
+        6,
+        124
+      ]
+    }
+  },
+  "policies": {
+    "manual_gain": {
+      "ndcg_at_10": 0.31201899739937944,
+      "deep_fraction": 0.6492537313432836,
+      "loss_gt_05_fraction": 0.11194029850746269,
+      "same_rate_random_expected_ndcg": 0.31331392894070303
+    },
+    "manual_risk": {
+      "ndcg_at_10": 0.31232101062674616,
+      "deep_fraction": 0.4253731343283582,
+      "loss_gt_05_fraction": 0.07462686567164178,
+      "same_rate_random_expected_ndcg": 0.31331440830401713
+    },
+    "semantic_gain": {
+      "ndcg_at_10": 0.3156058401846647,
+      "deep_fraction": 0.582089552238806,
+      "loss_gt_05_fraction": 0.08955223880597014,
+      "same_rate_random_expected_ndcg": 0.3133140727496973
+    },
+    "semantic_risk": {
+      "ndcg_at_10": 0.31347432325889224,
+      "deep_fraction": 0.4253731343283582,
+      "loss_gt_05_fraction": 0.06716417910447761,
+      "same_rate_random_expected_ndcg": 0.31331440830401713
+    }
+  },
+  "hardware": {
+    "device": "cuda",
+    "torch": "2.10.0+cu128",
+    "dtype": "float32",
+    "gpu": "NVIDIA GeForce RTX 5060 Ti",
+    "cuda_runtime": "12.8",
+    "tf32_matmul": false,
+    "tf32_cudnn": false,
+    "peak_allocated_bytes": 578061824,
+    "peak_reserved_bytes": 767557632,
+    "memory_scope": "PyTorch process peaks; includes training/inference in this run"
+  },
+  "native_valid_time_established": false,
+  "latency_measured": false
+}
