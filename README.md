@@ -50,9 +50,10 @@ The former NC12 HSM timeout remains recorded in its
 [terminal inventory](experiments/results/nc12_external_terminal_v1.json).
 A [full-block resource pilot](docs/nc13_allocator_report_ru.md) reproduced CUDA cache
 reservation slowdown and checked4096bitwise-equal embeddings with per-batch cache release.
-External evaluation uses a separate NC13 recovery root with unchanged numerical
-recipe; pooled results require complete coverage and CPU replay. A separate32query
-history-retention diagnostic is preregistered. The current [claim/evidence matrix](docs/thesis/evidence_matrix.md) distinguishes
+External recovery completed and CPU-verified1101queries/1097groups: tuning transfer is
+negative (delta−.014989,98.333%CI[−.022520;−.006604]); global/routing superiority is
+unestablished. The separate32query retention diagnostic is complete and inconclusive.
+See the [terminal report](docs/nc13_completed_report.md). The [claim/evidence matrix](docs/thesis/evidence_matrix.md) distinguishes
 completed measurements from active work. An [actual100record candidate audit](docs/nc13_temporal_data_audit_ru.md)
 leaves the [native valid-time data gate](docs/native_valid_time_acceptance.md) unresolved.
 
@@ -63,8 +64,9 @@ leaves the [native valid-time data gate](docs/native_valid_time_acceptance.md) u
 All79registered numerical claims match committed aggregates. Actual
 [ChunQiuTR](docs/nc14_temporal_gate_report_ru.md) and
 [public fact-version release](docs/nc14_veritas_audit_report_ru.md) audits refine the
-remaining applicability gate. A counterbalanced matched-CE HTTP diagnostic is prepared;
-it is reused-validation development, not a fresh non-inferiority test.
+remaining applicability gate. The [counterbalanced HTTP diagnostic](docs/nc14_matched_http_report_ru.md)
+completed900requests with identical adaptive/shuffled CE counts and CPU/source replay.
+It is reused-validation development, not a fresh non-inferiority test.
 
 ## Results at a glance
 
@@ -95,7 +97,10 @@ design. The complete log of every stage is in
 
 The split is grouped by query templates, near-duplicate queries and shared passages
 (2,058 / 495 / 447), with audited grouping and fit/score separation; residual semantic overlap is not ruled out. Metrics are implemented independently and tested,
-and intervals are paired query-group bootstraps. Frozen confirmatory protocols were published before their runs; retrospective diagnostics and post-hoc pooling are labelled separately. Checkpoints, configs and inputs are
+and intervals are paired query-group bootstraps. Prespecified comparisons have recorded
+protocol/source commits; local fixation and remote publication are distinguished.
+Remote-publication chronology is not established for every run. Retrospective diagnostics
+and post-hoc pooling are labelled separately. Checkpoints, configs and inputs are
 verified by SHA-256 at every stage boundary. Results were replicated on a second device
 and procedure seed, and transferred to unseen domains. Details:
 [research protocol](docs/agent/RESEARCH_PROTOCOL.md) and
