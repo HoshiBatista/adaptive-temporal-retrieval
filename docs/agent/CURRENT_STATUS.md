@@ -1,5 +1,31 @@
 # TemporalProof — verified project status and agent handoff
 
+### 2026-12-18 — NC14 thesis strengthening in isolated worktree; NC13 freeze preserved
+
+- User explicitly requests all six thesis/research improvements in sequence. New work
+  is on thesis/nc14-consolidation, /tmp/temporalproof-nc14-consolidation; published branch.
+  Main core/frozen NC13 files unchanged. Do not merge until NC13 controller is terminal.
+- Narrative/abstract/review/method/conclusion/speech aligned with measured NC9/NC13.
+  Bounded contribution brief and three primary prior works added;60bibliography entries
+  renumbered and checked. Four recorded source/protocol pairs CPU-verified; remote
+  publication-before-run left unknown, test447 historical exposure disclosed.
+- Actual ChunQiuTR train50queries/train50records audited; mixed prefix exposes
+  272train/54val/43test IDs, all explicitly recorded. Re3 API404 is access blocker,
+  not proof of nonexistence. Native document-valid-time empirical gate remains blocked.
+- NC9 train-only precision pilot134queries/133groups; NI margin unselected, no fresh
+  confirmatory NI. Counterbalanced900request HTTP control prepared with exact58deep
+  adaptive/shuffled calls per100; waits for NC13 completion/GPU idle. Original100
+  validation queries reused, not900independent quality observations.
+- Fresh isolated minimal service venv:77passed/0skips plus standalone wheel smoke;
+  fixed missing explicit TestClient dev dependency, added minimal-service CI job.
+  Full new-worktree suite719passed/6optional skips/2existing warnings in original research
+  env, Ruff passes.79numeric claims match committed aggregates; English API checked too.
+- Pending: finish current politics/NC13 verification+long-query diagnostic, then merge
+  the isolated branch preserving its source commits (no history rewrite), copy/link
+  retained NC14 raw/log roots, run external error decomposition and bounded matched HTTP,
+  verify metrics/counts, update thesis/handoff and publish separate milestone commits.
+  The new minimal CI job has not yet been executed by GitHub Actions.
+
 ### 2026-12-18 — NC13 completion queue launched and verified alive
 
 - External16536/compute16574 active in HSM; completion supervisor18312 verified alive,
