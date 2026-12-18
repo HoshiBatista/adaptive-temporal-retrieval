@@ -1,0 +1,173 @@
+{
+  "scope": "actual fifty-record schema audit, no model inference or test-file access",
+  "datasets": {
+    "tempreason_train_l2": {
+      "provenance": {
+        "url": "https://huggingface.co/datasets/tonytan48/TempReason/resolve/1646dea364ac667dd6098646da7d6638de00cc71/train_l2.json",
+        "revision": "1646dea364ac667dd6098646da7d6638de00cc71",
+        "role": "author training L2 only; no dev/test acquisition",
+        "http_status": 206,
+        "content_range": "bytes 0-2097151/165556775",
+        "received_bytes": 245760,
+        "received_prefix_sha256": "447988cf3b1ef7d98029ae94e63e4c4a468576e8be4b148c4233c5a2401e4f09",
+        "hash_scope": "received prefix only; not a full-file hash",
+        "full_file_acquired": false
+      },
+      "audit": {
+        "records_inspected": 50,
+        "schemas": [
+          {
+            "fields": [
+              "context",
+              "date",
+              "fact_context",
+              "id",
+              "neg_answers",
+              "none_context",
+              "question",
+              "text_answers"
+            ],
+            "count": 50
+          }
+        ],
+        "field_types": {
+          "question": {
+            "str": 50
+          },
+          "date": {
+            "str": 50
+          },
+          "text_answers": {
+            "dict": 50
+          },
+          "id": {
+            "str": 50
+          },
+          "fact_context": {
+            "str": 50
+          },
+          "context": {
+            "str": 50
+          },
+          "none_context": {
+            "str": 50
+          },
+          "neg_answers": {
+            "list": 50
+          }
+        },
+        "nested_field_types": {
+          "text_answers.text": {
+            "list": 50
+          }
+        },
+        "top_level_temporal_named_fields": [
+          "date"
+        ],
+        "nonempty_questions": 50,
+        "semantic_validity_requires_review": true
+      }
+    },
+    "chronoqa_development_audit": {
+      "provenance": {
+        "url": "https://raw.githubusercontent.com/czy1999/ChronoQA/dba13ba1d39a2307cfb6b0b8ba1b723860c07c87/chronoqa.json",
+        "revision": "dba13ba1d39a2307cfb6b0b8ba1b723860c07c87",
+        "role": "first50 of author unsplit pool, explicitly exposed development audit",
+        "http_status": 206,
+        "content_range": "bytes 0-2097151/7088252",
+        "received_bytes": 81920,
+        "received_prefix_sha256": "4ae2dfb99f2154eb7c6cce8cfe2ab265663d18701ed768b7f0b3cfaa19dd03c3",
+        "hash_scope": "received prefix only; not a full-file hash",
+        "full_file_acquired": false
+      },
+      "audit": {
+        "records_inspected": 50,
+        "schemas": [
+          {
+            "fields": [
+              "answer",
+              "answer_type",
+              "event_name",
+              "event_time",
+              "golden_chunks",
+              "golden_chunks_urls",
+              "original_question",
+              "question",
+              "question_date",
+              "ref_prompt",
+              "reference_document_count",
+              "reference_qa_list",
+              "temporal_expression_type",
+              "temporal_granularity",
+              "temporal_scope",
+              "temporal_type"
+            ],
+            "count": 50
+          }
+        ],
+        "field_types": {
+          "question": {
+            "str": 50
+          },
+          "question_date": {
+            "str": 50
+          },
+          "answer": {
+            "str": 50
+          },
+          "temporal_expression_type": {
+            "str": 50
+          },
+          "temporal_scope": {
+            "str": 50
+          },
+          "temporal_granularity": {
+            "str": 50
+          },
+          "temporal_type": {
+            "str": 50
+          },
+          "answer_type": {
+            "str": 50
+          },
+          "reference_document_count": {
+            "str": 50
+          },
+          "ref_prompt": {
+            "str": 50
+          },
+          "reference_qa_list": {
+            "str": 18,
+            "NoneType": 32
+          },
+          "original_question": {
+            "NoneType": 47,
+            "str": 3
+          },
+          "event_name": {
+            "NoneType": 47,
+            "str": 3
+          },
+          "event_time": {
+            "NoneType": 47,
+            "str": 3
+          },
+          "golden_chunks": {
+            "list": 50
+          },
+          "golden_chunks_urls": {
+            "list": 50
+          }
+        },
+        "nested_field_types": {},
+        "top_level_temporal_named_fields": [
+          "question_date"
+        ],
+        "nonempty_questions": 50,
+        "semantic_validity_requires_review": true
+      }
+    }
+  },
+  "raw_text_redistributed": false,
+  "new_benchmark_adopted": false
+}
