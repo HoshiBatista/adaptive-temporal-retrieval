@@ -1,0 +1,22 @@
+{
+  "scope": "CPU source replay after NC14 integration; existing locked research environment reused",
+  "checkout": "9ffc6f8a79248d66b758120b4dea23fa2256424a",
+  "core_snapshot_sha256": "51e29c9e738f6cff97021101e0dc95e1c889d1f5652fa7273756629fe6c0d486",
+  "external_queries_verified": 1101,
+  "external_domains": [
+    "history",
+    "hsm",
+    "politics"
+  ],
+  "http_requests_verified": 1200,
+  "long_query_traces_verified": 32,
+  "verification_exports_byte_identical": {
+    "nc13r_external_verification_v1.json": "e9a0aa3afb617122d0658f2dd14e933915683f3b0d3fd625e3c3be63c1c9d2fb",
+    "nc13_api_verification_v1.json": "f44517cdb9455196311848715f560e16d5dc89f8658a8386ddab032b8478a4be"
+  },
+  "cuda_visible_devices": "",
+  "new_model_inference": false,
+  "new_dependency_install": false,
+  "original_input_roots_modified": false,
+  "note": "Source9ffc6f8 contains the recorded core and all replay helpers; separate writable verification roots, preserved input symlinks."
+}

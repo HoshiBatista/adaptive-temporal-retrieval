@@ -66,3 +66,23 @@ ignored директорий из рабочего репозитория. В н
 [Clean-clone evidence](../experiments/results/nc14_clean_clone_v1.json) записывает
 source commit, отсутствие raw/model dirs, package versions и hashes новых logs/wheel.
 Скрипт поддерживает `--root`/`--output`, чтобы повторная проверка не затирала первую.
+
+## Исторический source replay после интеграции NC14
+
+После изменения lock и числового guard общий source digest изменился. Для строгого
+NC13 replay подготовлен отдельный clean detached checkout `9ffc6f8`: он содержит
+прежний core digest51e29c9e и все verification helpers. Inputs подключены по отдельности
+через symlinks; корни новых `nc13r_verification_v1`/`nc13_api_verification_v1` локальны
+и не указывают на исходные completed outputs. Запрещены скрытые downloads и новый
+model inference, GPU отключён через `CUDA_VISIBLE_DEVICES=''`.
+
+Повторно выполнены `verify_nc13_external.py`, `verify_nc13_api.py` и
+`run_nc13_truncation.py --verify`.1101external queries,1200HTTP traces и32diagnostic
+traces воспроизведены; оба verification JSON побайтово совпадают с исходными.
+Существующий research venv использован повторно: это проверка версии исходников
+и артефактов, а не ещё одна новая установка.
+[Replay evidence](../experiments/results/nc14_frozen_replay_v1.json).
+
+Старые verifier команды из текущего HEAD могут справедливо отвергать изменившийся
+core digest. Для исторических запусков использовать указанный source checkout и
+сохранённые inputs, не переписывать исходные manifests под новый digest.
