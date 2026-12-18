@@ -40,6 +40,12 @@ Indexing isolated in a CPU subprocess,10GiB virtual-memory cap,600second deadlin
 Neural models sequential CUDA. New artifact root nc10_external_v1; original interrupted
 run immutable. Complete domain summaries reusable only after all stored hashes validate.
 Per-domain execution cap1hour. Full export only after three successful domains.
+Passage encoding runs in4096document chunks, length-sorted/batch64 within each chunk;
+this batch layout is declared for both encoders. Chunk caches bind input/weights/token
+length/batch and output SHA256. Cached query scores/complete domains are reusable;
+partial domain directories are archived before explicit --resume, never overwritten.
+Successful domain numeric exports and final pooled export receive individual local
+commits with an empty-index/main-branch guard. No other user files are staged.
 First attempt query encoding failed a provenance check after saving embeddings; no
 quality output produced. Corrected teacher source binding to NC9 frozen manifest and
 restarted in a separate v2artifact root, preserving first attempt. No parameter selection.

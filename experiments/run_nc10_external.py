@@ -100,6 +100,21 @@ class Sparse:
         pass
 
 
+def publish(path, title):
+    staged = subprocess.check_output(["git", "diff", "--cached", "--name-only"], text=True).strip()
+    branch = subprocess.check_output(["git", "branch", "--show-current"], text=True).strip()
+    if staged or branch != "main":
+        raise ValueError("publication blocked by staging/branch changes")
+    subprocess.run(["git", "add", "--", str(path)], check=True)
+    files = subprocess.check_output(
+        ["git", "diff", "--cached", "--name-only"], text=True
+    ).splitlines()
+    if files != [str(path)]:
+        raise ValueError("unexpected staged files; preserve user work")
+    subprocess.run(["git", "diff", "--cached", "--check"], check=True)
+    subprocess.run(["git", "commit", "-m", title], check=True)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--build", choices=["history", "hsm", "politics"])
@@ -116,6 +131,48 @@ def main():
     from temporalproof.retrieval.bm25 import Hit
 
     if args.domain:
+        import hashlib
+
+        import numpy as np
+
+        import temporalproof.retrieval.portable_encoder as pe
+
+        class CheckpointEncoder(pe.PortableE5):
+            def encode(self, texts, *, kind, max_length=512, batch_size=64):
+                cache = ROOT / "embedding_chunks" / args.domain
+                cache.mkdir(parents=True, exist_ok=True)
+                parts = []
+                for start in range(0, len(texts), 4096):
+                    chunk = texts[start : start + 4096]
+                    identity = {
+                        "input_sha256": hashlib.sha256(json.dumps(chunk).encode()).hexdigest(),
+                        "weights": self.weights_sha256,
+                        "max_length": max_length,
+                        "batch_size": batch_size,
+                    }
+                    p = cache / f"{kind}_{self.weights_sha256[:12]}_{start}.npy"
+                    meta = p.with_suffix(".json")
+                    if p.exists() and meta.exists():
+                        saved = json.loads(meta.read_text())
+                        if saved["identity"] != identity or old.sha256_file(p) != saved["sha256"]:
+                            raise ValueError("embedding cache drift")
+                        value = np.load(p, allow_pickle=False)
+                    else:
+                        value = super().encode(
+                            chunk, kind=kind, max_length=max_length, batch_size=batch_size
+                        )
+                        tmp = p.with_suffix(".tmp")
+                        with tmp.open("wb") as stream:
+                            np.save(stream, value)
+                        tmp.replace(p)
+                        meta.write_text(
+                            json.dumps({"identity": identity, "sha256": old.sha256_file(p)})
+                        )
+                    parts.append(value)
+                    print(f"{kind} encoded {start + len(chunk)}/{len(texts)}", flush=True)
+                return np.concatenate(parts)
+
+        pe.PortableE5 = CheckpointEncoder
 
         def builder(path, texts):
             if not (ROOT / "indexes" / args.domain / "index/params.index.json").exists():
@@ -205,7 +262,15 @@ def main():
         p.replace(ROOT / "status.json")
 
     save()
-    hashes = {str(p): old.sha256_file(p) for p in (Path(__file__), Path("docs/nc10_protocol.md"))}
+    hashes = {
+        str(p): old.sha256_file(p)
+        for p in (
+            Path(__file__),
+            Path("docs/nc10_protocol.md"),
+            Path(old.__file__),
+            Path("experiments/nc9_external_support.py"),
+        )
+    }
     env = os.environ.copy()
     env.update(
         OMP_NUM_THREADS="1",
@@ -242,6 +307,27 @@ def main():
                 )
             status["jobs"].append(domain)
             save()
+            rows = old.old.nf.read_rows(ROOT / domain / "outcomes.jsonl")
+            summary = json.loads((ROOT / domain / "summary.json").read_text())
+            export = Path(f"experiments/results/nc10_external_{domain}_v1.json")
+            export.write_text(
+                json.dumps(
+                    {
+                        "scope": "descriptive domain; primary family pooled after all domains",
+                        "domain": domain,
+                        "queries": len(rows),
+                        "summary_sha256": old.sha256_file(ROOT / domain / "summary.json"),
+                        "durations": summary["durations"],
+                        "means": {
+                            m: float(sum(r["quality"][m]["ndcg_at_10"] for r in rows) / len(rows))
+                            for m in rows[0]["quality"]
+                        },
+                    },
+                    indent=2,
+                )
+                + "\n"
+            )
+            publish(export, f"Record completed NC10 external {domain} results")
         old.ROOT = ROOT
         old.EXPORT = Path("artifacts/nc10_external_v1/aggregate.json")
         old.aggregate(json.loads(old.PLAN.read_text()), source)
@@ -254,6 +340,10 @@ def main():
         )
         Path("experiments/results/nc10_external_v1.json").write_text(
             json.dumps(result, indent=2) + "\n"
+        )
+        publish(
+            Path("experiments/results/nc10_external_v1.json"),
+            "Record pooled NC10 external evaluation",
         )
         status["state"] = "finished"
         save()

@@ -1,5 +1,29 @@
 # TemporalProof — verified project status and agent handoff
 
+### 2026-12-18 — NC10 authorized, completed diagnostics and new external variant prepared
+
+- Latest user explicitly authorizes all six recommendations and commits after each
+  meaningful point, superseding earlier stop for this new cycle. Original stopped NC9
+  attempt and finalizer remain unchanged/cancelled. New protocol docs/nc10_protocol.md.
+- SQLite streaming/tie-preserving search, deadline and durable cache added;2tests pass.
+  Real3query runtime pilot timed out at5s each. No claimed SQL speedup or quality result.
+- BM25S0.3.17/PyStemmer3.2.1 new variant passes preflight: history356493document index
+  built72.24s, peak RSS6198296KiB; three queries.026s. Recipe differs from SQLite and
+  official TEMPO. Corpus/index files remain ignored, hashed; requirements pinned separately.
+- CUDA semantic/risk development diagnostic complete, same275/134split: all four
+  corrected intervals include0. No superiority established. See docs/nc10_router_report.md
+  and experiments/results/nc10_router_v1.json. One pre-metric provenance-check failure
+  preserved; corrected binding to NC9 frozen teacher source, rerun in separate v2root.
+-15temporal/KB software contract tests pass, empirical native valid-time performance
+  remains open. Thesis chapter6/conclusion/defense QA incorporate NC9 and NC10 scope.
+- New external executor prepared with isolated bounded indexing, mmap, per-query cache,
+  chunked CUDA embeddings, progress logs, explicit resume and per-domain commits.
+  Root artifacts/nc10_external_v1, runtime1hour per domain, new source/recipe disclosed.
+  Check runtime status before claiming launch/completion. No complete external scores yet.
+- Full suite685passed/6optional skips/2existing warnings. Ruff passed. Completed points
+  committed separately. No FC/test447 rerun, paid APIs or large new model downloads.
+
+
 ### 2026-12-10 — user stopped external CPU run; publish available work now
 
 - Latest direct instruction cancels the slow CPU run and requests immediate commit/push.
