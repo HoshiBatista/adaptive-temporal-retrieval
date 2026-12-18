@@ -1,5 +1,20 @@
 # TemporalProof — verified project status and agent handoff
 
+### 2026-12-18 — NC11 completion controller actually launched
+
+- PID8308/process group8308 verified alive; state waiting_external, no stages completed.
+  Source52e68a7; artifacts/nc11_completion_v1/status.json, pid.json and frozen_inputs.json.
+  Launcher/log artifacts/research_nc11_20261218/pid.json and worker.log.
+- Original external supervisor4508/compute child4534 remains active on history. GPU
+  process check finds only external child; API is not running. NC11 waits for success,
+  one explicit TimeoutExpired continuation enabled, then CPU replay → one CUDA HTTP
+  measurement → report/matrix/status → guarded commits/push. No old NC9 restart.
+- Four preparation commits ff997df/25ffd44/0ef7a4c/52e68a7 pushed origin/main.
+  Current numeric outputs remain pending; inspect runtime status before claiming results.
+- On user stop cancel/terminate controller8308 AND the separate original4508group;
+  if a continuation/API child exists inspect artifacts/nc11_completion_v1/child.json
+  and stop that group too. Controller handles SIGTERM and its active descendant group.
+
 ### 2026-12-18 — NC11 sequential completion prepared and CPU reproducibility checked
 
 - User authorizes all completion steps in order, preserving separate commits after
