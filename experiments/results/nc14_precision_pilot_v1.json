@@ -1,0 +1,54 @@
+{
+  "scope": "train-only observed NC9 development; planning approximation, not confirmatory NI",
+  "fixed_policy": "NC9 mean_full; seed1729 full-data step388 CE",
+  "official_train_only_verified": true,
+  "pilot": {
+    "queries": 134,
+    "groups": 133,
+    "pilot_mean_quality_minus_full": -0.0017534603875924927,
+    "cluster_influence_standard_error": 0.006633046952738176,
+    "effective_group_sd_for_planning": 0.0764960291758434,
+    "ni_margin_sensitivity": {
+      "0.0025": {
+        "approx_groups_at_zero_true_loss": 5789
+      },
+      "0.005": {
+        "approx_groups_at_zero_true_loss": 1448
+      },
+      "0.01": {
+        "approx_groups_at_zero_true_loss": 362
+      },
+      "0.02": {
+        "approx_groups_at_zero_true_loss": 91
+      }
+    },
+    "selected_ni_margin": null,
+    "confirmatory_ni_executed": false
+  },
+  "pilot_paired_group_interval": {
+    "delta": -0.0017534603875924927,
+    "interval": [
+      -0.014990732929645516,
+      0.010927290125131753
+    ],
+    "interval_level": 0.95,
+    "gains_regressions_ties": [
+      8,
+      7,
+      119
+    ]
+  },
+  "input_sha256": {
+    "configs/experiments/nc9_matched_steps_v1.json": "f39109aa0371c0cf61e4fd5fd8c9811e27b776b3f48c4ba2a51e37e665e1d64f",
+    "data/splits/company_policies_v1.json": "4aab958538041f019363a8ffcc5c5d15d030ebe408d869c17063bf9c3c566fa7",
+    "artifacts/nc9_matched_steps_v1/router_decisions.json": "7310fd097a9c2446df2d96f63b4b9f81b8498a52aadb7448b065664152f378ec",
+    "artifacts/router_nested_cuda_v1/inner0/summary.json": "91ba0efe69295d5305cabdd337e240c2ea22d36374e14f59f700f48bf0001759",
+    "artifacts/router_nested_cuda_v1/inner0/outcomes.jsonl": "c09ae216b253bdb30e1fbde9d9a3acbc3dacebc384538a94b22107462ea51490",
+    "artifacts/nc9_matched_steps_v1/n1241_seed1729/step388/summary.json": "44e8b606336fb52d40841c23f005ab5e7b7df197d2e90b17763abd43d131b430",
+    "artifacts/nc9_matched_steps_v1/n1241_seed1729/step388/outcomes.jsonl": "7036ff2070e4584247a773060f3a85e0906fe163fe037b704062432af245e6af"
+  },
+  "runner_sha256": "eaa8ea4b06eef058fd14bbd79c7eb7c5181a2eb59a0127b9b335a2ff76358f0a",
+  "protocol_sha256": "0a4d1987be9674e9d693fd469fed487706f445aa10c5138ff7235bf236e02e07",
+  "new_model_or_policy_fit": false,
+  "warning": "Normal planning assumes transferable variance and zero true loss; unverified."
+}
