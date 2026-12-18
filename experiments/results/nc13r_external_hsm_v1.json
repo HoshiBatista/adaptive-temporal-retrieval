@@ -1,0 +1,28 @@
+{
+  "scope": "descriptive domain; primary family pooled after all domains",
+  "domain": "hsm",
+  "queries": 150,
+  "summary_sha256": "3032ecc2535e0b2075a19f9b467d0cddbfe4ba59c07a25fe2e9b0b13817c48ce",
+  "durations": {
+    "load_and_sparse_seconds": 5.190616489999229,
+    "e5_zero_seconds": 741.0860393639996,
+    "e5_tuned_seconds": 1275.5990688769998,
+    "ce_zero_seconds": 216.79536039899904,
+    "ce_tuned_seconds": 212.74880713000312,
+    "total_seconds": 2466.5937880489982
+  },
+  "means": {
+    "bm25": 0.2379690072066047,
+    "ce_direct": 0.17096484504051426,
+    "fixed25": 0.28468625372599554,
+    "fixed50": 0.2800930780642084,
+    "margin_rule": 0.2797640673286056,
+    "router": 0.2683721452180864,
+    "tuned_dense": 0.1833898773804562,
+    "tuned_fusion": 0.27339399388383934,
+    "tuned_hybrid": 0.2722700223009627,
+    "zero_dense": 0.17952509891918408,
+    "zero_fusion": 0.26589337107221717,
+    "zero_hybrid": 0.27799382762393926
+  }
+}
