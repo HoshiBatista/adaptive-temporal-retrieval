@@ -42,7 +42,8 @@ for adaptive reranking budgets, fresh evaluation and thesis completion. Started2
 [remaining work](docs/nc_work_queue.md). Historical FC/GFL1 results remain unchanged.
 
 **Current follow-up (2026-12-18):** NC9 matched-step controls and NC10 routing diagnostics
-are complete; the NC10 full-corpus external GPU evaluation is running. Ordered CPU
+are complete; NC10 external stopped on a CE tokenization error after both history
+encoder passes. Failed attempts and cached embeddings are preserved. Ordered CPU
 verification and real HTTP measurement are prepared in the [completion protocol](docs/nc11_completion_protocol.md).
 The [claim/evidence matrix](docs/thesis/evidence_matrix.md) separates measured findings
 from remaining gaps, including [native valid-time labels](docs/native_valid_time_acceptance.md)

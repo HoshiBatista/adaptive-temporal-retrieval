@@ -1,5 +1,18 @@
 # TemporalProof — verified project status and agent handoff
 
+### 2026-12-18 — NC10 failed at CE truncation; NC11 blocked correctly
+
+- Both supervisors4508/8308 and compute child4534 are absent; GPU has no compute process.
+  NC10 state failed/CalledProcessError, NC11 failed/external incomplete. No automatic
+  retry occurred: this is not TimeoutExpired. No API measurements or completed domain.
+- Both history E5 corpus/query passes completed before CE only_second tokenization
+  failed on an over-budget query.178embedding chunks retained, not new quality evidence.
+  Inventory experiments/results/nc10_external_failure_v1.json binds terminal logs/status.
+- Source freeze ended. User authorizes proceeding with listed follow-ups. Prepare NC12
+  explicit longest_first pair-truncation variant and adaptive HTTP integration with exact
+  model/policy bindings; preserve old failed roots. New inference requires committed
+  protocol and verified cache identities. No test447 reopening or model selection.
+
 ### 2026-12-18 — NC11 completion controller actually launched
 
 - PID8308/process group8308 verified alive; state waiting_external, no stages completed.

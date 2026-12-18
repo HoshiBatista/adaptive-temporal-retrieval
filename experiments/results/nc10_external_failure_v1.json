@@ -1,0 +1,16 @@
+{
+  "scope": "failed NC10 attempt; no complete domain or external quality verdict",
+  "reason": "CE only_second truncation cannot fit a query exceeding the pair token budget",
+  "source_commit": "c2d9d3d48f1aa126618441f24aacb84340f11283",
+  "completed_domains": 0,
+  "external_quality_available": false,
+  "saved_embedding_chunks": 178,
+  "saved_embedding_bytes": 1097629952,
+  "hashes": {
+    "artifacts/nc10_external_v1/status.json": "db77fdbcba2fcd6ec475fab80918d81dc09b11cb69a6b24eae5be63c83a9fb9d",
+    "artifacts/nc10_external_v1/history.log": "cc86ad25491ed8230f39757de6c74c17475b4d2878ebdb37db6bb88602bd36eb",
+    "artifacts/research_nc10_20261218/worker.log": "e67924030eb28a507ec77cf5f6572f145e49a7790b78e5c6b20b6f370b3746ac",
+    "artifacts/nc11_completion_v1/status.json": "b3049467aa2ff668bf188c5271eba17d12104df2b30188377bd9feb843d55b1c"
+  },
+  "next_variant": "NC12: predeclared longest_first pair truncation, reuse only identity/hash-validated caches"
+}
