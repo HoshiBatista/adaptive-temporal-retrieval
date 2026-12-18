@@ -24,5 +24,13 @@
     "zero_dense": 0.2037141393872224,
     "zero_fusion": 0.1921638806247083,
     "zero_hybrid": 0.20771470180075774
+  },
+  "verification": {
+    "scope": "partial completed-domain CPU replay; no pooled comparison",
+    "queries": 801,
+    "artifact_hashes_verified": true,
+    "per_query_metrics_and_ce_fusion_replayed": true,
+    "public_domain_means_verified": true,
+    "pooled_result_available": false
   }
 }
