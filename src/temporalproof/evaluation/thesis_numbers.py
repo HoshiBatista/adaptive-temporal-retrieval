@@ -515,6 +515,79 @@ CLAIMS += (
 )
 
 
+NC13_API = "nc13_api_v1.json"
+
+
+def api_quality(method: str) -> Value:
+    return Value(NC13_API, ("analysis", "policies", method, "ndcg_at_10"), 6)
+
+
+def api_cost(method: str, field: str, digits: int = 2) -> Value:
+    return Value(NC13_API, ("methods", f"{method}_c1", field), digits)
+
+
+CLAIMS += tuple(
+    Claim(
+        "07_results.md",
+        "| " + label + " | {} | {} | {} | {} |",
+        (
+            api_quality(method),
+            api_cost(method, "mean_ce_pairs", 2 if method == "var_ce" else 0),
+            api_cost(method, "p50_ms"),
+            api_cost(method, "p95_ms"),
+        ),
+    )
+    for method, label in (
+        ("fast", "Fast"),
+        ("global_fused", "Global fusion"),
+        ("var_ce", "VAR-CE"),
+        ("adaptive", "Adaptive"),
+        ("margin_rule", "Margin rule"),
+        ("random_route", "Random route"),
+    )
+)
+CLAIMS += (
+    Claim(
+        "07_results.md",
+        "контраст равен {}, 95% групповой интервал [{}; {}]",
+        tuple(
+            Value(
+                NC13_API,
+                ("analysis", "primary_adaptive_minus_same_fraction_random", *key),
+                6,
+                signed=True,
+            )
+            for key in (("delta",), ("interval", 0), ("interval", 1))
+        ),
+    ),
+    Claim(
+        "00_abstract.md",
+        "nDCG@10 {}, в среднем {} CE-пар и p50/p95 {}/{} мс",
+        (
+            api_quality("adaptive"),
+            api_cost("adaptive", "mean_ce_pairs", 0),
+            api_cost("adaptive", "p50_ms"),
+            api_cost("adaptive", "p95_ms"),
+        ),
+    ),
+    Claim(
+        "08_conclusion.md",
+        "{} CE-пар в среднем при nDCG@10 {}; для global fusion — {} пар и {}.",
+        (
+            api_cost("adaptive", "mean_ce_pairs", 0),
+            api_quality("adaptive"),
+            api_cost("global_fused", "mean_ce_pairs", 0),
+            api_quality("global_fused"),
+        ),
+    ),
+    Claim(
+        "defense_speech_ru.md",
+        "HTTP p50/p95 {}/{} мс",
+        (api_cost("adaptive", "p50_ms"), api_cost("adaptive", "p95_ms")),
+    ),
+)
+
+
 def lookup(data, path: Sequence):
     for key in path:
         data = data[key]

@@ -48,6 +48,29 @@ jobs:
           cargo clippy --all-targets -- -D warnings
           cargo test
 
+  service-minimal:
+    # Catch test-client dependencies hidden by tracking/dense transitive installs.
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.12.0"
+          enable-cache: true
+          cache-dependency-glob: uv.lock
+      - name: Install only service and default dev dependencies
+        run: uv sync --frozen --extra service
+      - name: Offline service and temporal contracts
+        run: >-
+          uv run --frozen --extra service pytest -q
+          tests/test_service_api.py tests/test_service_engine.py tests/test_service_routing.py
+          tests/test_kb.py tests/test_temporal_validity.py tests/test_metrics.py tests/test_baseline.py
+      - name: Build and verify standalone wheel
+        run: |
+          uv build --wheel --out-dir dist
+          uv run --frozen --extra service python -I experiments/smoke_service_wheel.py --wheel dist/temporalproof-*.whl
+
   web:
     # Lockfile and client source are mandatory; missing inputs must fail the build.
     runs-on: ubuntu-latest

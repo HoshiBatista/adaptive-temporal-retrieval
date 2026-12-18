@@ -67,7 +67,7 @@ uv run --frozen pytest -q                                      # быстрые 
 
 | Проверка | Команда | Что проверяет |
 |---|---|---|
-| Числа в тексте | `uv run --frozen python -m temporalproof.evaluation.thesis_numbers` | 69 проверок числовых утверждений совпадают с агрегатами в `experiments/results/` |
+| Числа в тексте | `uv run --frozen python -m temporalproof.evaluation.thesis_numbers` | 79 проверок числовых утверждений, включая NC13 API, совпадают с агрегатами в `experiments/results/` |
 | Список литературы | `uv run --frozen python -m temporalproof.evaluation.thesis_refs` | каждый источник процитирован, нумерация — в порядке первого упоминания |
 | Подписи и ссылки | `uv run --frozen python -m temporalproof.evaluation.thesis_xrefs` | подписи таблиц и рисунков пронумерованы по главам; ссылки на разделы, таблицы, рисунки и приложения существуют |
 | Рисунки | `uv run --frozen python experiments/make_thesis_figures.py` | рисунки 6.1–6.6 строятся только из закоммиченных агрегатов |
