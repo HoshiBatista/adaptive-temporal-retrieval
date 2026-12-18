@@ -840,10 +840,11 @@
       }
     }
   ],
-  "runner_sha256": "c86c7f1b6b06b7fef9e443bb47f2ef608c0ea8bf3b556dc9c4e5bec2ef63952c",
+  "runner_sha256": "3f4c920a8c7b133a240a879a28be79a81d70b2c97f1f615d6265b345ea59eb5a",
   "helper_sha256": "77ad0defac257c2aaabaf1f37c47d439bdce5f46a1fdb94122b5279da00e608d",
   "pipeline_sha256": "e30caaff63cfa84f635af6d66e53697f5faa091f3183f660aebc942c2a104e56",
   "protocol_sha256": "0a4d1987be9674e9d693fd469fed487706f445aa10c5138ff7235bf236e02e07",
   "original_result_sha256": "ba51ea3179cee573465c7b97c04a5c78f43fdf90a42d001f9823a98e826cc395",
-  "original_routes_sha256": "1fcb9f03b2cbd827fc4e0ba6c96dec5e53445ae22b9133832c94f62c77ca918b"
+  "original_routes_sha256": "1fcb9f03b2cbd827fc4e0ba6c96dec5e53445ae22b9133832c94f62c77ca918b",
+  "pre_execution_resource_guard": "SIGTERM cleanup and warmup deadline; before first NC14 measured run; assignments unchanged"
 }

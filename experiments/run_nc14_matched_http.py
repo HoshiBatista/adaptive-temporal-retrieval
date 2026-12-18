@@ -4,6 +4,7 @@ import argparse
 import json
 import os
 import random
+import signal
 import socket
 import subprocess
 import sys
@@ -218,6 +219,11 @@ def analyze(data, plan):
 
 
 def main():
+    def stop(signum, frame):
+        raise InterruptedError(f"HTTP workload received signal {signum}")
+
+    signal.signal(signal.SIGTERM, stop)
+    signal.signal(signal.SIGINT, stop)
     plan = json.loads(PLAN.read_text())
     for path, digest in (
         (Path(__file__), plan["runner_sha256"]),
@@ -291,6 +297,8 @@ def main():
                 for method in block["method_order"]:
                     wire = "adaptive" if method == "adaptive" else "global_fused"
                     for q in selected[:3]:
+                        if time.monotonic() > deadline:
+                            raise TimeoutError("HTTP warmup cap")
                         bench.request(
                             "/api/search",
                             {
