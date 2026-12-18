@@ -1,5 +1,42 @@
 # TemporalProof — verified project status and agent handoff
 
+### 2026-12-18 — NC13 API/data/resource evidence verified; external recovery active
+
+- Full1200request HTTP workload completed independently of failed NC12 external:
+  validation100/99groups, six methods, concurrency1/2, frozen N1-inner0 deployment.
+  CPU replay checks traces/quantiles/CE counts, published gold, validation-only input,
+  recorded core/helpers/configs and paired bootstrap. API result/verification committed.
+- Adaptive nDCG10 .374059, mean58CE pairs, c1p50/p95 259.70/431.81ms; global .379992,
+  100pairs,344.92/492.84ms. Primary versus same-rate random expectation +.005080,
+  95%CI[-.007242,+.017788]: advantage unestablished; no non-inferiority/equal-ms claim.
+  Warm loopback, fixed method order; startup40.46s separate, request peak VRAM unmeasured.
+- Actual50TempReason train-L2 and50ChronoQA unsplit-development records inspected.
+  Pinned revisions, prefix hashes, schemas, rights/split/evaluator gaps recorded; raw
+  stays ignored. CPU --verify replay passes100records. No new benchmark adopted;
+  native document-valid-time data gate remains unresolved (fact time is distinct).
+- Short64document pilot passed but missed sustained allocator slowdown. First NC13
+  continuation interrupted for resource diagnosis; failed roots/logs preserved. Full
+  4096document control: native timed out90s after34/64batches/reserved17.55GB;
+  per-batch release finished23.23s, peak reserved2.485GB, all4096vectors bitwise equal.
+  This supports scoped resource recovery, not a universal equivalence/driver-cause claim.
+- Resource-only external supervisor16536/compute16574 active in
+  artifacts/nc13_external_safe_v1, source7d1dd2e, current HSM. Reused history801 and
+  validated caches; unchanged batch64/weights/precision/tokenization/pools/policy.
+  Pooled results pending. Both earlier failed roots remain immutable. No GPU overlap.
+- Long-query diagnostic preregistered/selected32IDs with unit-tested direct token IDs,
+  fixed document budget and CPU replay. Completion queue prepared but not yet launched:
+  verify terminal external, then independent bounded GPU diagnostic even after resource
+  failure; user cancellation blocks continuation. Separate result/report commits and
+  guarded push; no automatic retry or repeated1200request HTTP measurement.
+- Thesis results/conclusion/defense/reproduction and evidence matrix now include the
+  verified API/resource/data findings; no novelty or learned-router superiority claim.
+  Validation: .venv/bin/pytest -q =>711passed,6optional skips,2existing warnings;
+  .venv/bin/ruff check . and ruff format --check . pass (487files). No source/web changes;
+  previous21web tests/build not repeated. Keep src and frozen experiment inputs unchanged.
+- Older entries below are historical snapshots; their absent-API/pending claims are
+  superseded by this verified handoff. See docs/nc13_gpu_and_api_report.md,
+  docs/nc13_allocator_report_ru.md and docs/nc13_temporal_data_audit_ru.md.
+
 ### 2026-12-18 — NC12 terminal timeout; publish available verified work
 
 - Latest user requests commit/push. External11171, HSM12139 and controller11222 are

@@ -8,6 +8,8 @@
 | TimelyQABench | passage relevance, insertion strings | Insertion не задаёт интервал действия редакции |
 | TEMPO history/hsm/politics | gold document IDs, text | В нативной схеме нет valid/event/publication полей |
 | TimeQA human train | answer spans, вопрос с датой | `from/end` — символьные смещения, не validity intervals |
+| TempReason train-L2, NC13 первые50строк | question/date, answer sets, интервалы фактов в text context | Native fact time; нет document-version chain/structured validity/passage qrels |
+| ChronoQA, NC13 первые50строк unsplit development | query, answer, gold_chunks/URLs, иногда event_time | Нет document applicability; полный корпус/официальный split/evaluator и противоречивые права требуют проверки |
 | ChunQiuTR metadata/evaluator audit | event/reign-month supervision по описанию авторов | Event-time не равен интервалу действия редакции; сами строки ещё не проверены |
 
 Пригодный следующий набор должен позволить независимо от результата нашей модели
@@ -40,3 +42,8 @@
 Новый внешний результат NC10, даже положительный, не закроет этот data gate автоматически.
 Это ограничивает формулировку вывода диплома; обновлённая таблица требований препятствует
 подмене исторической применимости общей релевантностью.
+
+NC13 проверил100реальных записей двух кандидатов с byte hashes, pinned revisions,
+минимальными downloads и отдельными неизменёнными raw prefixes. Протоколы и лицензии
+не объявлены готовыми по одному README. Детали: [data audit](nc13_temporal_data_audit_ru.md).
+Ни один кандидат не принят как новый основной benchmark; data gate остаётся открытым.

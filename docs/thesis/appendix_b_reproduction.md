@@ -76,3 +76,27 @@ uv run --frozen pytest -q                                      # быстрые 
 
 Первые три проверки входят в обычный набор тестов (`pytest`), поэтому расхождение текста
 и данных обнаруживается при каждом прогоне тестов.
+
+## Б.4. Дополнительный цикл NC13
+
+Все команды ниже требуют сохранённых локальных inputs/моделей; скрытых downloads
+нет. Скрипты измерений/проверок создают отдельные roots и не перезаписывают прежние
+результаты. До повторного исполнения прочитать status/logs и использовать отдельный
+checkout/рабочий каталог с сохранёнными артефактами. Не удалять исходные evidence roots.
+
+Таблица Б.3 — Измерения и воспроизведение дополнительного цикла NC13
+
+| Этап | Команда после `uv run --frozen python` | Что проверено / условие |
+|---|---|---|
+| Полный HTTP workload | `experiments/run_nc13_api.py` | Всего1200requests, validation100, c1/c2; уже выполнен |
+| Независимый HTTP replay | `experiments/verify_nc13_api.py` | Hashes, gold IDs, source commit, traces, grouped contrast; уже выполнен |
+| Таблица/график HTTP | `experiments/report_nc13_runtime.py` | Строятся из verified export, без нового inference |
+| Фактический data audit | `experiments/audit_nc13_temporal_data.py --verify` | Локальные byte hashes/schema100records; без сети |
+| Resource-only continuation | `experiments/run_nc13_safe_external.py` | Проверенные caches; исходные batch/weights/precision; не запускать дубликат |
+| Проверка external | `experiments/verify_nc13_external.py` | Completed domains и, только при finished, pooled family |
+| Длинные запросы | `experiments/run_nc13_truncation.py`, затем `--verify` | Замороженные32IDs/пулы; GPU cap600s, CPU replay; отдельно от transfer |
+| Очередь завершения | `experiments/run_nc13_completion.py` | Ждёт terminal external; cancellation blocks, resource failure сохраняется; guarded commits/push |
+
+Подробные [протокол NC13](../nc13_protocol.md), [completion protocol](../nc13_completion_protocol.md)
+и [контроль ресурсов](../nc13_allocator_report_ru.md). CUDA-профили и HTTP используют
+разные workloads; перенос peak VRAM или p95 между ними не допускается.

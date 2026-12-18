@@ -16,7 +16,7 @@
 [![VAR-CE](https://img.shields.io/badge/VAR--CE_pooled-%2B0.0022_%5B%2B0.0012%3B_%2B0.0031%5D-2a6fd0?style=flat-square)](docs/var_meta_report.md)
 [![Router](https://img.shields.io/badge/learned_router-advantage_unestablished-d9561f?style=flat-square)](docs/router_nested_report.md)
 [![Final test](https://img.shields.io/badge/final_test_(FC)-completed-12865c?style=flat-square)](docs/final_cuda_protocol.md)
-[![Tests](https://img.shields.io/badge/tests-702_passing-12865c?style=flat-square&logo=pytest&logoColor=white)](tests)
+[![Tests](https://img.shields.io/badge/tests-711_passing-12865c?style=flat-square&logo=pytest&logoColor=white)](tests)
 [![Thesis numbers](https://img.shields.io/badge/thesis_numbers-69%2F69_match_data-12865c?style=flat-square)](src/temporalproof/evaluation/thesis_numbers.py)
 [![Service parity](https://img.shields.io/badge/service_parity-495%2F495_queries-12865c?style=flat-square)](docs/service.md)
 
@@ -42,15 +42,19 @@ for adaptive reranking budgets, fresh evaluation and thesis completion. Started2
 [remaining work](docs/nc_work_queue.md). Historical FC/GFL1 results remain unchanged.
 
 **Current follow-up (2026-12-18):** NC9 matched-step controls and NC10 routing diagnostics
-are complete. NC12 external completed and verified history801, then stopped at the
-one-hour HSM limit with94208/213818pretrained passage embeddings retained. Politics and
-the full HTTP workload did not start; both queues are terminal. Failed attempts/caches
-are preserved in the [terminal inventory](experiments/results/nc12_external_terminal_v1.json).
-The [NC12 protocol](docs/nc12_protocol.md) records the intended evaluation.
-The [claim/evidence matrix](docs/thesis/evidence_matrix.md) separates measured findings
-from remaining gaps, including [native valid-time labels](docs/native_valid_time_acceptance.md)
-and adaptive HTTP measurement. Opt-in frozen-policy API integration is implemented;
-its measured quality/cost verdict remains pending. Pending experiments are not completed evidence.
+are complete. NC13 independently completed and CPU-verified the full1200request HTTP
+workload: adaptive uses58CE pairs on average, with nDCG@10 .374059 and c1p50/p95
+259.70/431.81ms. Superiority to same-fraction random expectation remains unestablished;
+non-inferiority was not tested. See the [API report](docs/nc13_gpu_and_api_report.md).
+The former NC12 HSM timeout remains recorded in its
+[terminal inventory](experiments/results/nc12_external_terminal_v1.json).
+A [full-block resource pilot](docs/nc13_allocator_report_ru.md) reproduced CUDA cache
+reservation slowdown and checked4096bitwise-equal embeddings with per-batch cache release.
+External evaluation uses a separate NC13 recovery root with unchanged numerical
+recipe; pooled results require complete coverage and CPU replay. A separate32query
+history-retention diagnostic is preregistered. The current [claim/evidence matrix](docs/thesis/evidence_matrix.md) distinguishes
+completed measurements from active work. An [actual100record candidate audit](docs/nc13_temporal_data_audit_ru.md)
+leaves the [native valid-time data gate](docs/native_valid_time_acceptance.md) unresolved.
 
 ## Results at a glance
 

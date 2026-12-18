@@ -7,11 +7,12 @@
 | Больше шагов полной модели помогают | nc9_completed_results.md | Три seed, фиксированный E5, ранее наблюдавшиеся409queries/399groups |
 | Эффект размера при равных шагах | nc9_completed_results.md | Преимущество не установлено; отсутствие эффекта не доказано |
 | Обучаемый роутер превосходит простые контроли в development | NC7/NC9/NC10 router diagnostic | Не установлено; усреднение целей, семантические признаки и штраф за вред не дали подтверждения |
-| Внешний роутер против random expectation той же доли CE | NC12 external, P3 | Pooled контраст не получен: HSM timeout; не сравнение при равных миллисекундах |
-| Новый независимый перенос | NC12 external | Частично: history801 проверен, HSM timeout, politics не начат; longest_first/BM25S вариант, итоговые интервалы отсутствуют |
-| Задержка HTTP-запроса | NC12 API | Полный замер не выполнен: external gate заблокировал запуск;18request CUDA smoke подтверждает исполнение, не latency/quality study |
+| Внешний роутер против random expectation той же доли CE | NC13r external, P3 | Pooled контраст пока не получен; resource-only continuation активен, не сравнение при равных миллисекундах |
+| Новый независимый перенос | NC13r external | History801 проверен в NC12; новый recovery run активен. BM25S/longest_first вариант; pooled интервалы ещё не получены |
+| Задержка HTTP-запроса | nc13_gpu_and_api_report.md / nc13_api_verification_v1.json | Измерено1200HTTP requests:6методов ×100validation ×c1/c2; warm loopback, фиксированный порядок, startup отдельно |
+| Обучаемый роутер помогает в live HTTP | NC13 API, первичный grouped contrast | Δ+0,005080 CI[−0,007242;+0,017788] против same-rate random expectation; преимущество и non-inferiority не установлены |
 | Исторические вопросы сохраняются после новой редакции | tests/test_temporal_validity.py, tests/test_kb.py | Контракты программной системы на тестовых сценариях |
-| Нативная valid-time способность на опубликованных labels | NC9 TimeQA audit / temporal contracts | Не установлена. Answer offsets, publication time и календарные упоминания не заменяют applicability labels |
+| Нативная valid-time способность на опубликованных labels | NC9 TimeQA / NC13 TempReason и ChronoQA audit / temporal contracts | Не установлена. Проверено100реальных записей; интервалы фактов и QA gold не заменяют document-validity chains/qrels; data gate открыт |
 | Новизна относительно всей литературы | nc0_related_work_ru.md | Не установлена для общих компонентов. Выводы ограничены измеренными сравнениями |
 
 Интервалы, включающие ноль, не доказывают эквивалентности. Метки benchmark неполны;
@@ -25,15 +26,19 @@
    `uv run python experiments/finalize_nc9_after_runs.py --verify-nc9-only`.
    Для исторических frozen runs использовать checkout записанного source commit:
    даже изменение только service/src меняет общий digest. Данные/веса подключить извне.
-3. NC12 external сначала завершить, затем `uv run python experiments/verify_nc12_external.py`.
-   Скрипт создаёт новый каталог проверки и отказывается затереть существующий.
-4. HTTP-замер запускает NC12 controller ПОСЛЕ освобождения GPU. Не запускать его
-   одновременно с внешней оценкой. Он измеряет static/adaptive/margin/random по100validation
-   запросов при concurrency1/2,1200requests, loopback HTTP, startup отдельно; N1 profile.
-   Для всего порядка в чистом checkout:
-   `uv run --frozen python experiments/run_nc12_completion.py`.
-   Повторно не запускать при существующем `artifacts/nc12_completion_v1`:
-   сначала прочитать status/logs. Предыдущие NC10/NC11 завершились с ошибкой.
+3. NC13 resource recovery: `experiments/run_nc13_safe_external.py`, затем CPU replay
+   `experiments/verify_nc13_external.py`. Использовать сохранённый source/input digest;
+   исходные неудачные NC10/NC12 roots не перезапускать и не переписывать.
+4. HTTP-замер уже завершён независимо от external: `experiments/run_nc13_api.py`,
+   CPU replay `experiments/verify_nc13_api.py`, отчёт `experiments/report_nc13_runtime.py`.
+   Шесть методов по100validation при concurrency1/2: всего1200requests, startup отдельно.
+   После external controller `experiments/run_nc13_completion.py` запускает отдельную
+   диагностику `experiments/run_nc13_truncation.py`, затем `--verify`, отчёт и commits/push.
+   При external resource failure она допускается только после проверки completed domains
+   и освобождения GPU; user cancellation блокирует продолжение. Автоповтора нет.
+   Скрипты создают новые roots и отказываются перезаписывать существующие: читать
+   status/logs до запуска; для повторной проверки использовать отдельный рабочий каталог
+   с подключёнными сохранёнными локальными inputs, не удалять оригинальные артефакты.
 5. Архивные команды обучения/финального теста в приложении Б справочные. Test447
    в текущем цикле не переоткрывать. Дообученные веса и raw данные не включены в Git;
    manifests/configs/лицензированные исходники нужны для полного восстановления.
