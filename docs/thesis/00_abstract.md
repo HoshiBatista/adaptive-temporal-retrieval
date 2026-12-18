@@ -51,8 +51,20 @@ F3: +0,0188 [+0,0019; +0,0346] (98,33 % интервалы с поправкой
 Тест ранее наблюдался в M4.26. В отдельном сопоставимом замере GFL1 p50/p95 глобального пути составили 313/474 мс (RTX 5060 Ti, concurrency1). Лексический поиск дополнительно
 реализован на Rust с побитово идентичными оценками и ускорен в 145 раз (0,40 мс против 58 мс на запрос).
 
-Работа содержит 6 глав и два приложения: около 50 страниц основного текста (уточняется после
-вёрстки по ГОСТ), 38 таблиц, 6 рисунков, 57 источников.
+Дополнительный контроль NC9 разделил размер обучающей выборки и число обновлений:
+при равных шагах преимущество большей выборки не установлено, а дополнительные шаги
+полной модели помогают во всех трёх проверенных seed. Этот результат уточняет механизм
+выигрыша, но не доказывает отдельного временного навыка. NC13 измерил 1200 HTTP-запросов
+на 100 повторно используемых validation-вопросах при concurrency 1/2. Adaptive имеет
+nDCG@10 0,374059, в среднем 58 CE-пар и p50/p95 259,70/431,81 мс при concurrency 1;
+его преимущество над random expectation той же доли CE не установлено. Неухудшение
+качества относительно полного пути не проверено. Это другой frozen deployment,
+его числа не объединяются с историческим сравнением FC/GFL1.
+
+Работа содержит 6 глав и два приложения. Объём страниц и итоговое число иллюстраций,
+таблиц и источников уточняются после окончательной сборки; черновые оценки не являются
+фактом готовой вёрстки. Нативная valid-time способность на опубликованной подходящей
+разметке остаётся непроверенной; программные as_of-контракты не заменяют этот эксперимент.
 
 **Ключевые слова:** информационный поиск, поиск с учётом времени, версионированные
 документы, плотный поиск, трудные негативы, кросс-энкодер, адаптивная маршрутизация,
@@ -100,6 +112,16 @@ F3: +0.0188 [+0.0019, +0.0346] (98.33% intervals, corrected for three contrasts)
 Fine-tuning versus zero-shot hybrid and global fusion versus fast are confirmed; the VAR-CE gain is not established.
 A direct global-versus-VAR superiority contrast was not tested. Test447 had earlier M4.26
 exposure. A separate matched GFL1 sweep measures global-fusion p50/p95 at 313/474 ms (RTX 5060 Ti, concurrency1).
+
+The NC9 equal-step control did not establish a training-size advantage; additional
+updates of the full-data model helped for all three tested seeds. This conditional
+development result does not isolate a temporal skill. NC13 measured 1,200 real HTTP
+requests on 100 reused validation queries at concurrency 1/2. Adaptive routing achieved
+nDCG@10 0.374059 with 58 CE pairs on average and concurrency-one p50/p95 of
+259.70/431.81 ms. Its advantage over same-fraction random expectation was not established;
+non-inferiority to the full path was not tested. This frozen deployment is separate
+from FC/GFL1. Native document-valid-time retrieval on suitable published labels remains
+unestablished; software as-of contracts provide a different kind of evidence.
 
 **Keywords:** information retrieval, temporal retrieval, versioned documents, dense
 retrieval, hard negatives, cross-encoder, adaptive routing, retrieval-augmented generation.
