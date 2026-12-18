@@ -1,0 +1,23 @@
+{
+  "scope": "runtime only; no relevance metrics",
+  "queries": [
+    {
+      "query_id_sha256": "fb6c48718ee3f9472007a5b94ef5329a481988c7b92c5016c2e72a742146c4ba",
+      "seconds": 5.021384008000041,
+      "state": "OperationalError",
+      "hits": 0
+    },
+    {
+      "query_id_sha256": "494444231dce53787e40f7192f9999ad61bf841234ed96cb55c929cbc3839f01",
+      "seconds": 5.011128368000016,
+      "state": "OperationalError",
+      "hits": 0
+    },
+    {
+      "query_id_sha256": "aaf5bc2caec230eae19fef7856e6bb3156c33e4890770d1b5c83da1741cad1f1",
+      "seconds": 5.0278346580000175,
+      "state": "OperationalError",
+      "hits": 0
+    }
+  ]
+}
