@@ -1,5 +1,11 @@
 # Нативная историческая применимость: критерий закрытия
 
+NC15 расширил аудит Adaptive Knowledge v6 до всех1002train QA и всего version graph:
+144/144ссылки редакций разрешены в том же языке/family,855/855train gold facts
+начинаются в published_at источника. Структурные chains подтверждены, независимая
+applicability семантика — пока нет; official-source TLS и evaluator404 блокеры
+зафиксированы. Held-out QA/gold не декодировались. [Расширенный отчёт](nc15_temporal_audit_report_ru.md).
+
 Это оставшийся исследовательский пробел, а не новый положительный результат.
 Локальные данные уже проверены в [NC9 audit](nc9_audit_report_ru.md):
 

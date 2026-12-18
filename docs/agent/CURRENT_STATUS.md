@@ -1,5 +1,18 @@
 # TemporalProof — verified project status and agent handoff
 
+### 2026-12-18 — NC15 bounded step1 complete; step2 train-only pilot next
+
+- User authorizes steps1/2 only if within one hour; budget18:22–19:22UTC.
+- Expanded hash-pinned Adaptive Knowledge audit to1002train QA/common corpus:
+  144/144native previous-version links resolve within language/family, changed hashes,
+  earlier publication, acyclic;855/855gold evidence spans/hashes/document links match.
+  All855gold fact starts equal source publication;201supersession boundaries resolve.
+  Strict native document-validity semantics remains unresolved; no held-out QA/gold
+  decoding or neural temporal benchmark.6source URLs blocked by verified-TLS errors;
+  upstream code API404. No TLS bypass. Safe chunk projection excludes fact/annotation
+  metadata. CPU audit replay passes; graph/projection contract tests cover wrong-language
+  links, cycles, ambiguous keys and annotation exclusion. See NC15 report/protocol.
+
 ### 2026-12-18 — NC14 completed, source-preserving integration; GPU idle
 
 - All six authorized thesis/research follow-ups handled. Isolated branch merged only
