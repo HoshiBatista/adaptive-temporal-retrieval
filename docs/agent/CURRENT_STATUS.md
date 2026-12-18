@@ -1,5 +1,18 @@
 # TemporalProof — verified project status and agent handoff
 
+### 2026-12-18 — actual NC12 CUDA API smoke passed
+
+- Committed source4fe5faf launched the real N1-bound service on RTX5060Ti, startup53.11s
+  including first corpus-vector cache creation. Both model hashes match frozen pipeline.
+- All18requests passed: three seeded examples × six independent methods, no query_id,
+  no relevance metrics. Adaptive actual CE pairs100/100/0; margin0/100/0; random0/100/0;
+  global100/100/100; VAR17/22/20; fast0/0/0. Both deep and skipped paths exercised.
+  Export experiments/results/nc12_api_smoke_v1.json. Server11102 terminated normally;
+  nvidia-smi confirms GPU free. No quality/savings superiority inferred from this smoke.
+- Commit smoke evidence before new NC12 external/controller launch. Thereafter freeze
+  src and listed experiment inputs; data/model/caches unchanged. Historical NC10/NC11
+  remain failed. Full1200request measurement starts only after verified external success.
+
 ### 2026-12-18 — NC12 adaptive API and repaired external variant prepared
 
 - Optional TP_PIPELINE_MANIFEST loads exact frozen N1-inner0 models and original409query
