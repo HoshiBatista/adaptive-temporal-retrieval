@@ -11,6 +11,10 @@ from pathlib import Path
 
 ROOT = Path("artifacts/nc10_external_v1")
 RAW = Path("data/raw/tempo/1dba7027d0afa628993c6dd794e9b68c657a6fac")
+PROTOCOL = Path("docs/nc10_protocol.md")
+ENTRYPOINT = Path(__file__)
+NAME = "nc10"
+VARIANT = {"pair_truncation": "only_second"}
 
 
 def tokenize(texts):
@@ -177,7 +181,9 @@ def main():
         def builder(path, texts):
             if not (ROOT / "indexes" / args.domain / "index/params.index.json").exists():
                 subprocess.run(
-                    [sys.executable, __file__, "--build", args.domain], check=True, timeout=600
+                    [sys.executable, str(ENTRYPOINT), "--build", args.domain],
+                    check=True,
+                    timeout=600,
                 )
             verified = json.loads((ROOT / "indexes" / args.domain / "verified.json").read_text())
             if verified["documents"] != len(texts):
@@ -238,6 +244,7 @@ def main():
         summary["index_manifest_sha256"] = old.sha256_file(
             ROOT / "indexes" / args.domain / "verified.json"
         )
+        summary["variant"] = VARIANT
         summary_path.write_text(json.dumps(summary, indent=2) + "\n")
         return
     ROOT.mkdir(exist_ok=True)
@@ -252,7 +259,7 @@ def main():
     status = {
         "state": "running",
         "jobs": [],
-        "scope": "new BM25S variant; not original NC9 confirmation",
+        "scope": f"{NAME} BM25S variant; not original NC9 confirmation",
         "source_commit": source["git_commit"],
     }
 
@@ -261,16 +268,29 @@ def main():
         p.write_text(json.dumps(status, indent=2) + "\n")
         p.replace(ROOT / "status.json")
 
-    save()
     hashes = {
         str(p): old.sha256_file(p)
         for p in (
             Path(__file__),
-            Path("docs/nc10_protocol.md"),
+            ENTRYPOINT,
+            PROTOCOL,
             Path(old.__file__),
             Path("experiments/nc9_external_support.py"),
         )
     }
+    frozen_path = ROOT / "frozen_inputs.json"
+    if frozen_path.exists():
+        frozen = json.loads(frozen_path.read_text())
+        if (
+            frozen["hashes"] != hashes
+            or frozen["source"]["source_snapshot_sha256"] != source["source_snapshot_sha256"]
+        ):
+            raise ValueError("frozen resume inputs differ")
+        source = frozen["source"]
+        status["source_commit"] = source["git_commit"]
+    else:
+        frozen_path.write_text(json.dumps({"source": source, "hashes": hashes}, indent=2) + "\n")
+    save()
     env = os.environ.copy()
     env.update(
         OMP_NUM_THREADS="1",
@@ -284,6 +304,11 @@ def main():
         for domain in ("history", "hsm", "politics"):
             if any(old.sha256_file(Path(p)) != h for p, h in hashes.items()):
                 raise ValueError("new execution inputs changed")
+            if (
+                source_snapshot(Path.cwd())["source_snapshot_sha256"]
+                != source["source_snapshot_sha256"]
+            ):
+                raise ValueError("core source drift")
             status["current_domain"] = domain
             save()
             if (ROOT / domain / "summary.json").exists():
@@ -298,7 +323,7 @@ def main():
                 (ROOT / domain).rename(ROOT / f"{domain}_partial_{time.time_ns()}")
             with (ROOT / f"{domain}.log").open("a") as log:
                 subprocess.run(
-                    [sys.executable, "-u", __file__, "--domain", domain],
+                    [sys.executable, "-u", str(ENTRYPOINT), "--domain", domain],
                     env=env,
                     stdout=log,
                     stderr=subprocess.STDOUT,
@@ -309,7 +334,7 @@ def main():
             save()
             rows = old.old.nf.read_rows(ROOT / domain / "outcomes.jsonl")
             summary = json.loads((ROOT / domain / "summary.json").read_text())
-            export = Path(f"experiments/results/nc10_external_{domain}_v1.json")
+            export = Path(f"experiments/results/{NAME}_external_{domain}_v1.json")
             export.write_text(
                 json.dumps(
                     {
@@ -327,23 +352,24 @@ def main():
                 )
                 + "\n"
             )
-            publish(export, f"Record completed NC10 external {domain} results")
+            publish(export, f"Record completed {NAME.upper()} external {domain} results")
         old.ROOT = ROOT
-        old.EXPORT = Path("artifacts/nc10_external_v1/aggregate.json")
+        old.EXPORT = ROOT / "aggregate.json"
         old.aggregate(json.loads(old.PLAN.read_text()), source)
         result = json.loads(old.EXPORT.read_text())
         result.update(
-            stage="NC10_EXTERNAL_BM25S",
+            stage=f"{NAME.upper()}_EXTERNAL_BM25S",
             original_NC9_protocol_reproduction=False,
             backend="bm25s0.3.17 lucene, English stopwords/Snowball",
-            protocol_sha256=old.sha256_file(Path("docs/nc10_protocol.md")),
+            protocol_sha256=old.sha256_file(PROTOCOL),
+            variant=VARIANT,
         )
-        Path("experiments/results/nc10_external_v1.json").write_text(
+        Path(f"experiments/results/{NAME}_external_v1.json").write_text(
             json.dumps(result, indent=2) + "\n"
         )
         publish(
-            Path("experiments/results/nc10_external_v1.json"),
-            "Record pooled NC10 external evaluation",
+            Path(f"experiments/results/{NAME}_external_v1.json"),
+            f"Record pooled {NAME.upper()} external evaluation",
         )
         status["state"] = "finished"
         save()
