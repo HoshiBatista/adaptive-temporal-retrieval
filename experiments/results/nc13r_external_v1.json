@@ -1,0 +1,195 @@
+{
+  "stage": "NC13R_EXTERNAL_BM25S",
+  "source_commit": "7d1dd2e25a0a360bbe4bda7fd8aea02f315603ef",
+  "source_snapshot_sha256": "51e29c9e738f6cff97021101e0dc95e1c889d1f5652fa7273756629fe6c0d486",
+  "plan_sha256": "a8f615923a7f9b03cf8aee33043690d985567ae18a6312c3d1ff3328bc23b2e6",
+  "protocol_sha256": "32b6a5f71d2868368e29af9fa2c4796d627c761900ed284e30dd3df5742cbfa3",
+  "model_manifest_sha256": "af5aa661f44b920499cafd151e736e5b0744c7cba4c6fbd37d715866b933096e",
+  "queries": 1101,
+  "groups": 1097,
+  "primary_family": {
+    "P1_tuning": {
+      "delta": -0.01498852105981206,
+      "interval": [
+        -0.022519728312986247,
+        -0.006604055346833938
+      ],
+      "interval_level": 0.9833333333333333,
+      "gains_regressions_ties": [
+        189,
+        265,
+        647
+      ]
+    },
+    "P2_global": {
+      "delta": -0.010176253759469865,
+      "interval": [
+        -0.022311444580185046,
+        0.0027818692962350722
+      ],
+      "interval_level": 0.9833333333333333,
+      "gains_regressions_ties": [
+        299,
+        303,
+        499
+      ]
+    },
+    "P3_router": {
+      "delta": 0.0008504340023227815,
+      "interval": [
+        -0.004956717139222227,
+        0.006954737988796837
+      ],
+      "interval_level": 0.9833333333333333,
+      "gains_regressions_ties": [
+        301,
+        301,
+        499
+      ]
+    }
+  },
+  "means": {
+    "bm25": {
+      "ndcg_at_10": 0.16737298817243684,
+      "recall_at_10": 0.21452587628143563,
+      "recall_at_100": 0.4230433106468246
+    },
+    "ce_direct": {
+      "ndcg_at_10": 0.1261262352297072,
+      "recall_at_10": 0.17223004254318955,
+      "recall_at_100": 0.5267416418813062
+    },
+    "fixed25": {
+      "ndcg_at_10": 0.22559587983154036,
+      "recall_at_10": 0.2943541473697202,
+      "recall_at_100": 0.5267416418813062
+    },
+    "fixed50": {
+      "ndcg_at_10": 0.22427409397056824,
+      "recall_at_10": 0.2967980712625246,
+      "recall_at_100": 0.5267416418813062
+    },
+    "margin_rule": {
+      "ndcg_at_10": 0.22301564567701201,
+      "recall_at_10": 0.2876711106413689,
+      "recall_at_100": 0.5267416418813062
+    },
+    "router": {
+      "ndcg_at_10": 0.2176908315393196,
+      "recall_at_10": 0.2861549244862182,
+      "recall_at_100": 0.5267416418813062
+    },
+    "tuned_dense": {
+      "ndcg_at_10": 0.17826546914537791,
+      "recall_at_10": 0.22516000475444797,
+      "recall_at_100": 0.42856845456965625
+    },
+    "tuned_fusion": {
+      "ndcg_at_10": 0.2129584478739838,
+      "recall_at_10": 0.28878088535024327,
+      "recall_at_100": 0.5267416418813062
+    },
+    "tuned_hybrid": {
+      "ndcg_at_10": 0.2231347016334536,
+      "recall_at_10": 0.286123174084251,
+      "recall_at_100": 0.5267416418813062
+    },
+    "zero_dense": {
+      "ndcg_at_10": 0.20602508394073818,
+      "recall_at_10": 0.2586179853278764,
+      "recall_at_100": 0.4819492965054722
+    },
+    "zero_fusion": {
+      "ndcg_at_10": 0.217195624302475,
+      "recall_at_10": 0.2948584342367011,
+      "recall_at_100": 0.5267416418813062
+    },
+    "zero_hybrid": {
+      "ndcg_at_10": 0.23812322269326575,
+      "recall_at_10": 0.3073733491106103,
+      "recall_at_100": 0.5549963797236923
+    }
+  },
+  "per_domain_descriptive_ndcg": {
+    "history": {
+      "bm25": 0.12492593761954413,
+      "ce_direct": 0.11229553505077391,
+      "fixed25": 0.1965825829988048,
+      "fixed50": 0.19780946089933651,
+      "margin_rule": 0.19368441377012505,
+      "router": 0.19136837936959414,
+      "tuned_dense": 0.1732468123766577,
+      "tuned_fusion": 0.18775612131735012,
+      "tuned_hybrid": 0.19456719136176093,
+      "zero_dense": 0.2037141393872224,
+      "zero_fusion": 0.1921638806247083,
+      "zero_hybrid": 0.2077147018007577
+    },
+    "hsm": {
+      "bm25": 0.2379690072066047,
+      "ce_direct": 0.17096484504051426,
+      "fixed25": 0.28468625372599554,
+      "fixed50": 0.2800930780642084,
+      "margin_rule": 0.2797640673286056,
+      "router": 0.2683721452180864,
+      "tuned_dense": 0.18338987738045623,
+      "tuned_fusion": 0.2733939938838394,
+      "tuned_hybrid": 0.2722700223009627,
+      "zero_dense": 0.17952509891918406,
+      "zero_fusion": 0.2658933710722172,
+      "zero_hybrid": 0.27799382762393926
+    },
+    "politics": {
+      "bm25": 0.32344421909071613,
+      "ce_direct": 0.15514356437440388,
+      "fixed25": 0.3214365110238931,
+      "fixed50": 0.30977625047730567,
+      "margin_rule": 0.32289600240819455,
+      "router": 0.3075714124468865,
+      "tuned_dense": 0.19994068805526552,
+      "tuned_fusion": 0.2871033256765521,
+      "tuned_hybrid": 0.3265498858167838,
+      "zero_dense": 0.24486551287806654,
+      "zero_fusion": 0.30216738877200705,
+      "zero_hybrid": 0.3606341193285847
+    }
+  },
+  "macro_domain_descriptive_ndcg": {
+    "bm25": 0.22877972130562166,
+    "ce_direct": 0.1461346481552307,
+    "fixed25": 0.26756844924956447,
+    "fixed50": 0.26255959648028354,
+    "margin_rule": 0.265448161168975,
+    "router": 0.255770645678189,
+    "tuned_dense": 0.1855257926041265,
+    "tuned_fusion": 0.2494178136259139,
+    "tuned_hybrid": 0.2644623664931691,
+    "zero_dense": 0.20936825039482435,
+    "zero_fusion": 0.2534082134896442,
+    "zero_hybrid": 0.2821142162510939
+  },
+  "router_fraction": 0.6185286103542235,
+  "mean_ce_pairs_proxy": 61.85286103542234,
+  "random_same_fraction_expected_ndcg": 0.2168403975369968,
+  "summary_sha256": {
+    "history": "c9e4ce0b925c1aada2088524a756d7587aae9e90071ac7cf3f31ecca491a1fc7",
+    "hsm": "3032ecc2535e0b2075a19f9b467d0cddbfe4ba59c07a25fe2e9b0b13817c48ce",
+    "politics": "7e26e02bf4cdf75246baaa5cd4ef87e2a4144090580d9e722f80f469e3362246"
+  },
+  "official_full_protocol_reproduction": false,
+  "native_valid_time_capability_established": false,
+  "cost_scope": "cached routing/prefix proxies; end-to-end live latency unmeasured",
+  "original_NC9_protocol_reproduction": false,
+  "backend": "bm25s0.3.17 lucene, English stopwords/Snowball",
+  "variant": {
+    "pair_truncation": "longest_first",
+    "pair_max_tokens": 384,
+    "continuation_of": "artifacts/nc13_external_resume_v1",
+    "numerical_recipe_changed": false,
+    "encoder_batch_size": 64,
+    "ce_batch_size": 64,
+    "e5_allocator_policy": "release_unused_cache_after_each_embed",
+    "allocator_pilot_sha256": "1ce648994b0974b72c0efe0bce373d712a31a71ab21d56177bc65233e5debfa0",
+    "history_reused_after_hash_validation": true
+  }
+}
