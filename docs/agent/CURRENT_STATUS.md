@@ -1,5 +1,38 @@
 # TemporalProof — verified project status and agent handoff
 
+### 2026-12-18 — NC14 completed, source-preserving integration; GPU idle
+
+- All six authorized thesis/research follow-ups handled. Isolated branch merged only
+  after NC13 terminal success, preserving all recorded source commits; no force/rebase.
+- NC13r finished1101queries/1097groups/3domains, CPU verified. P1−.014989,
+  98.333%CI[-.022520,-.006604] is negative transfer; P2/P3 inconclusive. NC14 decomposes
+  243head100 misses/166pool misses and299fusion gains/303regressions/499ties; all domains
+  and symmetric examples retained. No retuning on observed external outcomes.
+- Preregistered32query diagnostic complete/replayed;24long head-tail gain interval
+  includes0. Frozen main external policy unchanged.
+- NC14 HTTP supervisor24648/server24655 exited normally.900requests+27warmups,
+ 3counterbalanced c1blocks; same100validation queries/99groups. Adaptive/shuffled
+  5800actual CE pairs per block vs global10000. Mean100request wall25.207/25.242/33.953s.
+  Quality adaptive-global−.005933,95%CI[-.020738,+.009168]; no NI/superiority claim.
+  Source67718fb/corebb4b1063, dirty=false at launch; relevant helpers/inputs verified.
+  Full traces artifacts/nc14_matched_http_v1; log research_nc14_http_20261218/workload.log.
+- Added measured900trace/source/gold/CUDA-FP32-TF32off verifier, block-spread figure and
+  report. Readiness memory is not request peak VRAM. Loopback/reused validation scope.
+- Thesis RU/EN abstract, introduction/review/method/results/conclusion/speech/QA aligned;
+ 60references,79numeric guards, explicit contribution bounds and local-vs-remote provenance.
+- New isolated minimal-service venv and independent clean clone without raw/models:
+ 77tests/0skips + standalone-wheel smoke. Explicit httpx2 dev dependency and minimal CI job.
+  Full merged research suite719passed/6optional skips/1existing warning; Ruff passes.
+  Historical source9ffc6f8 replay1101external/1200HTTP/32diagnostic also passes with GPU
+  disabled; verification exports byte-identical. Existing env reused for that replay.
+- Actual ChunQiuTR100train query/evidence records audited with explicit mixed-prefix
+  exposure; hash-pinned Adaptive Knowledge v6 train50 audited with53evidence/fact refs
+  and9supersedes links. Strict document-validity semantics/evaluator remain unresolved;
+  NI margin/fresh confirmatory data unselected. No manufactured labels or hidden fit.
+- New reports/figures/exports committed by milestone. See docs/nc14_completed_report_ru.md.
+  GPU compute-process list empty; no active supervisors, retries or deferred publishers.
+  Older running/waiting/source-freeze statements below are historical and superseded.
+
 ### NC13 completion — verified terminal handoff
 
 - External terminal `finished`; completed-domain CPU replay published.

@@ -11,12 +11,12 @@ Train-only precision pilot не выбрал NI margin и не стал новы
 Полный worktree suite719passed/6optional skips, Ruff проходит. Границы вклада:
 [brief](thesis/contribution_brief_ru.md), [план](nc14_thesis_strengthening_plan.md).
 
-NC13 external продолжает последний politics domain; после его terminal CPU replay
-controller выполняет отдельную long-query диагностику. Новый NC14 matched-budget
-900request HTTP workload ждёт окончания всей этой очереди и свободного GPU.
+NC13 external завершён во всех трёх доменах; CPU replay и long-query диагностика
+успешны. NC14 matched-budget900request HTTP workload также завершён и CPU-verified.
 Качество оценивается по100уже наблюдавшимся queries, не по900независимым примерам.
-Не перезапускать прежние failed roots и не запускать параллельный GPU worker.
-Текущий status/PID — в CURRENT_STATUS; записи NC12 ниже исторические.
+Текущих GPU workers и deferred publishers нет; старые failed roots сохранены.
+Итог, ограничения и следующие data/NI gates — [NC14 report](nc14_completed_report_ru.md).
+Записи NC12 ниже исторические и не являются текущей очередью.
 
 ## NC12 terminal: сохранены результаты, очереди не работают
 
