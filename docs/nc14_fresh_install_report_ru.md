@@ -53,3 +53,16 @@ UV_PROJECT_ENVIRONMENT=/tmp/temporalproof-service-check uv build --wheel --out-d
 [Machine-readable evidence](../experiments/results/nc14_fresh_install_v1.json) содержит
 точные версии, hashes lock/pyproject/wheel/logs, исходный commit и JUnit counts.
 Root измерений `artifacts/nc14_fresh_verification_v1`; raw logs/site-packages в Git не входят.
+
+## Проверка именно чистого clone
+
+Дополнительно создан отдельный локальный clone с `--no-hardlinks`, без переноса
+ignored директорий из рабочего репозитория. В нём отсутствуют `data/raw` и `models`;
+создан ещё один пустой venv и установлен только service+dev из frozen cache. Заново
+собран wheel;77tests/0skips и standalone-wheel smoke прошли. Git dirty=false перед
+созданием export. Это подтверждает отсутствие скрытой зависимости этих контрактов
+от старых raw/model файлов и исходного site-packages, но остаётся той же машиной.
+
+[Clean-clone evidence](../experiments/results/nc14_clean_clone_v1.json) записывает
+source commit, отсутствие raw/model dirs, package versions и hashes новых logs/wheel.
+Скрипт поддерживает `--root`/`--output`, чтобы повторная проверка не затирала первую.
