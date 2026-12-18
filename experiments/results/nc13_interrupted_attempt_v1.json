@@ -1,0 +1,22 @@
+{
+  "scope": "operator-interrupted resource diagnosis, not user cancellation; no completed HSM or pooled result",
+  "state": {
+    "state": "failed",
+    "jobs": [
+      "history"
+    ],
+    "scope": "nc13 BM25S variant; not original NC9 confirmation",
+    "source_commit": "576d0ef9dbac03f9e17908f94f54e38370e8a1ae",
+    "current_domain": "hsm",
+    "error": "KeyboardInterrupt"
+  },
+  "history_reused": true,
+  "hsm_cached_chunks": 23,
+  "hashes": {
+    "artifacts/nc13_external_resume_v1/status.json": "23e9c533692c1ede5191f9c67210822b7c61d046249fc612282a516f23ff399c",
+    "artifacts/nc13_external_resume_v1/hsm.log": "0915e00205efd3e1aabe2aecfb0a0f18827ac824931488205bcb994b552b1bb6",
+    "artifacts/research_nc13_20261218/external.log": "21b16bd2d954405311b9f3ff467846f3cd6d7f6a2bb7b405d741214743383df7",
+    "artifacts/research_nc13_20261218/diagnostic_abort.json": "b76fe3789988c7791fd370a1c79f857a9e6b6280b96887d613002ed251ff8814"
+  },
+  "next_step": "guarded resource-only release of unused E5 cache after each embed, new root and same numerical recipe"
+}
