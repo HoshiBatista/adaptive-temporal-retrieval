@@ -1,0 +1,28 @@
+{
+  "scope": "descriptive domain; primary family pooled after all domains",
+  "domain": "politics",
+  "queries": 150,
+  "summary_sha256": "7e26e02bf4cdf75246baaa5cd4ef87e2a4144090580d9e722f80f469e3362246",
+  "durations": {
+    "load_and_sparse_seconds": 37.40618569800063,
+    "e5_zero_seconds": 854.8452851020011,
+    "e5_tuned_seconds": 879.194226161002,
+    "ce_zero_seconds": 181.09167895300197,
+    "ce_tuned_seconds": 178.6029568390004,
+    "total_seconds": 2143.0393928880003
+  },
+  "means": {
+    "bm25": 0.32344421909071613,
+    "ce_direct": 0.15514356437440388,
+    "fixed25": 0.32143651102389303,
+    "fixed50": 0.30977625047730567,
+    "margin_rule": 0.32289600240819455,
+    "router": 0.3075714124468865,
+    "tuned_dense": 0.19994068805526552,
+    "tuned_fusion": 0.28710332567655217,
+    "tuned_hybrid": 0.32654988581678374,
+    "zero_dense": 0.2448655128780665,
+    "zero_fusion": 0.30216738877200705,
+    "zero_hybrid": 0.3606341193285847
+  }
+}
