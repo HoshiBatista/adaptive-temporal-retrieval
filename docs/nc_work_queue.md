@@ -1,5 +1,23 @@
 # Очередь нового исследовательского цикла — 2026-12-08
 
+## NC14,2026-12-18: согласование доказательств и диплома
+
+Пользователь подтвердил все шесть шагов. Текст/вклад/методология и доклад согласованы
+с NC9/NC13,79числовых положений сверяются с committed aggregates. Проверены реальные
+train records ChunQiuTR и опубликованный fact-version релиз Adaptive Knowledge v6;
+strict document-valid-time gate остаётся открытым, причины в отдельных audit reports.
+Train-only precision pilot не выбрал NI margin и не стал новым confirmatory тестом.
+Чистый clone без raw/models: новый minimal service venv,77tests/0skips и wheel smoke.
+Полный worktree suite719passed/6optional skips, Ruff проходит. Границы вклада:
+[brief](thesis/contribution_brief_ru.md), [план](nc14_thesis_strengthening_plan.md).
+
+NC13 external продолжает последний politics domain; после его terminal CPU replay
+controller выполняет отдельную long-query диагностику. Новый NC14 matched-budget
+900request HTTP workload ждёт окончания всей этой очереди и свободного GPU.
+Качество оценивается по100уже наблюдавшимся queries, не по900независимым примерам.
+Не перезапускать прежние failed roots и не запускать параллельный GPU worker.
+Текущий status/PID — в CURRENT_STATUS; записи NC12 ниже исторические.
+
 ## NC12 terminal: сохранены результаты, очереди не работают
 
 History801 завершён и независимо проверен. HSM достиг3600second cap; сохранены и
