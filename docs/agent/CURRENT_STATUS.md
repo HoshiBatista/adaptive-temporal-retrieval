@@ -1,5 +1,23 @@
 # TemporalProof — verified project status and agent handoff
 
+### 2026-12-18 — NC13 completion queue launched and verified alive
+
+- External16536/compute16574 active in HSM; completion supervisor18312 verified alive,
+  state waiting_external, source85d7784. Root artifacts/nc13_safe_completion_v1;
+  stdout artifacts/research_nc13_completion_20261218_v2/completion.log. No second GPU job.
+- After terminal external, CPU replay precedes the bounded32query CUDA diagnostic and
+  its CPU replay; completed1200request API workload is not repeated. Resource failure
+  remains explicitly failed; user cancellation blocks later work. No automatic retries.
+- Runtime controller pins helper/config/protocol/source hashes. Keep src and frozen
+  experiment files unchanged. Completion commits and pushes only exact allowed paths;
+  clean tree, branch/destination/ancestry guards preserve unrelated work.
+- Initial launcher18312's predecessor18299 exited before main because resolving the
+  venv Python symlink selected system Python (missing package). Its separate launch log
+  is retained; corrected launcher preserves the venv path. No experiment rerun occurred.
+- To cancel: create artifacts/nc13_safe_completion_v1/cancel, stop supervisor18312 and
+  external16536 plus its active child/process groups; inspect current child/PID files.
+  Prior terminal entries and older prepared-only descriptions below are historical.
+
 ### 2026-12-18 — NC13 API/data/resource evidence verified; external recovery active
 
 - Full1200request HTTP workload completed independently of failed NC12 external:
