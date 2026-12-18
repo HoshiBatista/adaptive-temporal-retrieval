@@ -11,6 +11,7 @@
 | TempReason train-L2, NC13 первые50строк | question/date, answer sets, интервалы фактов в text context | Native fact time; нет document-version chain/structured validity/passage qrels |
 | ChronoQA, NC13 первые50строк unsplit development | query, answer, gold_chunks/URLs, иногда event_time | Нет document applicability; полный корпус/официальный split/evaluator и противоречивые права требуют проверки |
 | ChunQiuTR NC14 actual50train queries/50train records | pos_sids, reign/year/month sort keys; event time | Нет установленных document-validity chains; mixed-prefix val/test IDs явно отмечены exposed |
+| Adaptive Knowledge v6 / NC14 train50 | fact intervals/supersedes/gold evidence IDs, document previous-version metadata | Самый близкий просмотренный кандидат; даты совпадают с publication, независимая applicability семантика и evaluator ещё не подтверждены |
 
 Пригодный следующий набор должен позволить независимо от результата нашей модели
 разрешить документ, цепочку редакций, дату вопроса и опубликованную временную метку
@@ -52,3 +53,10 @@ NC14 дополнительно проверил реальные ChunQiuTR reco
 Доказательств для принятия document-valid-time benchmark не получено; нейронная
 оценка исторической применимости заблокирована именно этим gate. Подробности и
 раскрытие369mixed-prefix IDs: [новый аудит](nc14_temporal_gate_report_ru.md).
+
+Позднее в NC14 получен hash-pinned публичный релиз Adaptive Knowledge v6 и проверены
+50train QA вместе с corpus/fact/evidence связями. Найдены реальные опубликованные
+fact intervals и supersedes; это существенное уточнение доступности данных. Однако
+строгий document-valid-time gate пока не закрыт: нужен semantic/provenance audit,
+защита от annotation-derived inference features и проверка evaluator. Даты публикации
+не объявлены датами применимости автоматически. [Фактический отчёт](nc14_veritas_audit_report_ru.md).

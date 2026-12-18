@@ -1,0 +1,180 @@
+{
+  "audit": {
+    "archive_sha256": "d335c3ce8d317876adc8aa4a44364d6f1d7034a8160060bc313b6145492a52f9",
+    "archive_bytes": 8680647,
+    "source": "https://www.mdpi.com/2227-7080/14/12/803",
+    "release_version": "6.0",
+    "card_and_license_sha256": {
+      "README.md": "609c59efbfe38896750ca3b9b8fec772c756552ff3a378a229dbb30b129bf058",
+      "DATASET_CARD.md": "fd32054e89a08091d0a48e296c52791aa8a2fd838e393448537ac1dcbbd11cd0",
+      "LICENSES.md": "f316e92f7de3b11cf975fafd08878a084e3fa455bfa479166697bab19ff0f08d",
+      "manifest.json": "21f82b408e21b7ff64debd895c0ef910b5ff5f197823bc85c7c8d8bd9b49f3b8"
+    },
+    "common_corpus_counts": {
+      "documents": 1052,
+      "chunks": 2761,
+      "evidence": 1666,
+      "fact_versions": 3150
+    },
+    "benchmark_split_metadata_counts": {
+      "train": 1002,
+      "validation": 999,
+      "test": 999
+    },
+    "candidate_item_id_stem_groups": 1000,
+    "candidate_stem_cross_split_groups": 0,
+    "grouping_note": "ID-stem audit only; semantic cross-stem overlap not ruled out.",
+    "train50_schema": {
+      "records_inspected": 50,
+      "schemas": [
+        {
+          "fields": [
+            "annotation_status",
+            "annotator_ids",
+            "corpus_snapshot_id",
+            "domain",
+            "expected_abstention",
+            "gold_answers",
+            "gold_evidence_ids",
+            "gold_fact_version_ids",
+            "item_id",
+            "language",
+            "metadata",
+            "query_time",
+            "question",
+            "reviewed_at",
+            "scenario",
+            "split",
+            "tags",
+            "variant_group_id"
+          ],
+          "count": 50
+        }
+      ],
+      "field_types": {
+        "annotation_status": {
+          "str": 50
+        },
+        "annotator_ids": {
+          "list": 50
+        },
+        "corpus_snapshot_id": {
+          "str": 50
+        },
+        "domain": {
+          "str": 50
+        },
+        "expected_abstention": {
+          "bool": 50
+        },
+        "gold_answers": {
+          "list": 50
+        },
+        "gold_evidence_ids": {
+          "list": 50
+        },
+        "gold_fact_version_ids": {
+          "list": 50
+        },
+        "item_id": {
+          "str": 50
+        },
+        "language": {
+          "str": 50
+        },
+        "metadata": {
+          "dict": 50
+        },
+        "query_time": {
+          "str": 50
+        },
+        "question": {
+          "str": 50
+        },
+        "reviewed_at": {
+          "NoneType": 50
+        },
+        "scenario": {
+          "str": 50
+        },
+        "split": {
+          "str": 50
+        },
+        "tags": {
+          "list": 50
+        },
+        "variant_group_id": {
+          "NoneType": 50
+        }
+      },
+      "nested_field_types": {
+        "metadata.review_notes": {
+          "str": 50
+        }
+      },
+      "top_level_temporal_named_fields": [],
+      "nonempty_questions": 50,
+      "semantic_validity_requires_review": true
+    },
+    "train50_scenarios": {
+      "conflicting": 12,
+      "stable": 11,
+      "updated": 9,
+      "new": 9,
+      "unanswerable": 9
+    },
+    "train50_languages": {
+      "en": 17,
+      "kk": 17,
+      "ru": 16
+    },
+    "train50_variant_group_id_null": 50,
+    "train50_gold_evidence_cardinality": {
+      "2": 12,
+      "1": 29,
+      "0": 9
+    },
+    "fact_schema_fields": [
+      "contradicted_by",
+      "entity",
+      "evidence_ids",
+      "fact_id",
+      "language",
+      "metadata",
+      "recorded_at",
+      "relation",
+      "source_trust",
+      "supersedes",
+      "valid_from",
+      "valid_to",
+      "value",
+      "version_id"
+    ],
+    "checks": {
+      "evidence_references": 53,
+      "chunk_relative_span_matches": 53,
+      "evidence_hash_matches": 53,
+      "gold_fact_versions": 53,
+      "gold_fact_open_ended": 53,
+      "gold_fact_start_equals_query_time": 0,
+      "fact_evidence_links": 53,
+      "fact_start_equals_source_published_at": 53,
+      "linked_document_has_previous_version_id": 16,
+      "supersedes_references_resolved": 9,
+      "previous_end_equals_current_start": 9,
+      "previous_current_evidence_disjoint": 9
+    },
+    "held_out_qa_gold_content_parsed": false,
+    "benchmark_evaluator_executed": false,
+    "new_retrieval_benchmark_executed": false,
+    "native_fact_intervals_and_supersession_present": true,
+    "independent_document_valid_time_semantics_established": false,
+    "decision": "Fact-version candidate; document-validity gate unresolved.",
+    "license_scope": "CC-BY4 annotations; per-source text rights; no raw redistribution."
+  },
+  "upstream_code_access": {
+    "url": "https://api.github.com/repos/ai-dar/axionai",
+    "http_status": 404
+  },
+  "raw_text_redistributed": false
+}
