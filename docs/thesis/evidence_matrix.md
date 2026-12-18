@@ -7,8 +7,8 @@
 | Больше шагов полной модели помогают | nc9_completed_results.md | Три seed, фиксированный E5, ранее наблюдавшиеся409queries/399groups |
 | Эффект размера при равных шагах | nc9_completed_results.md | Преимущество не установлено; отсутствие эффекта не доказано |
 | Обучаемый роутер превосходит простые контроли в development | NC7/NC9/NC10 router diagnostic | Не установлено; усреднение целей, семантические признаки и штраф за вред не дали подтверждения |
-| Внешний роутер против random expectation той же доли CE | NC13r external, P3 | Pooled контраст пока не получен; resource-only continuation активен, не сравнение при равных миллисекундах |
-| Новый независимый перенос | NC13r external | History801 проверен в NC12; новый recovery run активен. BM25S/longest_first вариант; pooled интервалы ещё не получены |
+| Внешний роутер против random expectation той же доли CE | NC13r external | P3 и скорректированный интервал опубликованы в nc13_completed_report.md; равные ms не проверялись |
+| Новый независимый перенос | NC13r external | Завершён и CPU-проверен:1101query/1097groups; BM25S/longest_first вариант, см. nc13_completed_report.md |
 | Задержка HTTP-запроса | nc13_gpu_and_api_report.md / nc13_api_verification_v1.json | Измерено1200HTTP requests:6методов ×100validation ×c1/c2; warm loopback, фиксированный порядок, startup отдельно |
 | Обучаемый роутер помогает в live HTTP | NC13 API, первичный grouped contrast | Δ+0,005080 CI[−0,007242;+0,017788] против same-rate random expectation; преимущество и non-inferiority не установлены |
 | Исторические вопросы сохраняются после новой редакции | tests/test_temporal_validity.py, tests/test_kb.py | Контракты программной системы на тестовых сценариях |
