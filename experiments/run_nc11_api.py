@@ -25,6 +25,13 @@ ENTRYPOINT = Path(__file__)
 PROTOCOL = Path("docs/nc11_completion_protocol.md")
 METHODS = ("fast", "global_fused", "var_ce")
 ENVIRONMENT = {}
+REQUIRE_EXTERNAL = True
+
+
+def dependency_gate(external):
+    permitted = {"finished"} if REQUIRE_EXTERNAL else {"finished", "failed"}
+    if external["state"] not in permitted:
+        raise ValueError("external dependency blocks API benchmark")
 
 
 def serve():
@@ -156,8 +163,11 @@ def verify_saved(out, root=None):
 
 def main():
     external = json.loads(EXTERNAL.read_text())
-    if external["state"] != "finished":
-        raise ValueError("external not finished; API benchmark blocked")
+    dependency_gate(external)
+    if subprocess.check_output(
+        ["nvidia-smi", "--query-compute-apps=pid", "--format=csv,noheader,nounits"], text=True
+    ).strip():
+        raise ValueError("another GPU compute process is active")
     ROOT.mkdir(exist_ok=False)
     # Refuse to benchmark some unrelated service already bound to this port.
     import socket
@@ -238,6 +248,8 @@ def main():
             out = {
                 "scope": "real loopback HTTP; closed-loop validation; shipped methods only",
                 "device_configuration": "cuda",
+                "external_gate_required": REQUIRE_EXTERNAL,
+                "external_state_at_start": external,
                 "profiles_at_ready": profiles,
                 "source": source_snapshot(Path.cwd()),
                 "runner_sha256": sha256_file(ENTRYPOINT),

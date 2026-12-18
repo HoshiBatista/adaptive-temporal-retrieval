@@ -8,6 +8,18 @@ m = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(m)
 
 
+def test_independent_gate_preserves_external_status_and_blocks_active_or_user_stopped(monkeypatch):
+    state = {"state": "failed", "error": "TimeoutExpired"}
+    with pytest.raises(ValueError):
+        m.dependency_gate(state)
+    monkeypatch.setattr(m, "REQUIRE_EXTERNAL", False)
+    m.dependency_gate(state)
+    assert state == {"state": "failed", "error": "TimeoutExpired"}
+    for status in ("running", "stopped_by_user", "unknown"):
+        with pytest.raises(ValueError):
+            m.dependency_gate({"state": status})
+
+
 def test_http_measure_preserves_workload_and_single_method():
     def call(path, body):
         assert path == "/api/search"
