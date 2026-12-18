@@ -7,9 +7,9 @@
 | Больше шагов полной модели помогают | nc9_completed_results.md | Три seed, фиксированный E5, ранее наблюдавшиеся409queries/399groups |
 | Эффект размера при равных шагах | nc9_completed_results.md | Преимущество не установлено; отсутствие эффекта не доказано |
 | Обучаемый роутер превосходит простые контроли в development | NC7/NC9/NC10 router diagnostic | Не установлено; усреднение целей, семантические признаки и штраф за вред не дали подтверждения |
-| Внешний роутер против random expectation той же доли CE | NC10 external, P3 | Pending: external learned-minus-matched-random contrast; не сравнение при равных миллисекундах |
-| Новый независимый перенос | NC12 external | Pending: NC10 остановлен на CE truncation; NC12 longest_first/BM25S отличается от официального/старого SQLite протокола |
-| Задержка HTTP-запроса | NC12 API | Pending: adaptive и контроли интегрированы; реальный замер N1 profile после внешней оценки |
+| Внешний роутер против random expectation той же доли CE | NC12 external, P3 | Pooled контраст не получен: HSM timeout; не сравнение при равных миллисекундах |
+| Новый независимый перенос | NC12 external | Частично: history801 проверен, HSM timeout, politics не начат; longest_first/BM25S вариант, итоговые интервалы отсутствуют |
+| Задержка HTTP-запроса | NC12 API | Полный замер не выполнен: external gate заблокировал запуск;18request CUDA smoke подтверждает исполнение, не latency/quality study |
 | Исторические вопросы сохраняются после новой редакции | tests/test_temporal_validity.py, tests/test_kb.py | Контракты программной системы на тестовых сценариях |
 | Нативная valid-time способность на опубликованных labels | NC9 TimeQA audit / temporal contracts | Не установлена. Answer offsets, publication time и календарные упоминания не заменяют applicability labels |
 | Новизна относительно всей литературы | nc0_related_work_ru.md | Не установлена для общих компонентов. Выводы ограничены измеренными сравнениями |

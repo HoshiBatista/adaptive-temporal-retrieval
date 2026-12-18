@@ -42,9 +42,11 @@ for adaptive reranking budgets, fresh evaluation and thesis completion. Started2
 [remaining work](docs/nc_work_queue.md). Historical FC/GFL1 results remain unchanged.
 
 **Current follow-up (2026-12-18):** NC9 matched-step controls and NC10 routing diagnostics
-are complete; NC10 external stopped on a CE tokenization error after both history
-encoder passes. Failed attempts and cached embeddings are preserved. Ordered CPU
-verification and real HTTP measurement are prepared in the [NC12 protocol](docs/nc12_protocol.md).
+are complete. NC12 external completed and verified history801, then stopped at the
+one-hour HSM limit with94208/213818pretrained passage embeddings retained. Politics and
+the full HTTP workload did not start; both queues are terminal. Failed attempts/caches
+are preserved in the [terminal inventory](experiments/results/nc12_external_terminal_v1.json).
+The [NC12 protocol](docs/nc12_protocol.md) records the intended evaluation.
 The [claim/evidence matrix](docs/thesis/evidence_matrix.md) separates measured findings
 from remaining gaps, including [native valid-time labels](docs/native_valid_time_acceptance.md)
 and adaptive HTTP measurement. Opt-in frozen-policy API integration is implemented;

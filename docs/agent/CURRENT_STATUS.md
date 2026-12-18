@@ -1,5 +1,23 @@
 # TemporalProof — verified project status and agent handoff
 
+### 2026-12-18 — NC12 terminal timeout; publish available verified work
+
+- Latest user requests commit/push. External11171, HSM12139 and controller11222 are
+  absent; GPU compute-process list empty. External failed/TimeoutExpired after the
+  unchanged3600second HSM cap. Controller failed correctly and did not start HTTP work.
+- History complete801queries, independently CPU-replayed and already published in
+  nc12_external_history_v1.json. HSM saved23complete pretrained E5 passage chunks,
+  94208/213818documents; all chunk SHA256/float32 headers/384dimensions and contiguous
+  offsets checked before this publication. No completed HSM or politics quality scores.
+- Public terminal inventory experiments/results/nc12_external_terminal_v1.json binds
+  original status/logs, completed history export and retained HSM tensor hashes. Raw
+  data/weights/tensors stay ignored. Original failed roots are preserved unchanged.
+- No pooled external contrasts or full1200request HTTP results exist. The earlier18
+  request CUDA smoke is separate runtime evidence, not the full quality/latency study.
+- Source freeze ended. No jobs or deferred publisher remain active; this commit/push
+  starts no continuation. Diagnose the slowdown before explicitly resuming cache-backed
+  work; do not reuse the failed completion root or describe old waiting entries as live.
+
 ### 2026-12-18 10:45 UTC — history committed/verified; HSM progress stalled
 
 - NC12 history complete801queries, elapsed3214.82s (53min35s), public domain export
