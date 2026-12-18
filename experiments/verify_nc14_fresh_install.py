@@ -32,7 +32,11 @@ TESTS = (
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--wheel", type=Path, required=True)
+    parser.add_argument("--root", type=Path, default=ROOT)
+    parser.add_argument("--output", type=Path, default=EXPORT)
     args = parser.parse_args()
+    root, export = args.root, args.output
+    input_presence = {name: Path(name).exists() for name in ("data/raw", "models")}
     prefix = Path(sys.prefix)
     if (
         sys.prefix == sys.base_prefix
@@ -51,17 +55,17 @@ def main():
     }
     if not all(absent.values()):
         raise ValueError("minimal profile must not rely on ML/tracking transitive dependencies")
-    ROOT.mkdir(exist_ok=False)
+    root.mkdir(exist_ok=False)
     env = os.environ.copy()
     env.pop("PYTHONPATH", None)
     env.update(HF_HUB_OFFLINE="1", TRANSFORMERS_OFFLINE="1", OMP_NUM_THREADS="1")
     commands = (
-        [sys.executable, "-m", "pytest", "-q", "--junitxml=" + str(ROOT / "tests.xml"), *TESTS],
+        [sys.executable, "-m", "pytest", "-q", "--junitxml=" + str(root / "tests.xml"), *TESTS],
         [sys.executable, "-I", "experiments/smoke_service_wheel.py", "--wheel", str(args.wheel)],
     )
     logs = []
     for i, command in enumerate(commands):
-        log_path = ROOT / f"check{i}.log"
+        log_path = root / f"check{i}.log"
         with log_path.open("x") as log:
             subprocess.run(
                 command, env=env, stdout=log, stderr=subprocess.STDOUT, check=True, timeout=120
@@ -69,7 +73,7 @@ def main():
         logs.append({"command": command, "log_sha256": sha256_file(log_path)})
     from xml.etree import ElementTree
 
-    suites = ElementTree.parse(ROOT / "tests.xml").getroot()
+    suites = ElementTree.parse(root / "tests.xml").getroot()
     counts = {
         k: sum(int(s.get(k, 0)) for s in suites.iter("testsuite"))
         for k in ("tests", "failures", "errors", "skipped")
@@ -91,11 +95,12 @@ def main():
         "source_commit": source["git_commit"],
         "source_snapshot_sha256": source["source_snapshot_sha256"],
         "git_dirty": source["git_dirty"],
+        "raw_or_model_directories_present": input_presence,
         "checks": logs,
         "fresh_machine_or_gpu_environment_validated": False,
         "note": "Cached wheels; no model/data downloads or GPU tests.",
     }
-    with EXPORT.open("x") as stream:
+    with export.open("x") as stream:
         stream.write(json.dumps(result, indent=2) + "\n")
     print(json.dumps({"tests": counts, "wheel_smoke": True}))
 
