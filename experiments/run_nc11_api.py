@@ -1,0 +1,255 @@
+"""Loopback HTTP latency for shipped methods; local CUDA server, no external GPU overlap."""
+
+import json
+import os
+import platform
+import subprocess
+import sys
+import time
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+from urllib.request import Request, urlopen
+
+import numpy as np
+
+from temporalproof.data.source import DEFAULT_ARCHIVE, sha256_file
+from temporalproof.data.splits import DEFAULT_SPLIT
+from temporalproof.evaluation.baseline import source_snapshot
+
+ROOT = Path("artifacts/nc11_api_v1")
+URL = "http://127.0.0.1:8767"
+
+
+def serve():
+    import uvicorn
+
+    from temporalproof.retrieval.portable_device import device_profile
+    from temporalproof.service.api import create_app
+    from temporalproof.service.loader import load_engine
+    from temporalproof.service.settings import ServiceSettings
+
+    settings = ServiceSettings.from_env()
+
+    def load(progress):
+        engine = load_engine(settings, progress)
+        profiles = {}
+        for name, wrapper in (("encoder", engine.encoder), ("reranker", engine.reranker)):
+            if wrapper is None:
+                raise ValueError("required neural model missing")
+            model = wrapper.model
+            profile = device_profile(model.torch, model.device)
+            if profile["device"] != "cuda" or next(model.model.parameters()).device.type != "cuda":
+                raise ValueError("model is not on CUDA")
+            profiles[name] = {**profile, "weights_sha256": wrapper.weights_sha256}
+        (ROOT / "profiles.json").write_text(json.dumps(profiles, indent=2) + "\n")
+        return engine
+
+    uvicorn.run(create_app(load, settings), host="127.0.0.1", port=8767, workers=1)
+
+
+def request(path, body=None):
+    raw = None if body is None else json.dumps(body).encode()
+    with urlopen(
+        Request(URL + path, data=raw, headers={"Content-Type": "application/json"}), timeout=30
+    ) as r:
+        return json.load(r)
+
+
+def measure(call, queries, method, concurrency, deadline=None):
+    def one(row):
+        if deadline is not None and time.monotonic() >= deadline:
+            raise TimeoutError("measurement deadline")
+        start = time.perf_counter()
+        value = call(
+            "/api/search",
+            {
+                "domain": "company_policies",
+                "query": row["query"],
+                "query_id": row["query_id"],
+                "methods": [method],
+                "k": 10,
+            },
+        )
+        if [r["method"] for r in value["results"]] != [method]:
+            raise ValueError("method mismatch")
+        return {
+            "query_id": row["query_id"],
+            "seconds": time.perf_counter() - start,
+            "ce_pairs": value["ce_pairs"],
+            "server_timings_ms": value["timings_ms"],
+        }
+
+    start = time.perf_counter()
+    with ThreadPoolExecutor(max_workers=concurrency) as pool:
+        rows = list(pool.map(one, queries))
+    elapsed = time.perf_counter() - start
+    seconds = [r["seconds"] for r in rows]
+    return rows, {
+        "requests": len(rows),
+        "concurrency": concurrency,
+        "wall_seconds": elapsed,
+        "p50_ms": float(np.quantile(seconds, 0.5) * 1000),
+        "p95_ms": float(np.quantile(seconds, 0.95) * 1000),
+        "requests_per_second": len(rows) / elapsed,
+        "mean_ce_pairs": float(np.mean([r["ce_pairs"] for r in rows])),
+        "errors": 0,
+    }
+
+
+def verify_saved(out, root=ROOT):
+    expected = {f"{m}_c{c}.json" for m in ("fast", "global_fused", "var_ce") for c in (1, 2)}
+    if set(out["raw_trace_sha256"]) != expected:
+        raise ValueError("trace coverage mismatch")
+    if len(out["query_ids"]) != 100 or len(set(out["query_ids"])) != 100:
+        raise ValueError("query coverage mismatch")
+    for name in sorted(expected):
+        path = root / name
+        if sha256_file(path) != out["raw_trace_sha256"][name]:
+            raise ValueError("trace hash mismatch")
+        rows = json.loads(path.read_text())
+        summary = out["methods"][path.stem]
+        if [r["query_id"] for r in rows] != out["query_ids"] or summary["requests"] != len(rows):
+            raise ValueError("request coverage mismatch")
+        seconds = np.asarray([r["seconds"] for r in rows])
+        if not np.isfinite(seconds).all() or (seconds <= 0).any():
+            raise ValueError("invalid request duration")
+        replay = {
+            "p50_ms": float(np.quantile(seconds, 0.5) * 1000),
+            "p95_ms": float(np.quantile(seconds, 0.95) * 1000),
+            "requests_per_second": len(rows) / summary["wall_seconds"],
+            "mean_ce_pairs": float(np.mean([r["ce_pairs"] for r in rows])),
+        }
+        if summary["errors"] or any(
+            not np.isclose(v, summary[k], rtol=0, atol=1e-9) for k, v in replay.items()
+        ):
+            raise ValueError("HTTP aggregate replay mismatch")
+    return {"requests_verified": 600, "method_workloads_verified": 6}
+
+
+def main():
+    external = json.loads(Path("artifacts/nc10_external_v1/status.json").read_text())
+    if external["state"] != "finished":
+        raise ValueError("external not finished; API benchmark blocked")
+    ROOT.mkdir(exist_ok=False)
+    # Refuse to benchmark some unrelated service already bound to this port.
+    import socket
+
+    with socket.socket() as sock:
+        sock.bind(("127.0.0.1", 8767))
+    env = os.environ.copy()
+    env.update(
+        TP_DEVICE="cuda",
+        TP_DOMAINS="company_policies",
+        TP_R2B_RUN="artifacts/cuda_20261201/r2b_full_v1",
+        TP_R3_RUN="artifacts/cuda_20261201/r3_full_v1",
+        TP_CACHE_DIR="artifacts/nc11_service_cache",
+        TP_DB_URL="none",
+        TP_ARCHIVE=str(DEFAULT_ARCHIVE),
+        TP_SPLIT=str(DEFAULT_SPLIT),
+        OMP_NUM_THREADS="1",
+        MKL_NUM_THREADS="1",
+        OPENBLAS_NUM_THREADS="1",
+        HF_HUB_OFFLINE="1",
+        TRANSFORMERS_OFFLINE="1",
+        TOKENIZERS_PARALLELISM="false",
+    )
+    start = time.monotonic()
+    with (ROOT / "server.log").open("x") as log:
+        server = subprocess.Popen(
+            [sys.executable, "-u", __file__, "--serve"],
+            env=env,
+            stdout=log,
+            stderr=subprocess.STDOUT,
+        )
+        try:
+            while time.monotonic() - start < 600:
+                if server.poll() is not None:
+                    raise RuntimeError("API process exited")
+                try:
+                    health = request("/api/health")
+                    if health["status"] == "failed":
+                        raise RuntimeError("API loading failed")
+                    if health["status"] == "ready":
+                        break
+                except OSError:
+                    pass
+                time.sleep(1)
+            else:
+                raise TimeoutError("API startup deadline")
+            startup = time.monotonic() - start
+            profiles = json.loads((ROOT / "profiles.json").read_text())
+            for name in ("encoder", "reranker"):
+                if profiles[name]["weights_sha256"][:12] not in health["models"][name]:
+                    raise ValueError("HTTP model identity mismatch")
+            domains = request("/api/domains")
+            methods = ["fast", "global_fused", "var_ce"]
+            if not set(methods) <= set(domains[0]["methods"]):
+                raise ValueError("neural methods unavailable")
+            queries = request("/api/domains/company_policies/examples?limit=100&seed=1729")
+            if len(queries) != 100 or any(q["partition"] != "validation" for q in queries):
+                raise ValueError("validation coverage mismatch")
+            results = {}
+            deadline = time.monotonic() + 1200
+            for method in methods:
+                for q in queries[:3]:
+                    request(
+                        "/api/search",
+                        {"domain": "company_policies", "query": q["query"], "methods": [method]},
+                    )
+                for concurrency in (1, 2):
+                    if time.monotonic() > deadline:
+                        raise TimeoutError("measurement deadline")
+                    rows, summary = measure(request, queries, method, concurrency, deadline)
+                    if time.monotonic() > deadline:
+                        raise TimeoutError("measurement deadline")
+                    key = f"{method}_c{concurrency}"
+                    (ROOT / f"{key}.json").write_text(json.dumps(rows))
+                    results[key] = summary
+            out = {
+                "scope": "real loopback HTTP; closed-loop validation; shipped methods only",
+                "device_configuration": "cuda",
+                "profiles_at_ready": profiles,
+                "source": source_snapshot(Path.cwd()),
+                "runner_sha256": sha256_file(Path(__file__)),
+                "protocol_sha256": sha256_file(Path("docs/nc11_completion_protocol.md")),
+                "input_sha256": {
+                    str(p): sha256_file(p)
+                    for p in (
+                        DEFAULT_ARCHIVE,
+                        DEFAULT_SPLIT,
+                        Path(env["TP_R2B_RUN"]) / "summary.json",
+                        Path(env["TP_R3_RUN"]) / "summary.json",
+                    )
+                },
+                "platform": platform.platform(),
+                "query_ids": [q["query_id"] for q in queries],
+                "raw_trace_sha256": {
+                    p.name: sha256_file(p) for p in sorted(ROOT.glob("*_c*.json"))
+                },
+                "health": health,
+                "startup_seconds": startup,
+                "methods": results,
+                "learned_router_HTTP_measured": False,
+                "cold_cache_measured": False,
+                "note": "request wall includes queueing and serialization; no WAN/browser claims",
+            }
+            verify_saved(out)
+            Path("experiments/results/nc11_api_v1.json").write_text(
+                json.dumps(out, indent=2) + "\n"
+            )
+        finally:
+            server.terminate()
+            try:
+                server.wait(timeout=10)
+            except subprocess.TimeoutExpired:
+                server.kill()
+                server.wait()
+
+
+if __name__ == "__main__":
+    if sys.argv[1:] == ["--serve"]:
+        serve()
+    elif sys.argv[1:] == ["--verify"]:
+        print(verify_saved(json.loads(Path("experiments/results/nc11_api_v1.json").read_text())))
+    else:
+        main()
