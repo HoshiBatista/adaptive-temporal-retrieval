@@ -1,0 +1,29 @@
+{
+  "result_sha256": "e3bb394e901a59d5ca0f441804b9bd5f14b5034cfa45e085a2652c2115ae3938",
+  "recorded_source_commit": "67718fbc15d30637e42814e880440faa881126f6",
+  "recorded_working_tree_dirty": false,
+  "committed_core_helpers_and_plan_verified": true,
+  "checkpoint_cuda_profiles_verified": true,
+  "published_gold_and_validation_membership_verified": true,
+  "replay": {
+    "requests_verified": 900,
+    "unique_quality_queries": 100,
+    "quality_groups": 99,
+    "matched_actual_ce_per_block": true,
+    "adaptive_minus_global_quality": {
+      "delta": -0.005933316413461459,
+      "interval": [
+        -0.020737809252441935,
+        0.009167511853068678
+      ],
+      "interval_level": 0.95,
+      "gains_regressions_ties": [
+        9,
+        16,
+        75
+      ]
+    },
+    "scope": "reused validation; three latency blocks are not300independent quality queries",
+    "noninferiority_established": false
+  }
+}

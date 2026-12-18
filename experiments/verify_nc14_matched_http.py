@@ -43,7 +43,13 @@ def main():
         raise ValueError("pipeline drift")
     for name in ("encoder", "reranker"):
         profile = result["profiles_at_ready"][name]
-        if profile["device"] != "cuda" or profile["weights_sha256"] != pipeline[f"{name}_sha256"]:
+        if (
+            profile["device"] != "cuda"
+            or profile["weights_sha256"] != pipeline[f"{name}_sha256"]
+            or profile["dtype"] != "float32"
+            or profile["tf32_matmul"]
+            or profile["tf32_cudnn"]
+        ):
             raise ValueError("wrong device/checkpoint")
     analysis = workload.analyze(result, plan)
     if result["analysis"] != analysis:
