@@ -1,0 +1,15 @@
+{
+  "documents": 356493,
+  "build_seconds": 72.24404603300002,
+  "three_query_seconds": 0.026183478999996623,
+  "peak_rss_kib": 6198296,
+  "finite_scores": true,
+  "no_relevance_metrics": true,
+  "bm25s": "0.3.17",
+  "recipe": "lucene k1=1.2,b=.75; english stopwords, English Snowball stemming",
+  "scope": "runtime only; new BM25S variant, not equivalent SQLite ranking",
+  "dependency_versions": {
+    "bm25s": "0.3.17",
+    "PyStemmer": "3.2.1"
+  }
+}
