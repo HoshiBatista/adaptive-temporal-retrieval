@@ -8,8 +8,8 @@
 | Эффект размера при равных шагах | nc9_completed_results.md | Преимущество не установлено; отсутствие эффекта не доказано |
 | Обучаемый роутер превосходит простые контроли в development | NC7/NC9/NC10 router diagnostic | Не установлено; усреднение целей, семантические признаки и штраф за вред не дали подтверждения |
 | Внешний роутер против random expectation той же доли CE | NC10 external, P3 | Pending: external learned-minus-matched-random contrast; не сравнение при равных миллисекундах |
-| Новый независимый перенос | NC10 external | Pending до завершения и CPU verification; BM25S отличается от официального/старого SQLite протокола |
-| Задержка HTTP-запроса | NC11 API | Pending; отдельный замер текущих shipped methods, без заявления о live adaptive latency |
+| Новый независимый перенос | NC12 external | Pending: NC10 остановлен на CE truncation; NC12 longest_first/BM25S отличается от официального/старого SQLite протокола |
+| Задержка HTTP-запроса | NC12 API | Pending: adaptive и контроли интегрированы; реальный замер N1 profile после внешней оценки |
 | Исторические вопросы сохраняются после новой редакции | tests/test_temporal_validity.py, tests/test_kb.py | Контракты программной системы на тестовых сценариях |
 | Нативная valid-time способность на опубликованных labels | NC9 TimeQA audit / temporal contracts | Не установлена. Answer offsets, publication time и календарные упоминания не заменяют applicability labels |
 | Новизна относительно всей литературы | nc0_related_work_ru.md | Не установлена для общих компонентов. Выводы ограничены измеренными сравнениями |
@@ -23,15 +23,17 @@
 1. CPU-проверки: `uv run --frozen pytest -q`. Они не должны загружать модели/данные по сети.
 2. При наличии локальных исходных артефактов:
    `uv run python experiments/finalize_nc9_after_runs.py --verify-nc9-only`.
-3. NC10 external сначала завершить, затем `uv run python experiments/verify_nc10_external.py`.
+   Для исторических frozen runs использовать checkout записанного source commit:
+   даже изменение только service/src меняет общий digest. Данные/веса подключить извне.
+3. NC12 external сначала завершить, затем `uv run python experiments/verify_nc12_external.py`.
    Скрипт создаёт новый каталог проверки и отказывается затереть существующий.
-4. HTTP-замер запускает NC11 controller ПОСЛЕ освобождения GPU. Не запускать его
-   одновременно с внешней оценкой. Он измеряет fast/global_fused/var_ce по100validation
-   запросов при concurrency1/2, loopback HTTP, startup отдельно.
+4. HTTP-замер запускает NC12 controller ПОСЛЕ освобождения GPU. Не запускать его
+   одновременно с внешней оценкой. Он измеряет static/adaptive/margin/random по100validation
+   запросов при concurrency1/2,1200requests, loopback HTTP, startup отдельно; N1 profile.
    Для всего порядка в чистом checkout:
-   `uv run --frozen python experiments/run_nc11_completion.py --continue-timeout-once`.
-   Повторно не запускать при существующем `artifacts/nc11_completion_v1`:
-   сначала прочитать status/logs. Ограничения продолжения — в NC11 protocol.
+   `uv run --frozen python experiments/run_nc12_completion.py`.
+   Повторно не запускать при существующем `artifacts/nc12_completion_v1`:
+   сначала прочитать status/logs. Предыдущие NC10/NC11 завершились с ошибкой.
 5. Архивные команды обучения/финального теста в приложении Б справочные. Test447
    в текущем цикле не переоткрывать. Дообученные веса и raw данные не включены в Git;
    manifests/configs/лицензированные исходники нужны для полного восстановления.

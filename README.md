@@ -16,7 +16,7 @@
 [![VAR-CE](https://img.shields.io/badge/VAR--CE_pooled-%2B0.0022_%5B%2B0.0012%3B_%2B0.0031%5D-2a6fd0?style=flat-square)](docs/var_meta_report.md)
 [![Router](https://img.shields.io/badge/learned_router-advantage_unestablished-d9561f?style=flat-square)](docs/router_nested_report.md)
 [![Final test](https://img.shields.io/badge/final_test_(FC)-completed-12865c?style=flat-square)](docs/final_cuda_protocol.md)
-[![Tests](https://img.shields.io/badge/tests-693_passing-12865c?style=flat-square&logo=pytest&logoColor=white)](tests)
+[![Tests](https://img.shields.io/badge/tests-702_passing-12865c?style=flat-square&logo=pytest&logoColor=white)](tests)
 [![Thesis numbers](https://img.shields.io/badge/thesis_numbers-69%2F69_match_data-12865c?style=flat-square)](src/temporalproof/evaluation/thesis_numbers.py)
 [![Service parity](https://img.shields.io/badge/service_parity-495%2F495_queries-12865c?style=flat-square)](docs/service.md)
 
@@ -44,10 +44,11 @@ for adaptive reranking budgets, fresh evaluation and thesis completion. Started2
 **Current follow-up (2026-12-18):** NC9 matched-step controls and NC10 routing diagnostics
 are complete; NC10 external stopped on a CE tokenization error after both history
 encoder passes. Failed attempts and cached embeddings are preserved. Ordered CPU
-verification and real HTTP measurement are prepared in the [completion protocol](docs/nc11_completion_protocol.md).
+verification and real HTTP measurement are prepared in the [NC12 protocol](docs/nc12_protocol.md).
 The [claim/evidence matrix](docs/thesis/evidence_matrix.md) separates measured findings
 from remaining gaps, including [native valid-time labels](docs/native_valid_time_acceptance.md)
-and adaptive HTTP integration. Pending experiments are not completed research evidence.
+and adaptive HTTP measurement. Opt-in frozen-policy API integration is implemented;
+its measured quality/cost verdict remains pending. Pending experiments are not completed evidence.
 
 ## Results at a glance
 

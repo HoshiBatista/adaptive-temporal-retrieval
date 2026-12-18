@@ -1,5 +1,27 @@
 # TemporalProof — verified project status and agent handoff
 
+### 2026-12-18 — NC12 adaptive API and repaired external variant prepared
+
+- Optional TP_PIPELINE_MANIFEST loads exact frozen N1-inner0 models and original409query
+  Company-only Ridge parameters, dataset/split hashes and fixed inference recipe. Invalid
+  feature schemas/weights/data fail startup. Adaptive/margin/random HTTP methods and UI
+  integrated; actual decisions precede CE. Unit tests prove skipping, deep-ranking parity,
+  shared CE, qrel independence and wrong-checkpoint rejection. ADR-028, docs/service.md.
+- Original PortableCrossEncoder unchanged; NC12 opts into longest_first pair truncation.
+  Offline real-tokenizer audit1101/1101success;412queries alone exceed384pair tokens
+  (history315/hsm37/politics60), max3496query tokens. No relevance evaluation in preflight.
+  New protocol docs/nc12_protocol.md, public frozen pipeline config and preflight export.
+- New external root nc12_external_v1 will validate/reuse old sparse/E5 caches with
+  unchanged embedding implementation and input/output identities. Old failed roots stay
+  immutable. New controller nc12_completion_v1 verifies external ranks/aggregates, then
+  measures1200real HTTP requests for six methods with fixed N1 deployment, one GPU service.
+  Quality analysis uses100validation queries once, not concurrency replicates as new samples.
+- Prepared one18request runtime-only CUDA API smoke without query_id or relevance metrics;
+  not yet claimed executed. Commit first, then smoke, then external/controller sequentially.
+- Verified full CPU suite702passed/6optional skips/2existing warnings; Ruff entire repo
+  passes. Web21tests and production build pass locally on Node24.21.0 (CI Node22 not run here).
+  Full external/API measurements remain pending; no learned advantage/novelty claim.
+
 ### 2026-12-18 — NC10 failed at CE truncation; NC11 blocked correctly
 
 - Both supervisors4508/8308 and compute child4534 are absent; GPU has no compute process.
