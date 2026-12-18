@@ -1,0 +1,12 @@
+{
+  "scope": "software contracts only; not a labeled retrieval benchmark",
+  "command": "uv run pytest -q tests/test_temporal_validity.py tests/test_kb.py",
+  "passed": 15,
+  "coverage": [
+    "historical questions remain historical",
+    "unknown applicability remains unknown",
+    "half-open validity intervals",
+    "conservative review_required after revision"
+  ],
+  "native_valid_time_benchmark_completed": false
+}
