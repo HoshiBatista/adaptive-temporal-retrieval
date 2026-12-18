@@ -100,7 +100,7 @@ def main():
         "runner_sha256": sha256_file(Path(__file__)),
         "protocol_sha256": sha256_file(Path("docs/nc14_quality_latency_protocol.md")),
         "new_model_or_policy_fit": False,
-        "warning": "Normal approximation assumes transferable variance and zero true loss; unverified.",
+        "warning": "Normal planning assumes transferable variance and zero true loss; unverified.",
     }
     with Path("experiments/results/nc14_precision_pilot_v1.json").open("x") as stream:
         stream.write(json.dumps(result, indent=2) + "\n")
