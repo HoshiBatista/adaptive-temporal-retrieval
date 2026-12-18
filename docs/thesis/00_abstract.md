@@ -61,6 +61,10 @@ nDCG@10 0,374059, в среднем 58 CE-пар и p50/p95 259,70/431,81 мс �
 качества относительно полного пути не проверено. Это другой frozen deployment,
 его числа не объединяются с историческим сравнением FC/GFL1.
 
+Независимая оценка на 1101 запросе TEMPO установила ухудшение дообученного hybrid
+относительно zero hybrid: Δ−0,014989,98,333%CI[−0,022520;−0,006604]. Преимущество
+роутинга не установлено. Это ограничивает переносимость результатов исходного корпуса.
+
 Работа содержит 6 глав и два приложения. Объём страниц и итоговое число иллюстраций,
 таблиц и источников уточняются после окончательной сборки; черновые оценки не являются
 фактом готовой вёрстки. Нативная valid-time способность на опубликованной подходящей
@@ -122,6 +126,10 @@ nDCG@10 0.374059 with 58 CE pairs on average and concurrency-one p50/p95 of
 non-inferiority to the full path was not tested. This frozen deployment is separate
 from FC/GFL1. Native document-valid-time retrieval on suitable published labels remains
 unestablished; software as-of contracts provide a different kind of evidence.
+
+An independent 1,101-query TEMPO evaluation found negative hybrid fine-tuning transfer:
+delta −0.014989,98.333%CI[−0.022520;−0.006604]. Router superiority was not established.
+The positive within-benchmark findings therefore do not imply general cross-corpus gains.
 
 **Keywords:** information retrieval, temporal retrieval, versioned documents, dense
 retrieval, hard negatives, cross-encoder, adaptive routing, retrieval-augmented generation.
