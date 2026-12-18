@@ -1,0 +1,61 @@
+{
+  "scope": "four selected committed runs; not a claim about all historical experiments",
+  "runs": [
+    {
+      "stage": "NC9 matched updates",
+      "artifact": "experiments/results/nc9_matched_steps_v1.json",
+      "artifact_sha256": "505cc6cc27fb7c0b1d1a053de33c983c6524e14e57befd0e47ae8cc08196d2bf",
+      "recorded_source_commit": "e628ab0983154570db9ed5e14613517d7154209b",
+      "recorded_git_dirty": null,
+      "protocol_path": "docs/nc9_protocol.md",
+      "protocol_sha256": "0971ef89e2d22dff3eb991a1a775ce256a3bd55d6a1b0642484031778012792e",
+      "protocol_matches_recorded_git_tree": true,
+      "recorded_commit_committer_date": "2026-12-10T19:48:52+03:00",
+      "remote_publication_before_run_established": null,
+      "note": "Commit identifies bytes; Git date is not a trusted remote-publication timestamp."
+    },
+    {
+      "stage": "NC13 short GPU pilot",
+      "artifact": "experiments/results/nc13_gpu_profile_v1.json",
+      "artifact_sha256": "42343a4a208ba137f669a2b523b8851fb2ae75c37cb4daef0ed140bef75069b9",
+      "recorded_source_commit": "dbd382a5e9fd51f02c2d01f23edd15bf6c1a5612",
+      "recorded_git_dirty": false,
+      "protocol_path": "docs/nc13_protocol.md",
+      "protocol_sha256": "81d2137a592b7446aefdb404373dffdcee1c719ca3a73529615e6c24b4176b3a",
+      "protocol_matches_recorded_git_tree": true,
+      "recorded_commit_committer_date": "2026-12-18T15:59:30+03:00",
+      "remote_publication_before_run_established": null,
+      "note": "Commit identifies bytes; Git date is not a trusted remote-publication timestamp."
+    },
+    {
+      "stage": "NC13 HTTP",
+      "artifact": "experiments/results/nc13_api_v1.json",
+      "artifact_sha256": "ba51ea3179cee573465c7b97c04a5c78f43fdf90a42d001f9823a98e826cc395",
+      "recorded_source_commit": "090246c1eb1a79db516a2d0cc348393646cfc8c9",
+      "recorded_git_dirty": true,
+      "protocol_path": "docs/nc13_protocol.md",
+      "protocol_sha256": "81d2137a592b7446aefdb404373dffdcee1c719ca3a73529615e6c24b4176b3a",
+      "protocol_matches_recorded_git_tree": true,
+      "recorded_commit_committer_date": "2026-12-18T16:02:15+03:00",
+      "remote_publication_before_run_established": null,
+      "note": "Commit identifies bytes; Git date is not a trusted remote-publication timestamp."
+    },
+    {
+      "stage": "NC13 sustained allocator",
+      "artifact": "experiments/results/nc13_allocator_profile_v1.json",
+      "artifact_sha256": "1ce648994b0974b72c0efe0bce373d712a31a71ab21d56177bc65233e5debfa0",
+      "recorded_source_commit": "765a9a52f23889e815c77dc7d0e07a3afd4a3136",
+      "recorded_git_dirty": false,
+      "protocol_path": "docs/nc13_allocator_protocol.md",
+      "protocol_sha256": "d62a8ad5a096cce525e6c5fba4a1bcf6a90cef3fd613420fb63ed0787686cfbc",
+      "protocol_matches_recorded_git_tree": true,
+      "recorded_commit_committer_date": "2026-12-18T16:24:46+03:00",
+      "remote_publication_before_run_established": null,
+      "note": "Commit identifies bytes; Git date is not a trusted remote-publication timestamp."
+    }
+  ],
+  "remote_publication_chronology_established": false,
+  "test447_history": "M4.26 exposure precedes frozen FC; not a globally untouched test",
+  "validation_history": "reused development; never promoted to fresh confirmation",
+  "separate_evidence": "NC13 API helper/core/input and trace replay recorded in its verifier"
+}

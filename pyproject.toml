@@ -34,7 +34,7 @@ temporalproof-serve = "temporalproof.service.api:main"
 temporalproof-bm25 = { path = "rust/bm25" }
 
 [dependency-groups]
-dev = ["pytest>=8.4,<10", "ruff>=0.16,<0.17"]
+dev = ["pytest>=8.4,<10", "ruff>=0.16,<0.17", "httpx2>=2.18,<3"]
 
 [tool.setuptools.packages.find]
 where = ["src"]

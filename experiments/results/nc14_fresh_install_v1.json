@@ -1,0 +1,97 @@
+{
+  "scope": "new minimal-service venv from frozen lock; same host, cached dependency wheels",
+  "checked_utc": "2026-12-18T14:19:18.083634+00:00",
+  "python": "3.13.11",
+  "venv_isolated": true,
+  "dependency_origins_relative_to_venv": {
+    "httpx2": "lib/python3.13/site-packages/httpx2/__init__.py",
+    "fastapi": "lib/python3.13/site-packages/fastapi/__init__.py",
+    "pydantic": "lib/python3.13/site-packages/pydantic/__init__.py",
+    "numpy": "lib/python3.13/site-packages/numpy/__init__.py"
+  },
+  "absent_optional_modules": {
+    "torch": true,
+    "transformers": true,
+    "mlflow": true,
+    "sklearn": true
+  },
+  "packages": {
+    "starlette": "1.10.0",
+    "ruff": "0.16.10",
+    "h11": "0.16.0",
+    "pluggy": "1.7.0",
+    "idna": "3.20",
+    "uvicorn": "0.54.0",
+    "click": "8.5.1",
+    "numpy": "2.5.5",
+    "pytest": "9.2.0",
+    "annotated-doc": "0.0.7",
+    "opentelemetry-api": "1.45.2",
+    "SQLAlchemy": "2.1.9",
+    "anyio": "4.16.0",
+    "rank-bm25": "0.2.2",
+    "temporalproof": "0.1.0",
+    "MarkupSafe": "3.0.4",
+    "truststore": "0.10.5",
+    "Mako": "1.4.3",
+    "httpcore2": "2.18.1",
+    "annotated-types": "0.8.0",
+    "fastapi": "0.165.0",
+    "typing-inspection": "0.4.5",
+    "httpx2": "2.18.1",
+    "pydantic": "2.14.4",
+    "iniconfig": "2.3.1",
+    "alembic": "1.20.1",
+    "Pygments": "2.21.0",
+    "typing_extensions": "4.16.0",
+    "pydantic_core": "2.50.5",
+    "packaging": "26.4"
+  },
+  "tests": {
+    "tests": 77,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "standalone_wheel_smoke_passed": true,
+  "wheel_sha256": "24f11bef2abeb6a066df8402a75a5962f259dfb75f79b7f47c72d236ee0434fc",
+  "pyproject_sha256": "98e38ad2e9dc60886ed2457f889dc474ea5bdf9f18d0c8b47ce62d86b15e563c",
+  "lock_sha256": "17cf4a3c4325ec60597d1b74d9de133beea539cd4468c649587798f06ddff024",
+  "source_commit": "fdfc55154609744d64499584a85bef92bb39cc66",
+  "source_snapshot_sha256": "bb4b1063f75ad5d63a647763fa9dc225c606b81ed474f156b1dc39c494bbd4ef",
+  "git_dirty": false,
+  "checks": [
+    {
+      "command": [
+        "/tmp/temporalproof-nc14-final-venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "--junitxml=artifacts/nc14_fresh_verification_v1/tests.xml",
+        "tests/test_service_api.py",
+        "tests/test_service_engine.py",
+        "tests/test_service_routing.py",
+        "tests/test_kb.py",
+        "tests/test_temporal_validity.py",
+        "tests/test_metrics.py",
+        "tests/test_baseline.py",
+        "tests/test_thesis_numbers.py",
+        "tests/test_thesis_refs.py",
+        "tests/test_thesis_xrefs.py"
+      ],
+      "log_sha256": "9830b0788067c60d5248b5ae045602c2897cf2f4cf181c577e1f0ea50cada825"
+    },
+    {
+      "command": [
+        "/tmp/temporalproof-nc14-final-venv/bin/python",
+        "-I",
+        "experiments/smoke_service_wheel.py",
+        "--wheel",
+        "artifacts/nc14_fresh_install_v2/dist/temporalproof-0.1.0-py3-none-any.whl"
+      ],
+      "log_sha256": "a120886601b491af03f81a324c24ec63b266e9e7b548c65ec1a8ab17a08b1334"
+    }
+  ],
+  "fresh_machine_or_gpu_environment_validated": false,
+  "note": "Cached wheels; no model/data downloads or GPU tests."
+}

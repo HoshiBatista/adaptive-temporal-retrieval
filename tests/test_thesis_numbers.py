@@ -59,3 +59,16 @@ def test_english_fc_abstract_matches_the_same_frozen_contrasts():
     gfl = json.loads(Path("experiments/results/global_latency_v1.json").read_text())
     latency = gfl["summary"]["methods"]["global_fused"]["latency"]
     assert (f"global-fusion p50/p95 at {latency['p50_ms']:.0f}/{latency['p95_ms']:.0f} ms") in text
+
+
+def test_english_nc13_abstract_matches_the_same_measured_http_export():
+    from pathlib import Path
+
+    from temporalproof.evaluation.thesis_numbers import normalise
+
+    result = json.loads(Path("experiments/results/nc13_api_v1.json").read_text())
+    method = result["methods"]["adaptive_c1"]
+    quality = result["analysis"]["policies"]["adaptive"]["ndcg_at_10"]
+    text = normalise(Path("docs/thesis/00_abstract.md").read_text())
+    assert f"nDCG@10 {quality:.6f} with {method['mean_ce_pairs']:.0f} CE pairs" in text
+    assert f"{method['p50_ms']:.2f}/{method['p95_ms']:.2f} ms" in text
