@@ -1,7 +1,7 @@
 # Список литературы
 
-> Источники пронумерованы в порядке первого упоминания в тексте. Все позиции сверены с
-> первоисточниками 01.12.2026 (ACL Anthology, ACM, dblp, arXiv, издательства). Перед
+> Источники пронумерованы в порядке первого упоминания в тексте. Основной список сверялся
+> 01.12.2026; добавленные позиции 54–56 проверены по первоисточникам 18.12.2026. Перед
 > сдачей оформить по ГОСТ Р 7.0.100–2018 и проставить DOI статей ACL Anthology со
 > страниц статей (формат 10.18653/v1/…).
 
@@ -122,10 +122,18 @@
 53. Nosek B. A., Ebersole C. R., DeHaven A. C., Mellor D. T. The Preregistration Revolution
     // Proceedings of the National Academy of Sciences. 2018. Vol. 115, No. 11. P.
     2600–2606.
-54. Järvelin K., Kekäläinen J. Cumulated Gain-Based Evaluation of IR Techniques // ACM
+54. Genc A. C., Korukluoglu E. K., Allan J. Adaptive Re-Ranking // Proc. ICTIR 2026. DOI:
+    10.1145/3805713.3820436. URL: https://arxiv.org/abs/2606.25249.
+55. Meng C., Arabzadeh N., Askari A., Aliannejadi M., de Rijke M. Ranked List Truncation for
+    Large Language Model-based Re-Ranking // Proc. SIGIR 2024. DOI: 10.1145/3626772.3657864.
+    URL: https://arxiv.org/abs/2404.18185.
+56. Cao J., Ouyang J., Cheng M., Zhou Z., Liu C., Li Y., Liu Z., Wang S. Re³: Relevance &
+    Recency Retrieval for Mitigating Temporal Hallucination // Proc. ACL 2026. P.
+    25735–25760. DOI: 10.18653/v1/2026.acl-long.1180.
+57. Järvelin K., Kekäläinen J. Cumulated Gain-Based Evaluation of IR Techniques // ACM
     Transactions on Information Systems. 2002. Vol. 20, No. 4. P. 422–446.
-55. PyO3 0.30 — Rust bindings for Python. URL: https://github.com/PyO3/pyo3.
-56. Paszke A. et al. PyTorch: An Imperative Style, High-Performance Deep Learning Library //
+58. PyO3 0.30 — Rust bindings for Python. URL: https://github.com/PyO3/pyo3.
+59. Paszke A. et al. PyTorch: An Imperative Style, High-Performance Deep Learning Library //
     Proc. NeurIPS 2019.
-57. Wolf T. et al. Transformers: State-of-the-Art Natural Language Processing // Proc. EMNLP
+60. Wolf T. et al. Transformers: State-of-the-Art Natural Language Processing // Proc. EMNLP
     2020: System Demonstrations. P. 38–45.
