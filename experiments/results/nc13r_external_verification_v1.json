@@ -1,0 +1,34 @@
+{
+  "scope": "BM25S longest_first resource recovery; not official reproduction",
+  "terminal": {
+    "state": "finished",
+    "jobs": [
+      "history",
+      "hsm",
+      "politics"
+    ],
+    "scope": "nc13r BM25S variant; not original NC9 confirmation",
+    "source_commit": "7d1dd2e25a0a360bbe4bda7fd8aea02f315603ef",
+    "current_domain": "politics"
+  },
+  "terminal_sha256": "4d5ed02fcb489463dcd84d17d6be9718fa8dc1f17dcf06e521be073232668607",
+  "actual_result_sha256": "e07121389f1f12a48fa209d0072e289fb7f13b55592a9b77a778644d4b5e4137",
+  "checks": {
+    "state": "finished",
+    "completed_domains_verified": {
+      "history": {
+        "queries": 801,
+        "summary_sha256": "c9e4ce0b925c1aada2088524a756d7587aae9e90071ac7cf3f31ecca491a1fc7"
+      },
+      "hsm": {
+        "queries": 150,
+        "summary_sha256": "3032ecc2535e0b2075a19f9b467d0cddbfe4ba59c07a25fe2e9b0b13817c48ce"
+      },
+      "politics": {
+        "queries": 150,
+        "summary_sha256": "7e26e02bf4cdf75246baaa5cd4ef87e2a4144090580d9e722f80f469e3362246"
+      }
+    },
+    "result_sha256": "c1a3cccd6b20f99fb6ead9a7a8fe5c277f95ecd60f9eacacbd5982fbf754378f"
+  }
+}
