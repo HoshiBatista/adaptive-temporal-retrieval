@@ -52,7 +52,7 @@ def main():
         "",
         "Frozen N1-inner0 deployment, исходная Company-only409query Ridge policy без refit.",
         "100ранее наблюдавшихся validation queries /99groups; шесть методов × concurrency1/2.",
-        "1200HTTP requests независимо для каждого метода; c1only для оценки качества.",
+        "Всего1200HTTP requests:100запросов ×6методов ×2уровня concurrency; c1only для качества.",
         f"Startup {data['startup_seconds']:.2f}s отдельно, corpus-vector cache уже создан smoke.",
         "",
         "| Метод | nDCG10 | Mean CE pairs | p50 c1 ms | p95 c1 ms | p50 c2 ms | p95 c2 ms |",
@@ -104,9 +104,10 @@ def main():
         )
     lines += [
         "",
-        "Прежнее замедление не воспроизведено; его причина не установлена. Эти64документа",
-        "не доказывают отсутствие проблем на всём корпусе. Driver-level memory timeseries",
-        "и причина старого16GBнаблюдения не установлены; приведены PyTorch allocated peaks.",
+        "В этой короткой пробе замедление не воспроизведено. Последующий полный4096document",
+        "[allocator pilot](nc13_allocator_report_ru.md) воспроизвёл проблему и проверил",
+        "resource-only cache release с bitwise parity. Короткие64документа были недостаточны",
+        "для вывода об устойчивой работе; уникальная причина драйвера не установлена.",
         "",
         "[Protocol](nc13_protocol.md), [API export](../experiments/results/nc13_api_v1.json),",
         "[CPU verification](../experiments/results/nc13_api_verification_v1.json),",
