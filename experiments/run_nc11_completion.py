@@ -44,6 +44,22 @@ PUBLICATIONS = {
     str(MATRIX),
     str(CURRENT),
 }
+STAGES = (
+    (
+        "external_verification",
+        "experiments/verify_nc10_external.py",
+        600,
+        "experiments/results/nc11_external_verification_v1.json",
+        "Verify completed NC10 external ranks and pooled comparisons",
+    ),
+    (
+        "api_measurement",
+        "experiments/run_nc11_api.py",
+        1800,
+        "experiments/results/nc11_api_v1.json",
+        "Record real CUDA HTTP latency at concurrency one and two",
+    ),
+)
 
 
 def git(*args):
@@ -287,23 +303,7 @@ def main(continue_timeout_once=False):
         if terminal["state"] != "finished":
             raise ValueError("external incomplete; later GPU stages blocked")
         state["external_terminal"] = terminal
-        stages = (
-            (
-                "external_verification",
-                "experiments/verify_nc10_external.py",
-                600,
-                "experiments/results/nc11_external_verification_v1.json",
-                "Verify completed NC10 external ranks and pooled comparisons",
-            ),
-            (
-                "api_measurement",
-                "experiments/run_nc11_api.py",
-                1800,
-                "experiments/results/nc11_api_v1.json",
-                "Record real CUDA HTTP latency at concurrency one and two",
-            ),
-        )
-        for name, script, timeout, export, title in stages:
+        for name, script, timeout, export, title in STAGES:
             unchanged()
             if name == "api_measurement":
                 require_idle_gpu()

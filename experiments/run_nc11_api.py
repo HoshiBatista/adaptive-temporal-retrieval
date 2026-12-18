@@ -15,9 +15,16 @@ import numpy as np
 from temporalproof.data.source import DEFAULT_ARCHIVE, sha256_file
 from temporalproof.data.splits import DEFAULT_SPLIT
 from temporalproof.evaluation.baseline import source_snapshot
+from temporalproof.evaluation.metrics import ndcg_at_k, recall_at_k
 
 ROOT = Path("artifacts/nc11_api_v1")
 URL = "http://127.0.0.1:8767"
+EXTERNAL = Path("artifacts/nc10_external_v1/status.json")
+EXPORT = Path("experiments/results/nc11_api_v1.json")
+ENTRYPOINT = Path(__file__)
+PROTOCOL = Path("docs/nc11_completion_protocol.md")
+METHODS = ("fast", "global_fused", "var_ce")
+ENVIRONMENT = {}
 
 
 def serve():
@@ -77,6 +84,10 @@ def measure(call, queries, method, concurrency, deadline=None):
             "seconds": time.perf_counter() - start,
             "ce_pairs": value["ce_pairs"],
             "server_timings_ms": value["timings_ms"],
+            "metrics": value["results"][0].get("metrics"),
+            "ranking": [r["doc_id"] for r in value["results"][0].get("items", [])],
+            "routing": value.get("routing", {}).get(method),
+            "gold": value.get("gold"),
         }
 
     start = time.perf_counter()
@@ -96,8 +107,9 @@ def measure(call, queries, method, concurrency, deadline=None):
     }
 
 
-def verify_saved(out, root=ROOT):
-    expected = {f"{m}_c{c}.json" for m in ("fast", "global_fused", "var_ce") for c in (1, 2)}
+def verify_saved(out, root=None):
+    root = ROOT if root is None else root
+    expected = {f"{m}_c{c}.json" for m in METHODS for c in (1, 2)}
     if set(out["raw_trace_sha256"]) != expected:
         raise ValueError("trace coverage mismatch")
     if len(out["query_ids"]) != 100 or len(set(out["query_ids"])) != 100:
@@ -110,6 +122,22 @@ def verify_saved(out, root=ROOT):
         summary = out["methods"][path.stem]
         if [r["query_id"] for r in rows] != out["query_ids"] or summary["requests"] != len(rows):
             raise ValueError("request coverage mismatch")
+        for row in rows:
+            if row.get("gold") is not None:
+                gold = set(row["gold"])
+                for metric, function in (("ndcg_at_10", ndcg_at_k), ("recall_at_10", recall_at_k)):
+                    if not np.isclose(
+                        function(row["ranking"], gold, 10),
+                        row["metrics"][metric],
+                        atol=1e-12,
+                        rtol=0,
+                    ):
+                        raise ValueError("HTTP quality replay mismatch")
+            if (
+                row.get("routing") is not None
+                and row["ce_pairs"] != row["routing"]["required_ce_pairs"]
+            ):
+                raise ValueError("standalone routed CE execution mismatch")
         seconds = np.asarray([r["seconds"] for r in rows])
         if not np.isfinite(seconds).all() or (seconds <= 0).any():
             raise ValueError("invalid request duration")
@@ -123,11 +151,11 @@ def verify_saved(out, root=ROOT):
             not np.isclose(v, summary[k], rtol=0, atol=1e-9) for k, v in replay.items()
         ):
             raise ValueError("HTTP aggregate replay mismatch")
-    return {"requests_verified": 600, "method_workloads_verified": 6}
+    return {"requests_verified": 200 * len(METHODS), "method_workloads_verified": 2 * len(METHODS)}
 
 
 def main():
-    external = json.loads(Path("artifacts/nc10_external_v1/status.json").read_text())
+    external = json.loads(EXTERNAL.read_text())
     if external["state"] != "finished":
         raise ValueError("external not finished; API benchmark blocked")
     ROOT.mkdir(exist_ok=False)
@@ -146,6 +174,7 @@ def main():
         TP_DB_URL="none",
         TP_ARCHIVE=str(DEFAULT_ARCHIVE),
         TP_SPLIT=str(DEFAULT_SPLIT),
+        TP_PIPELINE_MANIFEST="none",
         OMP_NUM_THREADS="1",
         MKL_NUM_THREADS="1",
         OPENBLAS_NUM_THREADS="1",
@@ -153,10 +182,11 @@ def main():
         TRANSFORMERS_OFFLINE="1",
         TOKENIZERS_PARALLELISM="false",
     )
+    env.update(ENVIRONMENT)
     start = time.monotonic()
     with (ROOT / "server.log").open("x") as log:
         server = subprocess.Popen(
-            [sys.executable, "-u", __file__, "--serve"],
+            [sys.executable, "-u", str(ENTRYPOINT), "--serve"],
             env=env,
             stdout=log,
             stderr=subprocess.STDOUT,
@@ -182,7 +212,7 @@ def main():
                 if profiles[name]["weights_sha256"][:12] not in health["models"][name]:
                     raise ValueError("HTTP model identity mismatch")
             domains = request("/api/domains")
-            methods = ["fast", "global_fused", "var_ce"]
+            methods = list(METHODS)
             if not set(methods) <= set(domains[0]["methods"]):
                 raise ValueError("neural methods unavailable")
             queries = request("/api/domains/company_policies/examples?limit=100&seed=1729")
@@ -210,15 +240,22 @@ def main():
                 "device_configuration": "cuda",
                 "profiles_at_ready": profiles,
                 "source": source_snapshot(Path.cwd()),
-                "runner_sha256": sha256_file(Path(__file__)),
-                "protocol_sha256": sha256_file(Path("docs/nc11_completion_protocol.md")),
+                "runner_sha256": sha256_file(ENTRYPOINT),
+                "helper_sha256": sha256_file(Path(__file__)),
+                "protocol_sha256": sha256_file(PROTOCOL),
                 "input_sha256": {
                     str(p): sha256_file(p)
                     for p in (
                         DEFAULT_ARCHIVE,
                         DEFAULT_SPLIT,
-                        Path(env["TP_R2B_RUN"]) / "summary.json",
-                        Path(env["TP_R3_RUN"]) / "summary.json",
+                        *(
+                            [Path(env["TP_PIPELINE_MANIFEST"])]
+                            if env["TP_PIPELINE_MANIFEST"] != "none"
+                            else [
+                                Path(env["TP_R2B_RUN"]) / "summary.json",
+                                Path(env["TP_R3_RUN"]) / "summary.json",
+                            ]
+                        ),
                     )
                 },
                 "platform": platform.platform(),
@@ -229,14 +266,12 @@ def main():
                 "health": health,
                 "startup_seconds": startup,
                 "methods": results,
-                "learned_router_HTTP_measured": False,
+                "learned_router_HTTP_measured": "adaptive" in methods,
                 "cold_cache_measured": False,
                 "note": "request wall includes queueing and serialization; no WAN/browser claims",
             }
             verify_saved(out)
-            Path("experiments/results/nc11_api_v1.json").write_text(
-                json.dumps(out, indent=2) + "\n"
-            )
+            EXPORT.write_text(json.dumps(out, indent=2) + "\n")
         finally:
             server.terminate()
             try:
@@ -250,6 +285,6 @@ if __name__ == "__main__":
     if sys.argv[1:] == ["--serve"]:
         serve()
     elif sys.argv[1:] == ["--verify"]:
-        print(verify_saved(json.loads(Path("experiments/results/nc11_api_v1.json").read_text())))
+        print(verify_saved(json.loads(EXPORT.read_text())))
     else:
         main()

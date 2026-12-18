@@ -61,3 +61,17 @@ def test_cpu_replay_detects_corrupted_trace_and_wrong_quantile(tmp_path):
     (tmp_path / "fast_c1.json").write_text("[]")
     with pytest.raises(ValueError, match="trace hash"):
         m.verify_saved(out, tmp_path)
+    # A self-consistent file hash must not hide an incorrect quality/cost aggregate.
+    path = tmp_path / "fast_c1.json"
+    rows = [{"query_id": q, "seconds": 0.001, "ce_pairs": 0} for q in ids]
+    rows[0].update(gold=[1], ranking=[1], metrics={"ndcg_at_10": 0.5, "recall_at_10": 1})
+    path.write_text(json.dumps(rows))
+    out["raw_trace_sha256"][path.name] = m.sha256_file(path)
+    with pytest.raises(ValueError, match="quality replay"):
+        m.verify_saved(out, tmp_path)
+    rows[0]["metrics"]["ndcg_at_10"] = 1
+    rows[0]["routing"] = {"required_ce_pairs": 100}
+    path.write_text(json.dumps(rows))
+    out["raw_trace_sha256"][path.name] = m.sha256_file(path)
+    with pytest.raises(ValueError, match="CE execution"):
+        m.verify_saved(out, tmp_path)
