@@ -1,5 +1,24 @@
 # TemporalProof — verified project status and agent handoff
 
+### 2026-12-18 — NC10 external variant launched
+
+- Supervisor4508 launched after c2d9d3d push; actual status
+  artifacts/nc10_external_v1/status.json running/current_domain history verified.
+  PID/log: artifacts/research_nc10_20261218/pid.json and worker.log; domain log
+  artifacts/nc10_external_v1/history.log already records completed sparse queries.
+  This is the explicitly authorized new BM25S variant, not revival of cancelled NC9.
+- Neural stages use CUDA sequentially after sparse retrieval. Index full-build72s,
+  query pilot successful; full-domain quality and final runtime remain unmeasured.
+ 1hour per domain limit; successful domain and pooled numeric exports receive guarded
+  separate local commits automatically. No old finalizer is running.
+- Freeze NC10 runner/protocol, original external helpers, src, model/data/index inputs
+  until completion/stop. Documentation-only updates are safe. Resume is explicit,
+  hashes verified, partial directories archived; never silently overwrite original runs.
+- Completed NC10 points and thesis updates already committed separately.685tests pass,
+  6optional skips. Native valid-time benchmark still pending suitable published labels;
+  software temporal contracts and TimeQA year sensitivity are separate evidence.
+
+
 ### 2026-12-18 — NC10 authorized, completed diagnostics and new external variant prepared
 
 - Latest user explicitly authorizes all six recommendations and commits after each
