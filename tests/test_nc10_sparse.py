@@ -22,7 +22,8 @@ def test_streaming_rank_preserves_boundary_ties(tmp_path):
     expected = [
         Hit(i - 1, -s)
         for i, s in db.execute(
-            "select rowid,bm25(docs) from docs where docs match ? order by bm25(docs),rowid limit 10",
+            "select rowid,bm25(docs) from docs where docs match ? "
+            "order by bm25(docs),rowid limit 10",
             ('"runs"',),
         )
     ]
