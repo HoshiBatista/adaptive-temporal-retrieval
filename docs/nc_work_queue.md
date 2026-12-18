@@ -1,5 +1,16 @@
 # Очередь нового исследовательского цикла — 2026-12-08
 
+## NC15: ограниченные шаги1/2,2026-12-18
+
+Расширенный аудит1002train QA и144native version links завершён/CPU-replayed;
+document-validity semantic gate открыт, source TLS/evaluator404 блокеры описаны.
+Train-only trigram fallback fit/calibration1675/383 и cached evaluation495+1101
+завершены/CPU-replayed. На внешних данных policy сводится к zero-shot; на Company
+теряет0,010209nDCG против tuned, matched-random advantage не установлен. Не внедрён.
+Это retrospective diagnostic, не fresh confirmatory. Новое обучение/GPU jobs не
+запускались. [Data audit](nc15_temporal_audit_report_ru.md),
+[fallback report](nc15_fallback_report_ru.md). Только пункты1/2 текущего запроса.
+
 ## NC14,2026-12-18: согласование доказательств и диплома
 
 Пользователь подтвердил все шесть шагов. Текст/вклад/методология и доклад согласованы

@@ -16,7 +16,7 @@
 [![VAR-CE](https://img.shields.io/badge/VAR--CE_pooled-%2B0.0022_%5B%2B0.0012%3B_%2B0.0031%5D-2a6fd0?style=flat-square)](docs/var_meta_report.md)
 [![Router](https://img.shields.io/badge/learned_router-advantage_unestablished-d9561f?style=flat-square)](docs/router_nested_report.md)
 [![Final test](https://img.shields.io/badge/final_test_(FC)-completed-12865c?style=flat-square)](docs/final_cuda_protocol.md)
-[![Tests](https://img.shields.io/badge/tests-719_passing-12865c?style=flat-square&logo=pytest&logoColor=white)](tests)
+[![Tests](https://img.shields.io/badge/tests-725_passing-12865c?style=flat-square&logo=pytest&logoColor=white)](tests)
 [![Thesis numbers](https://img.shields.io/badge/thesis_numbers-79%2F79_match_data-12865c?style=flat-square)](src/temporalproof/evaluation/thesis_numbers.py)
 [![Service parity](https://img.shields.io/badge/service_parity-495%2F495_queries-12865c?style=flat-square)](docs/service.md)
 
@@ -67,6 +67,12 @@ All79registered numerical claims match committed aggregates. Actual
 remaining applicability gate. The [counterbalanced HTTP diagnostic](docs/nc14_matched_http_report_ru.md)
 completed900requests with identical adaptive/shuffled CE counts and CPU/source replay.
 It is reused-validation development, not a fresh non-inferiority test.
+
+**Bounded NC15 follow-up:** the [expanded native-data audit](docs/nc15_temporal_audit_report_ru.md)
+verified144version links and1002train items but leaves applicability-date semantics
+unresolved. A [train-only support fallback diagnostic](docs/nc15_fallback_report_ru.md)
+reproduces zero-shot external quality while reducing in-domain quality; it is not
+deployed or treated as a fresh confirmatory improvement.
 
 ## Results at a glance
 

@@ -9,11 +9,12 @@
 | Обучаемый роутер превосходит простые контроли в development | NC7/NC9/NC10 router diagnostic | Не установлено; усреднение целей, семантические признаки и штраф за вред не дали подтверждения |
 | Внешний роутер против random expectation той же доли CE | NC13r external | P3 Δ+0,000850,98,333%CI[−0,004957;+0,006955]; преимущество не установлено, равные ms не проверялись |
 | Новый независимый перенос | NC13r external | CPU-проверены1101queries/1097groups; P1 отрицательный, P2/P3 неубедительны; BM25S/longest_first вариант, не official reproduction |
+| Защита от отрицательного переноса по query support | nc15_fallback_report_ru.md | Retrospective train-only pilot: external policy совпадает с zero-shot, Company trigram fallback ухудшает mean; новая независимая проверка и преимущество над matched random не установлены |
 | Задержка HTTP-запроса | nc13_gpu_and_api_report.md / nc13_api_verification_v1.json | Измерено1200HTTP requests:6методов ×100validation ×c1/c2; warm loopback, фиксированный порядок, startup отдельно |
 | Обучаемый роутер помогает в live HTTP | NC13 API, первичный grouped contrast | Δ+0,005080 CI[−0,007242;+0,017788] против same-rate random expectation; преимущество и non-inferiority не установлены |
 | Контроль реального одинакового числа CE calls | nc14_matched_http_report_ru.md / verification export | 900requests,3counterbalanced blocks; adaptive/shuffled5800pairs vs global10000; quality N100/99groups, NI не установлено |
 | Исторические вопросы сохраняются после новой редакции | tests/test_temporal_validity.py, tests/test_kb.py | Контракты программной системы на тестовых сценариях |
-| Нативная valid-time способность на опубликованных labels | TimeQA/TempReason/ChronoQA/ChunQiuTR/Adaptive Knowledge v6 audits | Не установлена; у v6 есть fact intervals/supersedes/evidence IDs, но независимая document-validity семантика и evaluator ещё не подтверждены |
+| Нативная valid-time способность на опубликованных labels | TimeQA/TempReason/ChronoQA/ChunQiuTR/Adaptive Knowledge v6 audits | Не установлена; NC15 проверил144version links/1002train QA, но независимая document-validity семантика и evaluator ещё не подтверждены |
 | Новизна относительно всей литературы | contribution_brief_ru.md / review chapter | Приоритет общих компонентов не установлен; три ближайшие работы добавлены по первоисточникам, выводы ограничены измеренными сравнениями |
 | Установка без скрытых raw/model dependencies | nc14_fresh_install_report_ru.md / clean-clone export | Новый isolated venv,77tests/0skips и standalone wheel; тот же host/cache, не новая машина и не полный GPU setup |
 

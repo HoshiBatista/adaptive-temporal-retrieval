@@ -1,5 +1,25 @@
 # TemporalProof — verified project status and agent handoff
 
+### 2026-12-18 — NC15 steps1/2 bounded diagnostic complete; no GPU jobs
+
+- Completed within the user's one-hour cap; only steps1/2, no further queue launched.
+- Step1: full corpus/version graph and1002train QA,144same-language/family previous
+  links,855gold refs,201supersedes verified. Native applicability semantics/evaluator
+  remain blocked; report details TLS errors and upstream404, no held-out QA/gold read.
+- Step2: frozen ab1972e pilot uses1675fit/383calibration training query texts only;
+  threshold0.9047619,495Company validation and1101already-exposed external decisions
+  persisted before accessing cached metrics. External rank/original-gold replay passes;
+  Company historical hash/mean replay only. Different Company/external model recipes
+  explicitly disclosed; no combined primary contrast or fresh confirmatory claim.
+- External guard/script both choose zero-shot everywhere, reproducing0.238123nDCG.
+  Company trigram fallback0.334898 vs tuned0.345107; delta−0.010209,
+  exploratory95%CI[-0.018057,-0.004143]. Matched-random advantage unestablished;
+  script baseline mean0.344967. Guard not deployed; new inference/latency unmeasured.
+- Both new CPU replays pass. Full suite725passed/6optional skips/1existing SQLAlchemy
+  warning; Ruff check and format pass521files. UI/service endpoints/dependencies
+  unchanged; web/build not repeated. Model/vocabulary/decisions/raw remain ignored.
+  Reports: docs/nc15_temporal_audit_report_ru.md and docs/nc15_fallback_report_ru.md.
+
 ### 2026-12-18 — NC15 bounded step1 complete; step2 train-only pilot next
 
 - User authorizes steps1/2 only if within one hour; budget18:22–19:22UTC.

@@ -1,0 +1,352 @@
+{
+  "company_cached_metrics_replay": "means and hashes; zero rankings unavailable here",
+  "domains": {
+    "company_validation": {
+      "fallback_contrasts": {
+        "always_tuned": {
+          "delta": -0.010209049398449473,
+          "exploratory_interval_95": [
+            -0.018056950869357224,
+            -0.004143203722376034
+          ],
+          "gains_losses_ties": [
+            3,
+            18,
+            474
+          ]
+        },
+        "always_zero": {
+          "delta": 0.14216853635893872,
+          "exploratory_interval_95": [
+            0.12155010680894503,
+            0.16332645687779837
+          ],
+          "gains_losses_ties": [
+            225,
+            34,
+            236
+          ]
+        },
+        "random_same_fraction_expectation": {
+          "delta": -0.0022053782273543402,
+          "exploratory_interval_95": [
+            -0.009536767645637035,
+            0.003765177969932503
+          ],
+          "gains_losses_ties": [
+            228,
+            52,
+            215
+          ]
+        }
+      },
+      "groups": 462,
+      "metrics": {
+        "ndcg_at_10": {
+          "always_tuned": 0.34510688826220487,
+          "always_zero": 0.19272930250481668,
+          "fallback": 0.3348978388637554,
+          "random_same_fraction_expectation": 0.33710321709110974,
+          "script_control": 0.3449667349619757
+        },
+        "recall_at_10": {
+          "always_tuned": 0.4212121212121212,
+          "always_zero": 0.24276094276094273,
+          "fallback": 0.40841750841750846,
+          "random_same_fraction_expectation": 0.4118389280005441,
+          "script_control": 0.4212121212121212
+        },
+        "recall_at_100": {
+          "always_tuned": 0.6518518518518518,
+          "always_zero": 0.4393939393939394,
+          "fallback": 0.6447811447811448,
+          "random_same_fraction_expectation": 0.6406924463490119,
+          "script_control": 0.6518518518518518
+        }
+      },
+      "queries": 495,
+      "script_tuned_queries": 494,
+      "tuned_queries": 469
+    },
+    "external_pooled_descriptive": {
+      "fallback_contrasts": {
+        "always_tuned": {
+          "delta": 0.01498852105981206,
+          "exploratory_interval_95": [
+            0.00856387800025939,
+            0.021464409207793408
+          ],
+          "gains_losses_ties": [
+            265,
+            189,
+            647
+          ]
+        },
+        "always_zero": {
+          "delta": 0.0,
+          "exploratory_interval_95": [
+            0.0,
+            0.0
+          ],
+          "gains_losses_ties": [
+            0,
+            0,
+            1101
+          ]
+        },
+        "random_same_fraction_expectation": {
+          "delta": 0.0,
+          "exploratory_interval_95": [
+            0.0,
+            0.0
+          ],
+          "gains_losses_ties": [
+            0,
+            0,
+            1101
+          ]
+        }
+      },
+      "groups": 1097,
+      "metrics": {
+        "ndcg_at_10": {
+          "always_tuned": 0.2231347016334536,
+          "always_zero": 0.2381232226932657,
+          "fallback": 0.2381232226932657,
+          "random_same_fraction_expectation": 0.2381232226932657,
+          "script_control": 0.2381232226932657
+        },
+        "recall_at_10": {
+          "always_tuned": 0.286123174084251,
+          "always_zero": 0.3073733491106103,
+          "fallback": 0.3073733491106103,
+          "random_same_fraction_expectation": 0.3073733491106103,
+          "script_control": 0.3073733491106103
+        },
+        "recall_at_100": {
+          "always_tuned": 0.5267416418813062,
+          "always_zero": 0.5549963797236922,
+          "fallback": 0.5549963797236922,
+          "random_same_fraction_expectation": 0.5549963797236922,
+          "script_control": 0.5549963797236922
+        }
+      },
+      "queries": 1101,
+      "script_tuned_queries": 0,
+      "tuned_queries": 0
+    },
+    "history": {
+      "fallback_contrasts": {
+        "always_tuned": {
+          "delta": 0.01314751043899681,
+          "exploratory_interval_95": [
+            0.006439880292406559,
+            0.02010564477457678
+          ],
+          "gains_losses_ties": [
+            188,
+            138,
+            475
+          ]
+        },
+        "always_zero": {
+          "delta": 0.0,
+          "exploratory_interval_95": [
+            0.0,
+            0.0
+          ],
+          "gains_losses_ties": [
+            0,
+            0,
+            801
+          ]
+        },
+        "random_same_fraction_expectation": {
+          "delta": 0.0,
+          "exploratory_interval_95": [
+            0.0,
+            0.0
+          ],
+          "gains_losses_ties": [
+            0,
+            0,
+            801
+          ]
+        }
+      },
+      "groups": 799,
+      "metrics": {
+        "ndcg_at_10": {
+          "always_tuned": 0.19456719136176093,
+          "always_zero": 0.2077147018007577,
+          "fallback": 0.2077147018007577,
+          "random_same_fraction_expectation": 0.2077147018007577,
+          "script_control": 0.2077147018007577
+        },
+        "recall_at_10": {
+          "always_tuned": 0.24561583187693764,
+          "always_zero": 0.26766715443709777,
+          "fallback": 0.26766715443709777,
+          "random_same_fraction_expectation": 0.26766715443709777,
+          "script_control": 0.26766715443709777
+        },
+        "recall_at_100": {
+          "always_tuned": 0.4770818323487118,
+          "always_zero": 0.5105297720463403,
+          "fallback": 0.5105297720463403,
+          "random_same_fraction_expectation": 0.5105297720463403,
+          "script_control": 0.5105297720463403
+        }
+      },
+      "queries": 801,
+      "script_tuned_queries": 0,
+      "tuned_queries": 0
+    },
+    "hsm": {
+      "fallback_contrasts": {
+        "always_tuned": {
+          "delta": 0.005723805322976574,
+          "exploratory_interval_95": [
+            -0.018748439073692027,
+            0.031563919283782126
+          ],
+          "gains_losses_ties": [
+            32,
+            28,
+            90
+          ]
+        },
+        "always_zero": {
+          "delta": 0.0,
+          "exploratory_interval_95": [
+            0.0,
+            0.0
+          ],
+          "gains_losses_ties": [
+            0,
+            0,
+            150
+          ]
+        },
+        "random_same_fraction_expectation": {
+          "delta": 0.0,
+          "exploratory_interval_95": [
+            0.0,
+            0.0
+          ],
+          "gains_losses_ties": [
+            0,
+            0,
+            150
+          ]
+        }
+      },
+      "groups": 150,
+      "metrics": {
+        "ndcg_at_10": {
+          "always_tuned": 0.27227002230096276,
+          "always_zero": 0.27799382762393926,
+          "fallback": 0.27799382762393926,
+          "random_same_fraction_expectation": 0.27799382762393926,
+          "script_control": 0.27799382762393926
+        },
+        "recall_at_10": {
+          "always_tuned": 0.368,
+          "always_zero": 0.3685555555555555,
+          "fallback": 0.3685555555555555,
+          "random_same_fraction_expectation": 0.3685555555555555,
+          "script_control": 0.3685555555555555
+        },
+        "recall_at_100": {
+          "always_tuned": 0.6554444444444444,
+          "always_zero": 0.6546666666666666,
+          "fallback": 0.6546666666666666,
+          "random_same_fraction_expectation": 0.6546666666666666,
+          "script_control": 0.6546666666666666
+        }
+      },
+      "queries": 150,
+      "script_tuned_queries": 0,
+      "tuned_queries": 0
+    },
+    "politics": {
+      "fallback_contrasts": {
+        "always_tuned": {
+          "delta": 0.03408423351180096,
+          "exploratory_interval_95": [
+            0.015833810758008375,
+            0.05304758229900089
+          ],
+          "gains_losses_ties": [
+            45,
+            23,
+            82
+          ]
+        },
+        "always_zero": {
+          "delta": 0.0,
+          "exploratory_interval_95": [
+            0.0,
+            0.0
+          ],
+          "gains_losses_ties": [
+            0,
+            0,
+            150
+          ]
+        },
+        "random_same_fraction_expectation": {
+          "delta": 0.0,
+          "exploratory_interval_95": [
+            0.0,
+            0.0
+          ],
+          "gains_losses_ties": [
+            0,
+            0,
+            150
+          ]
+        }
+      },
+      "groups": 149,
+      "metrics": {
+        "ndcg_at_10": {
+          "always_tuned": 0.3265498858167838,
+          "always_zero": 0.3606341193285847,
+          "fallback": 0.3606341193285847,
+          "random_same_fraction_expectation": 0.3606341193285847,
+          "script_control": 0.3606341193285847
+        },
+        "recall_at_10": {
+          "always_tuned": 0.4205555555555555,
+          "always_zero": 0.45822222222222214,
+          "fallback": 0.45822222222222214,
+          "random_same_fraction_expectation": 0.45822222222222214,
+          "script_control": 0.45822222222222214
+        },
+        "recall_at_100": {
+          "always_tuned": 0.6632222222222223,
+          "always_zero": 0.6927777777777778,
+          "fallback": 0.6927777777777778,
+          "random_same_fraction_expectation": 0.6927777777777778,
+          "script_control": 0.6927777777777778
+        }
+      },
+      "queries": 150,
+      "script_tuned_queries": 0,
+      "tuned_queries": 0
+    }
+  },
+  "dominant_script": "HANGUL",
+  "external_replay": "verified rank traces -> original gold -> per-query metrics",
+  "fresh_confirmatory_evaluation": false,
+  "frozen_manifest_sha256": "b134e6bd0c9a8a0a9627d3b128e72fbf99019d7b43e9c4748501e299239e5593",
+  "new_model_inference_or_latency_measured": false,
+  "recipe_caveat": "Company c1e1 checkpoint/Kiwi; external fcad checkpoint/BM25S. No joint primary contrast.",
+  "source_commit": "ab1972e03a586d8e9eb860525785b495c7308145",
+  "stage": "NC15_RETROSPECTIVE_SUPPORT_FALLBACK",
+  "threshold": 0.9047619047619048,
+  "train_calibration_queries": 383,
+  "train_fit_queries": 1675,
+  "warning": "Previously exposed outcomes; no causal language or novelty claim."
+}
