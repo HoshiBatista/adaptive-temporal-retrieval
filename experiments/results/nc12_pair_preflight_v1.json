@@ -1,0 +1,28 @@
+{
+  "scope": "offline tokenizer/schema audit; no model inference or relevance metrics",
+  "domains": {
+    "history": {
+      "queries": 801,
+      "max_query_tokens": 3067,
+      "median_query_tokens": 313.0,
+      "query_alone_exceeds_pair_budget": 315,
+      "longest_first_successes": 801
+    },
+    "hsm": {
+      "queries": 150,
+      "max_query_tokens": 3496,
+      "median_query_tokens": 218.0,
+      "query_alone_exceeds_pair_budget": 37,
+      "longest_first_successes": 150
+    },
+    "politics": {
+      "queries": 150,
+      "max_query_tokens": 1569,
+      "median_query_tokens": 318.0,
+      "query_alone_exceeds_pair_budget": 60,
+      "longest_first_successes": 150
+    }
+  },
+  "pipeline_sha256": "e30caaff63cfa84f635af6d66e53697f5faa091f3183f660aebc942c2a104e56",
+  "truncation_implementation_sha256": "5cca28c37ab596e54a040d0c1cbe0576141febe212950929ed6e747925671977"
+}

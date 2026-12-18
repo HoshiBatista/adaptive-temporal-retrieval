@@ -14,16 +14,38 @@ from typing import Literal, Protocol
 
 import numpy as np
 
+from temporalproof.data.timelyqa import Document
 from temporalproof.evaluation.error_decomposition import char_trigrams
 from temporalproof.evaluation.metrics import ndcg_at_k, recall_at_k
 from temporalproof.evaluation.var_ce import families_to_score, family_rerank, fused_scores
 from temporalproof.retrieval.bm25 import Hit
 from temporalproof.retrieval.fusion import reciprocal_rank_fusion
 from temporalproof.retrieval.version_families import families_from_pairs, pair_similarities
+from temporalproof.routing.adaptive import feature_row, version_features
+from temporalproof.routing.features import extract_features
 
-Method = Literal["lexical", "fast", "var_ce", "global_fused", "full_ce"]
-METHODS: tuple[Method, ...] = ("lexical", "fast", "var_ce", "global_fused", "full_ce")
-DENSE_METHODS = frozenset({"fast", "var_ce", "global_fused", "full_ce"})
+Method = Literal[
+    "lexical",
+    "fast",
+    "var_ce",
+    "global_fused",
+    "full_ce",
+    "adaptive",
+    "margin_rule",
+    "random_route",
+]
+ROUTED_METHODS = frozenset({"adaptive", "margin_rule", "random_route"})
+METHODS: tuple[Method, ...] = (
+    "lexical",
+    "fast",
+    "var_ce",
+    "global_fused",
+    "full_ce",
+    "adaptive",
+    "margin_rule",
+    "random_route",
+)
+DENSE_METHODS = frozenset({"fast", "var_ce", "global_fused", "full_ce"}) | ROUTED_METHODS
 CE_METHODS = frozenset({"var_ce", "global_fused", "full_ce"})
 HEAD_CE_METHODS = frozenset({"global_fused", "full_ce"})  # need CE for the whole head
 
@@ -111,6 +133,7 @@ class SearchOutcome:
     timings_ms: dict[str, float]
     gold: frozenset[int] | None
     metrics: dict[str, dict[str, float]]
+    routing: dict[str, dict] = field(default_factory=dict)
 
 
 class UnknownDomain(KeyError):
@@ -172,11 +195,13 @@ class SearchEngine:
         reranker: Reranker | None,
         config: EngineConfig | None = None,
         model_info: Mapping[str, str] | None = None,
+        router=None,
     ) -> None:
         self.domains = dict(domains)
         self.encoder, self.reranker = encoder, reranker
         self.config = config or EngineConfig()
         self.model_info = dict(model_info or {})
+        self.router = router
         self._lock = threading.Lock()
 
     def available_methods(self, domain: str) -> list[str]:
@@ -186,6 +211,8 @@ class SearchEngine:
             m
             for m in METHODS
             if m == "lexical" or (dense and (m not in CE_METHODS or self.reranker is not None))
+            if m not in ROUTED_METHODS
+            or (self.router is not None and self.reranker is not None and len(index.passages) >= 2)
         ]
 
     def domain(self, name: str) -> DomainIndex:
@@ -232,13 +259,35 @@ class SearchEngine:
             timed("query_encoding", start)
             start = time.perf_counter()
             dense = ranked(index.vectors @ vector, index.doc_ids, cfg.depth)
-            fast = [
-                h.doc_id
-                for h in reciprocal_rank_fusion([lexical, dense], cfg.depth, cfg.rrf_offset)
-            ]
+            hybrid = reciprocal_rank_fusion([lexical, dense], cfg.depth, cfg.rrf_offset)
+            fast = [h.doc_id for h in hybrid]
             timed("dense_and_fusion", start)
             rankings["fast"] = fast
         head, tail = fast[: cfg.head_depth], fast[cfg.head_depth :]
+
+        routing = {}
+        routed = ROUTED_METHODS & set(methods)
+        if routed:
+            start = time.perf_counter()
+            features = None
+            if routed - {"random_route"}:
+                # Query insertion is deliberately unknown for free-text HTTP queries.
+                # Query IDs, relevance judgments and CE outputs never enter this call.
+                documents = {
+                    h.doc_id: Document(
+                        global_doc_id=h.doc_id,
+                        text=index.passages[h.doc_id].text,
+                        doc_insert_time=index.passages[h.doc_id].inserted,
+                    )
+                    for h in hybrid
+                }
+                features = feature_row(
+                    extract_features(query, None, lexical, dense, hybrid, documents),
+                    version_features(query, [index.passages[d].text for d in fast[:10]]),
+                )
+            routing = {m: self.router.decide(m, query, features) for m in sorted(routed)}
+            timed("routing", start)
+        deep_routes = {m for m, decision in routing.items() if decision["deep"]}
 
         start = time.perf_counter()
         labels = version_families(head, index.trigrams, cfg.tau)
@@ -246,6 +295,8 @@ class SearchEngine:
         selected = families_to_score(labels, cfg.touch_top, cfg.min_family_size)
         ce: dict[int, float] = {}
         wanted = CE_METHODS & set(methods)
+        if deep_routes:
+            wanted = wanted | {"global_fused"}
         if wanted:
             to_score = (
                 list(head)
@@ -259,6 +310,9 @@ class SearchEngine:
             timed("cross_encoder", start)
             for name, order in rerank_head(head, labels, ce, wanted, cfg).items():
                 rankings[name] = order + tail
+        for method, decision in routing.items():
+            rankings[method] = rankings["global_fused"] if decision["deep"] else list(fast)
+            decision["required_ce_pairs"] = len(head) if decision["deep"] else 0
 
         sizes: dict[int, list[int]] = {}
         for d, lab in zip(head, labels, strict=True):
@@ -287,4 +341,5 @@ class SearchEngine:
             timings_ms=timings,
             gold=gold,
             metrics=metrics,
+            routing=routing,
         )

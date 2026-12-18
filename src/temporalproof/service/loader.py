@@ -15,7 +15,7 @@ from pathlib import Path
 import numpy as np
 
 from temporalproof.data.domains import load_domain_records
-from temporalproof.data.source import load_archive_records
+from temporalproof.data.source import load_archive_records, sha256_file
 from temporalproof.data.splits import SplitManifest
 from temporalproof.data.timelyqa import QueryRecord
 from temporalproof.service.engine import DomainIndex, EngineConfig, Passage, Query, SearchEngine
@@ -61,13 +61,25 @@ def corpus_digest(passages: list[Passage]) -> str:
 
 
 class _Encoder:
-    def __init__(self, run: Path, device: str) -> None:
+    def __init__(self, run: Path | None, device: str, deployment=None) -> None:
         from temporalproof.retrieval.portable_encoder import PortableE5
 
-        summary = json.loads((run / "summary.json").read_text())
-        self.config = summary["config"]
-        self.weights_sha256 = summary["selected_checkpoint_sha256"]
-        self.model = PortableE5(run / f"checkpoint_epoch{summary['selected_epoch']}", device=device)
+        if deployment is None:
+            summary = json.loads((run / "summary.json").read_text())
+            self.config = summary["config"]
+            self.weights_sha256 = summary["selected_checkpoint_sha256"]
+            checkpoint = run / f"checkpoint_epoch{summary['selected_epoch']}"
+        else:
+            self.config = {
+                "candidate_depth": deployment.candidate_depth,
+                "rrf_offset": deployment.rrf_offset,
+                "query_max_length": deployment.query_tokens,
+                "passage_inference_max_length": deployment.passage_tokens,
+                "inference_batch_size": deployment.batch_size,
+            }
+            self.weights_sha256 = deployment.encoder_sha256
+            checkpoint = deployment.encoder_checkpoint
+        self.model = PortableE5(checkpoint, device=device)
         if self.model.weights_sha256 != self.weights_sha256:
             raise ValueError("R2b checkpoint checksum mismatch")
 
@@ -86,18 +98,31 @@ class _Encoder:
 
 
 class _Reranker:
-    def __init__(self, run: Path, device: str) -> None:
+    def __init__(self, run: Path | None, device: str, deployment=None) -> None:
         from temporalproof.retrieval.portable_reranker import PortableCrossEncoder
 
-        summary = json.loads((run / "summary.json").read_text())
-        epoch = summary["selected_epoch"]
-        self.config = summary["config"]
-        self.weights_sha256 = next(
-            e["checkpoint_sha256"] for e in summary["epochs"] if e["epoch"] == epoch
-        )
-        self.model = PortableCrossEncoder(run / f"checkpoint_epoch{epoch}", device=device)
+        if deployment is None:
+            summary = json.loads((run / "summary.json").read_text())
+            epoch = summary["selected_epoch"]
+            self.config = summary["config"]
+            self.weights_sha256 = next(
+                e["checkpoint_sha256"] for e in summary["epochs"] if e["epoch"] == epoch
+            )
+            checkpoint = run / f"checkpoint_epoch{epoch}"
+        else:
+            self.config = {
+                "pair_max_length": deployment.pair_tokens,
+                "inference_batch_size": deployment.batch_size,
+            }
+            self.weights_sha256 = deployment.reranker_sha256
+            checkpoint = deployment.reranker_checkpoint
+        self.model = PortableCrossEncoder(checkpoint, device=device)
         if self.model.weights_sha256 != self.weights_sha256:
             raise ValueError("R3 checkpoint checksum mismatch")
+        if deployment is not None:
+            from temporalproof.retrieval.pair_tokenizer import LongestFirstPairTokenizer
+
+            self.model.tokenizer = LongestFirstPairTokenizer(self.model.tokenizer)
 
     def score(self, query: str, passages) -> np.ndarray:
         values, _ = self.model.score(
@@ -123,22 +148,36 @@ def lexical_factory():
 
 
 def load_engine(settings: ServiceSettings, progress: Progress = log.info) -> SearchEngine:
+    from temporalproof.service.deployment import FrozenPipeline, FrozenRouter
+
+    deployment = None
+    if settings.pipeline_manifest is not None:
+        deployment = FrozenPipeline.model_validate_json(settings.pipeline_manifest.read_text())
+        if (
+            sha256_file(settings.archive) != deployment.archive_sha256
+            or sha256_file(settings.split) != deployment.split_sha256
+        ):
+            raise ValueError("frozen deployment dataset/split mismatch")
     backend, make_lexical = lexical_factory()
     info = {"lexical": f"Kiwi BM25 ({'Rust' if 'Rust' in backend.__name__ else 'Python'})"}
     encoder = reranker = None
     config = EngineConfig()
-    if settings.r2b_run and (settings.r2b_run / "summary.json").is_file():
+    if deployment is not None or (
+        settings.r2b_run and (settings.r2b_run / "summary.json").is_file()
+    ):
         progress("loading fine-tuned E5 (R2b)")
-        encoder = _Encoder(settings.r2b_run, settings.device)
+        encoder = _Encoder(settings.r2b_run, settings.device, deployment)
         config = EngineConfig(
             depth=encoder.config["candidate_depth"], rrf_offset=encoder.config["rrf_offset"]
         )
         info["encoder"] = f"multilingual-e5-small + R2b ({encoder.weights_sha256[:12]})"
     else:
         progress("R2b run not found: lexical search only")
-    if encoder and settings.r3_run and (settings.r3_run / "summary.json").is_file():
+    if encoder and (
+        deployment is not None or (settings.r3_run and (settings.r3_run / "summary.json").is_file())
+    ):
         progress("loading fine-tuned cross-encoder (R3)")
-        reranker = _Reranker(settings.r3_run, settings.device)
+        reranker = _Reranker(settings.r3_run, settings.device, deployment)
         info["reranker"] = f"mMARCO MiniLM + R3 ({reranker.weights_sha256[:12]})"
 
     def vectors_for(domain: str, ordered: list[Passage]) -> np.ndarray | None:
@@ -163,4 +202,17 @@ def load_engine(settings: ServiceSettings, progress: Progress = log.info) -> Sea
         records, partition = domain_records(settings, domain)
         domains[domain] = build_index(records, partition, make_lexical, vectors_for, domain)
     progress("ready")
-    return SearchEngine(domains, encoder=encoder, reranker=reranker, config=config, model_info=info)
+    router = None
+    if deployment is not None:
+        config = EngineConfig(
+            depth=deployment.candidate_depth,
+            head_depth=deployment.head_depth,
+            rrf_offset=deployment.rrf_offset,
+            alpha=deployment.alpha,
+        )
+        identity = sha256_file(settings.pipeline_manifest)
+        router = FrozenRouter(deployment.policy, identity)
+        info["router"] = f"frozen Company-only Ridge ({identity[:12]})"
+    return SearchEngine(
+        domains, encoder=encoder, reranker=reranker, config=config, model_info=info, router=router
+    )

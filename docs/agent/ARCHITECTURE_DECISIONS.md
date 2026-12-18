@@ -544,3 +544,23 @@ Outer-fold index defaults to0 and reproduces the original N1 plan exactly. New i
 are used only with separately committed plans/configs. This extends research runners;
 service/API/database and historical scoring formulas stay unchanged. See
 `../nc7_nested_replication_protocol.md` and CPU contracts in test_nc7_nested_replication.
+
+### ADR-028: Opt-in frozen policy deployment and actual selective HTTP inference
+Date:2026-12-18
+Status:ACCEPTED software integration; empirical advantage unestablished
+
+TP_PIPELINE_MANIFEST binds JSON-only Company-trained Ridge parameters to exact encoder/
+reranker hashes, corpus/split and inference recipe. Without this explicit setting the
+legacy service methods remain available as before. Invalid manifests or mismatched
+weights fail startup; no policy silently attaches to a different R2b/R3 checkpoint.
+Pre-deep features use query text and sparse/dense/RRF outputs only; free-text query
+insertion is unknown. Adaptive chooses fast or global fusion, margin/random are fixed
+controls. Decisions freeze before CE execution; multiple methods share one CE union.
+The API exposes per-method decisions and required CE pairs, separate from request total.
+The web offers these methods only when the deployment is available. Tests validate real
+CE skipping, research ranking parity, label independence and checksum rejection.
+
+NC12 explicitly uses longest_first pair truncation through a small tokenizer adapter;
+historical PortableCrossEncoder behavior is unchanged. This allows long questions but
+can truncate temporal information. No database schema/migration or new model training.
+Reversal: unset TP_PIPELINE_MANIFEST to return to the historical default deployment.

@@ -280,6 +280,7 @@ def create_app(
             timings_ms=out.timings_ms,
             ce_pairs=len(out.ce_scores),
             gold=None if out.gold is None else sorted(out.gold),
+            routing=out.routing,
         )
 
     if settings.db_url:

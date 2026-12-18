@@ -228,6 +228,12 @@ export function SearchPage({ domains }: { domains: DomainInfo[] }) {
                   <div className="mb-3 flex items-baseline justify-between px-1">
                     <h3 className="font-display text-lg font-semibold">{METHOD_INFO[result.method].label}</h3>
                     <span className="text-[11px] text-ink-faint">{METHOD_INFO[result.method].hint}</span>
+                    {data.routing?.[result.method] && (
+                      <span className="text-[11px] text-ink-faint">
+                        Выбран {data.routing?.[result.method]?.deep ? "глубокий" : "быстрый"} путь
+                        {" · "}{data.routing?.[result.method]?.required_ce_pairs} CE-пар для метода
+                      </span>
+                    )}
                   </div>
                   <div className="grid gap-2.5">
                     {result.items.map((item) => (

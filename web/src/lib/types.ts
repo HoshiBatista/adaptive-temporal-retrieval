@@ -1,5 +1,5 @@
 // Wire types mirror service/schemas.py and service/kb/schemas.py (JSON dates are strings).
-export type Method = "lexical" | "fast" | "var_ce" | "global_fused" | "full_ce";
+export type Method = "lexical" | "fast" | "var_ce" | "global_fused" | "full_ce" | "adaptive" | "margin_rule" | "random_route";
 export interface Health {
   status: "loading" | "ready" | "failed";
   stage: string;
@@ -54,6 +54,7 @@ export interface SearchResponse {
   timings_ms: Record<string, number>;
   ce_pairs: number;
   gold: number[] | null;
+  routing?: Record<string, { deep: boolean; score: number; threshold: number; policy_sha256: string; required_ce_pairs: number }>;
 }
 export interface ResearchMetric {
   key: string;

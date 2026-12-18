@@ -43,6 +43,21 @@ export const METHOD_INFO: Record<
     short: "CE",
     hint: "Полное переранжирование по оценке кросс-энкодера",
   },
+  adaptive: {
+    label: "Адаптивный поиск",
+    short: "Adaptive",
+    hint: "Обученная политика выбирает быстрый путь или глобальное слияние",
+  },
+  margin_rule: {
+    label: "Правило разрыва",
+    short: "Margin",
+    hint: "Простое правило выбора по разрыву оценок быстрого поиска",
+  },
+  random_route: {
+    label: "Случайный контроль",
+    short: "Random",
+    hint: "Воспроизводимый выбор глубокого пути с вероятностью 25%",
+  },
 };
 export const STAGE_LABELS: Record<string, string> = {
   lexical: "BM25",
@@ -50,4 +65,5 @@ export const STAGE_LABELS: Record<string, string> = {
   dense_and_fusion: "Плотный поиск + RRF",
   version_families: "Семейства редакций",
   cross_encoder: "Кросс-энкодер",
+  routing: "Выбор пути",
 };

@@ -23,6 +23,7 @@ class ServiceSettings(BaseModel):
     r3_run: Path | None = Path("artifacts/r3/full_v1")
     device: str = "cpu"
     cache_dir: Path = Path("artifacts/service_cache")
+    pipeline_manifest: Path | None = None
     results_dir: Path = Path("experiments/results")
     cors_origins: tuple[str, ...] = ()
     db_url: str | None = "sqlite:///artifacts/kb/kb.sqlite3"  # None disables /api/kb
@@ -56,7 +57,11 @@ class ServiceSettings(BaseModel):
                 values[field] = env[name]
         if "TP_DB_URL" in env:
             values["db_url"] = env["TP_DB_URL"] if env["TP_DB_URL"] not in ("", "none") else None
-        for field, name in (("r2b_run", "TP_R2B_RUN"), ("r3_run", "TP_R3_RUN")):
+        for field, name in (
+            ("r2b_run", "TP_R2B_RUN"),
+            ("r3_run", "TP_R3_RUN"),
+            ("pipeline_manifest", "TP_PIPELINE_MANIFEST"),
+        ):
             if name in env:
                 values[field] = path(name)
         for field, name in (("domains", "TP_DOMAINS"), ("cors_origins", "TP_CORS_ORIGINS")):

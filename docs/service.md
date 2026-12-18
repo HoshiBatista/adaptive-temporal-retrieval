@@ -1,5 +1,27 @@
 # TemporalProof demo service
 
+## Optional adaptive deployment (NC12)
+
+Set `TP_PIPELINE_MANIFEST=configs/experiments/nc12_service_pipeline.json` to load the
+frozen Company-only Ridge policy with its exact N1-inner0 encoder/reranker checkpoints.
+It requires local ignored data/models referenced by the manifest. Missing/mismatched
+weights or corpus/split hashes fail readiness; there is no remote model download.
+Without the setting the historical default deployment keeps its five methods.
+
+New methods: `adaptive`, `margin_rule`, `random_route`. Adaptive selects fast or global
+fusion100 using pre-CE features and the frozen training threshold. Margin is a simple
+training-calibrated rule; random uses a query hash with fixed seed1729/probability.25.
+Free-text query insertion is unknown. These are insertion/version proxies, not gold
+valid-time inference. The new deployment explicitly uses longest_first CE pair truncation.
+Its checkpoints/recipe differ from historical full R2b/R3; do not combine their scores.
+
+`POST /api/search` accepts the new method names. `routing[method]` returns the decision,
+score/threshold, policy identity and `required_ce_pairs`. Top-level `ce_pairs` is actual
+work for the entire request; methods share CE if several are requested. For latency or
+savings comparisons request each method independently. The UI shows the chosen path.
+No learned-policy quality/cost superiority is asserted by adding this endpoint.
+Protocol and measurement/replay commands: [NC12](nc12_protocol.md).
+
 A local web demo of the thesis retrieval pipeline: FastAPI over the frozen models plus a
 React client. It shows how the fast path, VAR-CE, global fusion and full cross-encoder
 reranking order the same candidates. Version families are shown with word-level diffs

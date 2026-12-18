@@ -48,7 +48,7 @@ class Example(Strict):
 class SearchRequest(Strict):
     query: str = Field(min_length=1, max_length=500)
     domain: str = Field(min_length=1, max_length=40)
-    methods: list[Method] = Field(default=["fast", "var_ce"], min_length=1, max_length=5)
+    methods: list[Method] = Field(default=["fast", "var_ce"], min_length=1, max_length=8)
     k: int = Field(10, ge=1, le=50)
     query_id: int | None = Field(None, ge=0, description="known non-test query, enables metrics")
 
@@ -95,6 +95,14 @@ class FamilyOut(Strict):
     scored: bool
 
 
+class RouteDecision(Strict):
+    deep: bool
+    score: float
+    threshold: float
+    policy_sha256: str
+    required_ce_pairs: int = Field(ge=0)
+
+
 class SearchResponse(Strict):
     query: str
     domain: str
@@ -104,6 +112,7 @@ class SearchResponse(Strict):
     timings_ms: dict[str, float]
     ce_pairs: int
     gold: list[int] | None
+    routing: dict[str, RouteDecision] = Field(default_factory=dict)
 
 
 class ResearchMetric(Strict):
