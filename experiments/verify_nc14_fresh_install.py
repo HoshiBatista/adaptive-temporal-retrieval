@@ -93,7 +93,7 @@ def main():
         "git_dirty": source["git_dirty"],
         "checks": logs,
         "fresh_machine_or_gpu_environment_validated": False,
-        "note": "Offline wheel cache from explicit small downloads; no model/data downloads or GPU tests.",
+        "note": "Cached wheels; no model/data downloads or GPU tests.",
     }
     with EXPORT.open("x") as stream:
         stream.write(json.dumps(result, indent=2) + "\n")
