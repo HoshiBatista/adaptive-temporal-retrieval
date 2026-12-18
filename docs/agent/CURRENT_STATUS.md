@@ -1,5 +1,14 @@
 # TemporalProof — verified project status and agent handoff
 
+### NC13 completion — verified terminal handoff
+
+- External terminal `finished`; completed-domain CPU replay published.
+- Independent32query CUDA diagnostic and CPU replay completed; separate result commit.
+- Full1200request API result was already measured/replayed; not rerun by this queue.
+- See docs/nc13_completed_report.md for exact intervals and remaining data gates.
+- No retries or new GPU work queued. Publication state is recorded separately in
+  artifacts/nc13_safe_completion_v1/status.json; local commits do not imply a push.
+
 ### 2026-12-18 — NC14 thesis strengthening in isolated worktree; NC13 freeze preserved
 
 - User explicitly requests all six thesis/research improvements in sequence. New work
