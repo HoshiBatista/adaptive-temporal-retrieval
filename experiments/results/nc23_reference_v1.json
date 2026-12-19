@@ -1,0 +1,33 @@
+{
+  "candidate_pool_unchanged": true,
+  "groups": 399,
+  "mean_ndcg10": {
+    "base": 0.30821531164633814,
+    "known": 0.26655674329622686,
+    "unknown": 0.28062204730324586
+  },
+  "native_applicability_established": false,
+  "native_source_parity_cases": 818,
+  "plan_sha256": "38c46e16a84167e44efb131135e5cea405e89f7b609d2083c4eb3c097ad38ae1",
+  "primary_known_auto_minus_native_base": {
+    "confidence": 0.95,
+    "delta": -0.04165856835011125,
+    "gains_losses_ties": [
+      60,
+      115,
+      234
+    ],
+    "interval": [
+      -0.05792185512623946,
+      -0.025988350194225743
+    ]
+  },
+  "queries": 409,
+  "real_query_oracle_executed": false,
+  "scope": "Native source-path control on the fixed short-budget encoder; Company train development",
+  "service_changed": false,
+  "tempretriever_or_qtie_full_reproduction": false,
+  "terminal_sha256": "57d5ef7986eff970baa0077ef6b052bc42173885184eb52a407c448903a117c7",
+  "unknown_auto_minus_base_descriptive": -0.027593264343092297,
+  "warning": "Matched code path only; native NumPy ties, insertion proxies and compact E5 differ from full published benchmark settings."
+}
