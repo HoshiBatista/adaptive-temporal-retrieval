@@ -1,0 +1,31 @@
+{
+  "state": "frozen_before_new_score_gold_evaluation",
+  "source_commit": "818e8a035d6f7889bb74d02f10a9e6433ad8e2da",
+  "plan_sha256": "34b63a2cb2d42e3c6ab617204b7f41a685ba0cef7d5d733f51ca12666b697dab",
+  "frozen_sha256": "61604380b08055cbc7262cab16ec0810edc63f128bcb39011350317ae6154004",
+  "training_terminal_sha256": "61d56c63ca420c802a884f3c50b44b635077083ea9701807347c64d171a338ca",
+  "score_gold_loaded_for_fit": false,
+  "candidates": [
+    "gain_full",
+    "gain_no_temporal",
+    "risk_full"
+  ],
+  "score_queries": 408,
+  "deep_counts": {
+    "density_matched_primary": 227,
+    "frozen_deployed": 266,
+    "gain_full@0.25": 98,
+    "gain_full@0.5": 227,
+    "gain_full@0.75": 315,
+    "gain_full@positive": 271,
+    "gain_no_temporal@0.25": 75,
+    "gain_no_temporal@0.5": 208,
+    "gain_no_temporal@0.75": 306,
+    "gain_no_temporal@positive": 296,
+    "risk_full@0.25": 96,
+    "risk_full@0.5": 219,
+    "risk_full@0.75": 307,
+    "risk_full@positive": 134
+  },
+  "warning": "Historically exposed Company train development, not new independent confirmation."
+}
