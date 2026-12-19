@@ -1,5 +1,20 @@
 # TemporalProof — verified project status and agent handoff
 
+### 2026-12-19 — NC18 router closure study frozen; new results pending
+
+- User requests resolving router questions. Matched-recipe development study prepared:
+  409official-train router-fit queries vs408group-disjoint score queries, both excluded
+  from1241encoder/CE model-fit groups. Source/config/protocol commit precedes collection.
+- Three fixed Ridge candidates, group-OOF threshold calibration, primary family3 at
+  nominal50% budget vs same-call random/density and deployed-vs-random; no HPO.
+  Stored pre-gold decisions, outcome-oracle/error/feature diagnostics. Historical exposure
+  disclosed; reserved2216/1370 untouched, NI marginnull and no confirmatory inference.
+- Four focused tests pass: group folds, exact-budget oracle, missing/whitelist portable
+  models, and freeze refusing score-label access. Existing core/service unchanged.
+- Next collect40900CE pairs onGPU with the same HTTP recipe, freeze candidates, evaluate
+  and replay old measured HTTP evidence. Do not adopt a secondary winner or invent NI.
+  See docs/nc18_router_protocol.md; no new result claimed in this entry.
+
 ### 2026-12-19 — NC17 five directions handled; GPU idle, scientific gates explicit
 
 - No university requirements or practical quality-loss margin supplied; do not invent
