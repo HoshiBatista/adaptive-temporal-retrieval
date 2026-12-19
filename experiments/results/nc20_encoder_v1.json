@@ -1,0 +1,165 @@
+{
+  "descriptive_variability": {
+    "mining": {
+      "mean": 0.31043794800011737,
+      "range": [
+        0.3095845170302628,
+        0.31173206296590356
+      ],
+      "sample_sd_descriptive": 0.0011395789462009648
+    },
+    "optimizer": {
+      "mean": 0.3101417955664268,
+      "range": [
+        0.3095845170302628,
+        0.3104522026903431
+      ],
+      "sample_sd_descriptive": 0.0004836617845314288
+    }
+  },
+  "matching": null,
+  "models": {
+    "mining1730": {
+      "checkpoint_sha256": "f063c6f4cd72b1a3277f1cccaddaa878a7e53acf9af1a92dcac9d3af95adbc1b",
+      "elapsed_seconds": 265.4751478629987,
+      "metrics": {
+        "dense": {
+          "ndcg10": 0.2871852130644909,
+          "recall100": 0.6099022004889976
+        },
+        "hybrid": {
+          "ndcg10": 0.3099972640041857,
+          "recall100": 0.5798696006519967
+        }
+      },
+      "terminal_sha256": "79034760be1f511f66eadd1e363e297b291ed2569895d084df33a31d517b159d",
+      "training_seconds": 240.46769524800038
+    },
+    "mining1731": {
+      "checkpoint_sha256": "bc21bdc6bb80675103e9e48ecb7d6cc702ea6a253e1a5fe3efc24a0baed57b4f",
+      "elapsed_seconds": 269.50377507400117,
+      "metrics": {
+        "dense": {
+          "ndcg10": 0.2751177810119767,
+          "recall100": 0.6058272208638956
+        },
+        "hybrid": {
+          "ndcg10": 0.31173206296590356,
+          "recall100": 0.5840260798696006
+        }
+      },
+      "terminal_sha256": "2261d3d9fea7d106ecc394f76230c833f5f811940617079d2bf31899be8925b4",
+      "training_seconds": 244.33340363800016
+    },
+    "optimizer1730": {
+      "checkpoint_sha256": "f26a6bcf1c6773054dd5554733fabde114c9060a0a62b7226663fe1fb4f6e3ff",
+      "elapsed_seconds": 272.9749337070025,
+      "metrics": {
+        "dense": {
+          "ndcg10": 0.27903539356866064,
+          "recall100": 0.6005297473512633
+        },
+        "hybrid": {
+          "ndcg10": 0.31038866697867445,
+          "recall100": 0.5841483292583538
+        }
+      },
+      "terminal_sha256": "9d6d40ccdfc5d31909a528189dca02ddd64e09a601772fd73f34ecc4b86ff141",
+      "training_seconds": 247.90772126299998
+    },
+    "optimizer1731": {
+      "checkpoint_sha256": "8af911ad45624d1a848e4eb215a262762ece47e5f8e2e730fab97839b55dc1ca",
+      "elapsed_seconds": 273.5432762650016,
+      "metrics": {
+        "dense": {
+          "ndcg10": 0.28601842371098546,
+          "recall100": 0.608883455582722
+        },
+        "hybrid": {
+          "ndcg10": 0.3104522026903431,
+          "recall100": 0.587000814995925
+        }
+      },
+      "terminal_sha256": "d3365ad3aaac218f7fd529a8c1f33399d082dea3bd58fba79316e2d9ae272c0b",
+      "training_seconds": 248.415286757001
+    },
+    "reference": {
+      "checkpoint_sha256": "70546c60fa14cb553cf38affdd57b7a9ddebacc4d70360d89ed7bb02f3a12aad",
+      "elapsed_seconds": 272.28428984400307,
+      "metrics": {
+        "dense": {
+          "ndcg10": 0.2798225121481319,
+          "recall100": 0.5984922575387124
+        },
+        "hybrid": {
+          "ndcg10": 0.3095845170302628,
+          "recall100": 0.5829258353708232
+        }
+      },
+      "terminal_sha256": "76d4e4a4857fdc191f8f6ac3f9b1d8fa8c216b6ca17953a9410063eb581444f3",
+      "training_seconds": 247.2607327850019
+    }
+  },
+  "plan_sha256": "8c959e7a3cfaaf5dccfb97b5d5273e22b9eaad1c6401bb3682d1edd61a07dddb",
+  "primary_family": {
+    "mining1730_minus_reference": {
+      "confidence": 0.9875,
+      "delta": 0.00041274697392293115,
+      "gains_losses_ties": [
+        44,
+        44,
+        321
+      ],
+      "interval": [
+        -0.007822127263608961,
+        0.008343897853659049
+      ]
+    },
+    "mining1731_minus_reference": {
+      "confidence": 0.9875,
+      "delta": 0.0021475459356407964,
+      "gains_losses_ties": [
+        43,
+        41,
+        325
+      ],
+      "interval": [
+        -0.0047631529664850245,
+        0.00871741097774396
+      ]
+    },
+    "optimizer1730_minus_reference": {
+      "confidence": 0.9875,
+      "delta": 0.0008041499484116133,
+      "gains_losses_ties": [
+        36,
+        37,
+        336
+      ],
+      "interval": [
+        -0.005448332177896589,
+        0.007276698703876697
+      ]
+    },
+    "optimizer1731_minus_reference": {
+      "confidence": 0.9875,
+      "delta": 0.0008676856600803635,
+      "gains_losses_ties": [
+        43,
+        39,
+        327
+      ],
+      "interval": [
+        -0.005813234914771898,
+        0.007523698489344877
+      ]
+    }
+  },
+  "reserved_outcomes_opened": false,
+  "scope": "Fixed short-budget official-train development; no epoch selection or fresh confirmation",
+  "score_groups": 399,
+  "score_queries": 409,
+  "service_changed": false,
+  "stage": 20,
+  "warning": "Short-budget previously observed development; not population variance, temporal-validity proof or fresh confirmation."
+}
