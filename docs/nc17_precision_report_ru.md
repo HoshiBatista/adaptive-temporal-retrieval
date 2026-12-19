@@ -19,9 +19,18 @@ Source a9a7e5d,все traces/source/feature/route/logit/gold replay проход
 пробелы,а SearchRequest удаляет их. Для этого запроса E5 token IDs различаются;
 Kiwi и100CE pair token IDs совпадают,но этого недостаточно для гарантии того же
 candidate pool. Результат и protocol v1 сохранены неизменными. Отдельный v2
-пересобирает все408запросов с query.strip; итоговый planning будет опираться на него.
+пересобрал все408запросов с query.strip; итоговый planning опирается на него.
 Это исправление входного контракта,не отбор лучшего исхода. Diagnostic:
 [canonicalization](../experiments/results/nc17_input_canonicalization_v1.json).
+
+## Итоговый запуск HTTP v2
+
+Source aeee32c,408queries/399groups,40800CE pairs,114,43с,тот же FP32/TF32off recipe.
+Все routes/features/logits/gold независимо повторно собраны. Средние качества,
+число266deep queries и planning variance совпали с первым запуском; это измеренное
+совпадение качества,а не предположение по похожим строкам. Для планирования
+используется именно [исправленный export](../experiments/results/nc17_precision_http_v2.json).
+Отдельные повторения не увеличивают независимую выборку: quality N остаётся408/399.
 
 Первоначальная sensitivity при предположении zero true loss давала6449/1613/404/101
 groups для допусков.0025/.005/.01/.02. Если предположить истинную разность равной
@@ -36,9 +45,20 @@ selected margin остаётсяnull,confirmatory test не выполняетс
 ```
 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 CUDA_VISIBLE_DEVICES='' \
   .venv/bin/python experiments/run_nc17_precision.py --verify
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 CUDA_VISIBLE_DEVICES='' \
+  .venv/bin/python experiments/run_nc17_precision_http.py --verify
 ```
 
 CPU replay проверяет исходный lexical/dense→fast,19pre-CE features,policy decision,
 call counters доCE,logits→fusion→published train gold и399-group planning formula.
 Raw baseline:[aggregate](../experiments/results/nc17_precision_v1.json).
 Исправленный HTTP v2 имеет отдельные roots/plan/export; v1 не переписывается.
+
+## Готовность подтверждающей оценки
+
+Теперь известны matching policy/weights pilot и конкретный group-disjoint резерв.
+Но NI margin не обоснован,соответствующий размер выборки не выбран,перенос Company
+variance на новый домен не доказан. Обновлённый [readiness](../experiments/results/nc17_confirmation_readiness_v2.json)
+оставляет запуск заблокированным. Нельзя выбрать.02просто потому,что такой допуск
+проходит наблюдавшийся интервал,или считать1370groups достаточными при нулевой
+истинной потере,когда сам пилот допускает существенную потерю.

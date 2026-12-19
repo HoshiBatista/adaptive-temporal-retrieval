@@ -1,0 +1,35 @@
+{
+  "deployment": "configs/experiments/nc12_service_pipeline.json",
+  "primary_policy": "frozen Company-only Ridge adaptive",
+  "primary_comparator": "same-deployment global fusion100",
+  "primary_quality_metric": "nDCG@10 difference adaptive minus global",
+  "statistical_unit": "independent query groups",
+  "ni_margin": null,
+  "margin_justification_before_confirmation": null,
+  "fresh_cohort": {
+    "manifest": "configs/experiments/nc17_reserved_cohort_v1.json",
+    "id_manifest_sha256": "21c2444edc90509b15a8e3b6e0a09de2614357ae69581e8c5d2b523454e19a0a",
+    "outcomes_previously_exposed": false,
+    "group_overlap_audit_passed": true,
+    "fixed_before_outcomes": true,
+    "scope": "2216Korean unit queries/1370groups; metadata read; fresh relative to project outcome inspection only"
+  },
+  "planning_pilot": "experiments/results/nc17_precision_http_v2.json",
+  "precision_pilot_matches_frozen_deployment": true,
+  "required_groups": null,
+  "excluded_as_fresh": [
+    "Company test447 with historical exposure",
+    "Company validation495 including reused NC13/14 HTTP queries",
+    "N1/NC9 official-train development score folds",
+    "TimelyQABench transfer domains with observed outcomes",
+    "TEMPO history801/hsm150/politics150 already evaluated",
+    "Adaptive Knowledge v6 train1002 already audited",
+    "Ko-StrategyQA dev592/en592 evaluated in NC17"
+  ],
+  "quality_success_rule": "one-sided95%group lower bound of adaptive-global > -margin",
+  "cost_success_rule": "measured same-workload wall-time improvement; exact CE counts reported separately",
+  "random_control": "prespecified route permutation at exactly matched deep-call count",
+  "selection_on_confirmation_outcomes_allowed": false,
+  "repeats_increase_quality_sample_size": false,
+  "variance_population_transfer_established": false
+}

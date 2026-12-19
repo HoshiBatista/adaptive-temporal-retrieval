@@ -1,0 +1,57 @@
+{
+  "actual_ce_pairs": 40800,
+  "deep_queries": 266,
+  "elapsed_seconds": 114.42974725299973,
+  "fresh_model_training_or_threshold_fit": false,
+  "hardware": {
+    "cuda_runtime": "12.8",
+    "device": "cuda",
+    "dtype": "float32",
+    "gpu": "NVIDIA GeForce RTX 5060 Ti",
+    "memory_scope": "PyTorch process peaks; includes training/inference in this run",
+    "peak_allocated_bytes": 2083620864,
+    "peak_reserved_bytes": 2214592512,
+    "tf32_cudnn": false,
+    "tf32_matmul": false,
+    "torch": "2.10.0+cu128"
+  },
+  "matches_deployment_policy_weights": true,
+  "mean_ndcg10": {
+    "adaptive": 0.31086635397749146,
+    "fast": 0.3014360236003668,
+    "global_fused": 0.3199313918472015
+  },
+  "paired_group_interval_95": [
+    -0.016985781067395934,
+    -0.001200879724957766
+  ],
+  "plan_sha256": "f6293b3dd297e817155691c09ae03f47159ab80efdcb8f0eb31637175b3f7e05",
+  "planning": {
+    "cluster_influence_standard_error": 0.004041867840395365,
+    "confirmatory_ni_executed": false,
+    "effective_group_sd_for_planning": 0.0807362468786461,
+    "groups": 399,
+    "ni_margin_sensitivity": {
+      "0.0025": {
+        "approx_groups_at_zero_true_loss": 6449
+      },
+      "0.005": {
+        "approx_groups_at_zero_true_loss": 1613
+      },
+      "0.01": {
+        "approx_groups_at_zero_true_loss": 404
+      },
+      "0.02": {
+        "approx_groups_at_zero_true_loss": 101
+      }
+    },
+    "pilot_mean_quality_minus_full": -0.009065037869709984,
+    "queries": 408,
+    "selected_ni_margin": null
+  },
+  "scope": "Same frozen deployment on disjoint official-train development queries",
+  "source_commit": "aeee32cc31948e34c2e6956c62dd2e5dcedc191e",
+  "terminal_sha256": "1ddbfd3d5f88daa9af8144065a9b594c56e972252c49c670b33cc3c7288883d2",
+  "variance_transfer_to_reserved_domain_established": false,
+  "warning": "Planning only; Company variance need not transfer to Ko-StrategyQA."
+}

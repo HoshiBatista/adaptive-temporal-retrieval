@@ -1,0 +1,25 @@
+{
+  "readiness": {
+    "ready_for_confirmatory_inference": false,
+    "blocked_reasons": [
+      "practical_quality_loss_margin_not_selected",
+      "independent_practical_margin_justification_missing",
+      "sample_size_for_this_deployment_not_justified",
+      "Company_variance_transfer_to_reserved_domain_unverified"
+    ],
+    "confirmatory_inference_executed": false,
+    "fresh_quality_claim": false,
+    "selected_ni_margin": null
+  },
+  "reserved_queries": 2216,
+  "reserved_groups": 1370,
+  "matched_pilot_queries": 408,
+  "input_sha256": {
+    "configs/experiments/nc17_confirmation_gate_v2.json": "3bfa93971c2308d677ec3ccd1bfc687fd1e5652865d66820f622571087a7eda1",
+    "configs/experiments/nc17_reserved_cohort_v1.json": "21c2444edc90509b15a8e3b6e0a09de2614357ae69581e8c5d2b523454e19a0a",
+    "experiments/results/nc17_precision_http_v2.json": "1363cec59f7f21e171f1addda1cec817058a4c8450d3622c6d4bae06f2d40f38",
+    "/home/hoshibatista/adaptive-temporal-retrieval/experiments/check_nc17_confirmation.py": "1194ba345335456b4d78c8be7a13ab41f5dcbbdf66bd08e85addc05d14cb683a"
+  },
+  "new_quality_inference": false,
+  "warning": "Margin and population assumptions remain open; no scientific certification."
+}
