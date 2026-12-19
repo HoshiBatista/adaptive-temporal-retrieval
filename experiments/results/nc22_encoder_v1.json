@@ -1,0 +1,59 @@
+{
+  "company_means": {
+    "anchored": {
+      "ndcg10": 0.3058143829186102,
+      "recall100": 0.5902607986960065
+    },
+    "reference": {
+      "ndcg10": 0.3095845170302628,
+      "recall100": 0.5829258353708232
+    }
+  },
+  "company_queries": 409,
+  "external_groups": 375,
+  "external_means": {
+    "anchored": {
+      "ndcg10": 0.6849562122804135,
+      "recall100": 0.9036639317889318
+    },
+    "reference": {
+      "ndcg10": 0.6804197961988231,
+      "recall100": 0.8991996460746461
+    }
+  },
+  "external_queries": 592,
+  "external_terminal_sha256": "5a7989fc0bb8e1267e0241278558523043c62a3d61b3ed3476bc9559302be715",
+  "plan_sha256": "8c959e7a3cfaaf5dccfb97b5d5273e22b9eaad1c6401bb3682d1edd61a07dddb",
+  "primary_family": {
+    "anchor_minus_reference_company": {
+      "confidence": 0.975,
+      "delta": -0.0037701341116526065,
+      "gains_losses_ties": [
+        30,
+        35,
+        344
+      ],
+      "interval": [
+        -0.00897936541598437,
+        0.0009582328276957708
+      ]
+    },
+    "anchor_minus_reference_ko": {
+      "confidence": 0.975,
+      "delta": 0.004536416081590496,
+      "gains_losses_ties": [
+        54,
+        32,
+        506
+      ],
+      "interval": [
+        0.0009468473635715125,
+        0.008289483576272324
+      ]
+    }
+  },
+  "reserved_outcomes_opened": false,
+  "scope": "Fixed lambda1 anchor short-budget Company and already-observed KO development",
+  "service_changed": false,
+  "warning": "No HPO or fresh confirmation; no guaranteed retention, NI, temporal validity or transfer to TEMPO."
+}
