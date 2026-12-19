@@ -1,0 +1,11 @@
+{
+  "frozen_sha256": "c5f4bdda8a0ffde80dce07f67fbe2a3afe4119a604c3b1f0b0425b50766c02b1",
+  "source_commit": "8c63e96e85b7c0987b018172c8bdfcd9e70f5b52",
+  "score_labels_loaded_for_fit": false,
+  "deep_counts": {
+    "known100": 259,
+    "known300": 226,
+    "unknown100": 142,
+    "unknown300": 227
+  }
+}
