@@ -419,7 +419,7 @@
   },
   "hashes": {
     "/home/hoshibatista/adaptive-temporal-retrieval/experiments/run_nc18_router.py": "dd18cad143af9971bb27b80784d850860dff5b7eb02449976ab62f43843a0b62",
-    "/home/hoshibatista/adaptive-temporal-retrieval/experiments/run_nc19_contract.py": "1cc3e71128cea0e59b5943fe6e057cf52181b35bd618cfb4c3c513da1e96cbbb",
+    "/home/hoshibatista/adaptive-temporal-retrieval/experiments/run_nc19_contract.py": "8bf146216fde2fb60f190b17cf526fdc260b61cc432fa76b4f46e882fda0ed19",
     "artifacts/nc12_service_cache/company_policies-fcad8b16ba793fb1-626c6037a0cdef9a.npy": "90485639073683c756c60c58cd7a3078bb1dcba61c3483774790009df11e4786",
     "artifacts/nc17_precision_http_v2/terminal.json": "1ddbfd3d5f88daa9af8144065a9b594c56e972252c49c670b33cc3c7288883d2",
     "artifacts/nc17_precision_http_v2/traces.jsonl": "eabf823542dffd7287b0be874af9a9be1f413c3fdf55565eada6270ae18cca19",
