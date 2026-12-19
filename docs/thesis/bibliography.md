@@ -137,3 +137,8 @@
     Proc. NeurIPS 2019.
 60. Wolf T. et al. Transformers: State-of-the-Art Natural Language Processing // Proc. EMNLP
     2020: System Demonstrations. P. 38–45.
+61. Geva M. et al. Did Aristotle Use a Laptop? A Question Answering Benchmark with Implicit
+    Reasoning Strategies // TACL. 2021. URL: https://arxiv.org/abs/2101.02235
+    (проверено19.12.2026).
+62. Enevoldsen K. et al. MMTEB: Massive Multilingual Text Embedding Benchmark. 2025.
+    URL: https://arxiv.org/abs/2502.13595 (проверено19.12.2026).

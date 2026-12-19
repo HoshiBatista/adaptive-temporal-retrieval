@@ -3,7 +3,7 @@
 Источник — тот же pinned Ko-StrategyQA conversion, его исходная часть `train`.
 Она не использовалась для обучения наших Company моделей или router. Доступны2241
 query ID;2orphan train qrel references без query text не восстанавливаются.
-До вычисления результатов current dev experiment выделен отдельный резерв:
+После коллекции dev ranks,но до расчёта и просмотра их quality metrics выделен резерв:
 **2216unit queries/1370query groups**.25queries исключены из резерва, потому что
 root/template-connected groups пересекаются с dev. Исходные данные/qrels не меняются.
 
