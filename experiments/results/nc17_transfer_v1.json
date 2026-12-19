@@ -1,0 +1,174 @@
+{
+  "elapsed_seconds": 122.91352702100039,
+  "fresh_model_training": false,
+  "groups": 375,
+  "means": {
+    "en_tuned": {
+      "bm25": {
+        "ndcg_at_10": 0.6774026179885769,
+        "recall_at_10": 0.777127574002574,
+        "recall_at_100": 0.875329794079794
+      },
+      "dense": {
+        "ndcg_at_10": 0.7851382353093425,
+        "recall_at_10": 0.8411357786357787,
+        "recall_at_100": 0.9083051801801802
+      },
+      "hybrid": {
+        "ndcg_at_10": 0.767198600828628,
+        "recall_at_10": 0.839193211068211,
+        "recall_at_100": 0.9231700450450451
+      }
+    },
+    "en_zero": {
+      "bm25": {
+        "ndcg_at_10": 0.6774026179885769,
+        "recall_at_10": 0.777127574002574,
+        "recall_at_100": 0.875329794079794
+      },
+      "dense": {
+        "ndcg_at_10": 0.8199622588951672,
+        "recall_at_10": 0.8720962033462033,
+        "recall_at_100": 0.9170889639639639
+      },
+      "hybrid": {
+        "ndcg_at_10": 0.7707759995893856,
+        "recall_at_10": 0.84820222007722,
+        "recall_at_100": 0.9262668918918917
+      }
+    },
+    "ko_tuned": {
+      "bm25": {
+        "ndcg_at_10": 0.585151017168594,
+        "recall_at_10": 0.6860239703989703,
+        "recall_at_100": 0.8079271235521236
+      },
+      "dense": {
+        "ndcg_at_10": 0.6970078660378956,
+        "recall_at_10": 0.7642897361647362,
+        "recall_at_100": 0.8600546975546975
+      },
+      "hybrid": {
+        "ndcg_at_10": 0.6791945079045298,
+        "recall_at_10": 0.764261583011583,
+        "recall_at_100": 0.8883204633204632
+      }
+    },
+    "ko_zero": {
+      "bm25": {
+        "ndcg_at_10": 0.585151017168594,
+        "recall_at_10": 0.6860239703989703,
+        "recall_at_100": 0.8079271235521236
+      },
+      "dense": {
+        "ndcg_at_10": 0.7515702648809267,
+        "recall_at_10": 0.8216940154440153,
+        "recall_at_100": 0.8895873552123553
+      },
+      "hybrid": {
+        "ndcg_at_10": 0.6875166864271474,
+        "recall_at_10": 0.7794361325611325,
+        "recall_at_100": 0.903523166023166
+      }
+    }
+  },
+  "official_mteb_reproduction": false,
+  "plan_sha256": "887da1af0d8b4eade30aae9f118e44182436335684d01eff3857ba85dfabb7b9",
+  "primary_family": {
+    "en_tuning": {
+      "delta": -0.003577398760757705,
+      "gains_losses_ties": [
+        61,
+        68,
+        463
+      ],
+      "interval_983333": [
+        -0.010221268151875296,
+        0.0031016467618868804
+      ]
+    },
+    "ko_tuning": {
+      "delta": -0.008322178522617518,
+      "gains_losses_ties": [
+        86,
+        109,
+        397
+      ],
+      "interval_983333": [
+        -0.017731136200505034,
+        0.0013663815873624877
+      ]
+    },
+    "paired_language_interaction": {
+      "delta": -0.004744779761859813,
+      "gains_losses_ties": [
+        118,
+        126,
+        348
+      ],
+      "interval_983333": [
+        -0.015745396294131315,
+        0.006540722573310732
+      ]
+    }
+  },
+  "profiles": {
+    "tuned_en": {
+      "cuda_runtime": "12.8",
+      "device": "cuda",
+      "dtype": "float32",
+      "gpu": "NVIDIA GeForce RTX 5060 Ti",
+      "memory_scope": "PyTorch process peaks; includes training/inference in this run",
+      "peak_allocated_bytes": 2410554368,
+      "peak_reserved_bytes": 2487222272,
+      "seconds": 20.2705506100001,
+      "tf32_cudnn": false,
+      "tf32_matmul": false,
+      "torch": "2.10.0+cu128"
+    },
+    "tuned_ko": {
+      "cuda_runtime": "12.8",
+      "device": "cuda",
+      "dtype": "float32",
+      "gpu": "NVIDIA GeForce RTX 5060 Ti",
+      "memory_scope": "PyTorch process peaks; includes training/inference in this run",
+      "peak_allocated_bytes": 2410554368,
+      "peak_reserved_bytes": 2487222272,
+      "seconds": 20.84408619199985,
+      "tf32_cudnn": false,
+      "tf32_matmul": false,
+      "torch": "2.10.0+cu128"
+    },
+    "zero_en": {
+      "cuda_runtime": "12.8",
+      "device": "cuda",
+      "dtype": "float32",
+      "gpu": "NVIDIA GeForce RTX 5060 Ti",
+      "memory_scope": "PyTorch process peaks; includes training/inference in this run",
+      "peak_allocated_bytes": 2410849280,
+      "peak_reserved_bytes": 2487222272,
+      "seconds": 21.114602372000263,
+      "tf32_cudnn": false,
+      "tf32_matmul": false,
+      "torch": "2.10.0+cu128"
+    },
+    "zero_ko": {
+      "cuda_runtime": "12.8",
+      "device": "cuda",
+      "dtype": "float32",
+      "gpu": "NVIDIA GeForce RTX 5060 Ti",
+      "memory_scope": "PyTorch process peaks; includes training/inference in this run",
+      "peak_allocated_bytes": 2410849280,
+      "peak_reserved_bytes": 2487222272,
+      "seconds": 20.743466401000205,
+      "tf32_cudnn": false,
+      "tf32_matmul": false,
+      "torch": "2.10.0+cu128"
+    }
+  },
+  "queries": 592,
+  "scope": "New-to-project fixed paired dev, not contamination-free/native-validity/NI proof",
+  "source_commit": "c77f09ee7d3cc298512b0ec567c7bca6856fd9a2",
+  "terminal_sha256": "7820587dc0c4bd32814f53f7986852ea7552c051317d4c492e244dfb887000f9",
+  "warning": "Translation artifacts remain; no full causal isolation."
+}
