@@ -1,0 +1,11 @@
+{
+  "recorded_commit": "3559b832bdd6eb3ee9479d4da3e07775582fc62c",
+  "recorded_source_files_checked": 138,
+  "recorded_source_sha256": "8cfe39ceae1e430836ea8bf275a71a288390ec9e66ef598c716d6811150fa859",
+  "result_sha256": "9ce9a0cd85053911c80d7151690044f765d23b67aeab474ad4f59ba0799708da",
+  "queries": 409,
+  "actual_ce_pairs": 81800,
+  "verification": "passed",
+  "new_gpu_inference": false,
+  "verifier_sha256": "eda27d6581062bd15cdc99db53332f1ab73c4daf8c19ac19ec03752b07de9d88"
+}

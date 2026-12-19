@@ -1,0 +1,127 @@
+{
+  "actual_ce_pairs": 81800,
+  "coverage": {
+    "added_positives": 11,
+    "lost_all": 6,
+    "removed_positives": 28,
+    "rescued": 4
+  },
+  "fast_ndcg10_delta_by_construction": 0.0,
+  "groups": 399,
+  "historical_rrf_head100_exact_matches": 409,
+  "mean_replaced_documents": 8.354523227383863,
+  "means": {
+    "balanced": {
+      "ndcg_at_10": 0.32645938861808976,
+      "recall_at_10": 0.39995925020374895,
+      "recall_at_100": 0.5957620211898941
+    },
+    "balanced_fused": {
+      "ndcg_at_10": 0.3404498902379332,
+      "recall_at_10": 0.42726161369193155,
+      "recall_at_100": 0.5957620211898941
+    },
+    "dense": {
+      "ndcg_at_10": 0.30863698027279957,
+      "recall_at_10": 0.37387938060309694,
+      "recall_at_100": 0.6361858190709047
+    },
+    "rrf": {
+      "ndcg_at_10": 0.32645938861808976,
+      "recall_at_10": 0.39995925020374895,
+      "recall_at_100": 0.6098207008964955
+    },
+    "rrf_fused": {
+      "ndcg_at_10": 0.3393065978146578,
+      "recall_at_10": 0.42603911980440096,
+      "recall_at_100": 0.6098207008964955
+    },
+    "sparse": {
+      "ndcg_at_10": 0.17685228510421477,
+      "recall_at_10": 0.22758761206193967,
+      "recall_at_100": 0.39792176039119803
+    }
+  },
+  "operation_seconds": {
+    "balanced": {
+      "p50": 0.2021566359999838,
+      "p95": 0.3328381419999913
+    },
+    "rrf": {
+      "p50": 0.20244999499999494,
+      "p95": 0.3373848378000047
+    }
+  },
+  "plan_sha256": "237557e9972cf69d00ec9d68b08f56a382b0596c7cf20530d88c041239f4e89b",
+  "primary_family": {
+    "candidate_recall100": {
+      "delta": -0.014058679706601468,
+      "gains_losses_ties": [
+        10,
+        23,
+        376
+      ],
+      "interval_95": [
+        -0.027708396084337346,
+        -0.0017908612836931958
+      ],
+      "interval_975": [
+        -0.02959009777963582,
+        2.5531045751728366e-06
+      ]
+    },
+    "fused_ndcg10": {
+      "delta": 0.0011432924232754411,
+      "gains_losses_ties": [
+        7,
+        5,
+        397
+      ],
+      "interval_95": [
+        -0.0006292558003913391,
+        0.003143735783032468
+      ],
+      "interval_975": [
+        -0.0009416983404787808,
+        0.003607246702806943
+      ]
+    }
+  },
+  "queries": 409,
+  "runtime": {
+    "actual_ce_pairs": 81800,
+    "cache_probe_max_abs_error": 2.9802322387695312e-08,
+    "candidate_ranking_seconds": 0.8729560479999918,
+    "elapsed_seconds": 187.15636071999995,
+    "gold_opened_before_terminal": false,
+    "hardware_ce": {
+      "cuda_runtime": "12.8",
+      "device": "cuda",
+      "dtype": "float32",
+      "gpu": "NVIDIA GeForce RTX 5060 Ti",
+      "memory_scope": "PyTorch process peaks; includes training/inference in this run",
+      "peak_allocated_bytes": 1612997632,
+      "peak_reserved_bytes": 3217031168,
+      "tf32_cudnn": false,
+      "tf32_matmul": false,
+      "torch": "2.10.0+cu128"
+    },
+    "hardware_encoder": {
+      "cuda_runtime": "12.8",
+      "device": "cuda",
+      "dtype": "float32",
+      "gpu": "NVIDIA GeForce RTX 5060 Ti",
+      "memory_scope": "PyTorch process peaks; includes training/inference in this run",
+      "peak_allocated_bytes": 781621760,
+      "peak_reserved_bytes": 887095296,
+      "tf32_cudnn": false,
+      "tf32_matmul": false,
+      "torch": "2.10.0+cu128"
+    },
+    "query_encoding_seconds": 0.17719373900001756
+  },
+  "scope": "previously observed official-train score fold; development only",
+  "source_commit": "3559b832bdd6eb3ee9479d4da3e07775582fc62c",
+  "terminal_sha256": "67f834b6396b9870140a1d4b387d388ed274430ddcd459e89f8014c6bb3e226f",
+  "warning": "Development/incomplete qrels; CE timing is not HTTP latency/native validity."
+}

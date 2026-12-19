@@ -1107,3 +1107,44 @@ CPU replay проверил 900 трасс, source/helper/plan bytes запис�
 request peak VRAM не измерен. Параллельной GPU-задачи не было, выполнялись только
 небольшие CPU/doc операции. Это локальный closed-loop workload, не production SLO
 и не подтверждённое сохранение качества. [Отчёт и все блоки](../nc14_matched_http_report_ru.md).
+
+## 6.20. Распределение бюджета кандидатов: NC16
+
+После диагностики пропусков кандидатов проверена одна fixed balanced policy на
+409ранее наблюдавшихся N1-inner0score queries/399groups из official Company train.
+Эти группы исключены из1241model fit queries; validation/test/external gold не
+открывались. Это development, не новая независимая оценка. Контроль — RRF top100
+по Kiwi/dense top300. Balanced сохраняет первые10RRF results и поочерёдно добавляет
+уникальные sparse/dense candidates до100; selection не использует gold/CE outcomes.
+
+Оба пула оценены теми же frozen N1 E5/CE,FP32/TF32off,с явным longest_first
+truncation. Для каждого arm фактически оценены40900CE pairs,всего81800. Входы и
+протокол закреплены commit3559b83 до inference. Все409обычных head100 точно совпали
+с историческим N1 cache;64passage probe max abs discrepancy2,98e−8. Это parity
+быстрого пула, не утверждение численной идентичности historical CE recipe.
+
+Таблица 6.33 — Одинаковый размер пула, train-only development
+
+| Пул | Fast nDCG@10 | Recall@100 | nDCG@10 после global fusion |
+|---|---:|---:|---:|
+| RRF100 |0,326459|0,609821|0,339307|
+| Balanced100 |0,326459|0,595762|0,340450|
+
+Сохранение fast nDCG10 следует из protected top10. Primary family2,group
+bootstrap2000/1729,97,5%CI: balanced-minus-RRF Recall100−0,014059
+[−0,029590;+0,000003]; downstream nDCG10+0,001143[−0,000942;+0,003607].
+Подтверждённого улучшения нет. Нескорректированный95%Recall CI отрицателен, но
+выбранный primary скорректированный CI включает0; менять уровень после просмотра
+результата нельзя. Balanced спас4запроса без published positive и потерял последний
+positive у6,добавив11иудалив28positive occurrences. Неполные qrels не позволяют
+объявить каждый unjudged документ нерелевантным.
+
+![Рисунок 6.9 — Парные эффекты одинакового бюджета кандидатов](figures/nc16_candidate_effects.png)
+
+*Рисунок 6.9 — Парные эффекты одинакового бюджета кандидатов*
+
+Полный GPU job187,16с использовал cached corpus и включал model loading/logging.
+Это не cold indexing или live HTTP latency. Простая квота не принята в рабочую
+систему; scope остаётся N1 train development. CPU replay проверяет pools,
+logits→fusion→published train gold и обе primary CI.
+[Полный отчёт](../nc16_candidates_report_ru.md).
