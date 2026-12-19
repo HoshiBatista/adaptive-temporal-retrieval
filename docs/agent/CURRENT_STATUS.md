@@ -1,5 +1,40 @@
 # TemporalProof — verified project status and agent handoff
 
+### 2026-12-19 — NC24–NC26 development controls complete; NC27 extended jobs staged
+
+- User authorizes sequential NC24–NC32 plan. NC24 fit409/score408groups399, exact204
+  deep calls, full−random−.002176 and full−density+.001791, both97.5%CI include0.
+  99shuffled-training controls descriptive, no formal permutation p-value. Full
+  training/decisions/source/gold replay passes. No practically useful router claim.
+- Historical NC9 seed replay initially stopped on core source drift. An isolated
+  historical source copy restores recorded core e628ab0 with current verifier and
+  supplied local inputs.12checkpoints/4908traces/12quality+7router contrasts pass.
+  Three target signs agree88.02%, conditional on historical fixed E5/pool/recipe.
+- NC25 same409fit/408score, exact10200pairs/batch. Adaptive−binary+.004669,
+  adaptive−fixed25−.003092; both97.5%CI include0. Full CPU replay passes.
+  Fresh GPU2448CE-stage operations,816/policy,20400pairs each,all2448rank parity.
+  Total stage seconds adaptive42.77/binary49.14/fixed2537.66. Excludes retrieval,
+  routing/knapsack and HTTP. Runtime source/trace/budget replay passes.
+- NC26 five25candidate selection methods,samepool/slots/fusion. Learned−top25
+  −.008699,97.5%CI[-.015936,-.001775]; learned−random+.002170,CIincludes0.
+  No policy adoption. Full pre-CE feature/training/selection/rank/gold replay passes.
+  Fixed25near-duplicate comparator is distinct from original variable-cost VAR-CE.
+- NC27 ten241update jobs prepared,common1028queries/997groups/2568examples.
+  Sixmatched source/other across3optimizer seeds plus4descriptive mining controls.
+  7712presentations,three support passes plus8examples; not old fullFC replication.
+  Staged teacher hashes/support/unique-negative counts verified before fit. Initial
+  absolute-path runner checksum refreshed before staging/fitting, no outcome-based
+  correction. Protocol docs/nc27_training_protocol_ru.md, source runners pinned.
+  Controller experiments/supervise_nc27_training.py runs one GPU job at a time,
+  records per-job commits, stops on failure and replays all ten before final result.
+  Check artifacts/nc27_control_v1/status.json for actual running state; do not launch
+  a second controller or overwrite roots. Analysis must wait for all ten jobs.
+- Full751passed/6optional skips/1oldSQLAlchemywarning16.08s. New4meaningful tests,
+  Ruff checks required before queue launch. Old core/API/dependencies/weights and
+  reserve2216/1370 unchanged. Practical NI/native-validity gates remain open.
+  NC28–NC32 not executed yet. Reports docs/nc24_predictability_report_ru.md,
+  docs/nc25_depth_report_ru.md and docs/nc26_candidate_report_ru.md.
+
 ### 2026-12-19 — NC19–NC23 complete/replayed; thesis exports and final checks pass
 
 - All five authorized directions completed within available evidence: NC19 factorial

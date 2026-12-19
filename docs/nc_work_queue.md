@@ -1,5 +1,17 @@
 # Очередь нового исследовательского цикла — 2026-12-08
 
+## NC24–NC27,2026-12-19
+
+NC24/NC25/NC26 development analyses completed and fully replayed. No new adaptive
+quality advantage established. NC25 fresh GPU CE-stage timing completed2448operations,
+all rank parity. NC26 learned candidate selection regresses against top25.
+NC27 extended common-support training staged for10sequential241update GPU jobs.
+Actual status lives at artifacts/nc27_control_v1/status.json. Controller records
+per-job evidence commits, stops on errors, evaluates only after all ten finish.
+Do not overwrite existing roots or start duplicate GPU jobs. NC28–NC32 remain
+pending, reserve and NI/native-validity gates preserved. Follow the
+[NC24–NC32 plan](nc24_32_research_hypotheses_ru.md).
+
 ## NC19–NC23,2026-12-19: пять последовательных направлений завершены
 
 Факторный router-contract контроль, пять encoder-seed траекторий, два
