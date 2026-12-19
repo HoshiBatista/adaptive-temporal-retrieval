@@ -1,0 +1,84 @@
+{
+  "descriptive_variability": null,
+  "matching": {
+    "length_ratio_range": [
+      0.5,
+      2.0
+    ],
+    "max_absolute_cosine_difference": 0.019873619079589844,
+    "mean_absolute_cosine_difference": 0.0016546467688760868,
+    "pairs": 2056,
+    "training_groups": 997,
+    "training_queries": 1028
+  },
+  "models": {
+    "matched_other": {
+      "checkpoint_sha256": "fda5b0066f8d1c13f7e191dfc60c048e0f2bc6b203709bd5399bf3dc52231feb",
+      "elapsed_seconds": 232.58672524099893,
+      "metrics": {
+        "dense": {
+          "ndcg10": 0.24308252631475566,
+          "recall100": 0.5633659331703341
+        },
+        "hybrid": {
+          "ndcg10": 0.3089714052844662,
+          "recall100": 0.5798696006519968
+        }
+      },
+      "terminal_sha256": "110f15697be94e0810312ae9f25b2e4d42873d0b430618d8081958ec27d096bf",
+      "training_seconds": 208.67493300799833
+    },
+    "matched_source": {
+      "checkpoint_sha256": "4f5982aa7dc5c978d3f55837e4510f19115ef6340025a2a56099a5faadd77eab",
+      "elapsed_seconds": 238.89830412200172,
+      "metrics": {
+        "dense": {
+          "ndcg10": 0.2803093684883654,
+          "recall100": 0.5968622656886716
+        },
+        "hybrid": {
+          "ndcg10": 0.3104350883504415,
+          "recall100": 0.5898533007334963
+        }
+      },
+      "terminal_sha256": "1fc3fea1e2898a89047fcb7120ce46b6dbb3a6796bb9835b4b2d1ec6f45078ba",
+      "training_seconds": 214.948647008001
+    }
+  },
+  "plan_sha256": "9b921883ae23afae527898d1b309d4de4c0e3ecede9391b8a847ce70fb099895",
+  "primary_family": {
+    "other_minus_source_dense": {
+      "confidence": 0.975,
+      "delta": -0.03722684217360974,
+      "gains_losses_ties": [
+        47,
+        109,
+        253
+      ],
+      "interval": [
+        -0.053116302334757566,
+        -0.02250781142800102
+      ]
+    },
+    "other_minus_source_hybrid": {
+      "confidence": 0.975,
+      "delta": -0.001463683065975267,
+      "gains_losses_ties": [
+        67,
+        65,
+        277
+      ],
+      "interval": [
+        -0.012403250938582697,
+        0.008663588975979566
+      ]
+    }
+  },
+  "reserved_outcomes_opened": false,
+  "scope": "Short-budget matched-origin development; equal unique-negative counts per paired row",
+  "score_groups": 399,
+  "score_queries": 409,
+  "service_changed": false,
+  "stage": 21,
+  "warning": "Short-budget previously observed development; not population variance, temporal-validity proof or fresh confirmation."
+}

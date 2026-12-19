@@ -29,11 +29,22 @@ def main():
         title="Fixed support / 128 updates",
     )
     axes[0].invert_yaxis()
-    for ax, stage, labels in (
-        (axes[1], 21, ["Hybrid", "Dense"]),
-        (axes[2], 22, ["Company", "KO dev"]),
+    for ax, stage, labels, keys in (
+        (
+            axes[1],
+            21,
+            ["Hybrid", "Dense"],
+            ["other_minus_source_hybrid", "other_minus_source_dense"],
+        ),
+        (
+            axes[2],
+            22,
+            ["Company", "KO dev"],
+            ["anchor_minus_reference_company", "anchor_minus_reference_ko"],
+        ),
     ):
-        for i, row in enumerate(data[stage]["primary_family"].values()):
+        for i, key in enumerate(keys):
+            row = data[stage]["primary_family"][key]
             delta = row["delta"]
             lo, hi = row["interval"]
             ax.errorbar(
