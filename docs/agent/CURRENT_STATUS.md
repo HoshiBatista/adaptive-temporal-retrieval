@@ -1,5 +1,27 @@
 # TemporalProof — verified project status and agent handoff
 
+### 2026-12-19 — NC20 five trajectories complete/replayed; corrected NC21 starts next
+
+- NC20source5180e85 five128update CUDA runs terminal,~273s/job,whole queue1369.21s.
+  Fixed1241fit/409score399groups/support/batches,one GPU,other small CPU/source-audit work
+  disclosed. Hybrid means ref.309585,opt1730.310389,opt1731.310452,mining1730.309997,
+  mining1731.311732; four primary98.75%group intervals include0. No winner promotion.
+  Descriptive optimization SD.000484,mining.001140,not population variance/full-training
+  stability. Full source/support/checkpoint/embedding/rank/gold/interval replay passes.
+- Additional pre-NC21alias audit found92paired examples across38queries with unequal
+  unique negative-text counts despite7slots. No NC21model had been fitted. Whole queries
+  excluded symmetrically before score; original caches/plans preserved. Corrected
+  source3175779/protocolv2:1028queries/997groups/common support,teacher arrays reused
+  with verified hardlink lineage,newrootartifacts/nc21_controlled_v2. Focused test
+  confirms whole-query filtering before fitting. Do not run original v1matched jobs.
+- Later fixed anchor/external and native-reference source controls committedd48e267
+  before new quality analysis;2oracle-boundary tests and3synthetic native parity cases
+  pass. Source availability blockers are not reported as full paper reproduction.
+- Next2NC21v2CUDAjobs then replay/report; then NC22anchor and known KOdev; NC23audit
+  and available nativeTimelyRAG control last. Reserved2216queries untouched, no NI or
+  native-validity claim. docs/nc20_encoder_report_ru.md. Current full suite744pass/
+  6optional skips before3newfocused tests; final full-suite rerun pending.
+
 ### 2026-12-19 — NC20–22 protocol/cache/resource preflight complete; model studies next
 
 - Protocol/configcd90351 frozen before fitting:128updates,32examples,7negatives,
