@@ -1,0 +1,111 @@
+{
+  "scope": "Source access and first50medical QA schema audit, not a retrieval score",
+  "observed_utc": "2026-12-19T13:34:02.298829+00:00",
+  "access": [
+    {
+      "name": "qtie_repository",
+      "url": "https://api.github.com/repos/ssoy0701/Q-TIE",
+      "status": 404,
+      "error_type": "HTTPError"
+    },
+    {
+      "name": "tempretriever_repository",
+      "url": "https://api.github.com/repos/DataScienceUIBK/TempRetriever",
+      "status": 200,
+      "bytes": 6747,
+      "sha256": "1c4ffe038f84466387c1a5bd2f80ef1e48b6abbd833d525bf06f3b7438728be6"
+    },
+    {
+      "name": "tempretriever_commit",
+      "url": "https://api.github.com/repos/DataScienceUIBK/TempRetriever/commits/main",
+      "status": 409,
+      "error_type": "HTTPError"
+    },
+    {
+      "name": "nobel_mirror",
+      "url": "https://huggingface.co/api/datasets/LouisDo2108/temporal-nobel-prize",
+      "status": 401,
+      "error_type": "HTTPError"
+    },
+    {
+      "name": "tdbench_repository",
+      "url": "https://api.github.com/repos/ssoy0701/tdbench",
+      "status": 200,
+      "bytes": 4922,
+      "sha256": "06de56b4a3c9513daaa134e3bded7fd935ca828d02765bf0ccda0f44698be0e9"
+    },
+    {
+      "name": "tdbench_tree",
+      "url": "https://api.github.com/repos/ssoy0701/tdbench/git/trees/099092f11ce7e587c5b819a23fc52f34cc81fc13?recursive=1",
+      "status": 200,
+      "bytes": 17181,
+      "sha256": "e57cd805d78d4a2a67d341bbc7bc9b3144db7f80cfa85c42070b5530cd0a6f88"
+    },
+    {
+      "name": "tdbench_readme",
+      "url": "https://raw.githubusercontent.com/ssoy0701/tdbench/099092f11ce7e587c5b819a23fc52f34cc81fc13/README.md",
+      "status": 200,
+      "bytes": 8491,
+      "sha256": "559920a281437fcbe9308e8eb7b8964088c218139b84dd13f16d0b3dc5cda248"
+    },
+    {
+      "name": "tdbench_medical_csv",
+      "url": "https://raw.githubusercontent.com/ssoy0701/tdbench/099092f11ce7e587c5b819a23fc52f34cc81fc13/dataset/crafted/medical/medical.csv",
+      "status": 200,
+      "bytes": 35118,
+      "sha256": "229f18f48256032344966d58c4e11e70f4e85dbf2afff87c314ea85b9998b418"
+    },
+    {
+      "name": "tdbench_medical_qa",
+      "url": "https://raw.githubusercontent.com/ssoy0701/tdbench/099092f11ce7e587c5b819a23fc52f34cc81fc13/qa_pairs/medical/basic_sql_gpt4o.jsonl",
+      "status": 200,
+      "bytes": 551668,
+      "sha256": "0680bd8def935c874ccea6ac8e4f5a0b0b9be8bf90e93d5a283ee2a0fc985fc9"
+    },
+    {
+      "name": "tdbench_evaluator",
+      "url": "https://raw.githubusercontent.com/ssoy0701/tdbench/099092f11ce7e587c5b819a23fc52f34cc81fc13/src/evaluation/analyze_result.py",
+      "status": 200,
+      "bytes": 32927,
+      "sha256": "15d0c2346fb57b3c836cf12f704a14f0368854f4e920da83a61369bdea776a80"
+    }
+  ],
+  "tdbench_commit": "099092f11ce7e587c5b819a23fc52f34cc81fc13",
+  "tdbench_license_metadata": null,
+  "tdbench_license_file_present": false,
+  "tdbench_medical_rows": 301,
+  "tdbench_medical_columns": [
+    "Name",
+    "Gender",
+    "Blood_Type",
+    "Medical_Condition",
+    "Doctor",
+    "Hospital",
+    "Insurance_Provider",
+    "Billing_Amount",
+    "Room_Number",
+    "Medication",
+    "Start",
+    "End"
+  ],
+  "tdbench_qa_rows_inspected": 50,
+  "tdbench_qa_schema": [
+    "correct_rows",
+    "idx",
+    "incorrect_rows",
+    "op",
+    "qtype",
+    "questions",
+    "sql_for_db"
+  ],
+  "tdbench_official_ir_qrel_file_present": false,
+  "tdbench_explicit_split_filename_present": false,
+  "foreign_code_or_sql_executed": false,
+  "paid_or_external_llm_calls": false,
+  "raw_redistribution": false,
+  "native_document_validity_gate_closed": false,
+  "qtie_full_reproduction_possible_from_checked_url": false,
+  "tempretriever_repo_size": 0,
+  "script_sha256": "6f3be4a650b75dce42001cfa41e69003eb09e60babadc1a7ac08791421dee0ce",
+  "warning": "Access failures are observed blockers, not proof of global nonexistence. SQL QA gold is not automatically document relevance/version applicability; rights and evaluator compatibility need separate resolution."
+}

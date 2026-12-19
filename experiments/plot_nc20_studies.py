@@ -7,6 +7,7 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
+from matplotlib.ticker import MaxNLocator  # noqa: E402
 
 
 def main():
@@ -51,6 +52,7 @@ def main():
                 delta, i, xerr=[[delta - lo], [hi - delta]], fmt="o", capsize=5, color="#176779"
             )
         ax.axvline(0, color=".5", linestyle="--")
+        ax.xaxis.set_major_locator(MaxNLocator(nbins=4))
         ax.set(yticks=range(2), yticklabels=labels, xlabel="Paired nDCG@10 difference")
         ax.invert_yaxis()
     axes[1].set_title("Matched other − source\n97.5% group intervals")
