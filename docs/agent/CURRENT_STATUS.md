@@ -1,5 +1,28 @@
 # TemporalProof — verified project status and agent handoff
 
+### NC27 complete after aggregation recovery; all ten jobs verified
+
+- Ten241update GPU jobs finished, sum elapsed4197.98s. All per-job evidence committed.
+  Source−matched-other averaged across3fixed seeds dense+.037415,97.5%groupCI
+  [+.025030,+.050735], all3seed deltas positive. Hybrid+.006904CI[-.002886,+.016725],
+  superiority unestablished. Company409queries/399groups, historical development.
+- Single-seed random control dense.324201 exceeds source dense means. Primary
+  controlled-origin result is not global source-negative superiority. No seed/model
+  winner promoted, no fresh final test/native-validity/novelty claim.
+- Controller failed only during analysis: absent score_group_of, existing group_of
+  covers all1650fit/scoreIDs. Separate complete_nc27_analysis.py restores canonical
+  groups and verifies disjointness. Original pinned analyzer/config/training sources
+  and weights unchanged. Recovery analysis snapshot3d5765a, exact scientific replay
+  plus independent historical recovery-source hash verification passes.
+- All ten published terminals/source/checkpoints/support/mining/batches/embedding→
+  ranks/originalgold/pairedCI checked. Failed controller status preserved as history.
+  Actual completion artifacts/nc27_control_v1/completion.json and committed
+  experiments/results/nc27_completion_v1.json. Do not restart training or controller.
+- Full752passed/6optional skips/1oldSQLAlchemywarning15.70s after recovery;
+  Ruff lint/format617files passes with existing
+  frozen NC19 format exclusion. GPU idle. NC28–NC32 remain pending, reserve intact.
+  Report docs/nc27_training_report_ru.md includes all controls and precise limits.
+
 ### 2026-12-19 — NC24–NC26 development controls complete; NC27 extended jobs staged
 
 - User authorizes sequential NC24–NC32 plan. NC24 fit409/score408groups399, exact204

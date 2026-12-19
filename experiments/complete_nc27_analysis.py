@@ -1,7 +1,9 @@
 """Recover NC27 aggregation using its canonical group_of schema without changing fitted inputs."""
 
 import argparse
+import hashlib
 import json
+import subprocess
 from pathlib import Path
 
 import analyze_nc27_training as original
@@ -66,7 +68,9 @@ def evaluate():
         "reserve_outcomes_opened": False,
         "full_FC_replication": False,
         "analysis_recovery": {
-            "reason": "Original aggregator requested absent score_group_of; canonical group_of exists",
+            "reason": (
+                "Original aggregator requested absent score_group_of; canonical group_of exists"
+            ),
             "canonical_train_split_checked": True,
             "pinned_training_source_and_plan_unchanged": True,
             "script_sha256": sha256_file(Path(__file__)),
@@ -81,7 +85,17 @@ if __name__ == "__main__":
     args = parser.parse_args()
     result = evaluate()
     if args.verify:
-        if result != original.study.pilot.read(EXPORT):
+        expected = original.study.pilot.read(EXPORT)
+        # The completed analysis used the committed recovery snapshot. Verify that
+        # provenance independently while comparing every scientific result exactly.
+        snapshot = subprocess.check_output(
+            ["git", "show", "3d5765a:experiments/complete_nc27_analysis.py"]
+        )
+        digest = hashlib.sha256(snapshot).hexdigest()
+        if digest != expected["analysis_recovery"]["script_sha256"]:
+            raise ValueError("recorded recovery source drift")
+        result["analysis_recovery"]["script_sha256"] = digest
+        if result != expected:
             raise ValueError("NC27 completed replay differs")
         print("NC27 canonical groups/source/checkpoint/support/embedding/gold/CI replay passed")
     else:

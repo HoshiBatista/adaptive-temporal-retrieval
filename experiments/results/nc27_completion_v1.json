@@ -1,0 +1,11 @@
+{
+  "state": "finished",
+  "training_jobs_finished": 10,
+  "analysis_recovered": true,
+  "original_controller_failure_preserved": true,
+  "full_source_checkpoint_support_embedding_gold_ci_replay": "passed",
+  "result_sha256": "3398438cd61c30af597b6cd92f50c31475de4185a6a862c41e7d32f4a6be9570",
+  "verification_script_sha256": "e74340e6ed732bb63af51ca1233c7bd950b924dc19ecb2d1d92e00c7063fc417",
+  "new_neural_inference_for_recovery": false,
+  "reserve_outcomes_opened": false
+}

@@ -1,0 +1,143 @@
+{
+  "analysis_recovery": {
+    "canonical_train_split_checked": true,
+    "original_analyzer_sha256": "948aa064ea88dad4b328fd7838cfcec94c4b8079bfbee810acb60941751d3019",
+    "pinned_training_source_and_plan_unchanged": true,
+    "reason": "Original aggregator requested absent score_group_of; canonical group_of exists",
+    "script_sha256": "afa691170a5522a4b0e7e9f8a7f53c4eaa7a26cbd887c12b807f914b0fe61194"
+  },
+  "full_FC_replication": false,
+  "groups": 399,
+  "means": {
+    "bm25": {
+      "dense": {
+        "ndcg10": 0.20944212326818734,
+        "recall100": 0.536878565607172
+      },
+      "hybrid": {
+        "ndcg10": 0.2991732471535622,
+        "recall100": 0.5719233903830481
+      }
+    },
+    "dense": {
+      "dense": {
+        "ndcg10": 0.1787996413483085,
+        "recall100": 0.49254278728606354
+      },
+      "hybrid": {
+        "ndcg10": 0.2756695993656915,
+        "recall100": 0.5621434392828035
+      }
+    },
+    "matched_other1729": {
+      "dense": {
+        "ndcg10": 0.2434249529236174,
+        "recall100": 0.5666259168704156
+      },
+      "hybrid": {
+        "ndcg10": 0.31796372640246906,
+        "recall100": 0.5878158109209455
+      }
+    },
+    "matched_other1730": {
+      "dense": {
+        "ndcg10": 0.239925237906306,
+        "recall100": 0.5766096169519153
+      },
+      "hybrid": {
+        "ndcg10": 0.31314778299769197,
+        "recall100": 0.5845558272208639
+      }
+    },
+    "matched_other1731": {
+      "dense": {
+        "ndcg10": 0.24590922164921256,
+        "recall100": 0.5731458842705787
+      },
+      "hybrid": {
+        "ndcg10": 0.31620875081593974,
+        "recall100": 0.5800733496332519
+      }
+    },
+    "matched_source1729": {
+      "dense": {
+        "ndcg10": 0.27879855831560085,
+        "recall100": 0.6160146699266503
+      },
+      "hybrid": {
+        "ndcg10": 0.3198002984954094,
+        "recall100": 0.5992257538712306
+      }
+    },
+    "matched_source1730": {
+      "dense": {
+        "ndcg10": 0.28468410041208403,
+        "recall100": 0.6099022004889976
+      },
+      "hybrid": {
+        "ndcg10": 0.32419591460822594,
+        "recall100": 0.6096169519152405
+      }
+    },
+    "matched_source1731": {
+      "dense": {
+        "ndcg10": 0.2780226502161035,
+        "recall100": 0.608883455582722
+      },
+      "hybrid": {
+        "ndcg10": 0.32403607781316474,
+        "recall100": 0.6055419722901386
+      }
+    },
+    "mixed": {
+      "dense": {
+        "ndcg10": 0.20604273670123052,
+        "recall100": 0.5224123879380603
+      },
+      "hybrid": {
+        "ndcg10": 0.2961929718118108,
+        "recall100": 0.5672371638141809
+      }
+    },
+    "random": {
+      "dense": {
+        "ndcg10": 0.3242008632172315,
+        "recall100": 0.6358598207008965
+      },
+      "hybrid": {
+        "ndcg10": 0.2986591050395065,
+        "recall100": 0.591157294213529
+      }
+    }
+  },
+  "primary_family": {
+    "dense": {
+      "ci975": [
+        0.02503031757726288,
+        0.050735196543735164
+      ],
+      "delta": 0.037415298821550806,
+      "per_seed_delta": [
+        0.035373605391983434,
+        0.04475886250577804,
+        0.03211342856689095
+      ]
+    },
+    "hybrid": {
+      "ci975": [
+        -0.002886021187436235,
+        0.016724633669735867
+      ],
+      "delta": 0.006904010233566414,
+      "per_seed_delta": [
+        0.001836572092940361,
+        0.011048131610533923,
+        0.007827326997224958
+      ]
+    }
+  },
+  "queries": 409,
+  "reserve_outcomes_opened": false,
+  "scope": "Three-pass common-support negative-origin development",
+  "steps": 241
+}

@@ -1,5 +1,16 @@
 # Очередь нового исследовательского цикла — 2026-12-08
 
+## NC27 completed and replayed after aggregation recovery
+
+All10GPU jobs finished. Dense source−matched-other effect+.037415 has adjusted
+CI above0, hybridCI includes0. Single-seed random dense is higher than source,
+so source is not declared globally best. Original controller failed only at group
+field lookup during final aggregation. Separate canonical-group recovery and full
+CPU replay pass, original source/config/weights remain intact. Historical failed
+status preserved. See artifacts/nc27_control_v1/completion.json and
+[NC27 report](nc27_training_report_ru.md). No training remains active. NC28 is next
+in the authorized plan, NC28–NC32 not yet executed.
+
 ## NC24–NC27,2026-12-19
 
 NC24/NC25/NC26 development analyses completed and fully replayed. No new adaptive
