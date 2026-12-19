@@ -1,0 +1,7 @@
+extend = "pyproject.toml"
+
+[format]
+# NC19's executed snapshot is checksum-pinned in its immutable experiment plan.
+# Ruff would only join one adjacent warning string; retain the recorded bytes.
+# Lint still checks this file. New experiments must be formatted before freezing.
+exclude = ["experiments/run_nc19_contract.py"]
