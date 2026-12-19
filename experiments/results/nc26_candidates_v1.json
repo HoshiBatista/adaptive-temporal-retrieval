@@ -1,0 +1,34 @@
+{
+  "ce_pairs_proxy_each": 10200,
+  "frozen_sha256": "0b013c72b053745b3d15563fe273f34dec982d9428d00da28f5b0ef2c0af952d",
+  "groups": 399,
+  "latency_measured": false,
+  "mean_ndcg10": {
+    "learned25": 0.30629129335723393,
+    "near_duplicate25": 0.3008822761714778,
+    "random25": 0.3041212012470371,
+    "top25": 0.3149900954323075,
+    "uncertainty25": 0.3044168934548918
+  },
+  "new_neural_inference": false,
+  "primary_family": {
+    "learned_minus_random25": {
+      "ci975": [
+        -0.0035618666906195653,
+        0.008409605676223241
+      ],
+      "delta": 0.0021700921101967833
+    },
+    "learned_minus_top25": {
+      "ci975": [
+        -0.015935707979253855,
+        -0.0017752867332169959
+      ],
+      "delta": -0.008698802075073554
+    }
+  },
+  "queries": 408,
+  "reserve_outcomes_opened": false,
+  "scope": "Historically exposed official-train candidate-selection development",
+  "train_queries": 409
+}
