@@ -1,5 +1,21 @@
 # TemporalProof — verified project status and agent handoff
 
+### 2026-12-19 — NC19 step1 complete; steps2–5 authorized next
+
+- User authorizes all five proposed research directions sequentially; see
+  docs/nc19_research_sequence_ru.md. Reserved2216queries untouched, no NI/new SOTA claim.
+- Factorial router experiment completed on409fit/408score(399groups), historical
+  Company-train development. Four train input cells, fixed matched-service target,
+  model/OOF rule, score alwaysunknown/top300. Freeze hash committedb555e39 before
+  new score-gold analysis; absolute runner checksum corrected8c63e96 before any fit.
+- Primary family3,98.3333%CI: unknown-known−.003136[-.008859,+.002030]; depth300-100
+  +.002079[-.001849,+.006310]; interaction+.004526[-.003453,+.013897]. All include0.
+  Calls known100259/unknown100142/known300226/unknown300227; unequal actual budgets
+  disclosed. No single-factor quality explanation or service adoption established.
+- Full input/portable-decision/gold/factorial replay passes; one focused factorial test
+  passes. No new GPU collection required. Step2 prepare fixed-budget encoder studies
+  next; no such new result claimed yet. docs/nc19_contract_report_ru.md.
+
 ### 2026-12-19 — NC18 router study complete/replayed; no new policy adopted
 
 - Request: resolve router questions. Preregistered5283a30 pushed before collection,

@@ -1,0 +1,55 @@
+{
+  "arms": {
+    "known100": {
+      "deep_queries": 259,
+      "ndcg10": 0.31070754193387073
+    },
+    "known300": {
+      "deep_queries": 226,
+      "ndcg10": 0.3105230964596458
+    },
+    "unknown100": {
+      "deep_queries": 142,
+      "ndcg10": 0.3053084531740858
+    },
+    "unknown300": {
+      "deep_queries": 227,
+      "ndcg10": 0.30964991770090083
+    }
+  },
+  "frozen_sha256": "c5f4bdda8a0ffde80dce07f67fbe2a3afe4119a604c3b1f0b0425b50766c02b1",
+  "new_neural_inference": false,
+  "plan_sha256": "d575e3831ff13519f1c87454ac57684304680407d6c2a4c91fdefae5ebde957f",
+  "primary_family": {
+    "date_depth_interaction": {
+      "delta": 0.004525910001039979,
+      "interval_983333": [
+        -0.003453125491373991,
+        0.013897278847879887
+      ]
+    },
+    "depth300_minus100_average": {
+      "delta": 0.002078509526295089,
+      "interval_983333": [
+        -0.0018488500595251196,
+        0.006310085617568733
+      ]
+    },
+    "unknown_minus_known_average": {
+      "delta": -0.0031361337592650087,
+      "interval_983333": [
+        -0.008858561862447883,
+        0.002029992943872667
+      ]
+    }
+  },
+  "reserve_outcomes_opened": false,
+  "scope": "Previously observed Company official-train factorial development",
+  "score_date_always_unknown": true,
+  "score_groups": 399,
+  "score_queries": 408,
+  "service_changed": false,
+  "source_commit": "8c63e96e85b7c0987b018172c8bdfcd9e70f5b52",
+  "targets_calibration_and_score_contract_held_fixed": true,
+  "warning": "Conditional procedure effects on historical development; not population causality/NI."
+}
