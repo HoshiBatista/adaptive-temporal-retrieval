@@ -53,10 +53,23 @@ development NC9 и frozen N1 API NC13 не объединяются как од�
 
 ## Сборка
 
+Состав и порядок глав фиксируются явно, включая `00b_abbreviations.md`;
+вспомогательные заметки для защиты не попадают в текст диплома.
+Скрипт ниже собирает DOCX/standalone HTML и17слайдов PPTX/offline HTML; он не
+загружает Pandoc автоматически и сохраняет старые exports при повторе:
+
 ```bash
-pandoc docs/thesis/0*.md docs/thesis/bibliography.md docs/thesis/appendix_*.md -o thesis.docx \
-  --toc --number-sections
+.venv/bin/python experiments/build_nc16_thesis.py \
+  --pandoc /path/to/pandoc --output artifacts/thesis_nc16_new
 ```
+
+Проверенная toolchain: Pandoc3.9 через isolated `pypandoc_binary==1.17`; не является
+зависимостью research/service окружения. Build manifest содержит порядок, hashes,
+структурные проверки DOCX/PPTX и оценку длины доклада. Source deck и speech содержат
+те же17слайдов; фактическая репетиция/visual layout review остаются необходимыми.
+Текущий [сценарий демонстрации](defense_demo_ru.md) сохраняет deployment scopes
+и не предлагает удалять существующую KB. NC15/NC16 не объявлены новыми улучшениями.
 
 Для оформления по ГОСТ 7.32 используется reference-doc шаблон вуза (`--reference-doc=...`),
 когда он будет предоставлен.
+PDF, титульный лист по шаблону вуза и окончательная пагинация этим export не создаются.
