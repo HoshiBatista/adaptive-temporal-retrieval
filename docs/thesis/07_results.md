@@ -1273,3 +1273,48 @@ test. Нельзя объявить все возможные признаки �
 но не NI или latency новой policy. Практический margin остаётся невыбранным, резерв
 2216 queries / 1370 groups не расходуется. Новая policy не принята в сервис.
 [Полный отчёт, контракт и воспроизведение](../nc18_router_report_ru.md).
+
+## 6.24. Факторная проверка обучающего контракта
+
+NC19 отделяет обработку даты запроса и глубину расчёта признаков от изменения целей и калибровки. Четыре train cells: known/unknown insertion × top-100/top-300. Во всех случаях одинаковые matched-service targets, Ridge(alpha=1), пять training group folds и OOF-порог nominal 50%. Score-контракт всегда unknown/top-300; дата из QA не подставляется при inference. Использованы 409 router-fit и 408 score queries / 399 groups с исторической экспозицией.
+
+Таблица 6.37 — Основное семейство факторных эффектов NC19
+
+| Эффект | ΔnDCG10 | 98,3333% group interval |
+|---|---:|---|
+|Unknown−known, средний|-0.003136|[-0.008859;+0.002030]|
+|Top300−top100, средний|+0.002079|[-0.001849;+0.006310]|
+|Взаимодействие даты и глубины|+0.004526|[-0.003453;+0.013897]|
+
+Все интервалы включают ноль. Числа deep decisions для known100/unknown100/known300/unknown300 равны 259/142/226/227. Это не сравнение при одинаковых actual CE calls: изменяется вся заданная процедура, включая перенос training threshold. Результат не объясняет прежние quality regressions одним фактором и не доказывает общей причинности. [Протокол и replay](../nc19_contract_report_ru.md).
+
+## 6.25. Отдельные optimization и mining perturbations
+
+NC20 фиксирует 1241 model-fit и 409 score queries / 399 groups, query-positive support, порядок батчей и последнее состояние после 128 updates. Каждый update содержит 32 примера; 4096 предъявлений не являются 4096 независимыми вопросами. Нет epoch selection, HPO или выбора лучшего seed. Optimization seeds меняются при одинаковых negatives; mining seeds — при фиксированном optimizer seed.
+
+Таблица 6.38 — Пять фиксированных коротких encoder trajectories
+
+| Вариант | Hybrid nDCG10 | Δhybrid против reference | 98,75% group interval |
+|---|---:|---:|---|
+|reference|0.309585|—|—|
+|optimizer1730|0.310389|+0.000804|[-0.005448;+0.007277]|
+|optimizer1731|0.310452|+0.000868|[-0.005813;+0.007524]|
+|mining1730|0.309997|+0.000413|[-0.007822;+0.008344]|
+|mining1731|0.311732|+0.002148|[-0.004763;+0.008717]|
+
+Всё основное семейство из четырёх интервалов включает ноль. Descriptive sample SD составляет 0,000484 для optimization и 0,001140 для mining; reference общий, score queries те же. Это не оценка генеральной variance и не подтверждение устойчивости полного трёхэпохного обучения. Mining меняет тексты, padding и потребление dropout RNG даже при одинаковом seed. [Подробности](../nc20_encoder_report_ru.md).
+
+## 6.26. Происхождение негативов при сопоставимой наблюдаемой сложности
+
+NC21 сравнивает два source-record negative slots с non-record negatives, подобранными по исходному E5 cosine и character length. Остальные пять negatives общие. До fitting выявлены 92 paired positive-examples из 38 запросов с разным числом уникальных negative texts из-за exact aliases. Эти запросы исключены целиком из обеих arms; первая версия не обучалась. Версия 2 имеет общий support 1028 queries / 997 groups / 2568 query-positive examples, одинаковые 128 updates и seed. Score остаётся полным набором 409 queries / 399 groups.
+
+Для 2056 matched pairs mean absolute base-cosine difference равен 0,001655, максимум — 0,019874; character-length ratio находится в [0,5; 2]. Контроль не охватывает все составляющие сложности, in-batch columns также изменяются с intervention. Source-record membership не является подтверждённой version chain; unjudged negatives не объявляются истинно нерелевантными.
+
+Таблица 6.39 — Matched non-record минус source-record negatives, NC21 v2
+
+| Метод | Source nDCG10 | Other nDCG10 | Δother−source | 97,5% group interval |
+|---|---:|---:|---:|---|
+|hybrid|0.310435|0.308971|-0.001464|[-0.012403;+0.008664]|
+|dense|0.280309|0.243083|-0.037227|[-0.053116;-0.022508]|
+
+Скорректированный dense-интервал находится ниже нуля: выбранная source-record training procedure полезна для dense при этих наблюдаемых controls. У hybrid установленного различия нет. Dense-эффект нельзя автоматически переносить на hybrid, полный training budget, другие seeds или временную применимость. Сравнение не выделяет чистый temporal mechanism. [Протокол версии 2 и проверка](../nc21_encoder_report_ru.md).
