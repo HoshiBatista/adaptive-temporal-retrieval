@@ -12,7 +12,9 @@ import matplotlib.pyplot as plt  # noqa: E402
 def main():
     plt.rcParams["svg.hashsalt"] = "nc20-22"
     data = {
-        n: json.loads(Path(f"experiments/results/nc{n}_encoder_v1.json").read_text())
+        n: json.loads(
+            Path(f"experiments/results/nc{n}_encoder_v{2 if n == 21 else 1}.json").read_text()
+        )
         for n in (20, 21, 22)
     }
     fig, axes = plt.subplots(1, 3, figsize=(13, 4), layout="constrained")
