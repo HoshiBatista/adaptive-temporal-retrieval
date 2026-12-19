@@ -1,5 +1,32 @@
 # TemporalProof — verified project status and agent handoff
 
+### 2026-12-19 — NC16 planned steps3–5 handled; GPU idle
+
+- Step3 completed a preregistered source3559b83 candidate-allocation CUDA pilot on
+  409N1-inner0train score queries/399groups, separated from1241model-fit queries.
+  Equal100pools, protectedRRFtop10, sparse/dense round-robin, same frozen E5/CE,
+  explicit longest_first;81800actual CE pairs,187.16sjob, no new model training.
+  Cache64probe maxabs2.98e-8;409/409RRFhead100match historical N1. Native applicability
+  not evaluated; validation/test/external gold not opened. All pools/ranks before gold.
+- Primary family2,97.5%group intervals: Recall100 delta−.014059[-.029590,+.000003];
+  fused nDCG10+.001143[-.000942,+.003607]. Neither establishes improvement; balanced
+  rescues4/loses-all6queries,11added/28removedpublished positives. No service adoption.
+  Source-tree replay checks138files at recorded commit plus original train gold/logits;
+  new runtime scopes/peakVRAM are not live HTTP or cold-index throughput.
+- Step4 readiness/protocol prepared; confirmatory inference blocked by unselected
+  practical margin, fresh audited cohort, and matched-deployment precision/sample-size
+  justification. Existing NC14 pilot is a different policy/CE; no outcome-based margin.
+- Step5 exported draftDOCX/HTML and17slidePPTX/offlineHTML to artifacts/thesis_nc16_v2;
+  explicit13input order, builder/source/output hashes and Office structural replay pass.
+  Demo/speech/slides aligned with actual API/UI and evidence limits. University template,
+  final pagination/PDF/visual-office-review/live rehearsal remain unverified, not promised.
+- Full suite733passed/6optional skips/1existing SQLAlchemy warning; Ruff check/format
+  pass535Pythonfiles. Thesis xrefs62sections/44captioned tables/9figures,0problems;
+  79registered historical numerical guards pass. Research env/endpoints/web unchanged;
+  web/build not repeated. Docs toolchain isolated. No active GPU workers/deferred queues.
+  Reports: docs/nc16_candidates_report_ru.md, docs/nc16_confirmation_plan_ru.md,
+  docs/nc16_thesis_export_report_ru.md. Raw/models/full traces/Office exports ignored.
+
 ### 2026-12-18 — NC15 steps1/2 bounded diagnostic complete; no GPU jobs
 
 - Completed within the user's one-hour cap; only steps1/2, no further queue launched.

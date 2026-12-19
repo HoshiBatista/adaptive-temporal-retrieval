@@ -10,6 +10,7 @@
 | Внешний роутер против random expectation той же доли CE | NC13r external | P3 Δ+0,000850,98,333%CI[−0,004957;+0,006955]; преимущество не установлено, равные ms не проверялись |
 | Новый независимый перенос | NC13r external | CPU-проверены1101queries/1097groups; P1 отрицательный, P2/P3 неубедительны; BM25S/longest_first вариант, не official reproduction |
 | Защита от отрицательного переноса по query support | nc15_fallback_report_ru.md | Retrospective train-only pilot: external policy совпадает с zero-shot, Company trigram fallback ухудшает mean; новая независимая проверка и преимущество над matched random не установлены |
+| Равный размер пула, баланс sparse/dense | nc16_candidates_report_ru.md |409previously observed train queries/399groups;81800CUDA CE pairs; primary family2 не установила улучшение Recall100 или downstream nDCG10; сервис не менялся |
 | Задержка HTTP-запроса | nc13_gpu_and_api_report.md / nc13_api_verification_v1.json | Измерено1200HTTP requests:6методов ×100validation ×c1/c2; warm loopback, фиксированный порядок, startup отдельно |
 | Обучаемый роутер помогает в live HTTP | NC13 API, первичный grouped contrast | Δ+0,005080 CI[−0,007242;+0,017788] против same-rate random expectation; преимущество и non-inferiority не установлены |
 | Контроль реального одинакового числа CE calls | nc14_matched_http_report_ru.md / verification export | 900requests,3counterbalanced blocks; adaptive/shuffled5800pairs vs global10000; quality N100/99groups, NI не установлено |

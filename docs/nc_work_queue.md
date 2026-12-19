@@ -1,5 +1,19 @@
 # Очередь нового исследовательского цикла — 2026-12-08
 
+## NC16,2026-12-19: продолжены пункты3–5
+
+1. Candidate allocation409train queries,81800GPU CE pairs завершены/CPU-verified;
+   обе primary97,5%CI включают0. Balanced policy не принята в сервис.
+2. Confirmatory protocol/readiness готовы, но fresh cohort/practical NI margin/
+   matched precision pilot не определены. Новый тест не запускался.
+3. ЧерновикиDOCX/HTML и17slidesPPTX/offlineHTML собраны, manifests/structure/source
+   replay проходят. Университетский template,PDF,офисная visual review и rehearsal
+   остаются открытыми. Сценарий demo исправлен по фактическому UI/API.
+
+Текущих GPU jobs/автоочередей нет. [Experiment](nc16_candidates_report_ru.md),
+[confirmation gate](nc16_confirmation_plan_ru.md), [exports](nc16_thesis_export_report_ru.md).
+Последующие подтверждающие запуски требуют закрытия gates, не повторения старых вопросов.
+
 ## NC15: ограниченные шаги1/2,2026-12-18
 
 Расширенный аудит1002train QA и144native version links завершён/CPU-replayed;
