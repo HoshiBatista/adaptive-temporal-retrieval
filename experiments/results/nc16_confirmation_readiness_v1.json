@@ -1,0 +1,22 @@
+{
+  "readiness": {
+    "ready_for_confirmatory_inference": false,
+    "blocked_reasons": [
+      "practical_quality_loss_margin_not_selected",
+      "independent_practical_margin_justification_missing",
+      "fresh_query_group_audited_cohort_not_identified",
+      "precision_pilot_uses_different_policy_or_weights",
+      "sample_size_for_this_deployment_not_justified"
+    ],
+    "confirmatory_inference_executed": false,
+    "fresh_quality_claim": false,
+    "selected_ni_margin": null
+  },
+  "input_sha256": {
+    "configs/experiments/nc16_confirmation_gate_v1.json": "f0ba25a91f6f65101a79f17da9d5d86db020b2891653e6a78b7e5b0af2ca5759",
+    "/home/hoshibatista/adaptive-temporal-retrieval/experiments/check_nc16_confirmation.py": "7c2884ea441c84b93081af822332b42b23b0aca4a3580edc0eaac0d6c905b1c7",
+    "configs/experiments/nc12_service_pipeline.json": "e30caaff63cfa84f635af6d66e53697f5faa091f3183f660aebc942c2a104e56",
+    "experiments/results/nc14_precision_pilot_v1.json": "6ce8c37e1043329825f2a4663028f1e0841dd6d3f172e1b1cf04391bbe0db25b"
+  },
+  "scope": "readiness declarations are necessary; not independent scientific certification"
+}
