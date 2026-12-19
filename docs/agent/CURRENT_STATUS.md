@@ -1,5 +1,15 @@
 # TemporalProof — verified project status and agent handoff
 
+### NC27b exploratory fusion analysis
+
+Replayed NC27 ranks on the same 409 Company development queries, 399 groups.
+Adding BM25 reduced the three-seed source advantage over matched other by
+0.03051 nDCG@10. At seed 1729 nested fusion reached 0.33914 versus 0.33268
+for flat fusion. Their 99% interval includes zero, so H9 did not meet its
+criterion. A subsequent weighted control reached 0.33881. No new training,
+deployment, timing or reserved evaluation. All three CPU replays passed.
+See [NC27b](../nc27b_fusion_report_ru.md) for limitations and proposed controls.
+
 ### NC27 complete after aggregation recovery; all ten jobs verified
 
 - Ten241update GPU jobs finished, sum elapsed4197.98s. All per-job evidence committed.

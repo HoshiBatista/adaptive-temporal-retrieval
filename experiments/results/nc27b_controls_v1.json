@@ -1,0 +1,34 @@
+{
+  "scope": "post hoc controls added after NC27b, Company train, seed 1729",
+  "pilot_sha256": "207917ab69de26a02021c8a36d654b6c17d9cf9c085edf75429a6607ff03f1ed",
+  "script_sha256": "7677f7e7aad61a74d5adaed110a8e7de7a86c95c39b9ecf1eb71d140a4ea0287",
+  "controls": {
+    "no_bm25": {
+      "ndcg10": 0.3055562438548779,
+      "recall100": 0.656560717196414,
+      "nested_minus_control": 0.033585224736468015,
+      "ci99_descriptive": [
+        0.012599008604074912,
+        0.056626696751997996
+      ]
+    },
+    "double_random_weight": {
+      "ndcg10": 0.3388067492362184,
+      "recall100": 0.6467807660961694,
+      "nested_minus_control": 0.0003347193551275682,
+      "ci99_descriptive": [
+        -0.009701790247835157,
+        0.009717371782321873
+      ]
+    },
+    "other_record_instead": {
+      "ndcg10": 0.34287082757535847,
+      "recall100": 0.6312958435207825,
+      "nested_minus_control": -0.0037293589840125215,
+      "ci99_descriptive": [
+        -0.013593450213189322,
+        0.006109339669452413
+      ]
+    }
+  }
+}
