@@ -1,5 +1,45 @@
 # TemporalProof — verified project status and agent handoff
 
+### 2026-12-19 — NC17 five directions handled; GPU idle, scientific gates explicit
+
+- No university requirements or practical quality-loss margin supplied; do not invent
+  formatting or select NI tolerance after seeing outcomes. Editorial step1 completed;
+  historical entries below describe their original stage, not pending active jobs.
+- Frozen source c77f09e paired Ko-StrategyQA:592dev queries/375original-question
+  groups,9251docs perlanguage, four dense/hybrid arms plus BM25. CUDA123s, no fitting.
+  KO tuned-zero hybrid−.008322, EN−.003577, interaction−.004745; all adjusted98.333%group
+  intervals include0. No positive transfer/causal language effect established. Raw data
+  audited with licensing conflicts disclosed, no redistribution; exact overlap0 does
+  not establish semantic or pretraining cleanliness.
+- Reserved2216queries/1370groups at a4ad2ef before dev quality inspection, with source
+  train split not used by Company model/router. Metadata/sample text already audited;
+  no new neural outcomes on reserve. Do not spend it before confirmatory gates close.
+- Matched-deployment precision pilot408train queries/399groups, disjoint1241model-fit
+  and409router-fit IDs. Raw v1 preserved. Missing HTTP strip at one query prompted a
+  separately preregistered full corrected v2:40800CE pairs/114.43s, source aeee32c,
+  adaptive-global−.009065, exploratory95%CI[-.016986,-.001201]. Both runs have identical
+  quality means but are not independent samples. No latency saving inferred from shared
+  CE calls. Practical margin, justified N and Company-to-reserve variance transfer open;
+  readiness v2 remains false, no confirmatory NI performed.
+- Date provenance checked254versions:254snapshot dates equal publication, text clauses
+  not gold validity. SixverifiedTLS errors/upstream404 remain; questions prepared, not
+  sent. Recovered vanished NC14archive in persistent storage with original SHA, old
+  NC15audit passes again. Other historical dangling inputs explicitly not restored.
+- Independent clean clone6d72fec +new Python3.14.6 minimal venv, Torch/Transformers/
+  sklearn/MLflow absent: CPU source/gold/rank replay passes592transfer/408HTTPpilot/
+  409NC16queries in8.45s. Supplied same-host inputs, not new physical machine/download
+  or neural run; symlinks are not filesystem read-only. Docker unavailable in WSL.
+- Updated thesis62references/64sections/46captioned tables/10figures,0xref problems;
+  old79numeric guards pass. New ignored exports artifacts/thesis_nc17_v1: DOCX2101
+  paragraphs/47tables/10media and17slidePPTX; source/output hashes and structural replay
+  pass. Speech estimate7.41–8.75min is not measured rehearsal. University template,
+  final pagination/PDF/Office visual review/live rehearsal still open.
+- Full suite736passed/6optional skips/1existing SQLAlchemy warning; Ruff check/format
+  pass559Pythonfiles. Core src/dependencies
+  and API/UI unchanged, web/build not rerun. No supervisors or deferred GPU work.
+  Reports: docs/nc17_completed_report_ru.md and docs/nc17_reproduction_report_ru.md.
+  Small manifests/configs/aggregates tracked; raw/models/vectors/logits/Office ignored.
+
 ### 2026-12-19 — NC17 step1 editorial audit complete; independent-language audit next
 
 - User authorizes all five proposed improvements sequentially; no university/quality-loss

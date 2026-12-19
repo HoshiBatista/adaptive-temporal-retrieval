@@ -16,7 +16,7 @@
 [![VAR-CE](https://img.shields.io/badge/VAR--CE_pooled-%2B0.0022_%5B%2B0.0012%3B_%2B0.0031%5D-2a6fd0?style=flat-square)](docs/var_meta_report.md)
 [![Router](https://img.shields.io/badge/learned_router-advantage_unestablished-d9561f?style=flat-square)](docs/router_nested_report.md)
 [![Final test](https://img.shields.io/badge/final_test_(FC)-completed-12865c?style=flat-square)](docs/final_cuda_protocol.md)
-[![Tests](https://img.shields.io/badge/tests-733_passing-12865c?style=flat-square&logo=pytest&logoColor=white)](tests)
+[![Tests](https://img.shields.io/badge/tests-736_passing-12865c?style=flat-square&logo=pytest&logoColor=white)](tests)
 [![Thesis numbers](https://img.shields.io/badge/thesis_numbers-79%2F79_match_data-12865c?style=flat-square)](src/temporalproof/evaluation/thesis_numbers.py)
 [![Service parity](https://img.shields.io/badge/service_parity-495%2F495_queries-12865c?style=flat-square)](docs/service.md)
 
@@ -80,6 +80,18 @@ an improvement. The [confirmatory readiness gate](docs/nc16_confirmation_plan_ru
 keeps fresh-data/practical-margin requirements explicit. Reproducible
 [draft thesis and17slide exports](docs/nc16_thesis_export_report_ru.md) are built;
 university formatting, final pagination/PDF and live rehearsal remain pending.
+
+**NC17,2026-12-19:** [paired Korean/English independent transfer](docs/nc17_transfer_report_ru.md)
+completed592queries/375groups; all three primary intervals include0, with no established
+positive tuning transfer. A [matched-policy precision pilot](docs/nc17_precision_report_ru.md)
+completed408training queries/399groups and40800CE pairs with HTTP input normalization;
+NI remains blocked by practical-margin and target-population precision requirements.
+A2216query/1370group cohort is reserved without new model outcomes. The
+[date-provenance audit](docs/nc17_date_provenance_report_ru.md) restored a missing
+hash-pinned archive but did not establish native applicability semantics.
+[New isolated Python3.14 CPU replay and draft exports](docs/nc17_reproduction_report_ru.md)
+passed; source artifacts were supplied from the same host, without new neural inference.
+See the [completion report and remaining gates](docs/nc17_completed_report_ru.md).
 
 ## Results at a glance
 

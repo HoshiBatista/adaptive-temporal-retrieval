@@ -1,0 +1,28 @@
+{
+  "state": "passed",
+  "git_commit": "6d72fec7d5813bb1547ed6f926d29865d1ef711a",
+  "python": "3.14.6",
+  "package_versions": {
+    "numpy": "2.5.5",
+    "pydantic": "2.14.4",
+    "rank-bm25": "0.2.2",
+    "temporalproof": "0.1.0"
+  },
+  "large_packages_absent": {
+    "torch": true,
+    "transformers": true,
+    "sklearn": true,
+    "mlflow": true
+  },
+  "replayed_queries": {
+    "nc17_paired_dev": 592,
+    "nc17_precision_http": 408,
+    "nc16_candidates": 409
+  },
+  "input_artifacts_supplied_from_original_host": true,
+  "new_physical_machine": false,
+  "new_neural_inference": false,
+  "elapsed_seconds": 8.445544651000091,
+  "script_sha256": "f3cbaa0d01d8d1e8150e5bedb62a3770e6d0041418a07a18518ecc55d8086386",
+  "warning": "CPU replay with supplied inputs; no independent GPU run."
+}

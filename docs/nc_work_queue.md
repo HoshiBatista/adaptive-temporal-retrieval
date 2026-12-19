@@ -1,5 +1,22 @@
 # Очередь нового исследовательского цикла — 2026-12-08
 
+## NC17,2026-12-19: пять направлений выполнены в доступном объёме
+
+Редакционный аудит завершён. Новый pairedKO/ENtransfer592queries/375groups не
+подтверждает positive transfer; три adjustedCI включают0. Matching deployment
+precision pilot408train queries/399groups выполнен наGPU с исправленной HTTP
+нормализацией; первый запуск сохранён. Зарезервированы2216queries/1370groups без
+model outcomes. NI не запускать без обоснованного practical margin/N и оценки
+переносимости variance на target domain. Native applicability семантика не
+подтверждена, хотя date audit и восстановление прежнего archiveSHA завершены.
+Новый Python3.14venv/cleanclone воспроизвёл CPU результаты с предоставленными
+артефактами; новый physical host/GPU replay не выполнен. DOCX/HTML/PPTX обновлены,
+живая репетиция и офисная visual review остаются открытыми. Требований вуза пока нет.
+
+GPU свободен, фоновых очередей нет. [Итог и следующий шаг](nc17_completed_report_ru.md),
+[воспроизведение/материалы](nc17_reproduction_report_ru.md). Исторические планы ниже
+не являются разрешением автоматически повторять эксперименты или расходовать резерв.
+
 ## NC16,2026-12-19: продолжены пункты3–5
 
 1. Candidate allocation409train queries,81800GPU CE pairs завершены/CPU-verified;
