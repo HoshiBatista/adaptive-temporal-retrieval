@@ -142,3 +142,10 @@
     (проверено19.12.2026).
 62. Enevoldsen K. et al. MMTEB: Massive Multilingual Text Embedding Benchmark. 2025.
     URL: https://arxiv.org/abs/2502.13595 (проверено19.12.2026).
+
+63. Abdallah A., Piryani B., Wallat J., Anand A., Jatowt A. TempRetriever: Fusion-based
+    Temporal Dense Passage Retrieval for Time-Sensitive Questions. 2025.
+    URL: https://arxiv.org/abs/2502.21024v2 (проверено19.12.2026).
+64. Kim S., Kim H., Bak J., Whang S. E. Q-TIE: A Lightweight and Generalizable
+    Re-ranking Framework for Temporal Information Retrieval. 2026.
+    URL: https://arxiv.org/abs/2609.23880v1 (проверено19.12.2026).

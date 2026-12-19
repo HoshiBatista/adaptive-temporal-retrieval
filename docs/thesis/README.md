@@ -24,7 +24,7 @@ FC, GFL1, FC-E1, контроль шагов NC9 и HTTP-замер NC13 вкл�
 | `08_conclusion.md` | Заключение | FC включён |
 | `appendix_a_experiment_log.md` | Приложение А. Журнал экспериментов | FC включён |
 | `appendix_b_reproduction.md` | Приложение Б. Воспроизведение экспериментов | готово |
-| `bibliography.md` | Список литературы | 62 источника; StrategyQA/MMTEB добавлены19.12, нумерация по первому упоминанию; окончательное оформление впереди |
+| `bibliography.md` | Список литературы | 64 источника; TempRetriever/Q-TIE добавлены19.12, нумерация по первому упоминанию; окончательное оформление впереди |
 | `defense_speech_ru.md` | Текст доклада на защите (≈ 8,5 мин) | FC, NC9/NC13 и границы вклада |
 | `defense_qa_ru.md` | Вероятные вопросы комиссии и ответы | готово |
 
@@ -37,6 +37,10 @@ NC18 включён в раздел6.23: таблица6.36/рисунок6.11, 
 диагностика входного сдвига и отрицательный/неубедительный результат primary family.
 FAQ и17слайдов согласованы с этим выводом; новая policy не внедрена.
 Подробности: [router report](../nc18_router_report_ru.md).
+
+NC19–NC23 включены в6.24–6.28,таблицы6.37–6.41,figure6.12.
+Encoder studies NC20–NC22 используют fixed128update development budget; positive dense/anchor contrasts и неубедительные hybrid/Company
+контрасты сообщаются отдельно. Source access blockers не объявлены репликациями.
 
 ## Правила текста
 
@@ -78,3 +82,8 @@ development NC9 и frozen N1 API NC13 не объединяются как од�
 Для оформления по ГОСТ 7.32 используется reference-doc шаблон вуза (`--reference-doc=...`),
 когда он будет предоставлен.
 PDF, титульный лист по шаблону вуза и окончательная пагинация этим export не создаются.
+
+Свежие черновики после NC23: `artifacts/thesis_nc23_v1/thesis.docx` и
+`defense.pptx`, также HTML. Manifest — `experiments/results/nc23_thesis_build_v1.json`.
+Структурный replay пройден; Office visual review, PDF, final pagination и вузовский
+шаблон не проверены. [Итог пяти направлений](../nc19_23_completed_report_ru.md).

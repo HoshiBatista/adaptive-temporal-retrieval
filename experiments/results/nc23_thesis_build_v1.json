@@ -1,0 +1,76 @@
+{
+  "pandoc": "pandoc 3.9",
+  "pandoc_sha256": "decd3dd11a3fe0c16ce56443343ec53adde6fbed6f97d7f56f06b1c424248e7b",
+  "builder_sha256": "8b0af47a2cb05bfb6b66dbf78ba62c45a140bf377faeabd438679d9984efec8b",
+  "source_sha256": {
+    "docs/thesis/00_abstract.md": "c75d0b773052307f7dba7796aab854c0759d5c941aedf54522d25aaf407c528e",
+    "docs/thesis/00b_abbreviations.md": "1d3aca3af16cc9cac9016bb36aa61d29e850fcc43783fa6503da9c6a9c824ffc",
+    "docs/thesis/01_introduction.md": "5b2d833950b5c3613219c0ab6904af3243c770939b537ece91129d3cd0de918c",
+    "docs/thesis/02_review.md": "c911c7e20ae2c1b808857a4e11937dbe02efbe29d0282768044e338dbc5dc17a",
+    "docs/thesis/03_data_methodology.md": "706e23296d59891e49b796c4ac02f7de60ab50bba5e64699664be65bae4e2349",
+    "docs/thesis/04_diagnosis.md": "c0c3fd6d5c59b9fdf8b472111dd83fa32549982b0d8e87d0788f6059a6002c81",
+    "docs/thesis/05_method.md": "e7d3fb21e6b276b67d183359effc4bd013f9832416427cb921893ca7c0e4a03b",
+    "docs/thesis/06_implementation.md": "5666a7e4213a4b4eadc8394001e0eebb5dd5d4b47686facb70e4b21446bcc168",
+    "docs/thesis/07_results.md": "6eec3dddf17d4b34f2b20aa824638cc28abb36ee317bf6958e94a0bcdc630872",
+    "docs/thesis/08_conclusion.md": "c891c314cadc764cff1d8bc51d589cf0cfa8784c47df4bb1b21e4f050a43e4a1",
+    "docs/thesis/bibliography.md": "3fa726d1be50a9b3e478bb2b9544c130c7bd7c197caa00e324b272a35cdca8a1",
+    "docs/thesis/appendix_a_experiment_log.md": "ab1295d67155468598cf9e41ba9e94923cd371c3340c308d5275269290155cc7",
+    "docs/thesis/appendix_b_reproduction.md": "2da1900fc96d8d2e5bd4755af4c373704d3beab823ea7e0a8c2b8eb8675525b2",
+    "docs/thesis/figures/fig1_candidate_outcomes.png": "08d651b314cab4ee878c42afa38b83c48e0e1b39664d2d5bae83e8015cb06d57",
+    "docs/thesis/figures/fig5_ablations.png": "07d03249e39ae17b34921e27ed4e02bd30c5076f8ee23ac3292227fbd3fe4e5d",
+    "docs/thesis/figures/fig4_transfer.png": "0305b94545d5682d3fb9c823d88d55008a14a628cd73b2d0e96344fd0e2d70a0",
+    "docs/thesis/figures/fig3_quality_latency.png": "bcbf53562b55dd16dc76abd3061f4ecb43e56e077d84d48bacce73c56f06b1c6",
+    "docs/thesis/figures/fig6_var_forest.png": "c672f906fa040b7b51af9885d6074a6dc2641ec2b1fe93ca10fae8172115802e",
+    "docs/thesis/figures/fig2_question_types.png": "c2608a746faf37fe25a1ca5b10450b7a14173b3a7848a434a4d7d55e76fa21c2",
+    "docs/thesis/figures/nc14_external_candidate_bottlenecks.png": "971d3f20b46f0d4e67f9444d005282e9c192232a977fd2be8cbd8a78a840ff10",
+    "docs/thesis/figures/nc14_matched_http.png": "669fd788eccb02a97514bf5c6a2df0cb52414f42ce93bc8bffdf94e7d5da370d",
+    "docs/thesis/figures/nc16_candidate_effects.png": "38b512785826fbe91811e13134d32f02725555b96ecf3c11553f502362ce2092",
+    "docs/thesis/figures/nc17_paired_transfer.png": "301cf3033642a7e12ba62c6eb64623555da7b3156982ad71277831d9a2426ef3",
+    "docs/thesis/figures/nc18_router.png": "4742c23af3ea672a56e18547d94368867364d65adfe5fabc6908a079731d86b4",
+    "docs/thesis/figures/nc20_22_encoder.png": "4ba84634bdafbd8d379d0884845dc0991a22d6d4d7d20ea0d73bbceb899b824f",
+    "docs/thesis/defense_slides_ru.md": "514a946563f1daf612817be97df99733fd242840d3fbe0d0f33eb1a4e2076a8b",
+    "docs/thesis/defense_speech_ru.md": "f7c13f5b06d6deee33e8722a860bf0a49e10052bd22aa3309515eabd9c26ecc3",
+    "docs/thesis/defense_demo_ru.md": "edb981311812f15e5c1e74609c1a5bc4fe6e075eaf14eb03e92d436bc71fca61"
+  },
+  "chapter_order": [
+    "00_abstract.md",
+    "00b_abbreviations.md",
+    "01_introduction.md",
+    "02_review.md",
+    "03_data_methodology.md",
+    "04_diagnosis.md",
+    "05_method.md",
+    "06_implementation.md",
+    "07_results.md",
+    "08_conclusion.md",
+    "bibliography.md",
+    "appendix_a_experiment_log.md",
+    "appendix_b_reproduction.md"
+  ],
+  "outputs_sha256": {
+    "thesis.docx": "9524e77c4185650a741e80dd66ac8ea0f8b9fd316c91e55a88e677ae32c9a6da",
+    "thesis.html": "939d44e5dc0acc9ff5e1234e1995d2c461baee8fdf1fca11736fefed3db7b5d0",
+    "defense.pptx": "ab4752bd27189345125160cf8821901de147b9325eb7cb8e4653ad2d503facb3",
+    "defense.html": "e13e6009bf618c84e3b6dfa7e04855a9480296f725d6d7836028aa984b05a11b"
+  },
+  "checks": {
+    "docx": {
+      "paragraphs": 2229,
+      "tables": 53,
+      "media_files": 12
+    },
+    "pptx": {
+      "slides": 17
+    }
+  },
+  "speech_words_estimate": 1008,
+  "speech_minutes_at_110_to_130_wpm": [
+    7.75,
+    9.16
+  ],
+  "actual_spoken_rehearsal_measured": false,
+  "university_template_applied": false,
+  "final_pagination_verified": false,
+  "pdf_built": false,
+  "warning": "Structural checks only; visual layout and defense readiness need review."
+}

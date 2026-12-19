@@ -58,6 +58,7 @@ lang: ru-RU
 
 - Одноэпохные dense абляции поддерживают пользу hard/sibling negatives.
 - Соответствующее hybrid ухудшение без siblings не установлено.
+- NC21: matched-origin control поддержал dense-эффект; hybrid contrast неубедителен.
 
 # Независимый перенос
 

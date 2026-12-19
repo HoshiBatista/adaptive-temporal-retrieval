@@ -16,7 +16,7 @@
 [![VAR-CE](https://img.shields.io/badge/VAR--CE_pooled-%2B0.0022_%5B%2B0.0012%3B_%2B0.0031%5D-2a6fd0?style=flat-square)](docs/var_meta_report.md)
 [![Router](https://img.shields.io/badge/learned_router-advantage_unestablished-d9561f?style=flat-square)](docs/router_nested_report.md)
 [![Final test](https://img.shields.io/badge/final_test_(FC)-completed-12865c?style=flat-square)](docs/final_cuda_protocol.md)
-[![Tests](https://img.shields.io/badge/tests-740_passing-12865c?style=flat-square&logo=pytest&logoColor=white)](tests)
+[![Tests](https://img.shields.io/badge/tests-747_passing-12865c?style=flat-square&logo=pytest&logoColor=white)](tests)
 [![Thesis numbers](https://img.shields.io/badge/thesis_numbers-79%2F79_match_data-12865c?style=flat-square)](src/temporalproof/evaluation/thesis_numbers.py)
 [![Service parity](https://img.shields.io/badge/service_parity-495%2F495_queries-12865c?style=flat-square)](docs/service.md)
 
@@ -101,6 +101,16 @@ replacing historical known-date/top100 features with service unknown-date/top300
 features; causal quality attribution is not established. Training/frozen-decision/source/
 gold replay and historical2100HTTP trace checks pass. Reserved queries and NI gates remain.
 
+**NC19–NC23,2026-12-19:** [five sequential research controls](docs/nc19_23_completed_report_ru.md)
+are complete and replayed. Eight new GPU fits use fixed128update budgets, not full FC
+training. Matched source-record negatives improve dense over matched non-record
+negatives (+.037227); the hybrid contrast is inconclusive. Fixed base anchoring improves
+known KOdev over the short unregularized reference (+.004536), without established
+Company quality preservation or superiority to zero-shot. Router factorial effects remain
+inconclusive. The available native TimelyRAG auto-path regresses against its matched
+baseline; full Q-TIE/TempRetriever replication is blocked by audited source availability.
+Reserved queries remain untouched; no new policy or NI claim is adopted.
+
 ## Results at a glance
 
 | Question | Answer (measured) | Evidence |
@@ -124,8 +134,9 @@ gold replay and historical2100HTTP trace checks pass. Reserved queries and NI ga
 
 Negative and inconclusive results are kept on purpose: the earlier M3–M4 series (off-the-shelf
 rerankers, temporal heuristics, routing) motivated the error decomposition and the final
-design. The complete log of every stage is in
-[Appendix A of the thesis](docs/thesis/appendix_a_experiment_log.md).
+design. Historical stages are recorded in
+[Appendix A of the thesis](docs/thesis/appendix_a_experiment_log.md); current follow-ups
+are linked in the [verified status](docs/agent/CURRENT_STATUS.md).
 
 ## Methodology in one paragraph
 

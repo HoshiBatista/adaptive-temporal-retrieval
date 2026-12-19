@@ -1,5 +1,22 @@
 # Очередь нового исследовательского цикла — 2026-12-08
 
+## NC19–NC23,2026-12-19: пять последовательных направлений завершены
+
+Факторный router-contract контроль, пять encoder-seed траекторий, два
+alias-balanced matched-negative варианта, один base-anchor и доступный native
+reference завершены и CPU-replayed. Все восемь новых neural fits выполнены на GPU.
+Dense source−other +0,037227 подтверждён в коротком matched pilot; hybrid эффект
+не установлен. Anchor улучшает известный KOdev на0,004536 относительно такого же
+unregularized pilot; Company NI/сохранение качества не установлены. Native auto
+ухудшает matched baseline на0,041659. Все818original/adapter parity checks проходят.
+
+Полные Q-TIE/TempRetriever реплики блокируются проверенными источниками; аудит
+TDBench не закрывает native-validity gate. Все новые когорты — development,
+резерв2216queries/1370groups без новых neural outcomes. Новая policy не внедрялась.
+GPU-очередь завершена, автоповторов нет. Следующий шаг требует выбора защищаемого
+вклада/практического сценария, а не новых запусков по историческим pending entries.
+[Общий итог и команды проверки](nc19_23_completed_report_ru.md).
+
 ## NC18,2026-12-19: проверка выбранного семейства роутеров завершена
 
 Matched service recipe: 409router-fit queries,40900GPU CE pairs за111,86с,

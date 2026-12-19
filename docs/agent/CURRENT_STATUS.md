@@ -1,5 +1,47 @@
 # TemporalProof — verified project status and agent handoff
 
+### 2026-12-19 — NC19–NC23 complete/replayed; thesis exports and final checks pass
+
+- All five authorized directions completed within available evidence: NC19 factorial
+  router contract; NC20 five optimizer/mining seed trajectories; NC21v2 two matched
+  negative trajectories; NC22 one anchored trajectory and known KOdev; NC23 source
+  audit and available native TimelyRAG auto-path. Eight new GPU fit jobs, each128
+  updates from base, no full3epoch replication/HPO/seed promotion. All terminal.
+- NC19three98.3333%CI include0; no isolated input-contract quality cause. NC20four
+  98.75%CI include0; descriptive optimization/mining SD does not establish population
+  variance/full-training stability. Matched NC21v2 uses1028queries/997groups after
+  symmetric whole-query removal of38alias-imbalanced queries BEFORE fitting; no v1
+  model fit. Dense other−source−.037227,97.5%CI[-.053116,-.022508]; hybrid inconclusive.
+- NC22fixedlambda1: Company anchor−reference−.003770,97.5%CI includes0; known KOdev
+  +.004536[+.000947,+.008289]. Positive KOdevelopment contrast, no Company NI,
+  zero-shot superiority, TEMPO generalization or full negative-transfer elimination.
+- NC23known-auto−native-base−.041659,95%CI[-.057922,-.025988]; all818original auto
+  top10parity cases pass, real-query oracle forbidden. Native tie protocol differs
+  from ID-ascending RRF; not whole-paper or document-validity reproduction.
+  Q-TIE404/TempRetrieverempty/Nobel401 are checked-URL blockers. TDBench has projected
+  row labels but mapping/rights/splits/evaluator gate unresolved; no patient texts
+  published or SQL/LLM evaluator executed. Raw schema/count inspection disclosed.
+- All five full local source/input/rank-or-decision/gold/group-CI replays pass;
+  source audit replay passes. No src/API/UI/dependency/weight replacement. Core
+  snapshot bb4b1063f75ad5d63a647763fa9dc225c606b81ed474f156b1dc39c494bbd4ef intact.
+  `.ruff.toml` extends existing config and excludes only checksum-pinned NC19 runner
+  from formatter (adjacent warning-string join); lint still checks it. No executed
+  scientific source or pinned plan altered to satisfy formatting.
+- Final747passed/6optional skips/1oldSQLAlchemywarning14.43s; Ruff lint passes,
+  formatter592files passes plus1explicit frozen exclusion.79oldnumeric guards;
+  thesis70sections/52captioned tables/12figures/0xref problems. New results rely on
+  their own committed experiment manifests and complete replays, not new79guard scope.
+- Thesis6.24–6.28/tables6.37–6.41/figure6.12, bibliography64, contribution/FAQ/matrix/
+  deck/speech updated. New artifacts/thesis_nc23_v1DOCX/HTML/PPTX/offlineHTML source/
+  structure replay passes:2229DOCXparagraphs/53tables/12media,17slides,1008speechwords
+  estimated7.75–9.16min. Manifestexperiments/results/nc23_thesis_build_v1.json.
+  No Office visual review/PDF/finalpagination/universitytemplate/live rehearsal.
+- Reserved2216queries/1370groups remain without new neural outcomes; practical NI
+  margin and native-validity gate still open. No new deployed policy, novelty/SOTA
+  claim, active GPU worker or automatic queue. Next action: agree defensible thesis
+  contribution/practical target with supervisor; do not launch historical pending jobs.
+  Master report docs/nc19_23_completed_report_ru.md preserves precise bounds/commands.
+
 ### 2026-12-19 — NC20 five trajectories complete/replayed; corrected NC21 starts next
 
 - NC20source5180e85 five128update CUDA runs terminal,~273s/job,whole queue1369.21s.

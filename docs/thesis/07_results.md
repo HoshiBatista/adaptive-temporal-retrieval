@@ -1318,3 +1318,42 @@ NC21 сравнивает два source-record negative slots с non-record nega
 |dense|0.280309|0.243083|-0.037227|[-0.053116;-0.022508]|
 
 Скорректированный dense-интервал находится ниже нуля: выбранная source-record training procedure полезна для dense при этих наблюдаемых controls. У hybrid установленного различия нет. Dense-эффект нельзя автоматически переносить на hybrid, полный training budget, другие seeds или временную применимость. Сравнение не выделяет чистый temporal mechanism. [Протокол версии 2 и проверка](../nc21_encoder_report_ru.md).
+
+## 6.27. Регуляризация к исходному encoder и перенос
+
+NC22 добавляет один фиксированный base-anchor objective с коэффициентом 1 к тому же short-budget reference NC20. Support, negatives, batch order, optimizer seed и 128 updates одинаковы. Teacher eval-vectors рассчитаны только на fit queries и обычных corpus passages; truncation query128/passage256 совпадает с training. Добавка — средний cosine drift query/pass representations к base, без второго GPU model. Lambda и reference не выбирались по внешним исходам.
+
+Таблица 6.40 — Anchored минус unregularized reference, NC22
+
+| Набор | Reference nDCG10 | Anchored nDCG10 | Δanchor−reference | 97,5% group interval |
+|---|---:|---:|---:|---|
+|Company409/399groups|0.309585|0.305814|-0.003770|[-0.008979;+0.000958]|
+|KOdev592/375groups|0.680420|0.684956|+0.004536|[+0.000947;+0.008289]|
+
+Семейство из двух заранее заданных контрастов, 2000 group bootstrap draws, seed 1729. На уже наблюдавшемся KO dev положительная разница установлена относительно unregularized short-budget reference. На Company среднее ниже, интервал включает ноль: сохранение качества и NI не установлены. Исторический zero-shot KO hybrid NC17 равен 0,687517; anchored 0,684956 не доказывает превосходства над ним или устранения всего отрицательного переноса. TEMPO, другие seeds и full training budget не оценивались. [Протокол и replay](../nc22_encoder_report_ru.md).
+
+![Рисунок 6.12 — Контролируемые короткие encoder studies NC20–NC22](figures/nc20_22_encoder.png)
+
+*Рисунок 6.12 — Контролируемые короткие encoder studies NC20–NC22*
+
+Слева показаны описательные средние пяти trajectories на общей query выборке. В центре и справа — парные интервалы соответствующих отдельных семейств; это не единый глобальный тест всех исследовательских итераций. Все эксперименты остаются development, reserve 2216 queries не расходуется.
+
+## 6.28. Ближайшие временные методы и доступный source-path control
+
+Temporal negative sampling уже исследуется в TempRetriever [63]; сама идея не объявляется нашим приоритетом. Q-TIE [64] обучает выделению временного условия в interval representation для отдельного temporal scoring. Наша проверка primary URLs обнаружила Q-TIE API404, пустой TempRetriever repository и недоступный Nobel mirror metadata endpoint401. Это наблюдаемые ограничения проверенных ссылок, не доказательство глобального отсутствия методов. Полная репликация этих двух систем не выполнена.
+
+В TDBench pin099092f доступны табличные temporal facts и projected correct/incorrect rows. Аудит CSV301rows и schema50QA (дополнительная format/count проверка декодировала450JSONL records) не установил готовых document-version relevance judgments или права underlying data. Projected rows могут оказаться полезными после отдельного mapping/provenance/evaluator протокола. SQL, LLM judges и чужой evaluator не запускались; новые IR labels не создавались. Native applicability gate остаётся открытым. [Source audit](../nc23_source_audit_ru.md).
+
+Доступный контроль использует reviewed TimelyRAG source5213a0c и новый fixed128update encoder NC20. Full corpus30000, RRF60 top300 score vector, затем native reverse-NumPy top100. Query insertion задаётся из benchmark metadata для primary comparison; unknown-input случай описательный. Document event times неизвестны, insertion не переименовывается в validity. Native base/auto имеют один и тот же pool; сравниваются canonical full-qrel nDCG10, а не upstream-prefix normalization или абсолютные таблицы статьи.
+
+Таблица 6.41 — Native temporal reference на новом encoder pilot
+
+| Вариант | Full-qrel nDCG10 |
+|---|---:|
+|Native base|0.308215|
+|Auto, known insertion|0.266557|
+|Auto, unknown insertion (descriptive)|0.280622|
+
+Primary known-auto−native-base Δ-0.041659, 95% group CI[-0.057922;-0.025988], 409queries/399groups. Интервал ниже нуля: данный фиксированный kernel ухудшает качество в этих условиях. Это не доказательство вреда любого temporal retrieval или причин всех регрессий.
+
+Во всех 818 cases (409queries × known/unknown) auto top10 совпал с оригинальным кодом. Original evaluate_2stage останавливается на первом metric boundary, а oracle grid запрещён guard. Sentinel[-1] лишь включает callback, не является qrel и никогда не оценивается. Real gold не входит в inference. CPU replay повторяет source/embedding/native-rank parity и опубликованные qrels. Это code-path comparison с другим backbone/split, а не whole-paper replication. [Полный отчёт](../nc23_reference_report_ru.md).

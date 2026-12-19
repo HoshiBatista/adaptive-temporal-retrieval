@@ -74,3 +74,11 @@ NC18 проверил точный service-contract training на409router-fit q
 unknown-date/top300. Это воспроизводимый contract diagnostic,не причинное объяснение
 всех прежних отрицательных результатов. Новые policies не внедрены;NI не заявляется.
 [Отчёт](../nc18_router_report_ru.md).
+
+NC19–NC23 добавили prospectively fixed короткие encoder studies: isolated seed
+perturbations, matched-origin control после устранения alias-count confound и один
+base-anchor pilot. Dense-specific source effect и известный KOdev anchor contrast
+положительны, но не переносятся автоматически на hybrid/full training/другие домены.
+Роутер не получил подтверждённого преимущества; native-valid-time gate открыт.
+Новый native TimelyRAG code-path control отрицателен. Права/доступ/evaluator остальных
+кандидатов описаны отдельно, полная репликация Q-TIE/TempRetriever не выполнена.

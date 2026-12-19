@@ -1,5 +1,16 @@
 # Заключение
 
+Контролируемые follow-up NC19–NC23 уточнили границы объяснения результатов.
+Факторная проверка контракта не выделила подтверждённый quality effect одного
+компонента. При fixed128update budget отдельные optimization/mining perturbations
+не дали установленных различий; это не проверка сходимости или полного обучения.
+После pre-fit alias balancing source-record negatives полезнее matched non-record
+для dense, но соответствующий hybrid contrast неубедителен. Один fixed base-anchor
+улучшил известный KO dev относительно unregularized pilot; сохранение Company
+качества и превосходство над zero-shot не установлены. Доступный native temporal
+kernel воспроизведён по рангам и ухудшил качество на согласованном новом baseline.
+Недоступные полные Q-TIE/TempRetriever репликации не засчитаны выполненными.
+
 Текущая версия учитывает CUDA-перенос, три случайных зерна процедуры, замеры полного
 запроса, объединённую оценку VAR-CE, контроль шагов обучения NC9,HTTP NC13/NC14 и
 development-диагностики NC15/NC16. Итоговое
