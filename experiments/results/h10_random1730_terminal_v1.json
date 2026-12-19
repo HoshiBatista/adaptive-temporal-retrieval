@@ -1,0 +1,40 @@
+{
+  "batch_schedule_sha256": "67ea931fbb21a474cf6647321e884f23ed09199452ebe863e4c805ce224f59a0",
+  "checkpoint_sha256": "42947fec4a3f08cf422072efee3a9293a6723bbc2050ba513864a0bf478768c5",
+  "elapsed_seconds": 491.7578739829987,
+  "examples_consumed": 7712,
+  "hardware": {
+    "cuda_runtime": "12.8",
+    "device": "cuda",
+    "dtype": "float32",
+    "gpu": "NVIDIA GeForce RTX 5060 Ti",
+    "memory_scope": "PyTorch process peaks; includes training/inference in this run",
+    "peak_allocated_bytes": 3686457856,
+    "peak_reserved_bytes": 4557111296,
+    "tf32_cudnn": false,
+    "tf32_matmul": false,
+    "torch": "2.10.0+cu128"
+  },
+  "hashes": {
+    "corpus.npy": "4ec1a8ced05ec133a88a7c2659a7b2d36ecd7a8b1e1292b2c5b27a6edbb2058f",
+    "queries.npy": "3a0077b6c65e5ff193cd8989f9bb55fcf297e9b69310dc9aa5cb2b4b429df662",
+    "rankings.json": "7f3b8e4c6c0fe40f2b5e5228a90b77d60f05597991a564560de8747915d39386",
+    "training_trace.json": "84c4cb3bf03332d5bb60d8162d2fc8e6134f4c660e37db3147efda7bdaded87e"
+  },
+  "name": "random1730",
+  "negative_schedule_sha256": "adac636bca572be335e6fef1df474e384520764f1e78f683d0aadbb200cd34a2",
+  "plan_sha256": "c7e1d43652132aca5e4d1fc9c91e3c8f8270f1817596abc50c34e31ffe947901",
+  "query_positive_support_sha256": "c8b769093914a2068e075f9a554977b22cb580ca0fca1e19d13828be47b96598",
+  "resource_only": false,
+  "score_gold_loaded": false,
+  "source_commit": "e591e72a534db987db7e953130d1be65ddf65f73",
+  "spec": {
+    "anchor": 0,
+    "mining_seed": 1729,
+    "optimizer_seed": 1730,
+    "support": "random"
+  },
+  "state": "finished",
+  "steps": 241,
+  "training_seconds": 467.81732779699814
+}
