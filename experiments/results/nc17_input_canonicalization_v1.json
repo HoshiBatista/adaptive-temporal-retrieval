@@ -1,0 +1,19 @@
+{
+  "changed_queries": [
+    {
+      "query_id": 974,
+      "lexical_tokens_equal": true,
+      "encoder_tokens_equal": false,
+      "all_100_pair_tokens_equal": true,
+      "router_decision_equal": true,
+      "raw_route_score": 0.02963977025363856,
+      "stripped_route_score": 0.03221742310765613
+    }
+  ],
+  "unchanged_queries": 407,
+  "quality_and_planning_unchanged_under_http_stripping": false,
+  "corrected_measurement_required": true,
+  "new_model_inference": false,
+  "scope": "post-pilot functional tokenizer/decision parity; no threshold tuning",
+  "script_sha256": "d8942c5fd0a6e491499021e662668cd394c031717b43fcaa7f34b55f12ab0702"
+}

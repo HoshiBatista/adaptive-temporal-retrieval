@@ -1,0 +1,14 @@
+{
+  "pilot_sha256": "f3b0bae3ac019bfe880ed695b1d0a30f0142c6cee745aaab38e3cb61256b8042",
+  "analysis_sha256": "68458aeb652004efccb6a9d2f554c74e6e62d489495beb6ecb7773f121a1bdea",
+  "assumed_true_effect": -0.009065037869709984,
+  "sensitivity": {
+    "0.0025": null,
+    "0.005": null,
+    "0.01": 46102,
+    "0.02": 338
+  },
+  "selected_margin": null,
+  "confirmatory_test_executed": false,
+  "warning": "When assumed loss reaches the margin, more queries cannot establish NI. No population transfer guarantee."
+}
