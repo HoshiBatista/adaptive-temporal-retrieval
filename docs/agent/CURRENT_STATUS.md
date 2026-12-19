@@ -1,5 +1,18 @@
 # TemporalProof — verified project status and agent handoff
 
+### H10 training prepared for GPU launch
+
+User authorizes H10–H13 checks. First-stage H10 uses two new optimizer seeds
+1730/1731 on the unchanged NC27 random-negative schedule and241updates.
+Cyclic R_next controls and same-seed S/O are fixed before new outcomes.
+Protocol docs/h10_protocol_ru.md, config configs/experiments/h10_v1.json.
+Historical 409Company development/399groups, reserve untouched. Runtime and
+train-tuned single-encoder weights are separate pending checks. Controller
+experiments/supervise_h10.py runs sequentially, commits each terminal and then
+runs analysis/replay. Actual state artifacts/h10_control_v1/status.json.
+Do not overwrite roots or launch duplicate controllers. H11 follows H10,
+H12 remains conditional on teacher results and H13 on valid version labels.
+
 ### NC27b exploratory fusion analysis
 
 Replayed NC27 ranks on the same 409 Company development queries, 399 groups.
