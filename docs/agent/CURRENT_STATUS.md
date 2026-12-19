@@ -1,5 +1,17 @@
 # TemporalProof — verified project status and agent handoff
 
+### 2026-12-19 — NC17 step1 editorial audit complete; independent-language audit next
+
+- User authorizes all five proposed improvements sequentially; no university/quality-loss
+  requirements supplied (user explicitly says none yet). No invented template/NI margin.
+- FAQ/introduction/conclusion/contribution/README updated for completed NC13–NC16:
+  independent negative transfer, local fixation vs remote publication, unjudged negatives,
+  temporal causality and grouping/pretraining limits. Historical research status marked.
+  Existing numeric evidence unchanged. Targeted11tests pass including79claims/xrefs.
+- Next audit: compact paired Korean/English retrieval candidate; no new outcomes or
+  GPU work yet. Old Office exports preserved; rebuild only after the new text is final.
+  See docs/nc17_editorial_audit_ru.md.
+
 ### 2026-12-19 — NC16 planned steps3–5 handled; GPU idle
 
 - Step3 completed a preregistered source3559b83 candidate-allocation CUDA pilot on

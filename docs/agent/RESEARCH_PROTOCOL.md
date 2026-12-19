@@ -1,5 +1,12 @@
 # Research protocol — Adaptive Semantic–Temporal Reranking (ASTR)
 
+**Current note,2026-12-19:** the milestone status paragraph below is historical.
+FC test447 and independent NC13 TEMPO evaluation have completed; tuning transfer is
+negative on the latter, with language/domain/protocol confounded. NC14 measured actual
+matched CE counts; NC15/NC16 did not establish new policy gains. Confirmatory NI and
+native applicability remain open. Read CURRENT_STATUS.md and the per-run reports for
+verified current scope; do not treat the early "pending" statements as active jobs.
+
 **Status:** M0–M3, utility pilots, grouped-OOF logistic routing and frozen development validation are measured.
 Measured validation-subset results are in [`docs/m1_bm25_report.md`](../m1_bm25_report.md);
 M4.26 final-test results exist with an inconclusive primary interval; official whole-benchmark scores remain unmeasured. Observed schema and limitations are recorded in

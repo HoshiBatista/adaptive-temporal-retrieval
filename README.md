@@ -87,7 +87,8 @@ university formatting, final pagination/PDF and live rehearsal remain pending.
 |---|---|---|
 | Where is quality lost? | Candidate generation: 47.5% of queries have no relevant passage in the BM25 top-100. Version selection is a second gap. | [R1](docs/r1_error_decomposition_report.md) |
 | Does in-domain fine-tuning help? | E5-small with **sibling-revision hard negatives**: validation nDCG@10 0.193 → **0.341** (Δ +0.148 [+0.127, +0.170]) | [R2b](docs/r2b_e5_finetune_report.md) |
-| Does it transfer? | Yes, to three unused domains without retraining: +0.054 / +0.030 / +0.064 (Bonferroni intervals above 0) | [T1](docs/cuda_followup_transfer_report.md) |
+| Does it transfer within TimelyQABench? | Three domains of the same synthetic source: +0.054 / +0.030 / +0.064 without retraining (Bonferroni intervals above 0) | [T1](docs/cuda_followup_transfer_report.md) |
+| Does tuning transfer to an independent corpus? | TEMPO1101: hybrid delta−0.014989, adjusted interval below0; language/domain/protocol causes not isolated | [NC13](docs/nc13_completed_report.md) |
 | What makes it work? | One-epoch dense ablations: −0.054 without siblings and −0.031 without hard negatives; the sibling-removal hybrid contrast is inconclusive | [ablations](docs/r2b_ablation_cuda_report.md) |
 | Does a cross-encoder help? | Full reranking **hurts** (0.341 → 0.205), although it selects versions best (pool 0.788 vs BM25 0.707) | [R3](docs/r3_cross_encoder_report.md) |
 | VAR-CE: CE only inside near-duplicate version families | Small but systematic gain: pooled over 3 domains **+0.0022 [+0.0012, +0.0031]**, with 17 CE pairs instead of 100 | [VAR-M](docs/var_meta_report.md) |

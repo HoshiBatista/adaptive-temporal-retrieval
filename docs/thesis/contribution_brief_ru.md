@@ -61,3 +61,8 @@ script policy здесь сохраняет больше in-domain качест�
 защиты, не положительное решение исходной гипотезы адаптации. Расширенный
 [native audit](../nc15_temporal_audit_report_ru.md) подтвердил структурные chains,
 но не независимую семантику applicability dates.
+
+NC16 добавил controlled equal-budget candidate experiment на409train score queries
+с81800actual GPU CE pairs. Скорректированные primary интервалы включают0; balanced
+pool не принят. Эти результаты усиливают описание границ метода, не добавляют
+положительное утверждение о новом адаптивном алгоритме.
