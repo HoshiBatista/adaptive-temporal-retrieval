@@ -1,0 +1,25 @@
+{
+  "common_groups": 1034,
+  "common_queries": 1066,
+  "elapsed_seconds": 55.7199594220001,
+  "hashes": {
+    "corpus256.npy": "796999b0a0d2b58bff74307766ed855c40b63a2923839347ae6ba9980408d89e",
+    "corpus512.npy": "26b4d16f927a43658440cd2b20a5b83d59e11b757d43e5ac7d97dc73c91ec697",
+    "fit_queries.npy": "64e985ef8484b9ee191bf44fbcbc578c6a1a349a3b074600355c8b558f31a119",
+    "matching.json": "72dd6eea3741911928c2d0685694368c8d9e1a92816d6589aea0c097369aac0a",
+    "schedules.json": "5714ab583bf4ded4c4987a8153e8f2ececeaf2ad00b0307fb25d0c7582527ef3",
+    "score_queries.npy": "e1f65928a43e3762ee2478f13e59fbdc63a6108f2f38868b973120c1a151f0f6"
+  },
+  "matching_gate": true,
+  "max_abs_cosine_difference": 0.019873619079589844,
+  "plan_sha256": "8c959e7a3cfaaf5dccfb97b5d5273e22b9eaad1c6401bb3682d1edd61a07dddb",
+  "schedule_digests": {
+    "all1729": "4976230a430924fd2c933e101b7adadcfe1a3b7b88f2310abb66bd0390cb1372",
+    "all1730": "23b0c781011e2f775e8b2dddabe6d80e181ba1ce992e3a0fe71dea77935827fc",
+    "all1731": "93c2fb0fe08a591db46b5f42e6bcf35facaaf950124a9ac55fc25ab3b77d46e5",
+    "matched_other": "7f1a5cd9eeceb366d1d59344e71536bec028263debce325920cc17460f44e7c8",
+    "matched_source": "03d493cdb613a79a85b2ecd6c206dab9e34cf067080e2d78ba3871e9d3810cf5"
+  },
+  "source_commit": "cd90351a2f0e5e8315f803b7e4026beb90d7201c",
+  "state": "finished"
+}

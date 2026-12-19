@@ -1,5 +1,22 @@
 # TemporalProof — verified project status and agent handoff
 
+### 2026-12-19 — NC20–22 protocol/cache/resource preflight complete; model studies next
+
+- Protocol/configcd90351 frozen before fitting:128updates,32examples,7negatives,
+  fixed1241fit/409score groups, no epoch selection; opt/mining perturbations, matched
+  source/non-record pilot and lambda1base anchoring prespecified. No reserved outcomes.
+- Original pinned E5 CUDA caches prepared:30000corpus512/256,fit query128 and baseline
+  score vectors. Matching1066queries/1034groups passes minimum200group gate; each pair
+  fixed base cosine difference≤.02,character-length ratio[.5,2]. No matching by gold
+  outcomes or temporal-validity claim. Metadata1066is actual audited support.
+- Separate3update GPU resource smoke passes,11.41swall,peak allocated3594899456/
+  reserved4523556864bytes, FP32/TF32off. No quality scoring or budget choice from smoke.
+  Base loading logs unexpected position_ids buffer and checkpointing disables use_cache;
+  logs preserved, not official source/output parity. Three focused pure tests pass.
+- Next execute NC20fivefixed trajectories then source/embedding/gold replay; NC21two
+  common-support trajectories, NC22anchored trajectory/knownKOdev only after preceding
+  stage. All are short-budget development pilots; last fixed state, no HPO/resume.
+
 ### 2026-12-19 — NC19 step1 complete; steps2–5 authorized next
 
 - User authorizes all five proposed research directions sequentially; see
