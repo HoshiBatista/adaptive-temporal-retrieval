@@ -1,0 +1,71 @@
+{
+  "archive_sha256": "d335c3ce8d317876adc8aa4a44364d6f1d7034a8160060bc313b6145492a52f9",
+  "version_documents": 254,
+  "published_date_equals_version_snapshot_date": 254,
+  "documents_containing_effective_clause_signals": 249,
+  "documents_containing_relative_publication_clause_signals": 199,
+  "signals_are_applicability_gold": false,
+  "fact_intervals_repaired": false,
+  "held_out_qa_gold_read": false,
+  "native_validity_gate_closed": false,
+  "access": [
+    {
+      "name": "pair0_new",
+      "document_id": "law_gov_official_ru:123532@2026-02-26:d943a4b0463a",
+      "url": "https://law.gov.kz/api/documents/123532/rus/26.02.2026?withHtml=false&page=1",
+      "status": null,
+      "reason_type": "SSLCertVerificationError",
+      "reason": "[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate in certificate chain (_ssl.c:1032)"
+    },
+    {
+      "name": "pair0_old",
+      "document_id": "law_gov_official_ru:123532@2018-06-13:495b4ceb9c9c",
+      "url": "https://law.gov.kz/api/documents/123532/rus/13.06.2018?withHtml=false&page=1",
+      "status": null,
+      "reason_type": "SSLCertVerificationError",
+      "reason": "[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate in certificate chain (_ssl.c:1032)"
+    },
+    {
+      "name": "pair1_new",
+      "document_id": "law_gov_official_kk:123193@2024-04-16:21dfaa2b32cd",
+      "url": "https://law.gov.kz/api/documents/123193/kaz/16.04.2024?withHtml=false&page=1",
+      "status": null,
+      "reason_type": "SSLCertVerificationError",
+      "reason": "[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate in certificate chain (_ssl.c:1032)"
+    },
+    {
+      "name": "pair1_old",
+      "document_id": "law_gov_official_kk:123193@2023-08-02:4ad994bd9e40",
+      "url": "https://law.gov.kz/api/documents/123193/kaz/02.08.2023?withHtml=false&page=1",
+      "status": null,
+      "reason_type": "SSLCertVerificationError",
+      "reason": "[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate in certificate chain (_ssl.c:1032)"
+    },
+    {
+      "name": "pair2_new",
+      "document_id": "law_gov_official_kk:123397@2022-11-24:ff31220311ac",
+      "url": "https://law.gov.kz/api/documents/123397/kaz/24.11.2022?withHtml=false&page=1",
+      "status": null,
+      "reason_type": "SSLCertVerificationError",
+      "reason": "[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate in certificate chain (_ssl.c:1032)"
+    },
+    {
+      "name": "pair2_old",
+      "document_id": "law_gov_official_kk:123397@2018-06-14:7576d9850a08",
+      "url": "https://law.gov.kz/api/documents/123397/kaz/14.06.2018?withHtml=false&page=1",
+      "status": null,
+      "reason_type": "SSLCertVerificationError",
+      "reason": "[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate in certificate chain (_ssl.c:1032)"
+    },
+    {
+      "name": "upstream_code",
+      "url": "https://api.github.com/repos/ai-dar/axionai",
+      "status": 404,
+      "reason_type": "str",
+      "reason": "Not Found"
+    }
+  ],
+  "access_sha256": "6fdfd3ce83420cc518e5fb382a7c969f10abbea1e3b1da88d7765c80e6ce7c56",
+  "warning": "Clause mentions can quote other acts; snapshot, publication and effective dates cannot be equated automatically.",
+  "script_sha256": "eb5c6fc7494f8527fbaed20d1814691d488339ba503861a71491d222d125dbe5"
+}
