@@ -1,0 +1,22 @@
+{
+  "scope": "Historical NC9 controls, different recipe from NC24 matched-service traces",
+  "state": "passed",
+  "historical_source_commit": "e628ab0983154570db9ed5e14613517d7154209b",
+  "isolated_original_core": true,
+  "checkpoints_verified": 12,
+  "query_traces_verified": 4908,
+  "log_sha256": "a174c6478239652ddf134623746ff96012c502d8e20a43fb60871d89966d093f",
+  "result_sha256": "505cc6cc27fb7c0b1d1a053de33c983c6524e14e57befd0e47ae8cc08196d2bf",
+  "repeated_target_stability": {
+    "queries": 409,
+    "mean_within_query_population_std": 0.012174535678483442,
+    "all_three_signs_agree_fraction": 0.8801955990220048,
+    "pairwise_sign_agreement": {
+      "0_1": 0.9095354523227384,
+      "0_2": 0.9290953545232273,
+      "1_2": 0.9144254278728606
+    },
+    "scope": "three fixed optimization/mining seeds; conditional on fixed E5 and fit pool"
+  },
+  "new_neural_inference": false
+}

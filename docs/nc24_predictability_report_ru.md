@@ -37,3 +37,12 @@ OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 CUDA_VISIBLE_DEVICES='' \
 [фиксация решений](../experiments/results/nc24_predictability_freeze_v1.json).
 Устойчивость gain между seeds проверяется отдельно по историческим NC9 inputs
 и не переносится автоматически на новый matched-service recipe.
+
+Исторический NC9 replay успешно выполнен в изолированной копии исходного core
+commit e628ab0 с текущим verifier и предоставленными локальными inputs. Прямая
+проверка в текущем core сначала остановилась на source drift. После восстановления
+исторических исходников проверены12checkpoints/4908query traces,12основных контрастов
+и7router contrasts. Все три знака gain совпадают для88,02%из409queries, pairwise
+agreement90,95–92,91%, средняя within-query SD0,012175. Это повтор старого измерения,
+причины вариативности и новый matched-service рецепт им не изолируются.
+[Manifest повторной проверки](../experiments/results/nc24_historical_seed_replay_v1.json).
