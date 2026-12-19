@@ -1,0 +1,39 @@
+{
+  "adaptive_depth_counts": {
+    "0": 89,
+    "10": 100,
+    "100": 30,
+    "25": 130,
+    "50": 59
+  },
+  "frozen_sha256": "c022980a331a1ed8609858ebbe1d80a213131c581c6fa2a657a461543bdace11",
+  "groups": 399,
+  "means_ndcg10": {
+    "adaptive": 0.31189832113976806,
+    "binary": 0.30722974283724747,
+    "fixed25": 0.3149900954323075,
+    "random_binary_expectation": 0.3060598656620755
+  },
+  "new_policy_latency_measured": false,
+  "primary_family": {
+    "adaptive_minus_binary": {
+      "ci975": [
+        -0.0018728077093511462,
+        0.011543831198519365
+      ],
+      "delta": 0.0046685783025205395
+    },
+    "adaptive_minus_fixed25": {
+      "ci975": [
+        -0.008724672665051588,
+        0.00268900540627428
+      ],
+      "delta": -0.003091774292539456
+    }
+  },
+  "queries": 408,
+  "reserve_outcomes_opened": false,
+  "scope": "Previously observed Company official-train batch development",
+  "total_ce_pairs_proxy": 10200,
+  "train_queries": 409
+}
