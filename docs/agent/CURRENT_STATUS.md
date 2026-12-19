@@ -1,5 +1,44 @@
 # TemporalProof — verified project status and agent handoff
 
+### 2026-12-19 — NC18 router study complete/replayed; no new policy adopted
+
+- Request: resolve router questions. Preregistered5283a30 pushed before collection,
+  40900CUDA CE pairs111.86s, exact service recipe. Group-separated1241model fit /
+  409router fit /408score(399groups), historical official-train exposure disclosed.
+- Three fixed Ridge candidates and5group-OOF threshold calibration frozen818e8a0;
+  decisions hash committed01cdfbd before new score-gold evaluation. No HPO, reserved
+  cohort untouched, no new neural training or external/test inference.
+- Primary family3,98.3333%group intervals4000/1729: gain50-random−.002076
+  [-.009890,+.005620]; gain50-density+.000283[-.011062,+.011705]; deployed-random
+  −.002628[-.010579,+.004835]. All include0; superiority/equivalence not established.
+  Nominal50% yields227/408calls,55.64%; training thresholds are not hard online caps.
+- Score means fast.301436/global.319931/deployed.310866/gain50.309650. Global gain
+  counts118positive/77negative/213tie; outcome oracle.345871 is offline/nondeployable.
+  Deployed misses47positives and selects54negatives; descriptive benefitAUC.4562,
+  corrected gain.4892. These do not prove all features/routers universally useless.
+- Post-hoc label-free contract audit: original known insertion/top100 features versus
+  HTTP unknown insertion/top300, same409IDs old policy calls99→271,184flips. Linear
+  score difference+.033996 decomposes mechanically, not causal quality attribution.
+  Matched candidates use service features but also differ in targets/calibration;
+  effect of one correction not isolated. Historical deployment/config remain intact.
+- Full verifier retrains on409only, replays OOF thresholds/portable params/pre-gold
+  decisions/density exact-count/source/group/gold/metrics. Prior900NC14+1200NC13HTTP
+  traces replay: actual5800adaptive/shuffle pairs vs10000global; old mean100request
+  wall25.2073vs33.9533s(25.76%lower). No new-candidate latency/NI/ms-matched superiority
+  or request peak VRAM claim. Old validation-gold replay isolated from new model fitting.
+- Thesis6.23/table6.36/figure6.11, FAQ/contribution/deck/speech updated;65sections/
+  47captioned tables/11figures/0xref problems and79old numerical guards pass. New
+  artifacts/thesis_nc18_v2DOCX/HTML/17slidePPTX/HTML structural/source replay passes;
+  v1 preserved before caption correction. DOCX2123paragraphs/48tables/11media,982speech
+  words7.55–8.93min estimate; no human rehearsal/PDF/Office visual/university template.
+- Full740passed/6optional skips/1existing SQLAlchemy warning; Ruff check/format568files
+  pass. Core/API/UI/dependencies unchanged, web/build not rerun. No GPU workers/queues.
+- Decision: completed negative/inconclusive study of this router family, no automatic
+  sweep or secondary winner adoption. Positive adaptive hypothesis unconfirmed.
+  Future NI requires independently justified practical margin/N/target population;
+  reserve2216queries/1370groups must not be consumed to select tolerance post hoc.
+  See docs/nc18_router_report_ru.md and experiments/results/nc18_router*_v1.json.
+
 ### 2026-12-19 — NC18 matched training collection/replay complete; candidates not scored yet
 
 - Source5283a30 pushed before collection;40900actualCUDA CE pairs in111.86s, exact

@@ -1,5 +1,23 @@
 # Очередь нового исследовательского цикла — 2026-12-08
 
+## NC18,2026-12-19: проверка выбранного семейства роутеров завершена
+
+Matched service recipe: 409router-fit queries,40900GPU CE pairs за111,86с,
+408group-disjoint score queries/399groups. Три фиксированные Ridge candidates,
+OOF-калибровка только по train, decisions зафиксированы до нового gold evaluation.
+Все три primary98,3333%CI включают0; новый candidate не принят. Post-hoc label-free
+аудит выявил184route flips на тех же409IDs при old known-date/top100 и service
+unknown-date/top300 inputs; причинный вклад в качество отдельно не установлен.
+Полный source/refit/threshold/freeze/gold replay проходит, старые2100HTTP traces
+повторно проверены. Экономия времени измерена раньше,NI не установлено.
+
+Новых GPU jobs/sweeps нет. Резерв2216/1370 сохранён; NI требует practical margin/N
+и целевой популяции, их нельзя выбирать по увиденным CI. Для диплома фиксируется
+граница изученного метода, положительная гипотеза адаптации не считается решённой.
+[Отчёт, решение и воспроизведение](nc18_router_report_ru.md). Обновлённые Office
+черновики: artifacts/thesis_nc18_v2,740tests passed/6optional skips. Старые pending
+entries ниже исторические; не возобновлять по ним задачи автоматически.
+
 ## NC17,2026-12-19: пять направлений выполнены в доступном объёме
 
 Редакционный аудит завершён. Новый pairedKO/ENtransfer592queries/375groups не

@@ -66,3 +66,11 @@ NC16 добавил controlled equal-budget candidate experiment на409train sc
 с81800actual GPU CE pairs. Скорректированные primary интервалы включают0; balanced
 pool не принят. Эти результаты усиливают описание границ метода, не добавляют
 положительное утверждение о новом адаптивном алгоритме.
+
+NC18 проверил точный service-contract training на409router-fit queries против
+408group-disjoint score queries,с40900новымиGPU CE pairs. Primary family3 снова
+не установила преимущество. Дополнительный label-free аудит выявил184route flips
+на тех же409IDs из-за совокупного сдвига входных features: known-date/top100 против
+unknown-date/top300. Это воспроизводимый contract diagnostic,не причинное объяснение
+всех прежних отрицательных результатов. Новые policies не внедрены;NI не заявляется.
+[Отчёт](../nc18_router_report_ru.md).

@@ -16,7 +16,7 @@
 [![VAR-CE](https://img.shields.io/badge/VAR--CE_pooled-%2B0.0022_%5B%2B0.0012%3B_%2B0.0031%5D-2a6fd0?style=flat-square)](docs/var_meta_report.md)
 [![Router](https://img.shields.io/badge/learned_router-advantage_unestablished-d9561f?style=flat-square)](docs/router_nested_report.md)
 [![Final test](https://img.shields.io/badge/final_test_(FC)-completed-12865c?style=flat-square)](docs/final_cuda_protocol.md)
-[![Tests](https://img.shields.io/badge/tests-736_passing-12865c?style=flat-square&logo=pytest&logoColor=white)](tests)
+[![Tests](https://img.shields.io/badge/tests-740_passing-12865c?style=flat-square&logo=pytest&logoColor=white)](tests)
 [![Thesis numbers](https://img.shields.io/badge/thesis_numbers-79%2F79_match_data-12865c?style=flat-square)](src/temporalproof/evaluation/thesis_numbers.py)
 [![Service parity](https://img.shields.io/badge/service_parity-495%2F495_queries-12865c?style=flat-square)](docs/service.md)
 
@@ -92,6 +92,14 @@ hash-pinned archive but did not establish native applicability semantics.
 [New isolated Python3.14 CPU replay and draft exports](docs/nc17_reproduction_report_ru.md)
 passed; source artifacts were supplied from the same host, without new neural inference.
 See the [completion report and remaining gates](docs/nc17_completed_report_ru.md).
+
+**NC18 router study,2026-12-19:** [matched-contract follow-up](docs/nc18_router_report_ru.md)
+collected40900CUDA CE pairs in111.86s, trained fixed Ridge candidates on409queries and
+scored408group-disjoint queries. All three primary intervals include0; no new policy
+is adopted. A separate label-free audit found184route flips on the same409IDs when
+replacing historical known-date/top100 features with service unknown-date/top300
+features; causal quality attribution is not established. Training/frozen-decision/source/
+gold replay and historical2100HTTP trace checks pass. Reserved queries and NI gates remain.
 
 ## Results at a glance
 

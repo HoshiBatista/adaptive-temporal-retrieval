@@ -1,0 +1,21 @@
+{
+  "collection_source_commit": "5283a306e713e0a0b8129572492a2ce712416b64",
+  "committed_source_and_original_gold_verified": true,
+  "confirmatory_ni_executed": false,
+  "equivalence_established": false,
+  "freeze_sha256": "3f72a9ff0fc41addfad3429d31a781be6c67e5983aa586e41182994a25e77bf7",
+  "model_fit_queries": 1241,
+  "pre_gold_decisions_and_density_control_replayed": true,
+  "primary_candidate_supported_in_development": false,
+  "reserve_outcomes_opened": false,
+  "result_sha256": "42e60e2cc54c90f9a9d0f9b9923b65a9e28942eee5ea08e8f821e241e678a622",
+  "router_fit_queries": 409,
+  "router_score_groups": 399,
+  "router_score_queries": 408,
+  "script_sha256": "a944e8cea11f8145fd28bcdcca9b0f8ea9e326c3c592a962312d563a97ebaebb",
+  "selected_ni_margin": null,
+  "service_policy_changed": false,
+  "state": "passed",
+  "training_only_refit_and_oof_threshold_replay": true,
+  "warning": "Negative/inconclusive development evidence is not proof that all routers fail."
+}
