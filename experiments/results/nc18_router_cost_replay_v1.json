@@ -1,0 +1,29 @@
+{
+  "scope": "read-only CPU replay of completed NC13/14 HTTP measurements",
+  "nc14_requests_reverified": 900,
+  "nc13_requests_reverified": 1200,
+  "nc14_quality_queries": 100,
+  "nc14_mean_100_request_wall_seconds": {
+    "adaptive": 25.20729787400099,
+    "global_fused": 33.95332599132962,
+    "shuffled": 25.241669254666096
+  },
+  "nc14_observed_adaptive_wall_reduction_fraction_vs_global": 0.2575897312552541,
+  "nc14_actual_ce_pairs_per_block": {
+    "adaptive": 5800,
+    "global_fused": 10000,
+    "shuffled": 5800
+  },
+  "new_policy_latency_measured": false,
+  "new_gpu_workload": false,
+  "request_peak_vram_measured": false,
+  "ni_established": false,
+  "input_sha256": {
+    "experiments/results/nc14_matched_http_v1.json": "e3bb394e901a59d5ca0f441804b9bd5f14b5034cfa45e085a2652c2115ae3938",
+    "configs/experiments/nc14_matched_http_v1.json": "f9b94796e44a61ac9e7a66e1f013e17afd8a5eaaca0dc9cb787f5c92a1402115",
+    "experiments/results/nc14_matched_http_verification_v1.json": "c6f461e822b7f9f254a51b3358450f9796de28da7d366c055662f5908bafcde5",
+    "experiments/results/nc13_api_v1.json": "ba51ea3179cee573465c7b97c04a5c78f43fdf90a42d001f9823a98e826cc395"
+  },
+  "script_sha256": "2fa9740bfffb2cbc0b1ff700c7810bd40fdd1f29a789f673ee8f7e9df4844c1a",
+  "warning": "Observed warm-loopback reused-validation cost; no new-policy latency, ms-matched superiority, NI or production SLO."
+}

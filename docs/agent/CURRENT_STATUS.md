@@ -1,5 +1,20 @@
 # TemporalProof — verified project status and agent handoff
 
+### 2026-12-19 — NC18 matched training collection/replay complete; candidates not scored yet
+
+- Source5283a30 pushed before collection;40900actualCUDA CE pairs in111.86s, exact
+  service recipe and query.strip. Full CPU fast/features/pre-CE route/logit/gold replay
+  passed. Neural weights/core/service remain unchanged; no reserved/validation/test gold.
+- Additional explicitly post-hoc label-free contract audit verifies original feature
+  hashes/policy lineage: same409IDs, original feature calls99vs service-feature271,
+  184route flips. Known-date/top100 versus unknown-date/top300 changes are confirmed;
+  score delta+.033996 decomposes linearly. This is not causal quality attribution.
+- Read-only replay of measured900NC14 and1200NC13HTTP traces passes. Historical
+  counterbalanced adaptive100request mean25.2073s vs global33.9533s,42%fewer CE pairs;
+  these are old development measurements, not new-policy timing/NI/request peak VRAM.
+- Next freeze all candidate decisions from409training labels before reading408score
+  gold, then evaluate the predeclared family3. See docs/nc18_router_protocol.md.
+
 ### 2026-12-19 — NC18 router closure study frozen; new results pending
 
 - User requests resolving router questions. Matched-recipe development study prepared:

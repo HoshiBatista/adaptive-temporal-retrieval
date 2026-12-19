@@ -1,0 +1,24 @@
+{
+  "actual_ce_pairs": 40900,
+  "elapsed_seconds": 111.8624228080007,
+  "hardware": {
+    "cuda_runtime": "12.8",
+    "device": "cuda",
+    "dtype": "float32",
+    "gpu": "NVIDIA GeForce RTX 5060 Ti",
+    "memory_scope": "PyTorch process peaks; includes training/inference in this run",
+    "peak_allocated_bytes": 2083620864,
+    "peak_reserved_bytes": 2191523840,
+    "tf32_cudnn": false,
+    "tf32_matmul": false,
+    "torch": "2.10.0+cu128"
+  },
+  "hashes": {
+    "queries.npy": "f6723cdd36d260f884d3ef0a7fd9847e3d4f1e14562aae824057f030c04d03e2",
+    "traces.jsonl": "83bf2c06cdacab1ff201032437fd1566cd55b9b4c6a426c6228a5ca3a9cf398b"
+  },
+  "plan_sha256": "34b63a2cb2d42e3c6ab617204b7f41a685ba0cef7d5d733f51ca12666b697dab",
+  "shared_ce_request_not_latency_comparison": true,
+  "source_commit": "5283a306e713e0a0b8129572492a2ce712416b64",
+  "state": "finished"
+}

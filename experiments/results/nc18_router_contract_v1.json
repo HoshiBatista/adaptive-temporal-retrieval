@@ -1,0 +1,181 @@
+{
+  "counterfactual_changes_service": false,
+  "feature_changes": {
+    "bm25_relative_margin": {
+      "changed_queries": 0,
+      "mean_linear_score_change_if_only_this_feature_replaced": 0.0,
+      "mean_old": 0.04056227721405048,
+      "mean_service": 0.04056227721405048,
+      "original_missing": 0,
+      "service_missing": 0
+    },
+    "candidate_after_query_fraction": {
+      "changed_queries": 409,
+      "mean_linear_score_change_if_only_this_feature_replaced": 0.007168181502071439,
+      "mean_old": 0.22919752240923888,
+      "mean_service": null,
+      "original_missing": 0,
+      "service_missing": 409
+    },
+    "candidate_distinct_insertion_days": {
+      "changed_queries": 409,
+      "mean_linear_score_change_if_only_this_feature_replaced": 0.021995810071275462,
+      "mean_old": 35.308068459657704,
+      "mean_service": 65.11735941320293,
+      "original_missing": 0,
+      "service_missing": 0
+    },
+    "candidate_insertion_known_fraction": {
+      "changed_queries": 68,
+      "mean_linear_score_change_if_only_this_feature_replaced": 0.0001840073889065741,
+      "mean_old": 0.9991931540342298,
+      "mean_service": 0.9990872045639771,
+      "original_missing": 0,
+      "service_missing": 0
+    },
+    "candidate_unique_text_fraction": {
+      "changed_queries": 388,
+      "mean_linear_score_change_if_only_this_feature_replaced": -5.066112756551859e-05,
+      "mean_old": 0.9019070904645476,
+      "mean_service": 0.8993806030969845,
+      "original_missing": 0,
+      "service_missing": 0
+    },
+    "dense_margin": {
+      "changed_queries": 341,
+      "mean_linear_score_change_if_only_this_feature_replaced": -6.037354267004091e-08,
+      "mean_old": 0.01840002066057294,
+      "mean_service": 0.018399817873621337,
+      "original_missing": 0,
+      "service_missing": 0
+    },
+    "explicit_year_count": {
+      "changed_queries": 0,
+      "mean_linear_score_change_if_only_this_feature_replaced": 0.0,
+      "mean_old": 1.9731051344743276,
+      "mean_service": 1.9731051344743276,
+      "original_missing": 0,
+      "service_missing": 0
+    },
+    "hybrid_normalized_entropy": {
+      "changed_queries": 409,
+      "mean_linear_score_change_if_only_this_feature_replaced": 0.007749795345693735,
+      "mean_old": 0.9916798515622016,
+      "mean_service": 0.9832025395309133,
+      "original_missing": 0,
+      "service_missing": 0
+    },
+    "hybrid_relative_margin": {
+      "changed_queries": 1,
+      "mean_linear_score_change_if_only_this_feature_replaced": -3.4358249375583306e-06,
+      "mean_old": 0.07189485999493453,
+      "mean_service": 0.07191279820154997,
+      "original_missing": 0,
+      "service_missing": 0
+    },
+    "median_abs_insertion_gap_days": {
+      "changed_queries": 409,
+      "mean_linear_score_change_if_only_this_feature_replaced": -0.003053721816345112,
+      "mean_old": 265.1992409925971,
+      "mean_service": null,
+      "original_missing": 0,
+      "service_missing": 409
+    },
+    "query_characters": {
+      "changed_queries": 1,
+      "mean_linear_score_change_if_only_this_feature_replaced": 6.302329716424398e-06,
+      "mean_old": 90.93154034229829,
+      "mean_service": 90.92909535452323,
+      "original_missing": 0,
+      "service_missing": 0
+    },
+    "query_explicit_date_count": {
+      "changed_queries": 0,
+      "mean_linear_score_change_if_only_this_feature_replaced": 0.0,
+      "mean_old": 2.1051344743276283,
+      "mean_service": 2.1051344743276283,
+      "original_missing": 0,
+      "service_missing": 0
+    },
+    "query_insertion_known": {
+      "changed_queries": 409,
+      "mean_linear_score_change_if_only_this_feature_replaced": 0.0,
+      "mean_old": 1.0,
+      "mean_service": 0.0,
+      "original_missing": 0,
+      "service_missing": 0
+    },
+    "query_whitespace_tokens": {
+      "changed_queries": 0,
+      "mean_linear_score_change_if_only_this_feature_replaced": 0.0,
+      "mean_old": 21.30073349633252,
+      "mean_service": 21.30073349633252,
+      "original_missing": 0,
+      "service_missing": 0
+    },
+    "top10_max_pairwise_jaccard": {
+      "changed_queries": 0,
+      "mean_linear_score_change_if_only_this_feature_replaced": 0.0,
+      "mean_old": 0.9180534618740153,
+      "mean_service": 0.9180534618740153,
+      "original_missing": 0,
+      "service_missing": 0
+    },
+    "top10_mean_pairwise_jaccard": {
+      "changed_queries": 0,
+      "mean_linear_score_change_if_only_this_feature_replaced": 0.0,
+      "mean_old": 0.2769760604809761,
+      "mean_service": 0.2769760604809761,
+      "original_missing": 0,
+      "service_missing": 0
+    },
+    "top10_overlap_fraction": {
+      "changed_queries": 0,
+      "mean_linear_score_change_if_only_this_feature_replaced": 0.0,
+      "mean_old": 0.13447432762836187,
+      "mean_service": 0.13447432762836187,
+      "original_missing": 0,
+      "service_missing": 0
+    },
+    "top10_query_date_match_fraction": {
+      "changed_queries": 0,
+      "mean_linear_score_change_if_only_this_feature_replaced": 0.0,
+      "mean_old": 0.48533007334963324,
+      "mean_service": 0.48533007334963324,
+      "original_missing": 0,
+      "service_missing": 0
+    },
+    "top1_agreement": {
+      "changed_queries": 0,
+      "mean_linear_score_change_if_only_this_feature_replaced": 0.0,
+      "mean_old": 0.10024449877750612,
+      "mean_service": 0.10024449877750612,
+      "original_missing": 0,
+      "service_missing": 0
+    }
+  },
+  "gold_read": false,
+  "input_sha256": {
+    "artifacts/nc10_external_v1/final_model_manifest.json": "af5aa661f44b920499cafd151e736e5b0744c7cba4c6fbd37d715866b933096e",
+    "artifacts/nc10_external_v1/router.json": "be1f15cd878db172b1e21322016bca7a13bf6a036897e2eb8733659f37229f94",
+    "artifacts/nc18_router_v1/training/terminal.json": "61d56c63ca420c802a884f3c50b44b635077083ea9701807347c64d171a338ca",
+    "artifacts/nc18_router_v1/training/traces.jsonl": "83bf2c06cdacab1ff201032437fd1566cd55b9b4c6a426c6228a5ca3a9cf398b",
+    "artifacts/router_nested_cuda_v1/inner0/predictions.jsonl": "12ace91f1357b3281b550681195220dbe370027ff6d2f12e25ebdc1f41499813",
+    "artifacts/router_nested_cuda_v1/inner0/summary.json": "91ba0efe69295d5305cabdd337e240c2ea22d36374e14f59f700f48bf0001759",
+    "configs/experiments/nc12_service_pipeline.json": "e30caaff63cfa84f635af6d66e53697f5faa091f3183f660aebc942c2a104e56",
+    "configs/experiments/nc18_router_v1.json": "34b63a2cb2d42e3c6ab617204b7f41a685ba0cef7d5d733f51ca12666b697dab"
+  },
+  "known_source_contracts": {
+    "original": "query_insert_time known, sparse/dense/hybrid features from top100",
+    "service": "query insertion unknown, sparse/dense/hybrid features from top300"
+  },
+  "latency_or_quality_effect_proved": false,
+  "mean_predicted_gain_score_change": 0.03399621749527278,
+  "original_feature_deep_queries": 99,
+  "queries": 409,
+  "route_flips": 184,
+  "scope": "post-hoc label-free contract audit, not causal quality attribution",
+  "script_sha256": "c46e4e5abd969af3a70a59180436c27ece4c80d531815fc8d5f68e4bb4b8b0ee",
+  "service_feature_deep_queries": 271,
+  "warning": "Mechanical score/route differences on the same IDs; cannot assign quality failure to one feature change."
+}
